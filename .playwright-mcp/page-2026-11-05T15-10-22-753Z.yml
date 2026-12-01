@@ -1,0 +1,6 @@
+- main [ref=f16e2]:
+  - paragraph [ref=f16e3]: Reception
+  - heading "Patient lookup" [level=1] [ref=f16e4]
+  - generic [ref=f16e5]:
+    - textbox "CNIC 33300-1234567-8 or card WMH-XXXXXXXX" [ref=f16e6]
+    - button "Search" [ref=f16e7]

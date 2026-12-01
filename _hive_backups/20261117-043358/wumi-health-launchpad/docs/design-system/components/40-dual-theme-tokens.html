@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 40 Dual Theme Tokens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+/* ── dual-theme tokenization ──────────────────────
+   Spec §2 (Lagoon Ink, default) + §3 (Clinic Paper).
+   One semantic var set; two :root blocks; swap via
+   [data-theme]. Every component maps to semantics,
+   never raw hex — this page is the proof render. */
+:root, [data-theme="ink"] {
+  --canvas: #09181b; --band: #0c2124; --deep: #061114; --surface: #0f2429; --surface2: #132c31;
+  --hairline: rgba(245,246,250,.10); --hairline-soft: rgba(245,246,250,.06);
+  --text: #f5f6fa; --text-muted: #93a9ac;
+  --brand-700: #447868; --brand-500: #25c77a; --brand-core: #c7ff2e;
+  --tide: #00cec9; --info: #0984e3; --alert: #e1272e;
+  --cta-bg: linear-gradient(120deg, #c7ff2e, #a7e302); --cta-ink: #041e23;
+  --paper-card: var(--surface);
+}
+[data-theme="paper"] {
+  --canvas: #f7f7f1; --band: #f1f8dd; --deep: #e9f0d8; --surface: #ffffff; --surface2: #f5f6fa;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --text: #0a0a0a; --text-muted: #525a54;
+  --brand-700: #1a7b4d; --brand-500: #25c77a; --brand-core: #1a7b4d;
+  --tide: #0e8f8c; --info: #0984e3; --alert: #c92028;
+  --cta-bg: #0a0a0a; --cta-ink: #f7f7f1;
+  --paper-card: var(--surface);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--canvas); color: var(--text);
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; line-height: 1.55;
+  transition: background-color .35s ease, color .35s ease;
+}
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 88px 0; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 48px; }
+.masthead .mono { color: var(--brand-500); }
+h1 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(34px, 5vw, 50px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 520px; color: var(--text-muted); font-size: 17px; margin: 0; }
+[hidden] { display: none !important; }
+
+/* theme toggle */
+.switch { display: inline-flex; border-radius: 9999px; padding: 4px; background: var(--surface2); box-shadow: inset 0 0 0 1px var(--hairline); margin-bottom: 40px; }
+.switch button { border: 0; border-radius: 9999px; padding: 8px 18px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: transparent; color: var(--text-muted); cursor: pointer; transition: color .2s, background-color .2s; }
+.switch button[aria-pressed="true"] { background: var(--text); color: var(--canvas); }
+
+/* token table */
+.tok { border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--hairline), 0 14px 40px rgba(0,0,0,.22); overflow: clip; }
+.tok-row { display: grid; grid-template-columns: 180px 100px minmax(0, 1fr) 60px; gap: 14px; align-items: center; padding: 13px 20px; border-bottom: 1px solid var(--hairline-soft); }
+.tok-row:last-child { border-bottom: 0; }
+.tok-row .name { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--text); }
+.tok-row .role { font-size: 12.5px; color: var(--text-muted); }
+.tok-row .chips { display: flex; gap: 8px; }
+.tok-row .chip { width: 26px; height: 26px; border-radius: 8px; box-shadow: 0 0 0 1px var(--hairline); }
+.tok-row .val { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--text-muted); }
+
+/* live grammar proofs */
+.proof { margin-top: 40px; display: grid; gap: 18px; }
+.proof .card { border-radius: 18px; background: var(--surface); padding: 24px; box-shadow: 0 0 0 1px var(--hairline), 0 14px 40px rgba(0,0,0,.22); display: grid; gap: 10px; }
+.proof .card h3 { margin: 0; font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 26px; }
+.proof .card p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
+.proof .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.cta { border: 0; border-radius: 10px; padding: 12px 20px; font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; background: var(--cta-bg); color: var(--cta-ink); transition: transform .14s cubic-bezier(0.22,1,0.36,1); }
+.cta:active { transform: scale(.98); }
+.cta:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--brand-500), transparent 45%); }
+.badge { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; padding: 4px 10px; border-radius: 9999px; background: var(--brand-700); color: var(--text); }
+.hairline-box { padding: 10px 14px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--hairline); font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--text-muted); }
+.foot { margin-top: 48px; border-top: 1px solid var(--hairline); padding-top: 20px; display: flex; justify-content: space-between; color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { body, .switch button, .cta { transition-duration: 1ms; } }
+</style>
+</head>
+<body data-theme="ink">
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 40 · dual theme tokens</p>
+    <h1>Two waters, <em>one grammar</em>.</h1>
+    <p class="lead">Lagoon Ink by default, Clinic Paper when the lights come up. One semantic var set, two token blocks, zero component rewrites — flip the theme and watch every rule hold.</p>
+  </header>
+
+  <div class="switch" role="group" aria-label="Theme">
+    <button id="inkBtn" aria-pressed="true">Lagoon Ink</button>
+    <button id="paperBtn" aria-pressed="false">Clinic Paper</button>
+  </div>
+
+  <section class="tok" aria-label="Token map">
+    <div class="tok-row"><span class="name">--canvas</span><span class="role">dominant surface</span><span class="chips"><span class="chip" data-ink="#09181b" data-paper="#f7f7f1"></span></span><span class="val">#09181b / #f7f7f1</span></div>
+    <div class="tok-row"><span class="name">--surface</span><span class="role">cards</span><span class="chips"><span class="chip" data-ink="#0f2429" data-paper="#ffffff"></span></span><span class="val">#0f2429 / #fff</span></div>
+    <div class="tok-row"><span class="name">--band</span><span class="role">editorial band</span><span class="chips"><span class="chip" data-ink="#0c2124" data-paper="#f1f8dd"></span></span><span class="val">#0c2124 / #f1f8dd</span></div>
+    <div class="tok-row"><span class="name">--text</span><span class="role">body / headings</span><span class="chips"><span class="chip" data-ink="#f5f6fa" data-paper="#0a0a0a"></span></span><span class="val">#f5f6fa / #0a0a0a</span></div>
+    <div class="tok-row"><span class="name">--text-muted</span><span class="role">secondary</span><span class="chips"><span class="chip" data-ink="#93a9ac" data-paper="#525a54"></span></span><span class="val">#93a9ac / #525a54</span></div>
+    <div class="tok-row"><span class="name">--brand-500</span><span class="role">success / progress</span><span class="chips"><span class="chip" data-ink="#25c77a" data-paper="#25c77a"></span></span><span class="val">#25c77a</span></div>
+    <div class="tok-row"><span class="name">--brand-700</span><span class="role">accent text</span><span class="chips"><span class="chip" data-ink="#447868" data-paper="#1a7b4d"></span></span><span class="val">#447868 / #1a7b4d</span></div>
+    <div class="tok-row"><span class="name">--brand-core</span><span class="role">THE accent</span><span class="chips"><span class="chip" data-ink="#c7ff2e" data-paper="#1a7b4d"></span></span><span class="val">#c7ff2e / text-emerald</span></div>
+    <div class="tok-row"><span class="name">--alert</span><span class="role">errors</span><span class="chips"><span class="chip" data-ink="#e1272e" data-paper="#c92028"></span></span><span class="val">#e1272e / #c92028</span></div>
+  </section>
+
+  <div class="proof">
+    <div class="card">
+      <h3>Grammar holds in both waters</h3>
+      <p>CTA, badge, hairline — all semantic. Note the CTA: gradient fill on ink, solid ink on paper. That flip is the spec, not a hack.</p>
+      <div class="row">
+        <button class="cta">Open the record</button>
+        <span class="badge">Live</span>
+        <span class="hairline-box">42201-******7-1</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="mono">spec §2 lagoon ink · §3 clinic paper</span>
+    <span class="mono">40 components · dual-theme</span>
+  </div>
+</main>
+
+<script>
+(() => {
+  const body = document.body;
+  const inkBtn = document.getElementById('inkBtn');
+  const paperBtn = document.getElementById('paperBtn');
+  const setTheme = (t) => {
+    body.dataset.theme = t;
+    inkBtn.setAttribute('aria-pressed', String(t === 'ink'));
+    paperBtn.setAttribute('aria-pressed', String(t === 'paper'));
+    document.querySelectorAll('.chip').forEach(c => c.style.background = c.dataset[t]);
+  };
+  inkBtn.addEventListener('click', () => setTheme('ink'));
+  paperBtn.addEventListener('click', () => setTheme('paper'));
+  setTheme('ink');
+})();
+</script>
+</body>
+</html>

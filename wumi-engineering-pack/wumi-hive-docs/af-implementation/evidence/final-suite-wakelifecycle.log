@@ -1,0 +1,135 @@
+✔ failure 1: intermediate tool-calls plus terminal stop reconstructs one complete turn (14.9216ms)
+✔ failure 2: reused artifact is attributed to its own prompt and terminal turn (3.94229ms)
+✔ failure 3: missing terminal response and interrupted turn are rejected (3.073847ms)
+✔ multiple tool calls across several assistant messages are all preserved (0.908397ms)
+✔ missing or ambiguous prompt identity is rejected, never guessed (0.748433ms)
+✔ waitForTurn waits for terminal state and returns timeout without manufacturing success (74.592644ms)
+✔ new autonomy flags default to OFF alongside the original eight (298.892168ms)
+✔ self-direction proposes one durable instruction and does not duplicate on replay (1048.294439ms)
+✔ approval-blocked high-priority candidate does not stop lower-priority safe work (991.34241ms)
+✔ report evaluation requires criteria and verified evidence; never closes a task alone (1709.15959ms)
+✔ recovery schedules bounded retry for transient failure and dead-letters quota failure (361.888545ms)
+✔ controller new flags are fail-closed: dependants cannot start without prerequisites (64.947039ms)
+✔ controller integrates autonomy only when explicitly enabled (1413.024895ms)
+✔ observability fields carry source, timestamp and verification state (725.367833ms)
+✖ 15-step synthetic Founder–Chief cycle on disposable sessions (33602.702633ms)
+✔ approval is bound to action, target and database; self-approval and mismatch denied (1298.102026ms)
+✔ Governor honours a matched approval for class C and denies without one (518.435944ms)
+✔ task quality gates reject missing acceptance criteria and unknown risk (3.840178ms)
+✔ finding state history is append-only and preserves rejections (786.695165ms)
+✔ event consumer records failed handler outcome without stalling the cursor (252.439631ms)
+✔ Chief validates instruction, decomposes, assigns bounded scope and requires evidence (1309.681125ms)
+✔ readiness and gates distinguish capability state from live verification (91.295633ms)
+✔ supervisor dry-run performs no writes; product DSN is rejected before connect (2889.350307ms)
+✔ decision parsing rejects ambiguous and missing decisions (257.477377ms)
+✔ timeout and incomplete turn are rejected, never recorded as acceptance (90.91654ms)
+✔ terminal decision is persisted with agent attribution and is idempotent (46.436129ms)
+✔ approval-required candidate is blocked while safe work continues (988.972904ms)
+✔ missing acceptance criteria and unknown authority fail closed at runtime (1010.410373ms)
+✔ missing evidence is recorded as failure, never as completion (833.050457ms)
+✔ protected instruction without a valid approval is blocked by the runtime (1050.153713ms)
+✔ gateway delivers exactly once by idempotency key (646.209091ms)
+✔ stale fencing token is refused at the gateway (16.924683ms)
+✖ report.ready wakes Founder once and survives restart reconciliation (264.855134ms)
+✔ failed provider turn is not recorded as completed (87.007075ms)
+✔ three consecutive cycles run through supervisor runtime, not injected prompts (5971.030308ms)
+✔ executor failure is recorded as failure and dead-lettered; unrelated safe work continues (1357.240449ms)
+✔ report with open criteria is rejected at write time (98.740491ms)
+✔ valid report progresses SUBMITTED -> VERIFYING -> VERIFIED -> ACCEPTED (125.875321ms)
+✔ invalid transitions and unverified evidence are rejected (69.482591ms)
+✔ revision and escalation paths are explicit (104.929794ms)
+✔ migrations apply and replay idempotently (183.267369ms)
+✔ backfill maps legacy statuses without overwriting backfilled rows (21.003721ms)
+✔ report insert emits exactly one report.ready signal (20.330534ms)
+✔ one in-flight turn per agent is enforced (91.697181ms)
+✔ failure classification separates quota, auth, missing, busy and success (59.834427ms)
+✔ lease fencing rejects stale owner after takeover (250.096842ms)
+✔ governor denies unknown tools and escalates class C/D (57.215044ms)
+✔ event bus advances cursor once and tolerates replay (51.332163ms)
+✔ watchdog emits one stuck signal for an old CREATED instruction (36.978774ms)
+✔ control-room snapshot is derived from real registry state (234.130515ms)
+✔ finding fingerprint is stable under whitespace and line-number noise (2.131537ms)
+✔ findings dedupe; only verified value-linked findings enter review queue (102.56625ms)
+✔ allowed Founder operations remain allowed (3.213813ms)
+✔ unauthorized filesystem and production targets are denied by ruleset and Governor (0.850029ms)
+✔ approval-required operations escalate, never auto-proceed (0.60685ms)
+✔ Chief cannot message a session outside its allow-list; scope is enforced (0.48446ms)
+✔ proposed ruleset matches Permission.Ruleset schema shape (4.503585ms)
+✔ proposed ruleset denies writes and protected paths (1.072523ms)
+✔ capability matrix is deny-by-default for Founder (6.607892ms)
+✔ points 1-3: instruction survives pre-send, post-send and post-ack interruptions (1751.661108ms)
+✔ points 4-5: no invented report; persisted report wakes Founder exactly once (626.307933ms)
+✔ points 6-7: wake-before-review and review-before-next-instruction do not duplicate (558.831896ms)
+✔ point 8: lease expiry allows new leader and rejects stale owner (203.096023ms)
+✔ point 9: provider-quota error turn is never recorded as completed (282.852125ms)
+✔ boundary 1: artifact exists but report not written — restart does not duplicate or lose work (3745.646001ms)
+✔ boundary 2: report persisted but event unconsumed — restart consumes once (1499.369744ms)
+✔ boundary 3: event exists but Founder decision missing — restart records one decision (797.205883ms)
+✔ boundary 4: decision persisted before dispatch — restart does not re-dispatch same task (810.293787ms)
+✖ wake delivery failure during startup reconciliation is recorded, not fatal (493.803131ms)
+✔ duplicate report.ready events never produce duplicate Founder wake (634.838667ms)
+✔ read-only scanner emits a source- and evidence-bearing finding (336.065526ms)
+✔ malformed findings without acceptance or with unknown risk fail closed (1.115088ms)
+✔ protected targets and product repositories are rejected before ingest (1.061998ms)
+✔ duplicate finding is tracked, not recreated (28.581821ms)
+✔ scanner failure becomes an evidence-bearing finding after bounded retries (456.020107ms)
+✔ feature flags default to OFF (59.477141ms)
+✔ controller acquires lease, starts, rejects duplicate owner, releases on stop (171.566725ms)
+✔ controller consumes report.ready and wakes Founder through the gateway (309.276024ms)
+✔ controller watchdog emits stuck signal through integrated tick (125.80782ms)
+✔ supervisor --once with flags off still ticks on isolated DB (437.294328ms)
+✔ eligibility rejects unmet criteria and missing evidence (50.927918ms)
+✔ existing failed wake key does not suppress re-delivery (root cause) (250.629786ms)
+✔ persisted decision prevents any further wake (60.71128ms)
+✔ prompt accepted without decision is not re-prompted; timeout never becomes acceptance (179.385457ms)
+✔ failed dispatch is bounded, observable and retried by reconciliation (215.090071ms)
+✔ report ledger reuses same payload, quarantines conflicts (41.163891ms)
+ℹ tests 86
+ℹ suites 0
+ℹ pass 83
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108982.491971
+
+✖ failing tests:
+
+test at tests/e2e-synthetic.test.mjs:85:1
+✖ 15-step synthetic Founder–Chief cycle on disposable sessions (33602.702633ms)
+  [TimeoutError: The operation was aborted due to timeout]
+
+test at tests/integration-loop.test.mjs:73:1
+✖ report.ready wakes Founder once and survives restart reconciliation (264.855134ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'awaiting_decision'
+  - 'already_woken'
+  
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/integration-loop.test.mjs:84:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'awaiting_decision',
+    expected: 'already_woken',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/restart-boundaries.test.mjs:117:1
+✖ wake delivery failure during startup reconciliation is recorded, not fatal (493.803131ms)
+  AssertionError [ERR_ASSERTION]: failed wake is observable and startup continues
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/restart-boundaries.test.mjs:125:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

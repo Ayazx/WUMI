@@ -1,0 +1,12 @@
+{
+ "01": {
+  "ok": false,
+  "info": "run failed",
+  "slug": "wumi-triage-tag"
+ },
+ "02": {
+  "ok": false,
+  "info": "run failed",
+  "slug": "wumi-consent-ledger"
+ }
+}

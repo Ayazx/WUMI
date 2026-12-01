@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 48 Sidebar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+
+/* ── sidebar ──────────────────────────────────────
+   ≥760px: left rail with clipped-active ink thumb.
+   <760px: rail dies, bottom-nav bar rises (thumb
+   becomes top-edge). No JS — media query re-parents
+   the same nav visually. */
+.app { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+@media (min-width: 760px) { .app { grid-template-columns: 232px 1fr; } }
+
+.rail {
+  display: none; flex-direction: column; gap: 4px; padding: 20px 14px;
+  background: var(--card); box-shadow: inset -1px 0 0 var(--hairline);
+  position: sticky; top: 0; height: 100vh; z-index: 10;
+}
+@media (min-width: 760px) { .rail { display: flex; } }
+.rail .brand { font-family: var(--font-display); font-size: 24px; padding: 4px 12px 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 14px; }
+.rail .brand em { font-style: italic; }
+.rail a {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: var(--radius-1); text-decoration: none;
+  color: var(--muted); font-size: 14.5px; font-weight: 500;
+  transition: color .15s, background-color .15s;
+}
+.rail a:hover { color: var(--ink); background: var(--editorial); }
+.rail a:focus-visible { outline: none; box-shadow: var(--focus); }
+.rail a[aria-current="page"] { color: var(--ink); background: var(--ink); }
+.rail a[aria-current="page"] svg { stroke: var(--paper); }
+.rail a svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rail .foot { margin-top: auto; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 12px; border-top: 1px solid var(--hairline); }
+
+.main { padding: 40px clamp(20px, 5vw, 64px) 120px; }
+@media (min-width: 760px) { .main { padding-bottom: 40px; } }
+.page-head { display: grid; gap: 10px; margin-bottom: 36px; }
+.page-head .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 5vw, 44px); line-height: 1.02; }
+h1 em { font-style: italic; }
+.lead { max-width: 520px; color: var(--muted); font-size: 15.5px; margin: 0; }
+.panel { background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-tight); padding: 24px; margin-bottom: 20px; }
+.panel p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* bottom nav — mobile */
+.bnav {
+  display: grid; grid-auto-flow: column; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: var(--card); box-shadow: 0 -1px 0 var(--hairline), 0 -12px 32px rgba(10,10,10,.07);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+@media (min-width: 760px) { .bnav { display: none; } }
+.bnav a {
+  position: relative; display: grid; place-items: center; gap: 4px; padding: 9px 6px;
+  text-decoration: none; color: var(--muted); font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: .06em; text-transform: uppercase; border-radius: var(--radius-1);
+}
+.bnav a svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bnav a[aria-current="page"] { color: var(--ink); }
+.bnav a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 2.5px; border-radius: 2px; background: var(--ink); }
+.bnav a:focus-visible { outline: none; box-shadow: var(--focus); }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Clinic workspace">
+    <div class="brand">Wumi <em>Clinic</em></div>
+    <a href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19v-8Z"></path><path d="M9 20.5v-6h6v6"></path></svg>Queue</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="8.5"></path></svg>Encounters</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 3h3.5A1.5 1.5 0 0 1 21 7.5V12H3V7.5A1.5 1.5 0 0 1 4.5 6H8l1-3Z"></path><path d="M5 12v8h14v-8"></path><rect x="10" y="15" width="4" height="3" rx="1"></rect></svg>Labs inbox</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9 17 20 6"></path><path d="M8 5v2m0 5v2m0 5v2M4 5v2m0 5v2m0 5v2m12-14v2m0 5v2m0 5v2"></path></svg>Consent ledger</a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M8 3v4m8-4v4M3 10.5h18"></path></svg>Pharmacy rail</a>
+    <div class="foot">40 rls · 26 audit</div>
+  </nav>
+
+  <div>
+    <main class="main">
+      <div class="page-head">
+        <p class="mono">component 48 · sidebar</p>
+        <h1>The workspace, <em>railed</em>.</h1>
+        <p class="lead">Left rail on the desk; on the phone the rail folds away and the same five destinations ride the bottom bar. Resize below 760 to see it re-parent.</p>
+      </div>
+      <div class="panel"><p>Active item carries the clipped ink thumb — one destination, one question at a time.</p></div>
+      <div class="panel"><p>Bottom bar respects the safe-area inset; thumb becomes the top edge mark.</p></div>
+    </main>
+  </div>
+</div>
+
+<nav class="bnav" aria-label="Clinic workspace">
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19v-8Z"></path><path d="M9 20.5v-6h6v6"></path></svg>Queue</a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 3v18M3 12h18"></path></svg>Encounters</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 3h3.5A1.5 1.5 0 0 1 21 7.5V12H3V7.5A1.5 1.5 0 0 1 4.5 6H8l1-3Z"></path><path d="M5 12v8h14v-8"></path></svg>Labs</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9 17 20 6"></path></svg>Consent</a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M8 3v4m8-4v4M3 10.5h18"></path></svg>Pharmacy</a>
+</nav>
+</body>
+</html>

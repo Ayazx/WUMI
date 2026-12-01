@@ -1,0 +1,67 @@
+[WebServer] ⚠ Warning: Next.js ignored pnpm-workspace.yaml in /Users/mac because it is outside the current Git repository (/Users/mac/Founder-OS/WUMI/wumi-platform).
+[WebServer]  To use this directory, set `outputFileTracingRoot` in your Next.js config.
+[WebServer] 
+
+Running 2 tests using 1 worker
+
+[WebServer] Error: Route "/": Next.js encountered the unstable value `Date.now()` while prerendering.
+[WebServer] 
+[WebServer] This value can change between renders, so it must be either prerendered or computed later.
+[WebServer] 
+[WebServer] Ways to fix this:
+[WebServer]   - [dynamic] Render at request time by adding a dynamic data access (e.g. `await connection()`) before this call
+[WebServer]   - [cache] Prerender and cache the value with `"use cache"`
+[WebServer]   - [client] Render the value on the client with `"use client"`
+[WebServer]   - [measure] If the value is for telemetry, use a timing API such as `performance.now()`
+[WebServer] 
+[WebServer] Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
+[WebServer]     at dc.__loadSession (.next/server/chunks/ssr/_01ku9-a61kbw8._.js:75:12946)
+[WebServer]     at async dc._useSession (.next/server/chunks/ssr/_01ku9-a61kbw8._.js:75:12344)
+[WebServer]     at async dc._emitInitialSession (.next/server/chunks/ssr/_01ku9-a61kbw8._.js:75:20176)
+  ✓  1 [setup] › tests/auth.setup.ts:12:1 › authenticate as staff (8.3s)
+[WebServer] Error: Route "/rails": Next.js encountered the unstable value `Date.now()` while prerendering.
+[WebServer] 
+[WebServer] This value can change between renders, so it must be either prerendered or computed later.
+[WebServer] 
+[WebServer] Ways to fix this:
+[WebServer]   - [dynamic] Render at request time by adding a dynamic data access (e.g. `await connection()`) before this call
+[WebServer]   - [cache] Prerender and cache the value with `"use cache"`
+[WebServer]   - [client] Render the value on the client with `"use client"`
+[WebServer]   - [measure] If the value is for telemetry, use a timing API such as `performance.now()`
+[WebServer] 
+[WebServer] Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
+[WebServer]     at dc.__loadSession (.next/server/chunks/ssr/_01ku9-a61kbw8._.js:75:12946)
+[WebServer]     at async dc._useSession (.next/server/chunks/ssr/_01ku9-a61kbw8._.js:75:12344)
+[WebServer]     at async dc._emitInitialSession (.next/server/chunks/ssr/_01ku9-a61kbw8._.js:75:20176)
+  ✘  2 [chromium] › tests/rails.spec.ts:8:1 › rails ledger renders a truthful, readable ledger (2.1s)
+
+
+  1) [chromium] › tests/rails.spec.ts:8:1 › rails ledger renders a truthful, readable ledger ───────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "no take accrued yet — it appears the moment a payment is recorded."
+    Received array: ["accrued", "invoiced", "settled"]
+
+      22 |   } else {
+      23 |     const status = await rows.first().locator("td").last().innerText();
+    > 24 |     expect(["accrued", "invoiced", "settled"]).toContain(status.trim().toLowerCase());
+         |                                                ^
+      25 |     const base = await rows.first().locator("td").nth(2).innerText();
+      26 |     expect(base).toMatch(/^PKR [\d,]+\.\d{2}$/);
+      27 |   }
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/rails.spec.ts:24:48
+
+    Error Context: test-results/rails-rails-ledger-renders-a-truthful-readable-ledger-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/rails-rails-ledger-renders-a-truthful-readable-ledger-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/rails-rails-ledger-renders-a-truthful-readable-ledger-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/rails.spec.ts:8:1 › rails ledger renders a truthful, readable ledger ────────
+  1 passed (26.1s)

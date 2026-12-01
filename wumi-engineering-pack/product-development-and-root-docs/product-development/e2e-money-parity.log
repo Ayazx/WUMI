@@ -1,0 +1,308 @@
+
+> hospital-web@0.1.0 test:e2e
+> playwright test
+
+
+Running 58 tests using 1 worker
+
+  ✓   1 [setup] › tests/auth.setup.ts:12:1 › authenticate as staff (3.1s)
+  ✓   2 [chromium] › tests/a11y.spec.ts:38:3 › a11y: / has no serious or critical violations (2.8s)
+  ✓   3 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /queue has no serious or critical violations (2.3s)
+  ✓   4 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /reception has no serious or critical violations (2.1s)
+  ✓   5 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /schedule has no serious or critical violations (2.5s)
+  ✓   6 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /worklist has no serious or critical violations (2.4s)
+  ✓   7 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /billing has no serious or critical violations (1.8s)
+  ✓   8 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /rails has no serious or critical violations (1.8s)
+  ✓   9 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /lab has no serious or critical violations (1.7s)
+  ✓  10 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /pharmacy has no serious or critical violations (2.1s)
+  ✓  11 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /login has no serious or critical violations (1.9s)
+  ✓  12 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /login/mfa has no serious or critical violations (1.5s)
+  ✓  13 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /unavailable has no serious or critical violations (1.5s)
+  ✓  14 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /merge has no serious or critical violations (1.7s)
+  ✓  15 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /operations has no serious or critical violations (1.7s)
+  ✓  16 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /sessions has no serious or critical violations (2.2s)
+  ✓  17 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /patients/e0000000-0000-0000-0000-0000000000d1 has no serious or critical violations (2.2s)
+  ✓  18 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /billing/b1000000-0000-0000-0000-000000000001 has no serious or critical violations (1.9s)
+  ✓  19 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /billing/b1000000-0000-0000-0000-000000000001/receipt has no serious or critical violations (1.6s)
+  ✓  20 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /lab/5a000000-0000-0000-0000-0000000000a3 has no serious or critical violations (2.4s)
+  ✓  21 [chromium] › tests/errors.spec.ts:8:1 › a known refusal code becomes a sentence and keeps the code (4ms)
+  ✓  22 [chromium] › tests/errors.spec.ts:14:1 › a dropped connection does not read as a permission problem (13ms)
+  ✓  23 [chromium] › tests/errors.spec.ts:22:1 › an unknown code still says something, and names itself (3ms)
+  ✓  24 [chromium] › tests/facility-context.spec.ts:34:1 › a forged organizationId query cannot change the worklist scope (2.6s)
+  ✓  25 [chromium] › tests/facility-context.spec.ts:51:1 › a forged facility cookie cannot select an unowned organization (3.4s)
+  ✓  26 [chromium] › tests/facility-context.spec.ts:69:1 › an explicit facility choice survives refresh (4.4s)
+  ✓  27 [chromium] › tests/merge.spec.ts:40:1 › a merged record lands on the survivor and says so (1.8s)
+  ✓  28 [chromium] › tests/merge.spec.ts:47:1 › an administrator merges two records from the merge desk, and the duplicate opens the survivor (5.6s)
+  ✓  29 [chromium] › tests/operations.spec.ts:13:1 › an administrator freezes writes, reads still work, and an incident is closed (16.1s)
+  ✓  30 [chromium] › tests/records.spec.ts:15:1 › the session list names this device and states the token window (1.3s)
+  ✓  31 [chromium] › tests/records.spec.ts:23:1 › the clinician who signed a visit can read it again (2.2s)
+  ✓  32 [chromium] › tests/records.spec.ts:30:1 › exporting a patient the caller cannot read is refused, not silently empty (574ms)
+  ✓  33 [chromium] › tests/schedule-recovery.spec.ts:55:1 › a taken slot offers an alternative, and picking it books (11.8s)
+  ✓  34 [chromium] › tests/schedule-recovery.spec.ts:115:1 › a claimed inbox item appears in an open tab without a reload (45.0s)
+  ✓  35 [chromium] › tests/shell-regression.spec.ts:43:3 › clinic.admin: shell links are keyboard reachable and layout fits mobile (10.1s)
+  ✓  36 [chromium] › tests/shell-regression.spec.ts:43:3 › doctor: shell links are keyboard reachable and layout fits mobile (7.5s)
+  ✓  37 [chromium] › tests/shell-regression.spec.ts:43:3 › lab.tech: shell links are keyboard reachable and layout fits mobile (8.5s)
+  ✓  38 [chromium] › tests/shell-regression.spec.ts:73:1 › receipt stays nav-free after shell migration (3.5s)
+  ✓  39 [chromium] › tests/shell-regression.spec.ts:84:1 › unauthenticated direct route goes to sign-in, no shell content (929ms)
+  ✓  40 [chromium] › tests/shell-regression.spec.ts:99:1 › cross-tenant typed route is refused by its own RPC, not by a hidden link (3.0s)
+  ✘  41 [chromium] › tests/shell-regression.spec.ts:113:1 › facility switch clears patient-scoped context and sets the chosen org (7.5s)
+  ✘  42 [chromium] › tests/shell-roles.spec.ts:89:3 › doctor: one shell, capability links, hidden deep link refused (21.6s)
+  ✓  43 [chromium] › tests/shell-roles.spec.ts:89:3 › nurse: one shell, capability links, hidden deep link refused (1.0m)
+  ✘  44 [chromium] › tests/shell-roles.spec.ts:89:3 › clinic.admin: one shell, capability links, hidden deep link refused (12.8s)
+  ✓  45 [chromium] › tests/shell-roles.spec.ts:89:3 › hospital.admin: one shell, capability links, hidden deep link refused (10.2s)
+  ✓  46 [chromium] › tests/shell-roles.spec.ts:89:3 › pharmacist: one shell, capability links, hidden deep link refused (7.9s)
+  ✓  47 [chromium] › tests/shell-roles.spec.ts:89:3 › lab.tech: one shell, capability links, hidden deep link refused (10.8s)
+  ✓  48 [chromium] › tests/smoke.spec.ts:19:1 › queue renders the day board (2.5s)
+  ✓  49 [chromium] › tests/smoke.spec.ts:25:1 › schedule shows either bookable slots or why there are none (2.0s)
+  ✓  50 [chromium] › tests/smoke.spec.ts:34:1 › schedule resolves a patient by CNIC (2.3s)
+  ✓  51 [chromium] › tests/smoke.spec.ts:41:1 › patient workspace shows the encounter form (4.8s)
+  ✓  52 [chromium] › tests/smoke.spec.ts:48:1 › reception looks a patient up by CNIC (4.4s)
+  ✓  53 [chromium] › tests/smoke.spec.ts:61:1 › unknown identifier reports no record (3.4s)
+  ✘  54 [chromium] › tests/verification.spec.ts:13:1 › reception offers only the configured provider and records a pending verification (8.7s)
+  ✓  55 [chromium] › tests/verification.spec.ts:43:1 › a crafted ok=verified link cannot claim an event that does not exist (3.0s)
+  ✘  56 [chromium] › tests/write-path.spec.ts:58:1 › a clinician orders, the lab results and releases, the result is final (14.3s)
+  ✘  57 [chromium] › tests/write-path.spec.ts:99:1 › a pharmacist claims a prescription and dispenses it (10.6s)
+  ✘  58 [chromium] › tests/write-path.spec.ts:141:1 › a colleague's stale save is refused, not silently applied (17.4s)
+
+
+  1) [chromium] › tests/shell-regression.spec.ts:113:1 › facility switch clears patient-scoped context and sets the chosen org 
+
+    Error: switch failed: http://127.0.0.1:3100/?err=facility_not_available
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "err="
+    Received string:        "http://127.0.0.1:3100/?err=facility_not_available"
+
+      130 |       await page.waitForTimeout(800);
+      131 |       const landed = page.url();
+    > 132 |       expect(landed, `switch failed: ${landed}`).not.toContain("err=");
+          |                                                      ^
+      133 |       const cookies = await context.cookies();
+      134 |       const byName = (name: string) => cookies.find((c) => c.name === name)?.value;
+      135 |       expect(byName("wumi_active_org")).toBe(otherOrg);
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/shell-regression.spec.ts:132:54
+
+    Error Context: test-results/shell-regression-facility--41f57-ext-and-sets-the-chosen-org-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/shell-regression-facility--41f57-ext-and-sets-the-chosen-org-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/shell-regression-facility--41f57-ext-and-sets-the-chosen-org-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/shell-roles.spec.ts:89:3 › doctor: one shell, capability links, hidden deep link refused 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Overview', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Overview', exact: true }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Overview', exact: true })
+
+
+       96 |       await expect(nav.getByRole("button", { name: "Sign out" })).toBeVisible();
+       97 |       for (const label of role.expected) {
+    >  98 |         await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
+          |                                                                           ^
+       99 |       }
+      100 |       for (const label of role.hidden) {
+      101 |         await expect(nav.getByRole("link", { name: label, exact: true })).toHaveCount(0);
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/shell-roles.spec.ts:98:75
+
+    Error Context: test-results/shell-roles-doctor-one-she-6d948-ks-hidden-deep-link-refused-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/shell-roles-doctor-one-she-6d948-ks-hidden-deep-link-refused-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/shell-roles-doctor-one-she-6d948-ks-hidden-deep-link-refused-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/shell-roles.spec.ts:89:3 › clinic.admin: one shell, capability links, hidden deep link refused 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Overview', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Overview', exact: true }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Overview', exact: true })
+
+
+       96 |       await expect(nav.getByRole("button", { name: "Sign out" })).toBeVisible();
+       97 |       for (const label of role.expected) {
+    >  98 |         await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
+          |                                                                           ^
+       99 |       }
+      100 |       for (const label of role.hidden) {
+      101 |         await expect(nav.getByRole("link", { name: label, exact: true })).toHaveCount(0);
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/shell-roles.spec.ts:98:75
+
+    Error Context: test-results/shell-roles-clinic-admin-o-353eb-ks-hidden-deep-link-refused-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/shell-roles-clinic-admin-o-353eb-ks-hidden-deep-link-refused-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/shell-roles-clinic-admin-o-353eb-ks-hidden-deep-link-refused-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/verification.spec.ts:13:1 › reception offers only the configured provider and records a pending verification 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('row', { name: /Dev Patient/ }).getByRole('button', { name: /Verify CNIC/i })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('row', { name: /Dev Patient/ }).getByRole('button', { name: /Verify CNIC/i }) with timeout 5000ms
+      - waiting for getByRole('row', { name: /Dev Patient/ }).getByRole('button', { name: /Verify CNIC/i })
+
+
+      25 |   // The action names the provider it will use. NADRA must not appear as a usable option.
+      26 |   const verify = row.getByRole("button", { name: /Verify CNIC/i });
+    > 27 |   await expect(verify).toBeVisible();
+         |                        ^
+      28 |   await expect(verify).toContainText(/Mock/i);
+      29 |
+      30 |   await verify.click();
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/verification.spec.ts:27:24
+
+    Error Context: test-results/verification-reception-off-8b3c6-ords-a-pending-verification-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/verification-reception-off-8b3c6-ords-a-pending-verification-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/verification-reception-off-8b3c6-ords-a-pending-verification-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/write-path.spec.ts:58:1 › a clinician orders, the lab results and releases, the result is final 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected pattern: /order/i
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        2 × locator resolved to <p role="status" class="mr-3 text-xs text-warn">No facility selected. Desk links are hidden; each…</p>
+          - unexpected value "No facility selected. Desk links are hidden; each page still checks its own authority."
+
+
+      66 |   await doctor.getByPlaceholder("Clinical reason").fill("E2E — fatigue, ?anaemia");
+      67 |   await doctor.getByRole("button", { name: "Send to lab" }).click();
+    > 68 |   await expect(doctor.getByRole("status")).toContainText(/order/i);
+         |                                            ^
+      69 |
+      70 |   const lab = await signIn(browser, "lab.tech@wumihealth.dev");
+      71 |   await lab.goto(`${BASE}/lab`);
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/write-path.spec.ts:68:44
+
+    Error Context: test-results/write-path-a-clinician-ord-da67b-eleases-the-result-is-final-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/write-path-a-clinician-ord-da67b-eleases-the-result-is-final-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/write-path-a-clinician-ord-da67b-eleases-the-result-is-final-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests/write-path.spec.ts:99:1 › a pharmacist claims a prescription and dispenses it 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected pattern: /prescription/i
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        3 × locator resolved to <p role="status" class="mr-3 text-xs text-warn">No facility selected. Desk links are hidden; each…</p>
+          - unexpected value "No facility selected. Desk links are hidden; each page still checks its own authority."
+
+
+      104 |   await doctor.getByLabel("Medication").selectOption({ index: 0 });
+      105 |   await doctor.getByRole("button", { name: "Prescribe" }).click();
+    > 106 |   await expect(doctor.getByRole("status")).toContainText(/prescription/i);
+          |                                            ^
+      107 |
+      108 |   const pharmacy = await signIn(browser, "pharmacist@wumihealth.dev");
+      109 |   await pharmacy.goto(`${BASE}/pharmacy`);
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/write-path.spec.ts:106:44
+
+    Error Context: test-results/write-path-a-pharmacist-cl-9c343-escription-and-dispenses-it-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/write-path-a-pharmacist-cl-9c343-escription-and-dispenses-it-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/write-path-a-pharmacist-cl-9c343-escription-and-dispenses-it-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests/write-path.spec.ts:141:1 › a colleague's stale save is refused, not silently applied 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected pattern: /saved/i
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        2 × locator resolved to <p role="status" class="mr-3 text-xs text-warn">No facility selected. Desk links are hidden; each…</p>
+          - unexpected value "No facility selected. Desk links are hidden; each page still checks its own authority."
+
+
+      150 |   await first.getByPlaceholder("Reason for visit").fill("First clinician's note");
+      151 |   await first.getByRole("button", { name: "Save encounter" }).click();
+    > 152 |   await expect(first.getByRole("status")).toContainText(/saved/i);
+          |                                           ^
+      153 |
+      154 |   // The second page still holds the version it read before that save.
+      155 |   await second.getByPlaceholder("Reason for visit").fill("Second clinician's note");
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/write-path.spec.ts:152:43
+
+    Error Context: test-results/write-path-a-colleague-s-s-4bdca-efused-not-silently-applied-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/write-path-a-colleague-s-s-4bdca-efused-not-silently-applied-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/write-path-a-colleague-s-s-4bdca-efused-not-silently-applied-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7 failed
+    [chromium] › tests/shell-regression.spec.ts:113:1 › facility switch clears patient-scoped context and sets the chosen org 
+    [chromium] › tests/shell-roles.spec.ts:89:3 › doctor: one shell, capability links, hidden deep link refused 
+    [chromium] › tests/shell-roles.spec.ts:89:3 › clinic.admin: one shell, capability links, hidden deep link refused 
+    [chromium] › tests/verification.spec.ts:13:1 › reception offers only the configured provider and records a pending verification 
+    [chromium] › tests/write-path.spec.ts:58:1 › a clinician orders, the lab results and releases, the result is final 
+    [chromium] › tests/write-path.spec.ts:99:1 › a pharmacist claims a prescription and dispenses it 
+    [chromium] › tests/write-path.spec.ts:141:1 › a colleague's stale save is refused, not silently applied 
+  51 passed (7.1m)

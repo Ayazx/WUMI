@@ -1,0 +1,3 @@
+psql:<stdin>:4: NOTICE:  schema "hive" already exists, skipping
+psql:<stdin>:26: NOTICE:  trigger "signals_notify" for relation "hive.signals" does not exist, skipping
+psql:<stdin>:36: NOTICE:  trigger "reports_ready" for relation "executive.reports" does not exist, skipping

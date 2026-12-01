@@ -1,0 +1,16 @@
+- generic [active] [ref=f23e1]:
+  - main [ref=f23e2]:
+    - generic [ref=f23e3]:
+      - generic [ref=f23e4]:
+        - paragraph [ref=f23e5]: Wumi Health
+        - heading "Workstation sign in" [level=1] [ref=f23e6]
+        - paragraph [ref=f23e7]: Clinic, lab and pharmacy staff.
+      - generic [ref=f23e8]:
+        - generic [ref=f23e9]: Staff email
+        - textbox "Staff email" [ref=f23e10]:
+          - /placeholder: doctor@wumihealth.dev
+      - generic [ref=f23e11]:
+        - generic [ref=f23e12]: Password
+        - textbox "Password" [ref=f23e13]
+      - button "Sign in" [ref=f23e14]
+  - alert [ref=f23e15]

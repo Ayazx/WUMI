@@ -1,0 +1,67 @@
+{
+  "run": 1795704780074,
+  "trace": [
+    {
+      "step": 1,
+      "instruction_id": "f25c9906-eb73-4203-b8dd-32c95099f814"
+    },
+    {
+      "step": 2,
+      "prompt": "msg_8b9f20f3db0aecd569ae3521",
+      "turn_ok": true
+    },
+    {
+      "step": 3,
+      "task_id": "9c7545e3-e540-4073-80da-0449c4ea6043"
+    },
+    {
+      "step": 4,
+      "prompt": "msg_f924150c003251610845fc42"
+    },
+    {
+      "step": 5,
+      "dir": "docs/af-implementation/evidence/phase2/synthetic-work-1795704780074"
+    },
+    {
+      "step": 6,
+      "evidence_id": "evd-e2e-1795704780074"
+    },
+    {
+      "step": 7,
+      "report_id": "f3f85c82-c11a-4d39-a4b2-103f0d89a341"
+    },
+    {
+      "step": 8,
+      "state": "SUBMITTED"
+    },
+    {
+      "step": 9,
+      "signal_seq": 6
+    },
+    {
+      "step": 10,
+      "wake": "sent",
+      "turn_ok": true
+    },
+    {
+      "step": 11,
+      "decision": "ACCEPTED"
+    },
+    {
+      "step": 12,
+      "prompt": "msg_2a35c1601df6f0cd1bdbf582"
+    },
+    {
+      "step": 13,
+      "turn_ok": true
+    },
+    {
+      "step": 14,
+      "duplicate_wake": "awaiting_decision"
+    },
+    {
+      "step": 15,
+      "audit_rows": 3
+    }
+  ]
+}

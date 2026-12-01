@@ -1,0 +1,20 @@
+- generic [active] [ref=f21e1]:
+  - main [ref=f21e2]:
+    - generic [ref=f21e3]:
+      - generic [ref=f21e4]:
+        - paragraph [ref=f21e5]: Wumi workstation
+        - heading "clinic.admin@wumihealth.dev" [level=1] [ref=f21e6]
+        - paragraph [ref=f21e7]: "role: clinic_admin · session: aal2 · perms v1"
+      - button "Sign out" [ref=f21e9]
+    - generic [ref=f21e10]:
+      - generic [ref=f21e11]:
+        - paragraph [ref=f21e12]: "9"
+        - paragraph [ref=f21e13]: Staff in scope
+      - generic [ref=f21e14]:
+        - paragraph [ref=f21e15]: "1"
+        - paragraph [ref=f21e16]: Facilities
+      - generic [ref=f21e17]:
+        - paragraph [ref=f21e18]: "8"
+        - paragraph [ref=f21e19]: Appointments
+    - paragraph [ref=f21e20]: Patients are intentionally not readable as a table for staff roles — the cork board, lookup and encounter screens go through the same RPCs the mobile app uses. Those workspaces come next.
+  - alert [ref=f21e21]

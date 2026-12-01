@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wumi Health — Pre-Seed Pitch Deck</title>
+<style>
+  :root{
+    --teal:#0E7C86; --teal-dark:#085A62; --ink:#12343B; --paper:#FDFDFB;
+    --mist:#EAF4F5; --gold:#C9A227; --grey:#5A6B6E; --line:#D8E4E6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#333;}
+  .slide{width:1280px;height:720px;background:var(--paper);position:relative;overflow:hidden;
+    page-break-after:always;margin:20px auto;padding:56px 72px;display:flex;flex-direction:column;}
+  .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:10px;}
+  h1{font-size:54px;line-height:1.05;font-weight:800;letter-spacing:-0.02em;}
+  h2{font-size:36px;font-weight:800;letter-spacing:-0.01em;margin-bottom:8px;}
+  .sub{font-size:17px;color:var(--grey);max-width:920px;margin-top:6px;}
+  .foot{position:absolute;bottom:24px;left:72px;right:72px;display:flex;justify-content:space-between;
+    font-size:10.5px;color:#8AA0A4;border-top:1px solid var(--line);padding-top:8px;}
+  .grid{display:flex;gap:28px;margin-top:30px;flex:1;}
+  .col{flex:1;}
+  .card{background:var(--mist);border-radius:12px;padding:22px 24px;margin-bottom:16px;}
+  .card h3{font-size:16px;color:var(--teal-dark);margin-bottom:6px;font-weight:700;}
+  .card p{font-size:14px;line-height:1.45;color:var(--ink);}
+  .big{font-size:40px;font-weight:800;color:var(--teal);letter-spacing:-0.01em;}
+  .statrow{display:flex;gap:24px;margin-top:26px;}
+  .stat{flex:1;background:var(--mist);border-radius:12px;padding:18px 20px;text-align:left;}
+  .stat .n{font-size:34px;font-weight:800;color:var(--teal);}
+  .stat .l{font-size:12.5px;color:var(--grey);margin-top:2px;line-height:1.35;}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:18px;background:#fff;border-radius:10px;overflow:hidden;}
+  th{background:var(--teal-dark);color:#fff;text-align:left;padding:9px 14px;font-weight:700;font-size:12.5px;}
+  td{padding:8px 14px;border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  .tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+  .src{font-size:10px;color:#8AA0A4;margin-top:auto;padding-top:10px;line-height:1.4;}
+  ul.clean{list-style:none;}
+  ul.clean li{padding-left:22px;position:relative;font-size:15px;line-height:1.5;margin-bottom:12px;}
+  ul.clean li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--gold);}
+  @media print{
+    body{background:#fff;}
+    .slide{margin:0;width:1280px;height:720px;page-break-after:always;}
+    @page{size:1280px 720px;margin:0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 · TITLE -->
+<div class="slide" style="justify-content:center;background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 60%,#159AA6 100%);color:#fff;">
+  <div class="kicker" style="color:#BFE3E7;">Pre-Seed · Confidential</div>
+  <h1 style="color:#fff;">Wumi Health</h1>
+  <p style="font-size:24px;margin-top:18px;max-width:900px;line-height:1.45;color:#EAF7F8;">
+    Pakistan's clinics run on paper. We give every clinic, lab and pharmacy one shared operating system —
+    and give the patient the record.
+  </p>
+  <p style="font-size:16px;margin-top:26px;color:#BFE3E7;">
+    <b>Pakistan-proven</b> · Africa &amp; SE Asia next · Raising $500K pre-seed SAFE
+  </p>
+  <div class="foot" style="border-color:rgba(255,255,255,.25);color:#BFE3E7;">
+    <span>wumihealth.com</span><span>2026</span>
+  </div>
+</div>
+
+<!-- 2 · PROBLEM -->
+<div class="slide">
+  <div class="kicker">The Problem</div>
+  <h2>Healthcare's memory lives in paper and silos</h2>
+  <p class="sub">In Pakistan, your medical history belongs to whichever clinic created it — not to you.</p>
+  <div class="grid">
+    <div class="col">
+      <ul class="clean">
+        <li><b>Patients pay cash at every step</b> — out-of-pocket spending is 51.9% of <i>total</i> health expenditure, and 89% of <i>private</i> health spending. Repeat tests are paid for twice.<span style="color:#8AA0A4;">¹</span></li>
+        <li><b>No portable record:</b> prescriptions, lab results and diagnoses restart from zero at each facility.</li>
+        <li><b>Clinics run on paper or disconnected tools</b> — no billing, no scheduling, no analytics for the providers holding the system together.</li>
+      </ul>
+    </div>
+    <div class="col" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="card"><div class="big">51.9%</div><p>of <b>total</b> health spend is out-of-pocket — vs ~18% globally (WHO GHED). Scarcity forces efficiency; waste is unaffordable.<span style="color:#8AA0A4;">²</span></p></div>
+      <div class="card"><div class="big">2.5%</div><p>of GDP spent on health (World Bank, 2023) — the system cannot afford paper's overhead<span style="color:#8AA0A4;">³</span></p></div>
+    </div>
+  </div>
+  <div class="src">¹ Pakistan Bureau of Statistics, National Health Accounts 2021-22 (share of private expenditure) · ² Ministry of NHSR&amp;C / WHO, Health Financing Status 2022 (share of total expenditure) · ³ World Bank GHED 2023</div>
+</div>
+
+<!-- 3 · SOLUTION -->
+<div class="slide">
+  <div class="kicker">The Solution</div>
+  <h2>One record. Owned by the patient. Reusable everywhere.</h2>
+  <div class="grid">
+    <div class="col" style="flex:1.15;">
+      <svg viewBox="0 0 560 380" style="width:100%;margin-top:10px;">
+        <rect x="10" y="10" width="540" height="86" rx="10" fill="#EAF4F5" stroke="#0E7C86" stroke-width="1.5"/>
+        <text x="30" y="38" font-size="15" font-weight="700" fill="#085A62">SEVEN ROLE SHELLS — one Flutter codebase</text>
+        <text x="30" y="62" font-size="12.5" fill="#12343B">Patient · Doctor · Nurse · Lab · Pharmacist · Admin · Super-admin</text>
+        <text x="30" y="82" font-size="11.5" fill="#5A6B6E">Android-first · offline outbox · Urdu-first · biometric + MFA</text>
+        <line x1="280" y1="96" x2="280" y2="126" stroke="#0E7C86" stroke-width="2" marker-end="url(#a)"/>
+        <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#0E7C86"/></marker></defs>
+        <rect x="10" y="130" width="540" height="110" rx="10" fill="#085A62"/>
+        <text x="30" y="158" font-size="15" font-weight="700" fill="#fff">THE CLINICAL CORE — security enforced in the database</text>
+        <text x="30" y="182" font-size="12.5" fill="#EAF7F8">FHIR-aligned record · consent enforced at the database layer</text>
+        <text x="30" y="202" font-size="12.5" fill="#EAF7F8">Immutable audit trail on 26 tables · PHI encrypted, keys in vault</text>
+        <text x="30" y="222" font-size="12.5" fill="#EAF7F8">CNIC-anchored identity + QR health card · per-user permission overrides</text>
+        <line x1="280" y1="240" x2="280" y2="270" stroke="#0E7C86" stroke-width="2" marker-end="url(#a)"/>
+        <rect x="10" y="274" width="170" height="90" rx="10" fill="#EAF4F5" stroke="#0E7C86" stroke-width="1.5"/>
+        <text x="26" y="302" font-size="13" font-weight="700" fill="#085A62">Clinic OS</text>
+        <text x="26" y="322" font-size="11.5" fill="#12343B">Encounters · e-Rx</text>
+        <text x="26" y="340" font-size="11.5" fill="#12343B">Orders · results</text>
+        <rect x="195" y="274" width="170" height="90" rx="10" fill="#EAF4F5" stroke="#0E7C86" stroke-width="1.5"/>
+        <text x="211" y="302" font-size="13" font-weight="700" fill="#085A62">Labs &amp; Pharmacy</text>
+        <text x="211" y="322" font-size="11.5" fill="#12343B">Realtime inbox</text>
+        <text x="211" y="340" font-size="11.5" fill="#12343B">Dispense to record</text>
+        <rect x="380" y="274" width="170" height="90" rx="10" fill="#EAF4F5" stroke="#0E7C86" stroke-width="1.5"/>
+        <text x="396" y="302" font-size="13" font-weight="700" fill="#085A62">Patient Wallet</text>
+        <text x="396" y="322" font-size="11.5" fill="#12343B">Own record · QR</text>
+        <text x="396" y="340" font-size="11.5" fill="#12343B">Access history</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Patient-held record</h3><p>CNIC-anchored identity + QR health card. Consent-governed access: the patient grants, revokes, and sees who read what.</p></div>
+      <div class="card"><h3>Built for the market</h3><p>Low-bandwidth design, three WCAG-AA themes, offline-tolerant writes. Security enforced in the database, not the app.</p></div>
+    </div>
+  </div>
+  <div class="src">Architecture verified against repository source, Jul 2026</div>
+</div>
+
+<!-- 4 · BUILD PROOF -->
+<div class="slide">
+  <div class="kicker">Product — Verified Build Status</div>
+  <h2>Six of thirteen phases shipped. Security came first.</h2>
+  <div class="statrow" style="margin-top:40px;">
+    <div class="stat"><div class="n">6<span style="font-size:20px;color:var(--grey);">/13</span></div><div class="l">phases closed — identity, consent, audit, patient, clinician &amp; labs verticals live; pharmacy in flight</div></div>
+    <div class="stat"><div class="n">748</div><div class="l">database security assertions passing — every permitted action paired with proof every other door is locked</div></div>
+    <div class="stat"><div class="n">110</div><div class="l">row-level-security policies across 40 tables · immutable audit on 26 tables</div></div>
+  </div>
+  <p style="margin-top:34px;font-size:15px;color:var(--grey);line-height:1.6;max-width:1000px;">
+    Foundation-first: authorization, consent and audit were built <i>before</i> features, so every remaining phase
+    (scheduling, billing, messaging, AI) extends the same secured core rather than bolting onto it.
+    Full engineering census (321 source files · 99 migrations) available in the data room.
+  </p>
+  <div class="src">Measured against repository source, Jul 2026</div>
+</div>
+
+<!-- 5 · TRACTION -->
+<div class="slide">
+  <div class="kicker">Traction</div>
+  <h2>$13K in. Six phases shipped. Six clinics signed.</h2>
+  <div class="grid">
+    <div class="col">
+      <h3 style="font-size:15px;color:var(--teal-dark);margin-bottom:12px;">Built</h3>
+      <ul class="clean">
+        <li>Platform through Phase 5 — patient, clinician and labs verticals live on a secured core</li>
+        <li>Entire build to date: <b>$13K</b></li>
+        <li>Identity-verification seam complete: goes live on NADRA Nishan approval (application submitted)</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 style="font-size:15px;color:var(--teal-dark);margin-bottom:12px;">Roadmap &amp; Pipeline</h3>
+      <ul class="clean">
+        <li><b>6 signed LOIs + 15 verbal commitments</b> from Pakistani clinics — documents available in the data room</li>
+        <li>3 engineers recruited from the founder network — delivery capacity scaled ahead of demand</li>
+                <li style="color:var(--grey);font-size:13.5px;"><b>Roadmap:</b> pharmacy complete ~M6 → scheduling &amp; billing M12–18 → KSA entry FY27 → seed window M18–21 → EBITDA-positive FY29</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">LOI and commitment documents available in data room · spend per line-item budget records</div>
+</div>
+
+<!-- 6 · WHY NOW -->
+<div class="slide">
+  <div class="kicker">Why Now</div>
+  <h2>Governments just made the patient record mandatory</h2>
+  <table style="margin-top:22px;">
+    <tr><th>Market</th><th>The mandate (dated)</th><th>When</th></tr>
+    <tr><td><b>European Union</b></td><td>EHDS Regulation 2025/327 — in force Mar 2025; cross-border record exchange mandatory</td><td>Mar 2029</td></tr>
+    <tr><td><b>Saudi Arabia</b></td><td>Vision 2030 HSTP: unified digital record for 100% of population; private sector 25%→35%</td><td>2030 target</td></tr>
+    <tr><td><b>India</b></td><td>ABDM: national digital health infrastructure + ABHA IDs at population scale</td><td>Live</td></tr>
+    <tr><td><b>Pakistan</b></td><td><b>One Patient One ID:</b> CNIC doubles as permanent medical record number (MoH × NADRA)</td><td>Apr 2025</td></tr>
+  </table>
+  <p style="margin-top:18px;font-size:14.5px;color:var(--ink);line-height:1.6;max-width:1020px;">
+    Estonia proved the architecture two decades ago. Between 2022 and 2025, the mandates arrived: EU EHDS (in force Mar 2025, cross-border exchange mandatory 2029),
+    Saudi Vision 2030's unified record, India's ABDM at population scale — and Pakistan's One Patient One ID (Apr 2025), the newest and broadest:
+    every citizen's CNIC doubles as their permanent medical record number. Outside government stacks, no venture product owns the commercial patient-record layer anywhere.
+    <b>Wumi already runs on those rails.</b>
+  </p>
+  <div class="src">EUR-Lex Reg. 2025/327 · Vision 2030 HSTP (official) · India ABDM · Dawn, Apr 2025 (One Patient One ID)</div>
+</div>
+
+<!-- 7 · MARKET BOTTOM-UP -->
+<div class="slide">
+  <div class="kicker">Bottom-Up — Expansion Vectors</div>
+  <h2>Honest sizing where registries are thin</h2>
+  <table>
+    <tr><th>Region</th><th>What's verified</th><th>What isn't</th><th>Approach</th></tr>
+    <tr><td><b>Sub-Saharan Africa</b></td><td>Physician density 2.9/10k (vs 16.7 global); workforce shortage to 6.1M by 2030 (WHO)</td><td>No reliable private-clinic registries</td><td>Aggregate SAM ranged <b>$0.5–1.5B</b>; enter via national-strategy procurements, not clinic-by-clinic</td></tr>
+    <tr><td><b>SE Asia</b></td><td>Regional totals verified ($18.4B 2025, IMARC); Vietnam EHR mandate live; Singapore NEHR national</td><td>Country-level sizings paywalled (ID/TH/PH/MY)</td><td>Regional entry post-PK/KSA proof; Indonesia = 26.4% of SEA telehealth demand</td></tr>
+    <tr><td><b>Sequence logic</b></td><td colspan="3">Pakistan proof ($35–78M SAM) → KSA ARPU compounding ($17–25M) → Africa/SEA policy windows (2025–27) with a proven, certified platform</td></tr>
+  </table>
+  <p style="margin-top:16px;font-size:14px;color:var(--grey);line-height:1.6;">
+    We refuse to fabricate precision where public data doesn't exist. The ranges are wide because the honest answer is wide —
+    and the entry mechanism (national digital-health programs) matters more than the point estimate.
+  </p>
+  <div class="src">WHO/Lancet workforce data · IMARC · GVR · national strategy sources (Kenya Law, NDHI, DHIS2) · assumptions labeled</div>
+</div>
+
+
+<!-- 8 · COMPETITION -->
+<div class="slide">
+  <div class="kicker">Competition — Africa / SE Asia Lens</div>
+  <h2>Fragmented point solutions, no record layer</h2>
+  <table>
+    <tr><th>Player class</th><th>Examples (verified)</th><th>Gap</th></tr>
+    <tr><td>SEA clinic SaaS</td><td>Regional EHR/EMR vendors ($1.32B segment, hospitals = 55% of demand)</td><td>Hospital-centric; SME clinics unserved; no patient-held record</td></tr>
+    <tr><td>Africa EMR programs</td><td>Kenya KeEMR (93% facility coverage in Homa Bay study — HIV-vertical driven)</td><td>Donor-program fragmentation; poor interoperability per PLOS field study</td></tr>
+    <tr><td>Egypt pharmacy tech</td><td>Chefaa $5.25M strategic ('23)</td><td>Pharmacy marketplace only</td></tr>
+    <tr><td><b>Wumi entry</b></td><td colspan="2">Full clinic OS + labs/pharmacy rails + consented record, arriving with a 748-assertion security posture as national programs procure</td></tr>
+  </table>
+  <p style="margin-top:14px;font-size:14px;color:var(--grey);line-height:1.55;">
+    The Kenya field study is the tell: EMR coverage exists but is program-fragmented and non-interoperable.
+    National strategies (Kenya '23 Act, Nigeria NDHI, Egypt DHIS2) are explicitly procuring for integration — exactly what a FHIR-aligned record layer sells.
+  </p>
+  <div class="src">PLOS Digital Health (Kenya fieldwork 2022-23) · MarkNtel · national sources · funding verification per company</div>
+</div>
+
+
+<!-- 9 · BUSINESS MODEL -->
+<div class="slide">
+  <div class="kicker">Business Model</div>
+  <h2>Layered SaaS — infrastructure economics</h2>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3>Layer 1 · Clinic OS <span class="tag" style="float:right;">Now</span></h3>
+        <p>Pakistan: $1.5K / $2.8K / $10.5K tiers → blended ARPU <b>$2,400/yr</b>.<br>
+        KSA: $6.5K / $10.5K / $40K enterprise tiers.<br>Recurring subscription; 70–78% gross margin at scale.</p></div>
+      <div class="card"><h3>Layer 2 · Financial OS <span class="tag" style="float:right;background:var(--gold);">FY27+</span></h3>
+        <p>Transaction fees on payments &amp; insurance claims routed through Wumi. Requires SBP licensing + NPHIES certification — modeled only after those clear.</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Layer 3 · Commercial OS <span class="tag" style="float:right;background:var(--gold);">Yr 3+</span></h3>
+        <p>Marketplace commissions (supplies, pharma procurement) at ~2,500-provider critical mass. Excluded from our model entirely — pure upside.</p></div>
+      <div class="card"><h3>Pricing position &amp; unit discipline</h3>
+        <p>Priced at the <b>global small-practice EMR entry median (~$2,400/provider/yr — the tier where Practice Fusion and Tebra publish $199/provider/mo)</b>: a fraction of OECD pricing, premium to local $150/yr point tools that cannot do records. Conservative churn (15%→10%→8%); blended LTV:CAC target 3–5x; costs anchored to our line-item operating floor ($161.5K/yr), not % of revenue.</p></div>
+    </div>
+  </div>
+  <div class="src">Pricing arithmetic-checked incl. FX pegs (SAR 3.75) · global median per published pricing pages: Tebra, Jane App, Cliniko, Healthie, SimplePractice (2026)</div>
+</div>
+
+<!-- 10 · GO-TO-MARKET -->
+<div class="slide">
+  <div class="kicker">Go-To-Market</div>
+  <h2>Sell where the pain is billable: the clinic already losing revenue to paperwork</h2>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3>Channel — direct, clinic by clinic</h3>
+        <p>The pipeline exists: clinic visits → LOI → 3-month guided pilot → paid tier. <b>FY26 target: 15 paying clinics.</b> Pipeline holds 21 (6 signed LOIs + 15 verbal); the model assumes roughly half of guided pilots convert, churn embedded.</p></div>
+      <div class="card"><h3>Motion — clinical credibility sells</h3>
+        <p>MD co-founder leads the clinical conversation; locally recruited engineers run Urdu-first onboarding. Android-first, offline-tolerant product removes the bandwidth objection before it's raised.</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Why clinics pay</h3>
+        <p>Scheduling + billing + labs-in-one-flow replaces paper-era revenue leakage — the OS pays for itself against a $1.5K–$2.8K/yr subscription. The record layer is what keeps them: switching means abandoning their history.</p></div>
+      <div class="card"><h3>Checkpoint — gated, dated</h3>
+        <p><b>M9–12: 25 paying PK clinics</b> (~$200K consumed) — the model's own gate for KSA prep and seed positioning. Gate cross-check: 25 paying clinics by M9–12 (~$200K consumed) per the canonical model.</p></div>
+    </div>
+  </div>
+  <div class="src">Funnel math from canonical financial model · LOI documents in data room</div>
+</div>
+
+<!-- 11 · REGULATORY & PRIVACY -->
+<div class="slide">
+  <div class="kicker">Regulatory &amp; Privacy Posture</div>
+  <h2>Consent is our product — so compliance is our architecture, not our paperwork</h2>
+  <div class="grid">
+    <div class="col">
+      <div class="card"><h3>Lane</h3>
+        <p>Clinical-workflow software with consent-governed records. We sell workflow value to clinics; patient record-rights ride national frameworks (One Patient One ID) — we build on them, we don't wait on them.</p></div>
+      <div class="card"><h3>Deny-by-default architecture</h3>
+        <p>Every read/write passes row-level security — denial wins by default. Immutable append-only audit on all sensitive tables. PHI encrypted at rest; keys managed outside the database, in a vault.</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Expansion gates priced into the model</h3>
+        <p>KSA revenue starts only after NPHIES certification (FY27). Payments layer activates only post-SBP licensing. <b>No revenue line depends on a license we don't hold.</b></p></div>
+      <div class="card"><h3>Evidence roadmap</h3>
+        <p>Pilot engagement + security telemetry now → outcome studies as cohorts mature. The 748-assertion test suite is the audit trail a hospital CISO or a regulator can inspect.</p></div>
+    </div>
+  </div>
+  <div class="src">Build facts measured against repository source, Jul 2026 · regulatory gating per canonical financial model</div>
+</div>
+
+<!-- 12 · FINANCIALS -->
+<div class="slide">
+  <div class="kicker">Financial Plan</div>
+  <h2>Five years, arithmetic-checked, conservative</h2>
+  <table style="font-size:14px;">
+    <tr><th></th><th>FY26</th><th>FY27</th><th>FY28</th><th>FY29</th><th>FY30</th></tr>
+    <tr><td><b>Paying clinics (PK)</b></td><td>15</td><td>45</td><td>90</td><td>150</td><td>215</td></tr>
+    <tr><td><b>KSA enterprise clients</b></td><td>—</td><td>2</td><td>6</td><td>12</td><td>20</td></tr>
+    <tr><td><b>Revenue</b></td><td>$36K</td><td>$135K</td><td>$296K</td><td>$652K</td><td><b>$1.06M</b></td></tr>
+    <tr><td><b>Gross margin</b></td><td>70%</td><td>72%</td><td>74%</td><td>76%</td><td>78%</td></tr>
+    <tr><td><b>EBITDA</b></td><td>($175K)</td><td>($163K)</td><td>($121K)</td><td><b>+$66K</b></td><td><b>+$304K</b></td></tr>
+  </table>
+  <div style="margin-top:24px;background:var(--mist);border-radius:12px;padding:20px 24px;">
+    <p style="font-size:14px;line-height:1.6;color:var(--ink);">
+      <b>Cash path:</b> cumulative drawdown bottoms at <b>≈ −$475K end-2028</b>, then recovers to <b>+$304K by FY30</b> as KSA enterprise revenue compounds.
+      KSA deliberately starts FY2027 — certification unbegun, and enterprise cycles run 6–18 months. Layer 3 excluded entirely.
+    </p>
+  </div>
+  <div class="src">Model: bottom-up from line-item budget floor, arithmetic-checked · KSA client counts: placeholders pending NPHIES certification progress</div>
+</div>
+<!-- 13 · TEAM -->
+<div class="slide">
+  <div class="kicker">Team</div>
+  <h2>An engineer–clinician pair, 15 years in</h2>
+  <div class="grid">
+    <div class="col card">
+      <h3>Muhammed Musa — Founder &amp; CEO</h3>
+      <p>Ph.D. in Computer Science. Designed and leads all engineering — the security-first platform is his architecture. Recruited 3 engineers from his network to scale delivery.</p>
+    </div>
+    <div class="col card">
+      <h3>Ayaz Ahmed Awan, MD — Co-founder</h3>
+      <p>Clinician-founder: 12+ peer-reviewed publications (Annals of Medicine &amp; Surgery, Cureus, JPMA). Founded MCORP outside his field and made it profitable on government contracts; now entering industrial projects. Funded his own MBBS running a real-estate brokerage.</p>
+    </div>
+    <div class="col">
+      <div class="card"><h3>15 years, one team</h3>
+        <p>Met in 3rd grade; classmates from 7th grade through A Levels; stayed close through different colleges. Teams split over trust — we've had fifteen years to build it.</p></div>
+      <div class="card"><h3>Regulatory pattern-recognition</h3>
+        <p>Structured a cross-border trade position ahead of a duty change — ~PKR 24M profit in under a year. The same skill this product depends on: reading where regulation lands before it does.</p></div>
+    </div>
+  </div>
+  <div class="src">Cap table: 51/49 (Musa/Awan) · $20K founder capital ($10K each) · no institutional money · ESOP pool proposed 10–13% pre-money</div>
+</div>
+
+<!-- 14 · THE ASK -->
+<div class="slide">
+  <div class="kicker">The Ask</div>
+  <h2>$500K SAFE — 24–30 months of runway to seed-ready</h2>
+  <div class="grid">
+    <div class="col" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="card" style="text-align:center;padding:34px;">
+        <div class="big" style="font-size:56px;">$500,000</div>
+        <p style="margin-top:8px;font-size:15px;color:var(--grey);">Post-money SAFE · $6.0M cap<br>peak modeled need ≈ $475K sits inside the raise · seed targeted M18–21 on traction (~$11K MRR), not on reaching breakeven</p>
+      </div>
+      <p style="font-size:13px;color:#8AA0A4;text-align:center;margin-top:8px;">Comparable raises: MedIQ $1.8M '22 → Series A $6M '25 · Marham $1M · Ailaaj $1.6M · Sehat Kahani $2.7M A</p>
+    </div>
+    <div class="col">
+      <p style="font-size:13.5px;color:var(--ink);background:var(--mist);border-radius:10px;padding:12px 16px;margin-bottom:14px;line-height:1.5;">
+        <b>Where we stand:</b> $13K spent · 6/13 phases shipped · 6 signed LOIs · gate at M9–12: 25 paying clinics
+      </p>
+      <h3 style="font-size:15px;color:var(--teal-dark);margin-bottom:14px;">Use of funds</h3>
+      <table style="margin-top:0;">
+        <tr><td>R&amp;D / Product (finish phases 7–12 core)</td><td style="text-align:right;"><b>45% · $225K</b></td></tr>
+        <tr><td>Sales &amp; onboarding (25+ paying clinics)</td><td style="text-align:right;"><b>25% · $125K</b></td></tr>
+        <tr><td>G&amp;A, legal &amp; compliance (SBP/NADRA/NPHIES)</td><td style="text-align:right;"><b>20% · $100K</b></td></tr>
+        <tr><td>Contingency reserve</td><td style="text-align:right;"><b>10% · $50K</b></td></tr>
+      </table>
+      <p style="font-size:13.5px;color:var(--grey);margin-top:14px;line-height:1.5;">
+        What this buys: pharmacy vertical complete → scheduling &amp; billing live → 25–45 paying PK clinics → first KSA logos → ~$11K MRR at seed window (M18–21).
+      </p>
+    </div>
+  </div>
+  <div class="src">Runway: ~24–30 months at planned burn ($17.5K/mo avg) · comps per disclosed rounds 2021–2025</div>
+</div>
+
+<!-- 15 · CLOSING -->
+<div class="slide" style="justify-content:center;background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 60%,#159AA6 100%);color:#fff;">
+  <div class="kicker" style="color:#BFE3E7;">The Long Game</div>
+  <h2 style="color:#fff;max-width:1000px;">Healthcare infrastructure is won by whoever owns the record layer.</h2>
+  <p style="font-size:19px;margin-top:22px;max-width:900px;line-height:1.55;color:#EAF7F8;">
+    Four governments just made identity-anchored records mandatory. India and Estonia built theirs as public infrastructure.
+    Nobody has built the <b>commercial</b> patient-owned record layer for emerging markets. Wumi starts where trust is scarcest
+    and need is deepest — each clinic added deepens the record; each record recruits the next clinic.
+  </p>
+  <p style="margin-top:30px;font-size:15px;color:#BFE3E7;">
+    [founder@wumihealth.com] · wumihealth.com · Data room available under NDA
+  </p>
+  <div class="foot" style="border-color:rgba(255,255,255,.25);color:#BFE3E7;">
+    <span>Wumi Health (Private) Limited · Pakistan</span><span>2026</span>
+  </div>
+</div>
+
+<!-- 16 · APPENDIX — MARKET TOP-DOWN -->
+<div class="slide">
+  <div class="kicker">Appendix — Market Context, Top-Down</div>
+  <h2>The global category, for reference</h2>
+  <table>
+    <tr><th>Market</th><th>Digital health size (base yr)</th><th>Growth</th><th>Source</th></tr>
+    <tr><td><b>Global</b></td><td>$162B – $427B (scope-dependent)</td><td>≈22%/yr</td><td>Grand View Research '24 · Fortune BI '25 · MarketsandMarkets</td></tr>
+    <tr><td><b>MENA / Middle East</b></td><td>$6B – $23B (definition-dependent)</td><td>~19–23%/yr</td><td>GVR · PS Market Research · IMARC</td></tr>
+    <tr><td><b>KSA</b></td><td>$1.5B – $5.0B (2025)</td><td>7–21%/yr</td><td>M&amp;M vs IMARC — shown as range</td></tr>
+    <tr><td><b>Pakistan</b></td><td>$779M ('23) → ~$1.4B ('27E)</td><td>&gt;15%/yr</td><td>Accelerate Prosperity (IsDB)</td></tr>
+    <tr><td>EMR software (global slice)</td><td>$32–36B</td><td>5–6%/yr</td><td>GVR · Fortune BI</td></tr>
+  </table>
+  <p style="margin-top:16px;font-size:13.5px;color:var(--grey);line-height:1.5;">
+    Firms define scope differently (wearables, services, hardware in/out) — ranges quoted per firm, never blended.
+    The bottom-up slide (main deck) is the sizing this plan is built on.
+  </p>
+  <div class="src">All sources with URLs in the verification file: market_pk_mena.md · market_global_us_eu_asia_africa.md (retrieved 2026-08-24)</div>
+</div>
+
+</body>
+</html>

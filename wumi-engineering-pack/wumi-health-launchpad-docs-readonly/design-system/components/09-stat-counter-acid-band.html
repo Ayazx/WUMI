@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 09 StatCounter + AcidStatsBand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a; --acid-start: #c7ff2e; --acid-end: #a7e302;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 88px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+.spacer { height: 60vh; display: grid; place-items: center; }
+.spacer .mono { color: var(--muted); }
+
+/* ── stat block: mono counter, mono caption, emerald tick ── */
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 72px; }
+.stat-block {
+  padding: 26px; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-tight);
+  display: grid; gap: 8px; opacity: 0; transform: translateY(24px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.stat-block.lit { opacity: 1; transform: none; }
+.stat-num { font-family: var(--font-mono); font-weight: 600; font-size: clamp(44px, 7vw, 64px); line-height: .95; letter-spacing: -.02em; }
+.stat-num .tick { color: var(--emerald); }
+.stat-cap { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stat-note { font-size: 14px; color: var(--muted); border-top: 1px solid var(--hairline-soft); padding-top: 10px; margin-top: 6px; }
+
+/* ── acid band: THE one acid moment. counts scroll in. ── */
+.acid-band {
+  border-radius: var(--radius-card); padding: 38px 34px;
+  background: var(--acid-start);
+  box-shadow: inset 0 0 0 1.5px rgba(10,10,10,.28), inset 0 1px 0 rgba(255,255,255,.4);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px;
+  opacity: 0; transform: translateY(34px) scale(.98);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.acid-band.lit { opacity: 1; transform: none; }
+.acid-stat { display: grid; gap: 6px; align-content: start; }
+.acid-stat b { font-family: var(--font-mono); font-weight: 600; font-size: clamp(30px, 4.5vw, 44px); line-height: 1; letter-spacing: -.02em; text-shadow: 0 1px 0 rgba(10,10,10,.12); }
+.acid-stat span { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; opacity: .78; }
+.acid-stat .rule { height: 2px; background: repeating-linear-gradient(90deg, rgba(10,10,10,.35) 0 5px, transparent 5px 11px); margin-top: 10px; }
+
+@media (max-width: 720px) { .stat-grid { grid-template-columns: 1fr; } .acid-band { grid-template-columns: repeat(2, 1fr); padding: 28px 22px; } }
+@media (prefers-reduced-motion: reduce) { .stat-block, .acid-band { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="spacer"><span class="mono">scroll — counters run when they enter</span></div>
+
+  <header class="masthead">
+    <p class="mono">component 09 · stat counter + acid band</p>
+    <h1>Numbers, <em>verified</em> before shown.</h1>
+    <p class="lead">Mono numerals count up when they cross the fold — from zero, once, no looping. The acid band is the single acid moment on any Wumi page: reserved for platform facts only.</p>
+  </header>
+
+  <section class="stat-grid" aria-label="Verified platform stats">
+    <article class="stat-block" data-count="748">
+      <div class="stat-num"><span class="tick">/</span><span class="cv">0</span></div>
+      <span class="stat-cap">Security assertions</span>
+      <p class="stat-note">Database security assertions passing in CI.</p>
+    </article>
+    <article class="stat-block" data-count="40">
+      <div class="stat-num"><span class="tick">/</span><span class="cv">0</span></div>
+      <span class="stat-cap">RLS tables</span>
+      <p class="stat-note">Tables governed by row-level security policies.</p>
+    </article>
+    <article class="stat-block" data-count="26">
+      <div class="stat-num"><span class="tick">/</span><span class="cv">0</span></div>
+      <span class="stat-cap">Audit tables</span>
+      <p class="stat-note">Immutable audit trail — append-only, hash-chained.</p>
+    </article>
+    <article class="stat-block" data-count="6" data-suffix="/13">
+      <div class="stat-num"><span class="tick">/</span><span class="cv">0</span></div>
+      <span class="stat-cap">Phases closed</span>
+      <p class="stat-note">Build phases closed of thirteen planned.</p>
+    </article>
+  </section>
+
+  <section class="acid-band" id="acidBand" aria-label="Platform facts">
+    <div class="acid-stat"><b class="cv" data-count="6" data-suffix="/13">0</b><span>phases closed</span><span class="rule"></span></div>
+    <div class="acid-stat"><b class="cv" data-count="748">0</b><span>security assertions</span><span class="rule"></span></div>
+    <div class="acid-stat"><b class="cv" data-count="40">0</b><span>RLS tables</span><span class="rule"></span></div>
+    <div class="acid-stat"><b class="cv" data-count="26">0</b><span>audit tables</span><span class="rule"></span></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // count-up: rAF, integer easing, runs once per element on reveal
+  const count = (el, target, suffix) => {
+    const dur = 1200, t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + (p === 1 ? (suffix || '') : '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver((rows) => {
+    for (const r of rows) if (r.isIntersecting) {
+      const el = r.target;
+      el.classList.add('lit');
+      if (el.classList.contains('acid-band')) {
+        el.querySelectorAll('.cv').forEach(cv => count(cv, parseInt(cv.dataset.count), cv.dataset.suffix));
+      } else {
+        // stat blocks: count/suffix live on the <article>, numeral is its .cv
+        const cv = el.querySelector('.cv');
+        count(cv, parseInt(el.dataset.count), el.dataset.suffix);
+      }
+      io.unobserve(el); // counts once — numbers don't re-run on scroll-back
+    }
+  }, { rootMargin: '0px 0px -22% 0px', threshold: 0.3 });
+  document.querySelectorAll('.stat-block, .acid-band').forEach(el => io.observe(el));
+
+  if (reduced) {
+    document.querySelectorAll('.stat-block').forEach(b => {
+      b.classList.add('lit');
+      b.querySelector('.cv').textContent = b.dataset.count + (b.dataset.suffix || '');
+    });
+    document.querySelectorAll('.acid-band').forEach(b => b.classList.add('lit'));
+    document.querySelectorAll('.acid-band .cv').forEach(cv => cv.textContent = cv.dataset.count + (cv.dataset.suffix || ''));
+  }
+})();
+</script>
+</body>
+</html>

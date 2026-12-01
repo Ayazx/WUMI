@@ -1,0 +1,89 @@
+ plan  
+-------
+ 1..11
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"ea000000-0000-0000-0000-000000000011","role":"authenticated"}
+(1 row)
+
+                              is                              
+--------------------------------------------------------------
+ ok 1 - (1) unique attributes yield no possible-match warning
+(1 row)
+
+                                         set_config                                         
+--------------------------------------------------------------------------------------------
+ {"count": 1, "reasons": ["phone_surname_birth_date", "name_birth_date"], "possible": true}
+(1 row)
+
+                                              ok                                              
+----------------------------------------------------------------------------------------------
+ ok 2 - (2) phone+surname+DOB AND name+DOB produce two named reasons (no patient id returned)
+(1 row)
+
+                                     is                                      
+-----------------------------------------------------------------------------
+ ok 3 - (3) a shared family phone with different name/DOB is NOT a duplicate
+(1 row)
+
+                                    is                                     
+---------------------------------------------------------------------------
+ ok 4 - (4) similar name with a different date of birth is NOT a duplicate
+(1 row)
+
+                                           ok                                            
+-----------------------------------------------------------------------------------------
+ ok 5 - (5) different DOB format + case/whitespace variation resolves to the same person
+(1 row)
+
+                                      ok                                       
+-------------------------------------------------------------------------------
+ ok 6 - (6) missing identifier: name+DOB warning works, phone reason is absent
+(1 row)
+
+                                         is                                          
+-------------------------------------------------------------------------------------
+ ok 7 - (7) another facility's patient is not disclosed by the possible-match search
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"ea000000-0000-0000-0000-000000000013","role":"authenticated"}
+(1 row)
+
+                                throws_ok                                 
+--------------------------------------------------------------------------
+ ok 8 - (8) DENY: a patient cannot use the provider possible-match search
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"ea000000-0000-0000-0000-000000000011","role":"authenticated"}
+(1 row)
+
+                               ok                               
+----------------------------------------------------------------
+ ok 9 - (9) possible-match checks are audited with reasons only
+(1 row)
+
+                                                                                            set_config                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"app_id": "WMH-2DC4BRVV", "status": "registered", "claim_code": "624771", "claim_path": "printed_code", "patient_id": "ace707f7-d504-4f84-92eb-a82563583836", "cnic_verification": "unverified"}
+(1 row)
+
+                                         throws_ok                                         
+-------------------------------------------------------------------------------------------
+ ok 10 - (10) exact CNIC duplicate is rejected by the registration RPC — never auto-merged
+(1 row)
+
+                                     throws_ok                                      
+------------------------------------------------------------------------------------
+ ok 11 - (11) the partial UNIQUE blind index rejects a second row for the same CNIC
+(1 row)
+
+ finish 
+--------
+(0 rows)
+

@@ -1,0 +1,12 @@
+
+> hospital-web@0.1.0 lint
+> eslint && node scripts/check-tokens.mjs && node scripts/check-phi-logs.mjs
+
+
+/Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/schedule-recovery.spec.ts
+  24:7  warning  'CARD' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+design tokens: no palette literals or hex colours outside globals.css
+phi logs: 253 files scanned, no identifier in a log statement

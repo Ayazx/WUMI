@@ -1,0 +1,224 @@
+/* ============================================================
+   WUMI HEALTH — TOKEN SOURCE OF TRUTH
+   "Lagoon Ink" (dark, default) + "Clinic Paper" (light)
+   Single source for all hex values. No other file may hardcode hex.
+   Companion: tokens.json (DTCG), tailwind.theme.css, SYSTEM.md
+   ============================================================ */
+
+:root,
+[data-theme="dark"] {
+  /* -- Surfaces ------------------------------------------------ */
+  --canvas: #09181b;            /* dominant near-black lagoon ink */
+  --band: #0c2124;              /* section band */
+  --deep: #061114;              /* footer / deepest inset */
+  --surface: #0f2429;           /* cards */
+  --surface2: #132c31;          /* raised / hover */
+  --hairline: rgba(245, 246, 250, 0.10);  /* white-alpha, never teal-tinted */
+
+  /* -- Text ---------------------------------------------------- */
+  --text: #f5f6fa;              /* body / headings — 17.5:1 on surface */
+  --text-muted: #93a9ac;        /* secondary — 6.2:1 on surface */
+
+  /* -- Brand ramp ---------------------------------------------- */
+  --color-brand-700: #447868;   /* chart faint / disabled — large only (3.7:1) */
+  --color-brand-500: #25c77a;   /* success / chart fills — 8.6:1 */
+  --color-brand-300: #a7e302;   /* gradient tail only — 12.3:1 */
+  --color-brand-core: #c7ff2e;  /* THE accent: CTA fill, focus ring, hot-word, acid block. ≤5% viewport */
+
+  /* -- Signals (data / system states only) ---------------------- */
+  --signal-tide: #00cec9;       /* charts ONLY, never decoration — 9.6:1 */
+  --signal-info: #0984e3;       /* info states — 4.9:1 */
+  --signal-alert: #e1272e;      /* alerts — 4.1:1 large/UI */
+
+  /* -- CTA gradient (single-family acid ramp) -------------------- */
+  --grad: linear-gradient(120deg, #c7ff2e, #a7e302);
+  --grad-ink: #041e23;          /* text on acid — 14.6:1 */
+  --acid-ink: #041e23;
+  --acid-ink-muted: rgba(4, 30, 35, 0.72);
+
+  /* -- Brand alphas ---------------------------------------------- */
+  --chip: rgba(199, 255, 46, 0.11);
+  --brand-ring: rgba(199, 255, 46, 0.38);
+
+  /* -- Focus ring (global acid, double-ring grammar) -------------- */
+  --focus-ring: 0 0 0 2px var(--canvas), 0 0 0 4px var(--color-brand-core);
+
+  /* -- Elevation: lit rim + shadow, never shadow alone ------------ */
+  --lift-sm: 0 0 0 1px rgba(231, 255, 242, 0.07), 0 1px 2px rgba(2, 12, 15, 0.5);
+  --lift-md: 0 0 0 1px rgba(231, 255, 242, 0.07), 0 8px 24px -10px rgba(2, 12, 15, 0.6);
+  --lift: 0 0 0 1px rgba(231, 255, 242, 0.07), 0 24px 70px -18px rgba(2, 12, 15, 0.85);
+  --glow: 0 0 70px rgba(0, 206, 201, 0.22);
+  --shadow-1: var(--lift-md);
+
+  /* -- Typography -------------------------------------------------- */
+  --font-display: 'The Seasons', 'Fraunces', Georgia, serif;   /* 400 + italic only — never synthesize bold */
+  --font-body: 'Satoshi', 'Geist', system-ui, sans-serif;      /* 400/500/700/900 */
+  --font-mono: 'JetBrains Mono', 'Geist Mono', ui-monospace, monospace;
+  --h1-size-hero: clamp(48px, 6.8vw, 92px);  /* lh 1.04 */
+  --h1-size: clamp(42px, 5.4vw, 64px);
+  --h2-size: clamp(30px, 4vw, 48px);         /* lh 1.12 */
+  --h3-size: 22px;
+  --lead-size: 18px;                         /* lh 1.6, max 65ch */
+  --body-size: 16px;                         /* lh 1.6 */
+  --label-tracking: 0.02em;                  /* uppercase mono labels */
+
+  /* -- Spacing ------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-section: 104px;
+
+  /* -- Radius -------------------------------------------------------- */
+  --radius-1: 10px;
+  --radius-2: 14px;
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+
+  /* -- Motion: outExpo only. No bounce/elastic/spring. ----------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-medium: 180ms;
+  --dur-slow: 320ms;
+  --dur-reveal: 700ms;
+  --dur-hero: 900ms;
+  --press-scale: 0.98;
+
+  /* -- Texture --------------------------------------------------------- */
+  --grain-opacity: 0.035;                          /* band sections only */
+  --glow-blur: 100px;                              /* 90–110px range */
+  --glow-color: color-mix(in srgb, var(--signal-tide) 13%, transparent);
+
+  /* -- shadcn aliases --------------------------------------------------- */
+  --background: var(--canvas);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --primary: var(--color-brand-core);
+  --primary-foreground: var(--grad-ink);
+  --secondary: var(--surface2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface2);
+  --muted-foreground: var(--text-muted);
+  --border: var(--hairline);
+  --input: rgba(231, 255, 242, 0.05);
+  --ring: var(--color-brand-core);
+  --radius: 0.5rem;
+}
+
+/* ============================================================
+   LIGHT THEME — "Clinic Paper"
+   Ink does the talking; acid appears once as a drenched block.
+   ============================================================ */
+[data-theme="light"] {
+  --canvas: #f7f7f1;            /* warm paper */
+  --band: #f1f8dd;              /* editorial band — one signature section, not wallpaper */
+  --deep: #e9f0d8;              /* band inset */
+  --surface: #ffffff;           /* cards — hard white */
+  --surface2: #f5f6fa;          /* chips / hover */
+  --hairline: rgba(10, 10, 10, 0.12);
+
+  --text: #0a0a0a;              /* true ink — 18.4:1 */
+  --text-muted: #525a54;        /* honest ink-gray — 6.6:1 */
+
+  --color-brand-700: #1a7b4d;   /* accent TEXT on light — 4.9:1 */
+  --color-brand-500: #25c77a;   /* fills / progress only — never text on light */
+  --color-brand-300: #a7e302;   /* chip fill only */
+  /* acid = BLOCK on light, never acid text on paper (fails contrast).
+     .acid-block: bg var(--color-brand-core), color var(--text) — 16.8:1 */
+
+  --signal-tide: #0e8f8c;       /* charts */
+  --signal-info: #0984e3;       /* large only */
+  --signal-alert: #c92028;      /* 5.3:1 */
+
+  --grad: none;                 /* no gradient on light — ink IS the statement */
+  --grad-ink: #0a0a0a;
+  --acid-ink: #0a0a0a;
+  --acid-ink-muted: rgba(10, 10, 10, 0.72);
+
+  --chip: rgba(26, 123, 77, 0.08);
+  --brand-ring: rgba(26, 123, 77, 0.38);
+
+  --focus-ring: 0 0 0 2px var(--canvas), 0 0 0 4px var(--color-brand-700);
+
+  --lift-sm: 0 1px 2px rgba(10, 10, 10, 0.06);
+  --lift-md: 0 8px 24px -10px rgba(10, 10, 10, 0.12);
+  --lift: 0 24px 70px -18px rgba(10, 10, 10, 0.18);
+  --glow: none;
+  --glow-color: transparent;
+
+  --background: var(--canvas);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --primary: #0a0a0a;           /* solid ink CTA on light, text paper */
+  --primary-foreground: #f7f7f1;
+  --secondary: var(--surface2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface2);
+  --muted-foreground: var(--text-muted);
+  --border: var(--hairline);
+  --input: rgba(10, 10, 10, 0.05);
+  --ring: var(--color-brand-700);
+}
+
+/* ============================================================
+   GLOBAL CONTRACTS
+   ============================================================ */
+
+/* Focus: always visible, never removed */
+:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-1);
+}
+
+/* Press feedback — uniform scale, everywhere */
+.press { transition: transform var(--dur-fast) var(--ease); }
+.press:active { transform: scale(var(--press-scale)); }
+
+/* Disabled grammar: opacity 50 + no pointer events */
+:disabled, [aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Acid block — the ONE loud moment. Max one per page. */
+.acid-block {
+  background: var(--color-brand-core);
+  color: var(--acid-ink);
+}
+
+/* Hot-word: bold-italic sans inside serif headline. One per headline. */
+.hot-word {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-style: italic;
+}
+
+/* Mono labels: uppercase, tracked, tabular numerals */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion: collapse everything. Content never gated. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Status vocabulary — exactly two labels exist */
+.status-live { color: var(--color-brand-500); }      /* "Live" */
+.status-flight { color: var(--text-muted); }          /* "In flight" */

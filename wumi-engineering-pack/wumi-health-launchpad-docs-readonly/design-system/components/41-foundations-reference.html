@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 41 Foundations Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+/* ── foundations reference ─────────────────────────
+   Every token from DESIGN_SYSTEM.md rendered — the
+   page IS the reference. Clinic Paper (§3) light
+   theme; 40-dual-theme-tokens proves the dark set. */
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a; --acid: #c7ff2e; --info: #0984e3; --alert: #c92028; --tide: #0e8f8c;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(860px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 560px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+.sec { margin-bottom: 64px; scroll-margin-top: 24px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 1px solid var(--hairline); padding-top: 16px; margin-bottom: 24px; }
+.sec-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; }
+.sec-head .ref { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); letter-spacing: .06em; }
+
+/* type specimen */
+.type-row { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--hairline-soft); align-items: baseline; }
+.type-row:last-child { border-bottom: 0; }
+.type-row .label { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; }
+.t-hero { font-family: var(--font-display); font-size: clamp(48px, 9vw, 72px); line-height: 1.04; font-weight: 400; text-wrap: balance; }
+.t-h2 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 42px); line-height: 1.12; font-weight: 400; }
+.t-h3 { font-family: var(--font-body); font-weight: 600; font-size: 22px; }
+.t-hot { font-family: var(--font-body); font-weight: 800; font-style: italic; }
+.t-lead { font-size: 18px; line-height: 1.6; max-width: 65ch; color: var(--ink); }
+.t-body { font-size: 16px; line-height: 1.6; max-width: 65ch; }
+.t-mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em; text-transform: uppercase; tabular-nums: 1; }
+
+/* spacing */
+.sp-scale { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.sp-chip { display: grid; gap: 6px; }
+.sp-chip .bar { background: var(--emerald); border-radius: 3px; }
+.sp-chip .lab { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); }
+
+/* radius */
+.rad-scale { display: flex; gap: 16px; flex-wrap: wrap; }
+.rad { width: 84px; height: 64px; background: var(--card); box-shadow: var(--shadow-tight); display: grid; place-items: center; font-family: var(--font-mono); font-size: 9px; color: var(--muted); }
+
+/* shadow/elevation */
+.elev-scale { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.elev { padding: 22px; border-radius: var(--radius-card); background: var(--card); font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); display: grid; gap: 8px; }
+.elev b { font-size: 12px; color: var(--ink); }
+.elev.e1 { box-shadow: 0 1px 2px rgba(10,10,10,.06), 0 0 0 1px var(--hairline-soft); }
+.elev.e2 { box-shadow: 0 0 0 1px rgba(10,10,10,.08), 0 4px 12px rgba(10,10,10,.06); }
+.elev.e3 { box-shadow: var(--shadow-tight); }
+.elev.e4 { box-shadow: 0 0 0 1px rgba(10,10,10,.08), 0 24px 56px -12px rgba(10,10,10,.18); }
+
+/* color */
+.sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sw { border-radius: var(--radius-1); overflow: clip; background: var(--card); box-shadow: var(--shadow-tight); }
+.sw .fill { height: 56px; }
+.sw .meta { padding: 10px 12px; display: grid; gap: 2px; }
+.sw .meta b { font-size: 12px; font-family: var(--font-mono); }
+.sw .meta span { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+/* motion */
+.mot-rows { display: grid; gap: 0; border-top: 1px solid var(--hairline); }
+.mot { display: grid; grid-template-columns: 110px 1fr 90px; gap: 16px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--hairline-soft); font-size: 13.5px; }
+.mot .lab { font-family: var(--font-mono); font-size: 11px; color: var(--emerald); }
+.mot .val { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-align: right; }
+.mot .demo { height: 4px; border-radius: 2px; background: var(--hairline-soft); position: relative; overflow: hidden; }
+.mot .demo i { position: absolute; inset: 0; background: var(--emerald); border-radius: 2px; transform-origin: left; }
+.mot:hover .demo i { animation: sweep var(--dur, .32s) var(--ease); }
+@keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .mot:hover .demo i { animation: none; transform: scaleX(1); } }
+
+/* z-index layers */
+.z-rows { display: grid; gap: 8px; }
+.z-row { display: flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 12px; }
+.z-row .lane { flex: 1; height: 26px; border-radius: 6px; background: var(--card); box-shadow: inset 0 0 0 1px var(--hairline-soft); position: relative; }
+.z-row .lane i { position: absolute; top: 4px; bottom: 4px; border-radius: 4px; background: var(--emerald); opacity: .85; }
+.z-row .num { width: 44px; text-align: right; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 41 · foundations reference</p>
+    <h1>The system, <em>stated</em>.</h1>
+    <p class="lead">Every token from the spec rendered as the reference: type, spacing, radius, elevation, color, motion, layering. One page to settle any "which value?" question.</p>
+  </header>
+
+  <!-- typography -->
+  <section class="sec" id="type">
+    <div class="sec-head"><h2>Type</h2><span class="ref">spec §6</span></div>
+    <div class="type-row"><span class="label">h1 hero · the seasons 400</span><span class="t-hero">The patient decides <em>who sees what.</em></span></div>
+    <div class="type-row"><span class="label">h2 section · 400</span><span class="t-h2">Consent, engineered not promised</span></div>
+    <div class="type-row"><span class="label">h3 · satoshi 600</span><span class="t-h3">Clinic OS, day one</span></div>
+    <div class="type-row"><span class="label">hot-word · 800 italic</span><span class="t-h3">Records with <span class="t-hot">teeth</span></span></div>
+    <div class="type-row"><span class="label">lead · 18px</span><span class="t-lead">Clinic OS plus patient-held, consent-governed records — built where paper records still die in plastic sleeves.</span></div>
+    <div class="type-row"><span class="label">body · 16px</span><span class="t-body">The queue, the encounter, the labs, the pharmacy rail — one surface, one ledger, one patient veto.</span></div>
+    <div class="type-row"><span class="label">mono · labels/facts</span><span class="t-mono">748 assertions · 40 rls · 26 audit tables</span></div>
+  </section>
+
+  <!-- spacing -->
+  <section class="sec" id="spacing">
+    <div class="sec-head"><h2>Spacing</h2><span class="ref">spec §7 — 4→64 + section 104</span></div>
+    <div class="sp-scale">
+      <div class="sp-chip"><span class="bar" style="width:4px;height:4px"></span><span class="lab">4</span></div>
+      <div class="sp-chip"><span class="bar" style="width:8px;height:8px"></span><span class="lab">8</span></div>
+      <div class="sp-chip"><span class="bar" style="width:12px;height:12px"></span><span class="lab">12</span></div>
+      <div class="sp-chip"><span class="bar" style="width:16px;height:16px"></span><span class="lab">16</span></div>
+      <div class="sp-chip"><span class="bar" style="width:24px;height:24px"></span><span class="lab">24</span></div>
+      <div class="sp-chip"><span class="bar" style="width:32px;height:32px"></span><span class="lab">32</span></div>
+      <div class="sp-chip"><span class="bar" style="width:48px;height:48px"></span><span class="lab">48</span></div>
+      <div class="sp-chip"><span class="bar" style="width:64px;height:64px"></span><span class="lab">64</span></div>
+    </div>
+  </section>
+
+  <!-- radius -->
+  <section class="sec" id="radius">
+    <div class="sec-head"><h2>Radius</h2><span class="ref">spec §8</span></div>
+    <div class="rad-scale">
+      <div class="rad" style="border-radius: var(--radius-1)">10</div>
+      <div class="rad" style="border-radius: var(--radius-2)">14</div>
+      <div class="rad" style="border-radius: var(--radius-card)">18</div>
+      <div class="rad" style="border-radius: var(--radius-pill); width: 84px;">pill</div>
+    </div>
+  </section>
+
+  <!-- elevation -->
+  <section class="sec" id="elev">
+    <div class="sec-head"><h2>Elevation</h2><span class="ref">spec §8 — light: shadow alone</span></div>
+    <div class="elev-scale">
+      <div class="elev e1"><b>e1 · resting</b>0 1px 2px — rows, chips</div>
+      <div class="elev e2"><b>e2 · hover</b>0 4px 12px — raised states</div>
+      <div class="elev e3"><b>e3 · card</b>tight composite — default card</div>
+      <div class="elev e4"><b>e4 · overlay</b>0 24px 56px — modal/drawer</div>
+    </div>
+  </section>
+
+  <!-- color -->
+  <section class="sec" id="color">
+    <div class="sec-head"><h2>Color</h2><span class="ref">spec §3 — clinic paper</span></div>
+    <div class="sw-grid">
+      <div class="sw"><div class="fill" style="background:#f7f7f1; box-shadow: inset 0 0 0 1px var(--hairline)"></div><div class="meta"><b>--canvas</b><span>#f7f7f1</span></div></div>
+      <div class="sw"><div class="fill" style="background:#ffffff"></div><div class="meta"><b>--surface</b><span>#ffffff</span></div></div>
+      <div class="sw"><div class="fill" style="background:#f1f8dd"></div><div class="meta"><b>--band</b><span>#f1f8dd</span></div></div>
+      <div class="sw"><div class="fill" style="background:#0a0a0a"></div><div class="meta"><b>--text / CTA</b><span>#0a0a0a</span></div></div>
+      <div class="sw"><div class="fill" style="background:#525a54"></div><div class="meta"><b>--text-muted</b><span>#525a54</span></div></div>
+      <div class="sw"><div class="fill" style="background:#1a7b4d"></div><div class="meta"><b>--brand-700</b><span>#1a7b4d — accent text</span></div></div>
+      <div class="sw"><div class="fill" style="background:#25c77a"></div><div class="meta"><b>--brand-500</b><span>#25c77a — fills only</span></div></div>
+      <div class="sw"><div class="fill" style="background:#c7ff2e"></div><div class="meta"><b>acid block</b><span>#c7ff2e — ≤1/page</span></div></div>
+      <div class="sw"><div class="fill" style="background:#c92028"></div><div class="meta"><b>--signal-alert</b><span>#c92028</span></div></div>
+      <div class="sw"><div class="fill" style="background:#0984e3"></div><div class="meta"><b>--signal-info</b><span>#0984e3</span></div></div>
+      <div class="sw"><div class="fill" style="background:#0e8f8c"></div><div class="meta"><b>--signal-tide</b><span>#0e8f8c — charts</span></div></div>
+    </div>
+  </section>
+
+  <!-- motion -->
+  <section class="sec" id="motion">
+    <div class="sec-head"><h2>Motion</h2><span class="ref">spec §9 — outExpo only</span></div>
+    <div class="mot-rows">
+      <div class="mot"><span class="lab">tap / press</span><span class="demo"><i style="--dur: .12s"></i></span><span class="val">120ms</span></div>
+      <div class="mot"><span class="lab">hover / state</span><span class="demo"><i style="--dur: .18s"></i></span><span class="val">180ms</span></div>
+      <div class="mot"><span class="lab">panel / reveal</span><span class="demo"><i style="--dur: .32s"></i></span><span class="val">320ms</span></div>
+      <div class="mot"><span class="lab">scene / scroll</span><span class="demo"><i style="--dur: .7s"></i></span><span class="val">700ms</span></div>
+    </div>
+    <p style="margin-top:14px; font-size:13px; color: var(--muted);">cubic-bezier(0.22, 1, 0.36, 1) — hover any row. No springs, no bounce, reduced-motion collapses to end-state.</p>
+  </section>
+
+  <!-- z-index -->
+  <section class="sec" id="z">
+    <div class="sec-head"><h2>Layering</h2><span class="ref">library convention</span></div>
+    <div class="z-rows">
+      <div class="z-row"><span class="num">base</span><span class="lane"><i style="left:0; width:8%"></i></span><span>content</span></div>
+      <div class="z-row"><span class="num">z-10</span><span class="lane"><i style="left:10%; width:12%"></i></span><span>sticky head / navbar</span></div>
+      <div class="z-row"><span class="num">z-20</span><span class="lane"><i style="left:24%; width:16%"></i></span><span>dropdown / popover</span></div>
+      <div class="z-row"><span class="num">z-30</span><span class="lane"><i style="left:42%; width:18%"></i></span><span>tooltip / toast</span></div>
+      <div class="z-row"><span class="num">z-40</span><span class="lane"><i style="left:62%; width:16%"></i></span><span>scrim</span></div>
+      <div class="z-row"><span class="num">z-50</span><span class="lane"><i style="left:80%; width:20%"></i></span><span>drawer / modal</span></div>
+    </div>
+  </section>
+
+  <div style="border-top:1px solid var(--hairline); padding-top:20px; display:flex; justify-content:space-between;" class="mono">
+    <span style="color: var(--muted)">wumi · clinic editorial foundations</span>
+    <span style="color: var(--muted)">dark set → 40-dual-theme-tokens</span>
+  </div>
+</main>
+</body>
+</html>

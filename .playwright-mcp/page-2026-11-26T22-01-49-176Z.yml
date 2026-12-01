@@ -1,0 +1,31 @@
+- generic [ref=f7e1]:
+  - main [ref=f7e2]:
+    - navigation "Main" [ref=f7e3]:
+      - generic [ref=f7e4]: Wumi
+      - link "Overview" [ref=f7e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f7e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f7e7] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f7e8] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f7e9] [cursor=pointer]:
+        - /url: /worklist
+      - link "Sessions" [ref=f7e10] [cursor=pointer]:
+        - /url: /sessions
+      - link "Offline queue" [ref=f7e11] [cursor=pointer]:
+        - /url: /outbox
+      - button "Sign out" [ref=f7e13]
+    - paragraph [ref=f7e14]: "Facility: Wumi Dev Clinic"
+    - generic [ref=f7e15]:
+      - heading "Patient lookup" [level=1] [ref=f7e16]
+      - paragraph [ref=f7e17]: Scan a health card, or type the 13 digits of a CNIC. This desk shows who the patient is — name, sex, year of birth and whether their app is active. It never shows the chart.
+      - generic [ref=f7e18]:
+        - generic [ref=f7e19]:
+          - generic [ref=f7e20]: CNIC or card
+          - textbox "CNIC or card" [active] [ref=f7e21]:
+            - /placeholder: 33300-1234567-8
+        - button "Search" [ref=f7e22]
+      - paragraph [ref=f7e24]: No patient loaded. Matches appear here after a search.
+  - alert [ref=f7e25]

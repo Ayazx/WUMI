@@ -1,0 +1,374 @@
+=== identity_test ===
+ plan  
+-------
+ 1..15
+(1 row)
+
+             has_table             
+-----------------------------------
+ ok 1 - (1) public.patients exists
+(1 row)
+
+                  has_table                   
+----------------------------------------------
+ ok 2 - (2) public.patient_identifiers exists
+(1 row)
+
+                            results_eq                             
+-------------------------------------------------------------------
+ ok 3 - (3) AUTH-05 a CNIC identifier insert on patient 1 succeeds
+(1 row)
+
+                                                          throws_ok                                                           
+------------------------------------------------------------------------------------------------------------------------------
+ ok 4 - (4) AUTH-05 a second CNIC identifier with the same blind index on a different patient RAISES unique_violation (23505)
+(1 row)
+
+                                                         results_eq                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ ok 5 - (5) AUTH-05 two passport identifiers sharing a value on DIFFERENT patients do NOT collide (CNIC-only partial index)
+(1 row)
+
+                                                   results_eq                                                    
+-----------------------------------------------------------------------------------------------------------------
+ ok 6 - (6) AUTH-05 patient 1 holds BOTH a CNIC and a passport identifier at once (multi-identifier coexistence)
+(1 row)
+
+                                                             ok                                                              
+-----------------------------------------------------------------------------------------------------------------------------
+ ok 7 - (7) AUTH-05 CNIC decrypt_phi(value_cipher) round-trips to the raw-13 value; stored ciphertext differs from plaintext
+(1 row)
+
+                                         throws_ok                                          
+--------------------------------------------------------------------------------------------
+ ok 8 - (8) AUTH-05 a patient cannot hold a SECOND cnic-type row (UNIQUE(patient_id, type))
+(1 row)
+
+                                                   matches                                                    
+--------------------------------------------------------------------------------------------------------------
+ ok 9 - (9) AUTH-06 authz.issue_app_id() returns a WMH--prefixed Crockford-alphabet value with a check symbol
+(1 row)
+
+                                         isnt                                          
+---------------------------------------------------------------------------------------
+ ok 10 - (10) AUTH-06 two successive authz.issue_app_id() calls return distinct values
+(1 row)
+
+                                   throws_ok                                    
+--------------------------------------------------------------------------------
+ ok 11 - (11) AUTH-06 a duplicate app_id insert RAISES unique_violation (23505)
+(1 row)
+
+                                       ok                                       
+--------------------------------------------------------------------------------
+ ok 12 - (12) AUTH-06 card_token is auto-populated (non-null) on patient insert
+(1 row)
+
+                                                     pass                                                      
+---------------------------------------------------------------------------------------------------------------
+ ok 13 - (13) AUTH-06 card_token rotation (UPDATE to a fresh random value) yields a new, distinct opaque value
+(1 row)
+
+                                                           results_eq                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ ok 14 - (14) claim-safe-signup: a no-code signup still writes authz.user_coarse_roles (status=active, patient path unaffected)
+(1 row)
+
+                                                                  results_eq                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ ok 15 - (15) claim-safe-signup DEADLOCK FIX: a patient/active signup creates ZERO public.patients rows (row deferred to Save-Identity/claim)
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+exit=0
+=== front_desk_identity_lookup_test ===
+ plan  
+-------
+ 1..10
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "ea000000-0000-0000-0000-000000000001"}
+(1 row)
+
+                                               is                                                
+-------------------------------------------------------------------------------------------------
+ ok 1 - (1) ALLOW: an administrator finds a patient by CNIC — the desk works without a clinician
+(1 row)
+
+                                       is                                       
+--------------------------------------------------------------------------------
+ ok 2 - (2) the CNIC is masked to the last four digits, never read back in full
+(1 row)
+
+                               is                               
+----------------------------------------------------------------
+ ok 3 - (3) the birth YEAR is shown, not the full date of birth
+(1 row)
+
+                                        is                                         
+-----------------------------------------------------------------------------------
+ ok 4 - (4) a card token finds the same patient, and says the account is unclaimed
+(1 row)
+
+                                 is                                 
+--------------------------------------------------------------------
+ ok 5 - (5) one CNIC, one row — the lookup is not a wildcard search
+(1 row)
+
+                                          throws_ok                                           
+----------------------------------------------------------------------------------------------
+ ok 6 - (6) DENY: the same administrator still cannot open the chart — the new door is narrow
+(1 row)
+
+                              ok                               
+---------------------------------------------------------------
+ ok 7 - (7) the returned shape contains no clinical key at all
+(1 row)
+
+                                                 throws_ok                                                  
+------------------------------------------------------------------------------------------------------------
+ ok 8 - (8) the CLINICAL lookup is unchanged — it still refuses the desk, so the chart has not been widened
+(1 row)
+
+                                ok                                 
+-------------------------------------------------------------------
+ ok 9 - (9) every lookup is audited, before the result is returned
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "ea000000-0000-0000-0000-000000000002"}
+(1 row)
+
+                                              throws_ok                                               
+------------------------------------------------------------------------------------------------------
+ ok 10 - (10) DENY: a lab technician holds no identity.lookup — the permission is not the whole staff
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+exit=0
+=== identity_services_test ===
+ plan 
+------
+ 1..4
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "fc100000-0000-0000-0000-000000000001"}
+(1 row)
+
+                                 ok                                  
+---------------------------------------------------------------------
+ ok 1 - (1) a disabled provider is reported as unusable, not omitted
+(1 row)
+
+                                ok                                
+------------------------------------------------------------------
+ ok 2 - (2) usable means the service AND its provider are enabled
+(1 row)
+
+                      is                      
+----------------------------------------------
+ ok 3 - (3) the first row is a usable service
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "fc100000-0000-0000-0000-000000000002"}
+(1 row)
+
+                       throws_ok                       
+-------------------------------------------------------
+ ok 4 - (4) DENY: no membership reads no provider list
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+exit=0
+=== identity_verification_test ===
+ plan  
+-------
+ 1..20
+(1 row)
+
+              has_table              
+-------------------------------------
+ ok 1 - (1) provider registry exists
+(1 row)
+
+             has_table              
+------------------------------------
+ ok 2 - (2) service registry exists
+(1 row)
+
+                has_table                 
+------------------------------------------
+ ok 3 - (3) verification event log exists
+(1 row)
+
+                      has_column                      
+------------------------------------------------------
+ ok 4 - (4) the identifier carries verification state
+(1 row)
+
+                 has_column                  
+---------------------------------------------
+ ok 5 - (5) one consent engine, two purposes
+(1 row)
+
+  set_config  
+--------------
+ {"sub":null}
+(1 row)
+
+                            throws_ok                             
+------------------------------------------------------------------
+ ok 6 - (6) an unauthenticated caller cannot start a verification
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000003"}
+(1 row)
+
+                               throws_ok                                
+------------------------------------------------------------------------
+ ok 7 - (7) a nurse without identity.verify cannot start a verification
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000007"}
+(1 row)
+
+                           is                            
+---------------------------------------------------------
+ ok 8 - (8) a clinic admin starts a pending verification
+(1 row)
+
+              set_config              
+--------------------------------------
+ 5021c1d1-65d2-4008-838a-3074577e33c1
+(1 row)
+
+                                        is                                        
+----------------------------------------------------------------------------------
+ ok 9 - (9) replaying the same request id returns the same event, marked replayed
+(1 row)
+
+                     is                      
+---------------------------------------------
+ ok 10 - (10) a replay creates no second row
+(1 row)
+
+                               is                               
+----------------------------------------------------------------
+ ok 11 - (11) the identifier is pending while the check is open
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000007"}
+(1 row)
+
+                             throws_ok                              
+--------------------------------------------------------------------
+ ok 12 - (12) a disabled provider cannot be called, licensed or not
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000007"}
+(1 row)
+
+                                throws_ok                                
+-------------------------------------------------------------------------
+ ok 13 - (13) biometric verification without recorded consent is refused
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000007"}
+(1 row)
+
+                                  throws_ok                                  
+-----------------------------------------------------------------------------
+ ok 14 - (14) a records-sharing consent does not authorise an identity check
+(1 row)
+
+                            throws_ok                             
+------------------------------------------------------------------
+ ok 15 - (15) an authenticated clinician cannot record an outcome
+(1 row)
+
+       set_config        
+-------------------------
+ {"role":"service_role"}
+(1 row)
+
+                                       is                                       
+--------------------------------------------------------------------------------
+ ok 16 - (16) the adapter records a verified outcome and the identifier follows
+(1 row)
+
+                                      is                                       
+-------------------------------------------------------------------------------
+ ok 17 - (17) a replayed identical outcome is a no-op, not a second settlement
+(1 row)
+
+                                 throws_ok                                 
+---------------------------------------------------------------------------
+ ok 18 - (18) a closed event cannot be re-settled with a different outcome
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000007"}
+(1 row)
+
+              set_config              
+--------------------------------------
+ 703a2ec2-62e4-4371-ba16-0479d60b34c1
+(1 row)
+
+       set_config        
+-------------------------
+ {"role":"service_role"}
+(1 row)
+
+                                                         api_record_identity_verification                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "703a2ec2-62e4-4371-ba16-0479d60b34c1", "status": "unavailable", "replayed": false, "verified_at": null, "identifier_status": "verified"}
+(1 row)
+
+                                   is                                   
+------------------------------------------------------------------------
+ ok 19 - (19) an outage never downgrades an already-verified identifier
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000001"}
+(1 row)
+
+                                      ok                                       
+-------------------------------------------------------------------------------
+ ok 20 - (20) the patient sees their own verification events, and nothing else
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+exit=0

@@ -1,0 +1,296 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Data Governance</p>
+<h1>Data Protection Impact Assessment Template</h1>
+<p class="sub">A structured template for a future Data Protection Impact Assessment of the Wumi platform, populated with current-state facts where evidenced and explicit placeholders where not. Prepared for internal corporate due diligence.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-08-dpia</div></div>
+<div class="meta-row"><div class="meta-label">Document lead</div><div class="meta-value">Privacy / data governance document lead</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Template — not completed or approved</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Cover note, purpose, scope, method and limitations</h2>
+<p class="lead">This document is a TEMPLATE. It supplies the structure a Data Protection Impact Assessment (DPIA) would use and fills in what the evidence currently supports. It is not a DPIA, has not been completed, has not been approved, and must not be presented as either.</p>
+<p><span class="tag">HEADLINE</span> No completed DPIA exists. Gap dd-08 in the Gaps and Risk Register records "No completed DPIA or methodology" and classifies this session as template only, with no evidence of use. The canonical fact register lists "DPIA" in its MISSING set. Nothing in this document closes that gap.</p>
+<p><span class="tag">NO COMPLIANCE CLAIM</span> This template makes no claim of compliance with any law, regulation or certification standard. It does not determine a lawful basis, does not resolve whether any data-protection statute applies to Wumi, and does not constitute a legal opinion. Applicable law, lawful basis per purpose, breach-notification duty, data-localisation status and cross-border rules are all recorded as PENDING LEGAL or UNVERIFIED in the controlling sources. No counsel opinion exists in the evidence set.</p>
+<p>Purpose. To give a future DPIA owner a fixed structure, to record the current-state processing posture against that structure, and to state precisely which inputs are still missing. It is an honesty instrument: unknown items are marked OPEN, TO BE CONFIRMED or PENDING LEGAL rather than inferred.</p>
+<p>Scope. The entity is WUMI HEALTH (PRIVATE) LIMITED, a Pakistan private company limited by shares incorporated 28 July 2025 (SECP Corporate Unique ID 0302633; Registration No. H153884). Scope covers the Wumi platform as measured: the Flutter patient app, the clinical workstation (Next 16.4.5 / React 19.3), Supabase services (Postgres, Auth, Storage, Vault), the marketing site on Vercel, and local development tooling. The processing posture is pre-production: a hosted seeded-demo workstation is deployed (mcorpltc/wumi-workstation on Vercel; DEPLOY.md executed record 17-Nov-2026, which supersedes the 16-Nov canonical snapshot in 00.4 TECH-11 and 00.6 R-10). There is no production clinical service, no real patient data, zero real clinics and zero paying customers; all demonstrated processing runs on seeded, fake data. No statement here should be read as saying real patient data is currently processed at scale.</p>
+<p>Method. Read-only review of the controlling registers (00.3 Evidence Register, 00.4 Canonical Facts, 00.6 Gaps and Risk Register) and the sibling data-governance documents (01 Counsel Memorandum, 03 Privacy Notice, 04 Processor Register, 06 Breach Plan), followed by read-only review of the platform constitution (PRIVACY.md WUMI-SEC-006, ENCRYPTION.md WUMI-SEC-004, SECURITY-CONSTITUTION.md WUMI-SEC-001, ACCESS-CONTROL.md WUMI-SEC-003) and REMAINING.md. Every factual statement cites a source in section 9. No source file was modified; no credential value was read or reproduced.</p>
+<p>Limitations. (i) Legal determinations are absent — all PENDING LEGAL items remain open. (ii) Governance appointments are absent — no data-protection officer, no clinical safety officer, no patient representatives, no verified privacy contact. (iii) Registers and schedules are absent — no processor register, retention schedule, breach register or transfer map. (iv) Evidence quality — build-census figures conflict across dated measurement sets; the latest baseline (18 November 2026) is 91 pgTAP files / 1,617 assertions, 55 Playwright tests (20 axe routes), Dart 1,002 (1 skipped). (v) Inherited data-room blockers — the September 2025 audit restatement and rotation of three exposed credential classes remain open and gate the whole data room. Risk ratings in section 4 are qualitative judgements, not measured probabilities; no likelihood or impact rate has been quantified.</p>
+<p class="small">Source keys S1–S30 and evidence IDs resolve to the master evidence register. This document is internal diligence material only and is not for external publication, regulatory submission or use as a compliance artifact.</p>
+</section>
+
+<section>
+<h2>2. Description of processing</h2>
+<p class="lead">The paragraphs below describe the processing the platform is designed and built to perform. Each item is stated at its true status; a design rule is not reported as an operating control.</p>
+
+<h3>2.1 Purposes</h3>
+<ul>
+<li>Care — encounters, orders, e-prescribing, structured lab results published to the record, longitudinal patient timeline, PIN-gated patient vault.</li>
+<li>Billing — service catalog, invoices, invoice lines, payments; a 2.5% rails take is reported as accruing with each payment in the current build (FIN-15, management-reported and contested).</li>
+<li>Operations — scheduling and appointments, lab and pharmacy inboxes, facility administration, notifications, referral and routing tables.</li>
+<li>Safety — drug-interaction checking and contraindication hard-stop at dispense; break-glass access logging.</li>
+<li>Audit — an append-only log records create, update, delete and cross-patient read, the actor, when, and old-to-new values.</li>
+<li>Consent and notice administration — scoped consents, record shares, vault grants, versioned notice acceptance in pdpb_consents.</li>
+</ul>
+<p class="small">Minimum-collection rules P-06 and P-01 state that a field with neither a care nor a billing purpose is not collected. This is an engineering design rule; it has not been audited for necessity or proportionality in law. Sources: PRIVACY.md §2/§4; SECURITY-CONSTITUTION.md P-01; 03 Privacy Notice §4.</p>
+
+<h3>2.2 Data subjects</h3>
+<table>
+<thead><tr><th>Group</th><th>Role in the platform</th><th>Representative data</th></tr></thead>
+<tbody>
+<tr><td>Patients</td><td>Holder of the consent-governed, CNIC-anchored record</td><td>Identity, demographics, clinical record, vault items, consent and access history</td></tr>
+<tr><td>Clinicians and clinical staff</td><td>Doctor, nurse and related roles producing and reading the record</td><td>Practitioner identity, facility membership, encounters and orders authored, audit actor</td></tr>
+<tr><td>Other staff and administrators</td><td>Reception, facility admin, admin and super-admin roles</td><td>Account, role and permission overrides, billing actions, audit actor</td></tr>
+<tr><td>Lab and pharmacy actors</td><td>Lab and pharmacist roles claiming orders or prescriptions and writing results or dispenses</td><td>Inbox activity, results, dispense records, override reasons</td></tr>
+</tbody>
+</table>
+<p class="small">Children: no evidence of a children's-data policy, age threshold or guardian-consent flow was found. The classification and consent model is age-agnostic. TO BE CONFIRMED. Sources: 03 Privacy Notice §15; PRIVACY.md (no provision); 00.4 §6.</p>
+
+<h3>2.3 Data classes C0–C4</h3>
+<table>
+<thead><tr><th>Class</th><th>Examples</th><th>Implemented handling</th></tr></thead>
+<tbody>
+<tr><td>C4 · Clinical narrative</td><td>Encounter notes, assessment, result conclusions, reason narratives</td><td>Stored in *_cipher columns; decrypt only inside an authority-checking function; reads audited</td></tr>
+<tr><td>C3 · Identifiers</td><td>CNIC, phone, claim codes</td><td>value_cipher plus HMAC blind index for equality search; one vault-held pepper per identifier domain</td></tr>
+<tr><td>C2 · Demographics and schedule</td><td>Name, date of birth, gender, appointment times, practitioner identity</td><td>Plaintext in database; row-level-security scoped; masked in shared UI</td></tr>
+<tr><td>C2 · Financial</td><td>Invoice totals, payments, rail entries</td><td>Plaintext in database; RPC-only writes; audited</td></tr>
+<tr><td>C1 · Operational</td><td>Facility names, practitioner names, service catalog, reference catalogs</td><td>Plaintext; readable within the organisation</td></tr>
+<tr><td>C0 · Public</td><td>Marketing content</td><td>No special handling</td></tr>
+</tbody>
+</table>
+<p class="small">Encryption is partial. C4 narrative and C3 identifiers are encrypted at rest with Vault-managed keys; the demographic and scheduling envelope, financial amounts, numeric observations and much of audit old_data/new_data are plaintext. The one data key is phi_dek_v1 (pgp_sym_encrypt). Do not state "AES-256" or "all PHI encrypted". Cipher-column count conflict: 13 (Jul 2026 source) versus 18 (7 Nov 2026 measurement); the later value is used here and the conflict remains unreconciled. Sources: ENCRYPTION.md §§1–5; PRIVACY.md §4; SEC-03/SEC-04/SEC-05; E-06; 00.3 cross-source conflict 5.</p>
+
+<h3>2.4 Operations</h3>
+<ul>
+<li>Reads: every read checked through authority helpers (authz.has_patient_access, has_category_consent, has_open_posture_access, has_live_vault_grant); consent denial-always-wins enforced in row-level security, not in the application; revocation effective on the next read.</li>
+<li>Writes: RPC-only for money tables; clinical writes re-resolve patient access inside the same transaction (HS-01); signed clinical facts are corrected by addendum, never UPDATE (HS-03).</li>
+<li>Override: break-glass requires a written reason of at least 10 characters, is limited to three per actor per rolling hour, is audited and is visible to the patient (HS-05, AC-07); the governing procedure is not approved.</li>
+<li>Disclosure: minimum-necessary projections to clinics, labs and pharmacies scoped to encounter and category; no clinical data designed to leave the tenant for research, analytics or model training (P-10, G-47).</li>
+<li>Evidence: append-only audit rows for clinical and financial writes and every C4 decrypt read, with a correlation id and server-side actor; security events record step-up outcomes.</li>
+</ul>
+<p class="small">Append-only holds against application roles only: a database owner or superuser can disable the audit trigger, and cryptographic tamper-evidence is not built. Sources: PRIVACY.md §§1/2/5/14; SECURITY-CONSTITUTION.md S-03/HS-01/HS-03/HS-05; ACCESS-CONTROL.md AC-07; SEC-01; 03 Privacy Notice §14; 06 Breach Plan §7.</p>
+
+<h3>2.5 Recipients</h3>
+<table>
+<thead><tr><th>Recipient</th><th>What they receive</th><th>Status / control</th></tr></thead>
+<tbody>
+<tr><td>Treating clinics and clinicians</td><td>Consent-gated projections scoped to encounter and category</td><td>In-product; enforced by row-level security and consent checks</td></tr>
+<tr><td>Labs</td><td>Claimed service orders and relevant identifiers; publish structured results back</td><td>In-product; minimum necessary by design (P-11)</td></tr>
+<tr><td>Pharmacies</td><td>Claimed prescriptions, identifiers, dispense records and override reason</td><td>In-product; pre-claim drug-name masking is NOT working (CLIN-03)</td></tr>
+<tr><td>Supabase — Postgres, Auth, Storage, Vault</td><td>All application data, auth sessions, private objects and Vault-held PHI keys</td><td>ACTUAL; no signed DPA evidenced; region undecided [PENDING LEGAL]; access token rotation pending</td></tr>
+<tr><td>Vercel — marketing site and workstation demo</td><td>Site assets and request metadata; seeded demo data behind a sign-in gate</td><td>ACTUAL; no DPA or region evidenced</td></tr>
+<tr><td>Google Workspace / Gmail</td><td>Administration artefacts and email</td><td>ACTUAL via credential artefacts; no DPA evidenced; rotation pending</td></tr>
+<tr><td>Kong / Mailpit</td><td>Local request routing; dev-only captured email</td><td>ACTUAL local/dev only; not production PHI processors</td></tr>
+<tr><td>NADRA Nishan; messaging / WhatsApp; payment rails; AI / model provider</td><td>Identity verification, notifications, settlement, future drafts and summaries</td><td>CONTEMPLATED — disabled, absent or ungated; no contracted vendor evidenced</td></tr>
+<tr><td>All other processors and subprocessors</td><td>Unknown</td><td>UNKNOWN — no processor register exists (G-46); no DPA or subprocessor inventory evidenced</td></tr>
+</tbody>
+</table>
+<p class="small">P-11 requires minimum necessary data and contractual controls as a prerequisite. It cannot be verified today: no complete register, no per-processor field schedule, no signed DPA, no verified region. The engineering table public.processors holds three rows and is itself described as "not a complete register". Sources: 04 Processor Register §§2–5; PRIVACY.md §7; PROCESSORS.md; 00.6 dd-04; GAP G-46.</p>
+
+<h3>2.6 Retention posture</h3>
+<p>No implemented retention schedule exists. No period has been set for any data class — clinical, billing, audit or logs. The governing determination is PENDING LEGAL and PENDING FOUNDER. Gaps G-42 (retention), G-44 (deletion/anonymisation), G-50 (legal hold) and G-66 (numeric observations in plaintext) are unresolved; data is kept by default and the archive tier is explicitly not a retention mechanism. Deletion is a request-and-review process, not a cascading delete (P-12); there is no deletion or anonymisation workflow; a consent-gated JSON export exists under G-43 CLOSED 15-Nov-2026, while FHIR interchange remains structural only (CLIN-07). Accepted notice versions are recorded in pdpb_consents but the history is not surfaced to the patient (G-45). Sources: PRIVACY.md §§2/6 G-42–G-45; 03 Privacy Notice §§8/10; 00.6 dd-05; REMAINING.md retention family.</p>
+
+<h3>2.7 Transfers</h3>
+<p>No international transfer of clinical patient data is knowingly performed: there is no deployed production clinical service and no clinical data is designed to leave the tenant. Vercel edge request metadata and the demo hosting region remain unresolved (04 Processor Register §2). The cross-border position is nonetheless unresolved. No transfer map exists; the hosted region decision is [PENDING LEGAL]; the hosted demo project's region and any future deployment region are TO BE CONFIRMED. Counsel question Q13 specifies the Article 29 transfer mechanism as a prerequisite for any KSA pathway, and Q6 asks whether any in-force Pakistan localisation rule exists. Sources: 01 Counsel Memorandum §§3.4/4.2/8.1/Q6/Q13; 03 Privacy Notice §9; 04 Processor Register §5; DEPLOY.md [PENDING LEGAL].</p>
+
+<h3>2.8 Systems and roles</h3>
+<p>Stack: Flutter + Supabase (Postgres, Auth, Storage) with a FHIR-aligned schema and RLS; workstation Next 16.4.5 / React 19.3; Flutter 3.44.2. Governance is defined by three implemented mechanisms — consent as a gate evaluated on every read, a patient-held vault with PIN and step-up, and versioned notice acceptance — plus break-glass. Access control resolves authority at call time from membership, role permission set and per-user override, never from a token claim. Nine roles exist (patient, doctor, nurse, pharmacist, lab_technician, lab_admin, clinic_admin, hospital_admin, super_admin). Permission counts conflict across sources: ACCESS-CONTROL.md §2 records 13, while G-41/SEC-10 record 18 with 7 wired; both are carried and unresolved; staff authenticate with password plus TOTP before role routing, while patients are deliberately exempt from the MFA gate. RLS covers every PHI table. Sources: ACCESS-CONTROL.md §§1–2; SECURITY-CONSTITUTION.md §2; PRIVACY.md §1; TECH-07; 00.4 §1; 03 Privacy Notice §§5/14.</p>
+<p class="small">Seven role shells appear in the Privacy Notice (§5) while ACCESS-CONTROL.md §2 lists nine named roles. This is a counting/description conflict between sibling sources; it is recorded, not reconciled. Both are engineering descriptions, not legal determinations.</p>
+</section>
+
+<section>
+<h2>3. Necessity and proportionality assessment</h2>
+<p class="lead">This section is a current-state engineering answer, not a legal proportionality determination. The columns distinguish what can be said now from the question that remains open for each purpose.</p>
+<table>
+<thead><tr><th>Purpose / operation</th><th>Current-state answer (evidenced)</th><th>Question that remains open</th></tr></thead>
+<tbody>
+<tr><td>Care — record, orders, results, e-Rx</td><td>Necessary for the clinical loop; minimum-collection rule P-06/P-01 applies; consent gate and RLS limit access to the encounter and category.</td><td>Which Art 6 basis and Art 9(2) condition apply to each care pathway (counsel Q16); whether an absolute patient veto is lawful in emergency care (Q17).</td></tr>
+<tr><td>Care — CNIC as record anchor</td><td>CNIC is the permanent medical record number under Pakistan One Patient One ID (Apr 2025); stored as C3 value_cipher with HMAC blind index.</td><td>Lawful basis for private-sector NADRA/Nishan lookup and for using CNIC as the record key; approval pending (Q8/Q9).</td></tr>
+<tr><td>Billing and rails</td><td>Necessary for invoicing; money tables are RPC-only and unwritable by clients; amounts are plaintext and audited.</td><td>SBP EMI licence gate and the contested 2.5% rails take; proportionality of plaintext financial data (Q11 / FIN-15).</td></tr>
+<tr><td>Safety — interaction and contraindication checks</td><td>Designed to prevent harm; database hard-stops contraindicated dispense and the RPC refuses an override (G-82); encrypted-reason overrides with actor and timestamp apply only to allergy/interaction refusals (HS-02).</td><td>Device classification and whether "fail closed without visible basis" is proportionate under FDA CDS criterion 4 / EU MDR Rule 11 (Q21/Q22); policy unsigned pending a named officer (G-82).</td></tr>
+<tr><td>Audit and access transparency</td><td>Append-only logging of writes and C4 reads, server-side actor and correlation id; patients see their own access history; break-glass is visible by design.</td><td>Whether logging scope and retention are proportionate; append-only is defeatable by a superuser and no tamper-evidence exists; no retention period set (Q25 / G-42).</td></tr>
+<tr><td>Consent and notice administration</td><td>Granular, scoped, revocable consent with versioned acceptance is implemented in the read path; denial wins in RLS.</td><td>Whether consent is the correct lawful basis at all — it is an engineering design choice, not a legal determination (Q3/Q16).</td></tr>
+<tr><td>Research / analytics / AI secondary use</td><td>Not occurring: de-identification does not exist (P-10), no clinical data leaves the tenant (G-47), AI implementation absent, no model trained on patient data.</td><td>Whether any such use could be lawful before de-identification exists; contradicted "strictly anonymized" and data-licensing claims are quarantined (Q23).</td></tr>
+<tr><td>Offline synchronisation</td><td>Clinical writes never queued; only four safe, idempotent operations eligible; encrypted envelope and guard implemented.</td><td>Residual unproven: real handset/platform keystore, joined Supabase+Dart two-device run, and race R1 (REMAINING.md milestone 003).</td></tr>
+</tbody>
+</table>
+<p><span class="tag">OPEN — PROPORTIONALITY</span> There is no lawful-basis matrix per purpose or per data class, no legal proportionality assessment, and no determination of applicable law. The current-state answer is therefore engineering-only. A DPIA cannot be completed until counsel answers Q3, Q4, Q6, Q8, Q16, Q17, Q23 and Q25 in writing and the canonical register is updated with dated citations.</p>
+<p class="small">Current processing runs on seeded, fake data in a pre-deployment product (zero real clinics, zero paying customers). Necessity and proportionality of any real-world clinical processing has therefore not been tested in practice. Sources: 01 Counsel Memorandum §9; PRIVACY.md §§2–3; 03 Privacy Notice §6; 00.4 §§1/5/6.</p>
+</section>
+
+<section>
+<h2>4. Risk register</h2>
+<p class="lead">Fourteen risks are recorded. Likelihood and impact are qualitative (Low / Medium / High), not measured rates. Residual risk is provisional and unaccepted: no DPIA exists and no sign-off has been given. Owners are roles, not named individuals.</p>
+<table>
+<thead><tr><th>ID</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Existing controls</th><th>Residual risk</th><th>Owner (role)</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>DPIA-R-01</td><td>Re-identification / no de-identification before research or secondary use. CNIC-anchored health data is inherently re-identifiable.</td><td>Low today; High if research thesis activated</td><td>High</td><td>P-10 hard rule; no clinical data leaves tenant (G-47); research blocked; C3/C4 field encryption; blind indexes; RLS</td><td>High if secondary use begins; Low exposure today — provisional, unaccepted</td><td>Founder / engineering; counsel</td><td>OPEN — blocked by dd-09/dd-34</td></tr>
+<tr><td>DPIA-R-02</td><td>Single data key (E-06). One DEK for every facility and every cipher column.</td><td>Medium</td><td>High — one key compromise exposes all tenants</td><td>Key held in Supabase Vault, never in source; authority-checked decrypt; 18 cipher columns; no KMS, no rotation, no key separation</td><td>High — provisional, unaccepted</td><td>Engineering function</td><td>OPEN — E-06; disclose, do not conceal</td></tr>
+<tr><td>DPIA-R-03</td><td>Partial encryption. Demographics, scheduling, financial amounts, numeric observations and audit old_data/new_data remain plaintext.</td><td>Medium to High on a database leak</td><td>High — person identifiable; lab results in the clear</td><td>C4/C3 encrypted; RLS; blind indexes; masking in shared UI; written statement of what is not encrypted</td><td>High — provisional, unaccepted</td><td>Engineering function</td><td>OPEN — E-10; cipher-count conflict 13 vs 18 unreconciled</td></tr>
+<tr><td>DPIA-R-04</td><td>Break-glass misuse or over-read under emergency pretext.</td><td>Low to Medium</td><td>High — C4 narrative exposure</td><td>Reason at least 10 chars; 3 per actor per rolling hour; audited; visible to patient; deny-wins; step-up for high-risk actions</td><td>Medium to High — procedure unapproved</td><td>Founder; clinical safety officer (none appointed)</td><td>OPEN — G-65/G-07; dd-19 procedure not signed</td></tr>
+<tr><td>DPIA-R-05</td><td>Super-admin reach. 30 RPCs and 7 of 18 permissions reachable globally; one stolen login has organisation-wide blast radius; deny-override can lock facility admins out.</td><td>Medium</td><td>High</td><td>Deny-wins in database; per-user overrides; suspension fails closed; audit; three narrowing proposals documented</td><td>High — none of the three proposals implemented</td><td>Engineering function</td><td>OPEN — G-41 measured not narrowed; G-85 unsigned</td></tr>
+<tr><td>DPIA-R-06</td><td>Processor chain gap. No complete register, no DPA, no subprocessor inventory; P-11 minimum-necessary rule unverifiable.</td><td>Medium</td><td>High</td><td>Three-row admittedly incomplete engineering table; written P-11 and onboarding rules; proposed change-control procedure</td><td>High — proposed procedure has no owner or enforcement</td><td>Founder; legal counsel (not engaged)</td><td>OPEN — G-46; no signed DPA seen</td></tr>
+<tr><td>DPIA-R-07</td><td>Cross-border transfer and residency. Region undecided; no transfer map; offshore AI or hosting could place PHI outside jurisdiction.</td><td>Medium</td><td>High</td><td>No clinical data designed to leave tenant; no deployed production service; written rule that cross-border processing is a legal decision (P-05)</td><td>Unassessed until region and mechanism fixed — provisional, unaccepted</td><td>Legal counsel; founder</td><td>BLOCKED — PENDING LEGAL; Q6/Q13; dd-07</td></tr>
+<tr><td>DPIA-R-08</td><td>Children's data. No age threshold, guardian-consent flow or special handling; classification model is age-agnostic.</td><td>Unknown — no determination</td><td>High if minors are processed</td><td>None evidenced; no policy, no age field evidenced</td><td>Unassessed — provisional, unaccepted</td><td>Founder; counsel</td><td>OPEN — TO BE CONFIRMED</td></tr>
+<tr><td>DPIA-R-09</td><td>Erasure versus retention conflict. No retention periods; erasure requests cannot be honoured systematically; data kept by default.</td><td>Medium</td><td>Medium to High</td><td>P-12 request-and-review, not cascading delete; archive tier explicitly not retention; no deletion workflow; no legal hold</td><td>High — provisional, unaccepted</td><td>Founder; counsel</td><td>OPEN — PENDING LEGAL + FOUNDER; G-42/G-44/G-50; Q25</td></tr>
+<tr><td>DPIA-R-10</td><td>Audit-log integrity limits. Append-only only against application roles; a database owner or superuser can disable triggers; no cryptographic tamper-evidence.</td><td>Medium</td><td>High — forensic and accountability failure</td><td>Append-only triggers; server-side actor; correlation id; audited C4 reads; security events; preservation discipline in the Breach Plan</td><td>Medium to High — forensic reliance must be qualified</td><td>Engineering function</td><td>OPEN — partial control; SEC-02</td></tr>
+<tr><td>DPIA-R-11</td><td>Offline device queue. Stolen device with live session can read charts; stale eligible writes could replay a safety decision; two-device conflict not proven end to end.</td><td>Medium</td><td>High — clinical and confidentiality harm</td><td>Clinical writes never queued (HS-09); four safe idempotent operations; restart-safe encrypted envelope; guard; version-token bump; negative tests</td><td>Medium to High — real handset/keystore, joined two-device run and race R1 remain UNPROVEN</td><td>Engineering function; QA; security</td><td>G-19 is CLOSED 15-Nov-2026; residual is the defective global-actor revoke branch (G-41). Offline queue at rest (G-26) remains open.</td></tr>
+<tr><td>DPIA-R-12</td><td>AI / research secondary use. Planned Phases 10–12 and data-licensing thesis could introduce PHI processing and offshore providers.</td><td>Low today; Medium if roadmap executed</td><td>High</td><td>AI implementation absent; no model output in clinical record; no model trained on patient data; research blocked; PHI-permitted provider required (G-69…74); contradicted claims quarantined</td><td>Medium — design-stage exposure only — provisional, unaccepted</td><td>Founder; legal counsel</td><td>OPEN — BLOCKED until de-identification and counsel determination</td></tr>
+<tr><td>DPIA-R-13</td><td>Unresolved lawful basis and applicable law. PDPB status unverified; no basis per purpose; data law unsettled across target markets.</td><td>High — unavoidable at launch</td><td>High — the DPIA cannot be completed</td><td>Granular consent design only; no counsel opinion; counsel question register Q3/Q4/Q16 outstanding</td><td>High — provisional, unaccepted</td><td>Legal counsel (not engaged)</td><td>BLOCKED — PENDING LEGAL; LEG-09; REG-06</td></tr>
+<tr><td>DPIA-R-14</td><td>Live credential exposure in the diligence corpus. Workspace admin bulk-add PDF, Gmail backup codes and Supabase token pasted in chat.</td><td>High — present in source material</td><td>High — unauthorised access to systems and data</td><td>Values withheld in all registers; files identified by filename and header only; quarantine and rotation required before any folder is shared</td><td>High until rotation completed</td><td>Founder</td><td>OPEN — CRITICAL data-room blocker; SEC-08; gap-register R-02; S25/S26/S27 A4</td></tr>
+</tbody>
+</table>
+<p class="small">Risk IDs DPIA-R-01…14 are local to this template; they are not the gap-register IDs R-01…R-18. Severity language in the Gaps and Risk Register is a separate diligence scale. No residual risk in this table has been accepted by any person.</p>
+</section>
+
+<section>
+<h2>5. Mitigations — exist, planned, blocked</h2>
+<p class="lead">Controls are separated by true status. A written rule or a proposed procedure is not reported as an operating control.</p>
+
+<h3>5.1 Controls that exist (implemented, with stated limits)</h3>
+<ul>
+<li>Row-level security on every PHI table, with per-operation, authenticated-user-only policies; role defaults plus per-user grants and denials; denial always wins.</li>
+<li>Consent enforced in the database at read time; the login-token role selects only the UI shell; revocation effective on the next read.</li>
+<li>C4 narrative and C3 identifiers encrypted at rest with Vault-managed keys; HMAC blind indexes with separate peppers; decrypt only inside a SECURITY DEFINER function that has checked authority; a missing key raises an error.</li>
+<li>Patient-held vault with PIN and step-up re-authentication; a patient can hold an item closed even from a treating clinician.</li>
+<li>Break-glass with written reason, rate limit, audit row and patient visibility; step-up password for dispensing; recorded security events.</li>
+<li>Append-only audit log for writes and C4 decrypt reads with server-side actor and correlation id; money tables unwritable by clients; corrections by addendum or reversal row, never UPDATE.</li>
+<li>Staff MFA (password plus TOTP) before role routing; private storage buckets reached by short-lived signed URLs.</li>
+<li>Clinical writes never queued; only four safe, idempotent offline operations; encrypted envelope and guard; negative tests for denial.</li>
+<li>Documentation discipline: P-06/P-10/P-11/P-12, S-01…S-08, HS-01…HS-12, AC-01…AC-10 and the four sibling diligence documents that state gaps rather than conceal them.</li>
+</ul>
+<p class="small">Limits carried forward: single DEK (E-06); row binding CLOSED for all 18 cipher columns (G-79, 12-Nov-2026; 32 of 32 rows bound); the v1.0 "17 of 18 unbound" line is superseded; no key rotation (E-08); no KMS/HSM (E-09); plaintext envelope (E-10); no automated plaintext-column gate (E-12); append-only defeatable by superuser; no tamper-evidence. Sources: ENCRYPTION.md §§1–7; SECURITY-CONSTITUTION.md §2/§4/§5; ACCESS-CONTROL.md §§3–5; PRIVACY.md §§1/2/14; REMAINING.md milestone 003.</p>
+
+<h3>5.2 Mitigations planned or proposed (not in force)</h3>
+<ul>
+<li>Per-facility or per-tenant envelope key separation (E-06 fix), with KMS-wrapped DEK; key-rotation procedure and versioning (E-08); managed KMS or externally sealed Vault (E-09); plaintext-column gate (E-12).</li>
+<li>Processor onboarding and change-control procedure, per-processor field schedule enforcing P-11, review cadence and human verification of each row (04 Processor Register §6) — no owner, no enforcement.</li>
+<li>Proposed incident exercises: quarterly PHI-runbook tabletop, twice-yearly containment and preservation drills, annual hosted restore drill (06 Breach Plan §9) — none performed.</li>
+<li>Three proposals to narrow super-admin reach (G-41); four options and six proving assertions for deny-override (G-85) — none implemented or signed.</li>
+<li>Retention job and deletion workflow (G-42/G-44/G-50); export exists under G-43 CLOSED 15-Nov; surfacing the accepted notice version to the patient (G-45).</li>
+<li>AI Phases 10–12 and the research thesis — design only; every AI provider prerequisite G-69…G-74 is open.</li>
+<li>Re-assessment schedule and triggers in section 8 of this template — proposed only.</li>
+</ul>
+
+<h3>5.3 Mitigations blocked (cannot proceed without a decision or appointment)</h3>
+<ul>
+<li>Legal determination of applicable law, lawful basis per purpose, breach-notification recipient and deadline, localisation and cross-border mechanism — BLOCKED PENDING LEGAL; no counsel opinion in evidence (Q3/Q4/Q6/Q13/Q16/Q24/Q25).</li>
+<li>Appointment of a data-protection officer and establishment of a verified privacy contact — BLOCKED; none appointed.</li>
+<li>Appointment of a named clinical safety officer and signature of the contraindication policy — BLOCKED; G-68/G-82.</li>
+<li>Ratification of the Break-Glass Procedure with authorisation record and sign-off — BLOCKED; G-65/G-07; dd-19.</li>
+<li>Children's-data policy, age threshold and guardian-consent determination — BLOCKED; TO BE CONFIRMED.</li>
+<li>De-identification capability and research-ethics framework — BLOCKED; P-10/G-47; dd-09/dd-34.</li>
+<li>Rotation of three exposed credential classes and the September 2025 audit restatement — BLOCKED; these gate the whole data room.</li>
+<li>Production hosting region decision and cross-border transfer mechanism — BLOCKED PENDING LEGAL; no transfer map.</li>
+</ul>
+<p class="small">A blocked mitigation is not partially delivered. None of the items in section 5.3 has a signed owner decision in the evidence set. Sources: 00.6 §§2–3; 01 Counsel Memorandum §9; 03 Privacy Notice §18; 04 Processor Register §5; 06 Breach Plan §10.</p>
+</section>
+
+<section>
+<h2>6. Consultation and approval record</h2>
+<p class="lead">Every consultation and approval line is OPEN. No reviewer has been appointed or has signed, and no consultation has been recorded.</p>
+<table>
+<thead><tr><th>Party</th><th>Required contribution to a completed DPIA</th><th>Current state</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Qualified legal counsel (Pakistan, KSA, EU/EEA, US)</td><td>Determine applicable law, lawful basis per purpose, Art 9(2)/Q16 conditions, residency, breach duty, transfer mechanism; answer the counsel question register</td><td>No opinion in evidence; not engaged; no attorney-client relationship</td><td>OPEN</td></tr>
+<tr><td>Data-protection officer</td><td>Privacy oversight, DPIA review and sign-off, privacy contact, register ownership</td><td>None appointed; no verified privacy contact channel</td><td>OPEN</td></tr>
+<tr><td>Clinical safety officer</td><td>Clinical risk review, contraindication policy signature, break-glass and care-affecting pause authority</td><td>None appointed; G-68/G-82; founder acts as interim decision-maker only</td><td>OPEN</td></tr>
+<tr><td>Patient representatives / data subjects</td><td>Consultation on necessity, proportionality, break-glass visibility, notice comprehension and rights</td><td>No consultation recorded; no patient representatives identified</td><td>OPEN</td></tr>
+<tr><td>Security / engineering function</td><td>Control description, risk evidence, mitigation implementation and test proof</td><td>Exists (engineering led by founder); no DPIA-specific submission recorded</td><td>OPEN</td></tr>
+<tr><td>Founder / accountable executive</td><td>Residual-risk acceptance and final approval</td><td>Exists; no acceptance or approval given</td><td>OPEN</td></tr>
+<tr><td>Independent QA reviewer</td><td>Review at the QA gate and reconcile sibling data-governance documents</td><td>Not yet reviewed; inherited gap across all data-governance documents</td><td>OPEN</td></tr>
+</tbody>
+</table>
+<p class="small">No signature, date, name, email or regulator contact is recorded in this template. Sources: 01 Counsel Memorandum §1/§9/§10.3; 03 Privacy Notice §16; 04 Processor Register §5 open item 10; 06 Breach Plan §4.3/§10.2; 00.6 dd-01/dd-03/dd-17/dd-19.</p>
+</section>
+
+<section>
+<h2>7. Residual-risk acceptance and sign-off</h2>
+<p class="lead">No residual risk has been accepted. The blocks below are intentionally empty and are to be completed only by the named parties after a real DPIA is performed and reviewed.</p>
+<table>
+<thead><tr><th>Sign-off block</th><th>Required decision</th><th>Name / signature</th><th>Date</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Accountable executive (founder)</td><td>Accept or reject the residual-risk statement for each of DPIA-R-01…14</td><td>[TO BE COMPLETED — no signature]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Data-protection officer</td><td>Confirm assessment method, consultation and records of processing</td><td>[TO BE COMPLETED — no DPO appointed]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Qualified legal counsel</td><td>Confirm lawful basis, applicable law and transfer position</td><td>[TO BE COMPLETED — no opinion]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Clinical safety officer</td><td>Confirm clinical risk controls and emergency-access boundary</td><td>[TO BE COMPLETED — no officer appointed]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Patient representative</td><td>Confirm that consultation occurred and concerns were recorded</td><td>[TO BE COMPLETED — no consultation]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Independent QA reviewer</td><td>Confirm review at QA gate and document reconciliation</td><td>Template QA reviewed 18-Nov-2026 (dpia-reviewer-01)</td><td>[TO BE COMPLETED — completed-DPIA gate remains open]</td><td>OPEN</td></tr>
+</tbody>
+</table>
+<p class="small">Rule: this template must not be signed as if a DPIA had been performed. A completed DPIA, with dated evidence and named reviewers, is a precondition to any acceptance entry. Sources: 00.6 dd-08 "template only; no evidence of use"; 00.4 §6 MISSING "DPIA".</p>
+</section>
+
+<section>
+<h2>8. Re-assessment triggers and schedule — proposed</h2>
+<p class="lead">Everything in this section is PROPOSED. No DPIA schedule is in force because no DPIA exists.</p>
+<table>
+<thead><tr><th>Trigger</th><th>Why re-assessment is required</th><th>Proposed owner</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Before the first real clinic or first paying customer</td><td>Moves processing from seeded data to real patient data; every current-state answer would change</td><td>DPO with founder and counsel</td><td>PROPOSED</td></tr>
+<tr><td>Any new purpose of processing, including research, analytics or AI</td><td>New purpose requires new necessity, proportionality and lawful-basis analysis</td><td>DPO with counsel</td><td>PROPOSED</td></tr>
+<tr><td>Enablement of any AI or model provider (Phases 10–12)</td><td>Would introduce PHI transfer and a new processor; currently blocked by P-10/G-47</td><td>Founder with counsel</td><td>PROPOSED</td></tr>
+<tr><td>Selection of a hosting region or any cross-border transfer</td><td>Requires transfer map, mechanism and residency determination; currently [PENDING LEGAL]</td><td>Counsel with founder</td><td>PROPOSED</td></tr>
+<tr><td>Any change to encryption architecture, including key separation or rotation</td><td>Changes E-06/E-08 residual risk and the security claim that may be made</td><td>Engineering function</td><td>PROPOSED</td></tr>
+<tr><td>Implementation of de-identification or a research-ethics framework</td><td>Would unblock the research thesis and create a new secondary-use risk profile</td><td>DPO with counsel</td><td>PROPOSED</td></tr>
+<tr><td>A notifiable breach or an S1 incident</td><td>Tests controls and may change likelihood and impact ratings; no breach register exists today</td><td>Incident owner with DPO</td><td>PROPOSED</td></tr>
+<tr><td>Any new processor, subprocessor or material contract change</td><td>G-46 and P-11 cannot be verified today; each new vendor changes the chain</td><td>Register owner with legal</td><td>PROPOSED</td></tr>
+<tr><td>Decision to process children's data or set an age threshold</td><td>New data-subject group with heightened safeguards; currently TO BE CONFIRMED</td><td>Founder with counsel</td><td>PROPOSED</td></tr>
+<tr><td>Change in applicable law, including enactment of a PDPB or PDPL applicability ruling</td><td>PDPB status is unverified and counsel questions Q3/Q12 are open</td><td>Counsel</td><td>PROPOSED</td></tr>
+<tr><td>Periodic review</td><td>Annual review proposed; no cadence in force</td><td>DPO</td><td>PROPOSED — annual</td></tr>
+</tbody>
+</table>
+<p class="small">Prerequisite for the first scheduled assessment: appointment of a DPO and engagement of counsel. Until then no re-assessment can be performed, only this template maintained. Sources: 01 Counsel Memorandum §9; 03 Privacy Notice §18; 06 Breach Plan §9; 04 Processor Register §6.</p>
+</section>
+
+<section>
+<h2>9. Evidence appendix and completion checklist</h2>
+<p class="lead">Sources inspected read-only for this template. Evidence IDs and S-codes follow the master evidence register. No credential value was read or reproduced.</p>
+<table>
+<thead><tr><th>Reference</th><th>Source</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.4 Canonical Facts</td><td>_control/html/00.4_Canonical_Facts.html</td><td>Admission rule; identity and stack facts; E-06; the evidence IDs SEC-01/03/05/06/08 live in 00.3_Evidence_Register.html; MISSING set including DPIA; dead-number and wording constraints (sections 1, 2, 4)</td></tr>
+<tr><td>00.3 Evidence Register</td><td>_control/html/00.3_Evidence_Register.html</td><td>Claim IDs LEG-01–LEG-09, REG-06, TECH-07/11, SEC-01/02/03/04/05/06/08/10, CLIN-01–06, FIN-15; cross-source conflicts (throughout)</td></tr>
+<tr><td>00.6 Gaps and Risk Register</td><td>_control/html/00.6_Gaps_and_Risk_Register.html</td><td>dd-08 "no completed DPIA or methodology"; privacy gaps dd-03…dd-09; seven gating blockers; severity risks R-02/R-09/R-11/R-13/R-15 (sections 1, 4, 5)</td></tr>
+<tr><td>01 Counsel Memorandum</td><td>_control/html/01_Legal_and_Regulatory_Counsel_Memorandum.html</td><td>Legal-unresolved posture; counsel question register Q3/Q4/Q6/Q8/Q9/Q13/Q16/Q17/Q21/Q22/Q23/Q24/Q25/Q26/Q28; no opinion in evidence (sections 1, 3, 6)</td></tr>
+<tr><td>03 Privacy Notice</td><td>_control/html/03_Privacy_Notice.html</td><td>C0–C4 classes; purposes; data subjects; recipients; retention; transfers; children; rights; contact gap; items to complete §18 (sections 1, 2, 5, 6)</td></tr>
+<tr><td>04 Processor Register</td><td>_control/html/04_Processor_Register.html</td><td>ACTUAL/CONTEMPLATED/UNKNOWN processors; G-46; no signed DPA; P-11 unverifiable; proposed onboarding controls (section 2, 5)</td></tr>
+<tr><td>06 Breach Plan</td><td>_control/html/06_Breach_Plan.html</td><td>Blocked notification step; PENDING LEGAL; no breach register or drill; audit-log limit; credential annex; proposed exercises (sections 4, 5, 8)</td></tr>
+<tr><td>PRIVACY.md</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/PRIVACY.md · WUMI-SEC-006 v1.0</td><td>P-01/P-06–P-12; C0–C4 classes; legal-unresolved table; gaps G-42–G-47; consent mechanics (sections 2, 3, 5, 9)</td></tr>
+<tr><td>ENCRYPTION.md</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/ENCRYPTION.md · WUMI-SEC-004 v1.0</td><td>One DEK E-06; 18 cipher columns; plaintext fields; E-01–E-17; no AES-256 claim (sections 2, 5)</td></tr>
+<tr><td>SECURITY-CONSTITUTION.md</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/SECURITY-CONSTITUTION.md · WUMI-SEC-001 v1.1</td><td>Verified controls; S-01…S-08; HS-01…HS-12; P-01…P-05; append-only triggers; known gaps (sections 2, 5)</td></tr>
+<tr><td>ACCESS-CONTROL.md</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/ACCESS-CONTROL.md · WUMI-SEC-003 v1.0</td><td>Nine roles; 13 permissions; deny-wins; evaluation order; least-privilege table; gaps G-19/G-30/G-33/G-34/G-35/G-36 (sections 2, 4)</td></tr>
+<tr><td>REMAINING.md</td><td>wumi-platform/docs/REMAINING.md · measured 2026-11-17/18</td><td>G-41/G-82/G-85; retention family; offline milestone residuals; claims this product may not make; latest measurement baseline (sections 1, 5, 8)</td></tr>
+<tr><td>Project memory</td><td>/Users/mac/Founder-OS/WUMI/MEMORY.md; SESSION_STATE.md; LOGS.md</td><td>Project context; inherited blockers; no completed DPIA; posture of sibling documents (read-only)</td></tr>
+</tbody>
+</table>
+
+<h3>Completion checklist — required before this template becomes a DPIA</h3>
+<table>
+<thead><tr><th>#</th><th>Item that must be completed</th><th>Current status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Counsel determination of applicable law, lawful basis per purpose and per data class, breach duty, residency and transfer mechanism</td><td>OPEN — PENDING LEGAL; no opinion in evidence</td></tr>
+<tr><td>2</td><td>Appoint a data-protection officer and establish a verified privacy contact channel</td><td>OPEN — none appointed</td></tr>
+<tr><td>3</td><td>Appoint a named clinical safety officer; sign the contraindication policy and the Break-Glass Procedure</td><td>OPEN — G-68/G-82/G-65/G-07</td></tr>
+<tr><td>4</td><td>Consult patient representatives or data subjects and record their concerns</td><td>OPEN — no consultation recorded</td></tr>
+<tr><td>5</td><td>Complete a processor and subprocessor register with DPA, region and transfer terms for every vendor</td><td>OPEN — G-46; no signed DPA</td></tr>
+<tr><td>6</td><td>Set and enforce a retention and deletion schedule per data class, with a legal-hold rule</td><td>OPEN — G-42/G-44/G-50; PENDING LEGAL + FOUNDER</td></tr>
+<tr><td>7</td><td>Decide the children's-data position, age threshold and guardian-consent flow</td><td>OPEN — TO BE CONFIRMED</td></tr>
+<tr><td>8</td><td>Decide hosting region and complete a cross-border transfer map and mechanism</td><td>OPEN — PENDING LEGAL</td></tr>
+<tr><td>9</td><td>Reconcile the 13 versus 18 cipher-column conflict and adopt one dated build baseline</td><td>OPEN — time-series conflict</td></tr>
+<tr><td>10</td><td>Narrow super-admin reach and sign G-41/G-85 decisions</td><td>OPEN — measured, not implemented</td></tr>
+<tr><td>11</td><td>Resolve E-06/E-07/E-08/E-09/E-12 cryptographic gaps before making any strengthened security claim</td><td>OPEN — largest gap is the single DEK</td></tr>
+<tr><td>12</td><td>Confirm offline residuals: real handset/keystore, joined two-device run and race R1</td><td>OPEN — UNPROVEN</td></tr>
+<tr><td>13</td><td>Clear inherited data-room blockers: September 2025 audit restatement and rotation of three credential classes</td><td>OPEN — R-01/R-02; gate the whole data room</td></tr>
+<tr><td>14</td><td>Perform the DPIA, rate residual risks, obtain sign-offs in section 7 and have independent QA review it</td><td>OPEN — no DPIA exists</td></tr>
+</tbody>
+</table>
+<p class="small">Completion rule: this template becomes a DPIA only when every item above is closed with dated evidence, the risk register is re-rated against real processing, and the sign-off blocks in section 7 are completed by named parties. Until then it remains a template, not completed or approved. Sources: 00.6 dd-08; 00.4 §6; 03 Privacy Notice §18; 06 Breach Plan §10.2.</p>
+</section>
+</body></html>

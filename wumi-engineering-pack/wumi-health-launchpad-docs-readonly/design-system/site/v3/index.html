@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wumi Health — records the patient owns</title>
+<meta name="description" content="Consent-governed, CNIC-anchored medical records. Clinic OS + labs and pharmacy rails. The patient decides who sees what. Denial always wins." />
+<meta name="theme-color" content="#08090a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090a'/%3E%3Ctext x='15' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='19' fill='%23f7f8f8'%3EW%3C/text%3E%3Ccircle cx='24.5' cy='9.5' r='2.6' fill='%23c7ff2e'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Wumi Health — healthcare records the patient owns" />
+<meta property="og:description" content="Consent-governed, CNIC-anchored records. Clinic OS + labs and pharmacy rails. Denial always wins." />
+<meta property="og:site_name" content="Wumi Health" />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   WUMI — el:ite site v3 · Linear grammar · Lagoon Ink
+   ============================================================ */
+:root{
+  --surf-0:#08090a; --surf-1:#0d0e10; --surf-2:#131417; --surf-3:#191a1e;
+  --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.11);
+  --tx-1:#f7f8f8; --tx-2:#8a8f98; --tx-3:#5c6066;
+  --acid:#c7ff2e; --tide:#00cec9; --deny:#e5484d;
+  --ok:#3fb950;
+  --serif:"Fraunces",Georgia,serif;
+  --ui:"Geist",-apple-system,system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --out:cubic-bezier(.22,1,.36,1);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s8:48px; --s10:64px; --s12:96px;
+  --r4:4px; --r6:6px; --r8:8px; --r12:12px; --r16:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--surf-0); color:var(--tx-1);
+  font-family:var(--ui); font-size:15px; line-height:1.55;
+  letter-spacing:-.006em;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"cv01","ss01";
+}
+::selection{background:var(--acid);color:var(--surf-0)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+svg{display:block}
+.mono{font-family:var(--mono);font-feature-settings:"zero"}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+.wrap-narrow{max-width:860px;margin:0 auto;padding:0 40px}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:60;
+  border-bottom:1px solid transparent;
+  background:color-mix(in srgb, var(--surf-0) 82%, transparent);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  transition:transform .35s var(--out), border-color .3s var(--ease), background .3s var(--ease);
+}
+.top.solid{border-bottom-color:var(--line)}
+.top.hide{transform:translateY(-100%)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.02em}
+.brand .glyph{width:22px;height:22px;border-radius:6px;background:var(--surf-3);border:1px solid var(--line-strong);position:relative;display:grid;place-items:center;font-family:var(--serif);font-size:13px;font-weight:500}
+.brand .glyph::after{content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:var(--acid)}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{color:var(--tx-2);font-size:13.5px;padding:8px 12px;border-radius:6px;transition:color .18s var(--ease),background .18s var(--ease)}
+.nav a:hover{color:var(--tx-1);background:var(--surf-2)}
+.nav .cta{margin-left:8px;color:var(--surf-0);background:var(--acid);font-weight:500;padding:8px 16px}
+.nav .cta:hover{background:#d6ff5c;color:var(--surf-0)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r8);font-size:14px;font-weight:500;letter-spacing:-.01em;transition:transform .12s var(--ease),background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.btn:active{transform:scale(.985)}
+.btn-acid{background:var(--acid);color:var(--surf-0)}
+.btn-acid:hover{background:#d6ff5c}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--tx-1);background:var(--surf-1)}
+.btn-ghost:hover{border-color:var(--tx-3);background:var(--surf-2)}
+.btn .ar{transition:transform .2s var(--out)}
+.btn:hover .ar{transform:translateX(2px)}
+
+/* ---------- shared type ---------- */
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-3)}
+.h-display{font-family:var(--serif);font-weight:380;font-optical-sizing:auto;line-height:.98;letter-spacing:-.03em;font-size:clamp(48px,8.4vw,112px);margin:0}
+.h-sec{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.028em;font-size:clamp(30px,4.4vw,58px);margin:0}
+.lede{color:var(--tx-2);font-size:clamp(16px,1.5vw,19px);line-height:1.55;letter-spacing:-.012em;max-width:56ch}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .55s var(--out),transform .55s var(--out)}
+.reveal.in{opacity:1;transform:none}
+html:not(.js) .reveal{opacity:1;transform:none}
+.section{position:relative;border-top:1px solid var(--line)}
+
+/* ============================================================
+   1 · HERO — product-first (consent ledger)
+   ============================================================ */
+.hero{position:relative;overflow:hidden;padding:104px 0 88px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(85% 60% at 50% -8%, rgba(199,255,46,.05), transparent 60%);pointer-events:none}
+.hero-inner{position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surf-1);font-family:var(--mono);font-size:11.5px;color:var(--tx-2);margin-bottom:28px}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 3px rgba(199,255,46,.14)}
+.hero h1{margin:0 0 24px;max-width:16ch}
+.hero h1 em{font-style:italic;font-weight:340}
+.hero .lede{margin:0 0 32px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:64px}
+.hero-note{font-family:var(--mono);font-size:12px;color:var(--tx-3);margin-left:4px}
+
+/* ---- product frame (shared) ---- */
+.frame{border:1px solid var(--line-strong);border-radius:var(--r12);background:var(--surf-1);overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 80px -40px rgba(0,0,0,.9)}
+.frame-bar{display:flex;align-items:center;gap:12px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--surf-2)}
+.frame-bar .dots{display:flex;gap:6px}
+.frame-bar .dots i{width:9px;height:9px;border-radius:50%;background:var(--surf-3);border:1px solid var(--line-strong)}
+.frame-bar .url{font-family:var(--mono);font-size:11.5px;color:var(--tx-3);letter-spacing:.01em}
+.frame-bar .tag{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acid);border:1px solid rgba(199,255,46,.28);border-radius:999px;padding:3px 9px}
+
+/* consent ledger app */
+.app{display:grid;grid-template-columns:210px 1fr}
+.app-side{border-right:1px solid var(--line);background:var(--surf-1);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.app-side .who{display:flex;gap:10px;align-items:center;padding:8px 8px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.app-side .who .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(160deg,var(--surf-3),var(--surf-2));border:1px solid var(--line-strong);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--tx-2)}
+.app-side .who .nm{font-size:13px;font-weight:500;line-height:1.2}
+.app-side .who .nm small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--tx-3);font-weight:400;letter-spacing:0}
+.app-side .nav-i{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:var(--r6);font-size:13px;color:var(--tx-2);transition:background .16s var(--ease),color .16s var(--ease)}
+.app-side .nav-i:hover{background:var(--surf-2);color:var(--tx-1)}
+.app-side .nav-i.on{background:var(--surf-3);color:var(--tx-1)}
+.app-side .nav-i i{width:5px;height:5px;border-radius:1.5px;background:var(--tx-3)}
+.app-side .nav-i.on i{background:var(--acid)}
+.app-side .spacer{flex:1}
+.app-side .foot{font-family:var(--mono);font-size:10.5px;color:var(--tx-3);padding:10px 9px 4px;border-top:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.app-side .foot .live{width:5px;height:5px;border-radius:50%;background:var(--ok)}
+
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--surf-2)}
+.app-head .t{font-size:15px;font-weight:500;letter-spacing:-.015em}
+.app-head .t small{display:block;font-family:var(--mono);font-size:11px;color:var(--tx-3);font-weight:400;margin-top:2px}
+.scopes{padding:6px 0}
+.scope{display:flex;align-items:center;gap:14px;padding:13px 20px;border-bottom:1px solid var(--line);transition:background .16s var(--ease)}
+.scope:last-child{border-bottom:0}
+.scope:hover{background:var(--surf-2)}
+.scope .ic{width:32px;height:32px;border-radius:var(--r8);border:1px solid var(--line);background:var(--surf-2);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--tx-2);flex:none}
+.scope .meta{flex:1;min-width:0}
+.scope .meta .n{font-size:13.5px;font-weight:500;letter-spacing:-.01em}
+.scope .meta .d{font-family:var(--mono);font-size:11px;color:var(--tx-3);margin-top:2px}
+.scope .state{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);margin-right:4px}
+.scope.denied .state{color:var(--deny)}
+.sw{position:relative;width:38px;height:22px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surf-3);flex:none;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--tx-3);transition:transform .22s var(--out),background .2s var(--ease)}
+.scope.granted .sw{background:rgba(199,255,46,.16);border-color:rgba(199,255,46,.5)}
+.scope.granted .sw::after{transform:translateX(16px);background:var(--acid)}
+.scope.denied .sw{background:rgba(229,72,77,.12);border-color:rgba(229,72,77,.4)}
+.app-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);background:var(--surf-2)}
+.app-foot .ledger{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--tx-2)}
+.app-foot .ledger .k{color:var(--tx-3)}
+.app-foot .ledger .v{color:var(--acid)}
+.deny-all{border:1px solid rgba(229,72,77,.4);color:var(--deny);border-radius:var(--r6);padding:7px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;transition:background .2s var(--ease),color .2s var(--ease),transform .12s var(--ease)}
+.deny-all:hover{background:var(--deny);color:#fff}
+.deny-all:active{transform:scale(.98)}
+
+/* ============================================================
+   2 · PROOF STRIP — dark band, one acid, data
+   ============================================================ */
+.proof{background:var(--surf-0);padding:0}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof-cell{padding:44px 40px;border-right:1px solid var(--line);position:relative}
+.proof-cell:last-child{border-right:0}
+.proof-cell .num{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-.03em}
+.proof-cell.acid .num{color:var(--acid)}
+.proof-cell .lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-3);margin-top:14px;max-width:20ch}
+.proof-cell .sub{font-size:12.5px;color:var(--tx-2);margin-top:6px}
+
+/* ============================================================
+   3 · PROBLEM — editorial full-width list
+   ============================================================ */
+.problem{padding:112px 0}
+.problem .intro{max-width:36ch;margin-bottom:72px}
+.rows{border-top:1px solid var(--line-strong)}
+.prow{display:grid;grid-template-columns:80px minmax(220px,1fr) 1.1fr;gap:40px;align-items:start;padding:40px 0;border-bottom:1px solid var(--line)}
+.prow .idx{font-family:var(--mono);font-size:12px;color:var(--tx-3);padding-top:6px}
+.prow h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.prow p{margin:0;color:var(--tx-2);font-size:15px;line-height:1.65;max-width:52ch}
+
+/* ============================================================
+   4 · PLATFORM — diagram (never repeats row/card grammar)
+   ============================================================ */
+.platform{padding:112px 0;background:var(--surf-1)}
+.plat-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
+.diagram{border:1px solid var(--line-strong);border-radius:var(--r16);background:var(--surf-0);padding:8px;overflow:hidden}
+.diagram svg{width:100%;height:auto}
+.rail-note{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px;font-family:var(--mono);font-size:12px;color:var(--tx-2)}
+.rail-note span{display:flex;align-items:center;gap:8px}
+.rail-note .d{width:7px;height:7px;border-radius:2px}
+
+/* ============================================================
+   5 · PROOF UI — alternating archetypes
+   ============================================================ */
+.proofui{padding:112px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split.rev .txt{order:2}
+.split .txt .eyebrow{margin-bottom:18px}
+.split .txt h2{margin-bottom:20px}
+.split .txt p{color:var(--tx-2);font-size:15px;line-height:1.65;max-width:46ch;margin:0 0 24px}
+.spec{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.spec li{display:flex;gap:12px;align-items:baseline;font-size:13.5px;color:var(--tx-2)}
+.spec li i{width:5px;height:5px;border-radius:50%;background:var(--acid);flex:none;transform:translateY(-1px)}
+.spec li b{color:var(--tx-1);font-weight:500}
+.canvas-wrap{border:1px solid var(--line-strong);border-radius:var(--r12);background:var(--surf-1);overflow:hidden}
+.canvas-wrap .inner{padding:18px}
+
+/* audit chain */
+.chain{padding:6px 0}
+.chain .entry{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chain .entry:last-child{border-bottom:0}
+.chain .entry .mark{width:22px;height:22px;border-radius:var(--r6);border:1px solid var(--line-strong);background:var(--surf-2);display:grid;place-items:center;font-family:var(--mono);font-size:9px;color:var(--tx-2)}
+.chain .entry .body .a{font-size:13px;color:var(--tx-1)}
+.chain .entry .body .h{font-family:var(--mono);font-size:10.5px;color:var(--tx-3);margin-top:2px}
+.chain .entry .ts{font-family:var(--mono);font-size:10.5px;color:var(--tx-3)}
+.badge-imm{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);border:1px solid rgba(63,185,80,.3);border-radius:999px;padding:1px 7px}
+.tide-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tide);border:1px solid rgba(0,206,201,.3);border-radius:999px;padding:1px 7px}
+.acid-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acid);border:1px solid rgba(199,255,46,.3);border-radius:999px;padding:1px 7px}
+
+/* clinic OS encounter */
+.enc-head{display:flex;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.enc-head .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(160deg,var(--surf-3),var(--surf-2));border:1px solid var(--line-strong);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--tx-2)}
+.enc-head .who{flex:1}
+.enc-head .who .n{font-size:14px;font-weight:500}
+.enc-head .who .m{font-family:var(--mono);font-size:11px;color:var(--tx-3);margin-top:2px}
+.enc-flags{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surf-2)}
+.enc-orders{padding:4px 0}
+.order{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.order:last-child{border-bottom:0}
+.order .o-ic{width:20px;height:20px;border-radius:var(--r4);border:1px solid var(--line-strong);display:grid;place-items:center;font-family:var(--mono);font-size:9px;color:var(--tx-2)}
+.order .o-n{flex:1}
+.order .o-v{font-family:var(--mono);font-size:11.5px;color:var(--tx-2)}
+.order .o-s{font-family:var(--mono);font-size:10.5px;color:var(--tx-3)}
+
+/* CNIC card */
+.cnic-wrap{display:grid;place-items:center}
+.cnic{width:100%;max-width:420px;border:1px solid var(--line-strong);border-radius:var(--r16);background:linear-gradient(165deg,var(--surf-2),var(--surf-1));overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 24px 60px -30px #000}
+.cnic-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.cnic-top .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-3)}
+.cnic-top .flag{font-family:var(--mono);font-size:10.5px;color:var(--tx-2)}
+.cnic-body{display:grid;grid-template-columns:1fr auto;gap:18px;padding:20px 18px}
+.cnic-body .num{font-family:var(--mono);font-size:clamp(18px,2.4vw,26px);letter-spacing:.03em;margin:6px 0 4px}
+.cnic-body .nm{font-family:var(--serif);font-size:20px;letter-spacing:-.02em}
+.cnic-body .meta{font-family:var(--mono);font-size:11px;color:var(--tx-3);margin-top:12px}
+.cnic-body .qr{width:92px;height:92px;border-radius:var(--r8);border:1px solid var(--line-strong);background:var(--surf-3);display:grid;place-items:center;padding:8px}
+.cnic-body .qr svg{width:100%;height:100%}
+.cnic-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;color:var(--tx-3)}
+.cnic-foot .v{color:var(--ok);display:flex;align-items:center;gap:6px}
+
+/* ============================================================
+   6 · CONSENT DEMO — interactive full-width
+   ============================================================ */
+.demo{padding:112px 0;background:var(--surf-1)}
+.demo-head{max-width:44ch;margin:0 auto 48px;text-align:center}
+.demo-head h2{margin-bottom:16px}
+.demo-head p{color:var(--tx-2);margin:0;font-size:15px}
+.demo-app{border:1px solid var(--line-strong);border-radius:var(--r16);background:var(--surf-0);overflow:hidden;max-width:820px;margin:0 auto}
+.demo-status{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:var(--surf-2);font-family:var(--mono);font-size:12px}
+.demo-status .s{color:var(--tide)}
+.demo-status .s b{color:var(--acid);font-weight:400}
+
+/* ============================================================
+   7 · THESIS — dense two-column dossier (new archetype)
+   ============================================================ */
+.thesis{padding:112px 0}
+.thesis-grid{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start}
+.thesis-grid .side h2{margin-bottom:18px}
+.thesis-grid .side p{color:var(--tx-2);font-size:14px;line-height:1.6;margin:0}
+.dossier{border-top:1px solid var(--line-strong)}
+.dossier .d{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.dossier .d dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acid);padding-top:3px}
+.dossier .d dd{margin:0;color:var(--tx-2);font-size:15px;line-height:1.65}
+.dossier .d dd b{color:var(--tx-1);font-weight:500}
+
+/* ============================================================
+   8 · FOUNDERS — horizontal, hairline
+   ============================================================ */
+.founders{padding:96px 0;background:var(--surf-1)}
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.founder{background:var(--surf-1);padding:40px}
+.founder .rn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tide)}
+.founder .name{font-family:var(--serif);font-size:26px;letter-spacing:-.02em;margin:16px 0 6px}
+.founder .role{font-size:13.5px;color:var(--tx-2)}
+.founder .bio{color:var(--tx-2);font-size:13.5px;line-height:1.6;margin:16px 0 0}
+
+/* ============================================================
+   9 · CLOSING
+   ============================================================ */
+.closing{padding:128px 0;text-align:center;position:relative;overflow:hidden}
+.closing::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 100% at 50% 100%, rgba(199,255,46,.07), transparent 65%);pointer-events:none}
+.closing h2{font-size:clamp(34px,5.6vw,76px);max-width:20ch;margin:0 auto 28px;position:relative}
+.closing p{color:var(--tx-2);margin:0 auto 36px;font-size:16px;position:relative}
+.closing .ctas{display:flex;gap:12px;justify-content:center;position:relative;flex-wrap:wrap}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:32px 0}
+.foot .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--tx-3)}
+.foot a:hover{color:var(--tx-1)}
+.foot .st{display:flex;gap:18px;align-items:center}
+.foot .st span{display:flex;align-items:center;gap:6px}
+.foot .st .d{width:6px;height:6px;border-radius:50%}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .app{grid-template-columns:1fr}
+  .app-side{display:none}
+  .plat-head{grid-template-columns:1fr;gap:24px;align-items:start}
+  .split,.split.rev{grid-template-columns:1fr;gap:32px}
+  .split.rev .txt{order:0}
+  .thesis-grid{grid-template-columns:1fr;gap:32px}
+  .proof-grid{grid-template-columns:1fr 1fr}
+  .proof-cell:nth-child(2){border-right:0}
+  .proof-cell:nth-child(1),.proof-cell:nth-child(2){border-bottom:1px solid var(--line)}
+  .founders-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap,.wrap-narrow{padding:0 20px}
+  .nav a:not(.cta){display:none}
+  .hero{padding:72px 0 56px}
+  .section,.problem,.platform,.proofui,.demo,.thesis{padding-top:72px;padding-bottom:72px}
+  .prow{grid-template-columns:1fr;gap:10px}
+  .prow .idx{display:none}
+  .dossier .d{grid-template-columns:1fr;gap:8px}
+  .proof-cell{padding:32px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="glyph">W</span>Wumi Health</a>
+    <nav class="nav">
+      <a href="#platform">Platform</a>
+      <a href="#proof">Security</a>
+      <a href="#consent">Consent</a>
+      <a class="cta" href="#contact">Request a demo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 1 · HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-badge"><span class="dot"></span>Clinic OS · Consent Ledger · Live in Pakistan</div>
+    <h1 class="h-display reveal">Healthcare records the <em>patient owns.</em></h1>
+    <p class="lede reveal">A clinic operating system with consent-governed, CNIC-anchored records — plus labs and pharmacy rails. Every read and write passes a fail-closed gate. The patient decides who sees what.</p>
+    <div class="hero-ctas reveal">
+      <a class="btn btn-acid" href="#contact">Request a demo <span class="ar">→</span></a>
+      <a class="btn btn-ghost" href="#platform">See the platform</a>
+      <span class="hero-note">748 security assertions passing</span>
+    </div>
+
+    <!-- product: consent ledger -->
+    <div class="frame reveal" role="img" aria-label="Wumi consent ledger interface showing patient Ayesha Malik with scopes granted, denied, and an immutable audit log">
+      <div class="frame-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url">wumi.health / consent / ayesha-malik</span>
+        <span class="tag">Live</span>
+      </div>
+      <div class="app">
+        <aside class="app-side">
+          <div class="who"><span class="av">AM</span><span class="nm">Ayesha Malik<small>42201-••••••7-1</small></span></div>
+          <span class="nav-i"><i></i>Overview</span>
+          <span class="nav-i on"><i></i>Consent</span>
+          <span class="nav-i"><i></i>Encounters</span>
+          <span class="nav-i"><i></i>Labs</span>
+          <span class="nav-i"><i></i>Audit ledger</span>
+          <span class="spacer"></span>
+          <span class="foot"><span class="live"></span>24 tables · immutable</span>
+        </aside>
+        <div class="main">
+          <div class="app-head">
+            <div class="t">Consent scopes<small>3 of 4 granted · updated 2 min ago</small></div>
+            <span class="acid-badge">Ledgered</span>
+          </div>
+          <div class="scopes" id="heroScopes">
+            <div class="scope granted" data-scope="encounter">
+              <span class="ic">EN</span>
+              <span class="meta"><span class="n">Encounter notes</span><span class="d">Diagnoses · treatment plans · visit history</span></span>
+              <span class="state">Granted</span><span class="sw" aria-hidden="true"></span>
+            </div>
+            <div class="scope granted" data-scope="chemistry">
+              <span class="ic">LB</span>
+              <span class="meta"><span class="n">Lab chemistry</span><span class="d">Results publish straight to the record</span></span>
+              <span class="state">Granted</span><span class="sw" aria-hidden="true"></span>
+            </div>
+            <div class="scope granted" data-scope="imaging">
+              <span class="ic">IM</span>
+              <span class="meta"><span class="n">Imaging</span><span class="d">Radiology reports and scans</span></span>
+              <span class="state">Granted</span><span class="sw" aria-hidden="true"></span>
+            </div>
+            <div class="scope denied" data-scope="notes">
+              <span class="ic">PN</span>
+              <span class="meta"><span class="n">Private notes</span><span class="d">Free-text PHI · encrypted at rest</span></span>
+              <span class="state">Denied</span><span class="sw" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="app-foot">
+            <span class="ledger"><span class="k">ledger</span> <span class="v" id="heroStatus">3 scopes granted · denial always wins</span></span>
+            <button class="deny-all" id="heroDeny" type="button">Deny all</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · PROOF ============ -->
+<section class="proof" id="proof">
+  <div class="wrap">
+    <div class="proof-grid reveal">
+      <div class="proof-cell acid">
+        <div class="num">6<span style="color:var(--tx-3);font-size:.5em"> /13</span></div>
+        <div class="lab">Build phases closed</div>
+        <div class="sub">of the full platform roadmap</div>
+      </div>
+      <div class="proof-cell">
+        <div class="num">748</div>
+        <div class="lab">Security assertions passing</div>
+        <div class="sub">in the database test suite</div>
+      </div>
+      <div class="proof-cell">
+        <div class="num">40</div>
+        <div class="lab">Tables under row-level security</div>
+        <div class="sub">every access scoped per patient</div>
+      </div>
+      <div class="proof-cell">
+        <div class="num">26</div>
+        <div class="lab">Tables with immutable audit</div>
+        <div class="sub">append-only ledger, no silent reads</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · PROBLEM ============ -->
+<section class="section problem" id="problem">
+  <div class="wrap">
+    <div class="intro reveal">
+      <p class="eyebrow" style="margin-bottom:18px">The problem</p>
+      <h2 class="h-sec">Paper dies in folders. And legacy HMIS was never built for the patient.</h2>
+    </div>
+    <div class="rows">
+      <div class="prow reveal">
+        <span class="idx">01</span>
+        <h3>Records don't move with the patient</h3>
+        <p>A patient's history lives in a folder at one clinic. The next clinic starts from zero — repeated tests, missed interactions, no continuity. The record is held by the institution, not the person.</p>
+      </div>
+      <div class="prow reveal">
+        <span class="idx">02</span>
+        <h3>Denial doesn't exist in legacy systems</h3>
+        <p>Hospital systems were built for billing, not for consent. There is no switch a patient can flip that says "this clinic may not see my record" — because there is no shared, patient-anchored record to gate.</p>
+      </div>
+      <div class="prow reveal">
+        <span class="idx">03</span>
+        <h3>Consent is a checkbox, not a contract</h3>
+        <p>Where consent exists, it is a signature on intake — blanket, irrevocable, unenforced. Real consent is scoped, revocable, and appended to a ledger anyone can audit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · PLATFORM ============ -->
+<section class="section platform" id="platform">
+  <div class="wrap">
+    <div class="plat-head reveal">
+      <div>
+        <p class="eyebrow" style="margin-bottom:18px">The platform</p>
+        <h2 class="h-sec">Three rails, one gate.</h2>
+      </div>
+      <p class="lede">Clinic OS, the Consent Ledger, and the Labs + Pharmacy rails all route through a single fail-closed gate before anything touches the record. If consent isn't granted, the write does not happen.</p>
+    </div>
+    <div class="diagram reveal">
+      <svg viewBox="0 0 1040 340" role="img" aria-label="Clinic OS, Consent Ledger and Labs plus Pharmacy converge through a fail-closed consent gate to the patient record">
+        <defs>
+          <marker id="a" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5c6066"/></marker>
+        </defs>
+        <g font-family="Geist Mono, monospace" font-size="12.5" fill="#f7f8f8">
+          <rect x="40" y="40" width="230" height="58" rx="10" fill="#0d0e10" stroke="rgba(255,255,255,.11)"/>
+          <text x="62" y="74">Clinic OS</text>
+          <rect x="40" y="141" width="230" height="58" rx="10" fill="#0d0e10" stroke="rgba(255,255,255,.11)"/>
+          <text x="62" y="175">Consent Ledger</text>
+          <rect x="40" y="242" width="230" height="58" rx="10" fill="#0d0e10" stroke="rgba(255,255,255,.11)"/>
+          <text x="62" y="276">Labs + Pharmacy</text>
+        </g>
+        <g stroke="#5c6066" stroke-width="1" fill="none" marker-end="url(#a)">
+          <path d="M270,69 C400,69 440,160 540,166"/>
+          <path d="M270,170 C400,170 450,170 536,170"/>
+          <path d="M270,271 C400,271 440,180 540,174"/>
+        </g>
+        <rect x="540" y="112" width="210" height="116" rx="12" fill="#08090a" stroke="#c7ff2e" stroke-width="1.4"/>
+        <text x="576" y="162" font-family="Geist Mono, monospace" font-size="12.5" fill="#c7ff2e">CONSENT GATE</text>
+        <text x="576" y="184" font-family="Geist Mono, monospace" font-size="11" fill="#8a8f98">fail-closed</text>
+        <path d="M750,170 H856" stroke="#5c6066" stroke-width="1" marker-end="url(#a)"/>
+        <rect x="862" y="126" width="138" height="88" rx="12" fill="#0d0e10" stroke="#00cec9" stroke-width="1.3"/>
+        <text x="884" y="164" font-family="Geist Mono, monospace" font-size="12" fill="#00cec9">PATIENT</text>
+        <text x="884" y="184" font-family="Geist Mono, monospace" font-size="12" fill="#00cec9">RECORD</text>
+        <g font-family="Geist Mono, monospace" font-size="10.5">
+          <text x="42" y="128" fill="#3fb950">● Live</text>
+          <text x="42" y="229" fill="#00cec9">● In flight</text>
+        </g>
+      </svg>
+    </div>
+    <div class="rail-note reveal">
+      <span><i class="d" style="background:#3fb950"></i>Clinic OS — Live</span>
+      <span><i class="d" style="background:#3fb950"></i>Consent Ledger — Live</span>
+      <span><i class="d" style="background:#00cec9"></i>Labs + Pharmacy interaction check — In flight</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · PROOF UI ============ -->
+<section class="section proofui" id="proofui">
+  <div class="wrap">
+
+    <!-- A: clinic OS encounter (text left, UI right) -->
+    <div class="split reveal" style="margin-bottom:112px">
+      <div class="txt">
+        <p class="eyebrow">Clinic OS</p>
+        <h2 class="h-sec">The encounter, on rails.</h2>
+        <p>Every visit runs on the same record. Orders, notes and results attach to the patient's CNIC-anchored history — not to a folder in one clinic.</p>
+        <ul class="spec">
+          <li><i></i><span><b>Patient header</b> — identity, allergies, and active consent scopes inline.</span></li>
+          <li><i></i><span><b>Order rows</b> — labs, imaging and prescriptions, each status-tracked.</span></li>
+          <li><i></i><span><b>Fail-closed writes</b> — no consent scope, no write.</span></li>
+        </ul>
+      </div>
+      <div class="canvas-wrap">
+        <div class="frame-bar" style="border-radius:0;border-left:0;border-right:0;border-top:0">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">clinic-os / encounter #E-4471</span>
+          <span class="tag">Live</span>
+        </div>
+        <div class="enc-head">
+          <span class="av">AM</span>
+          <span class="who"><span class="n">Ayesha Malik · 34</span><span class="m">42201-••••••7-1 · MRN 88213</span></span>
+          <span class="acid-badge">3 scopes</span>
+        </div>
+        <div class="enc-flags">
+          <span class="badge-imm">No known allergies</span>
+          <span class="tide-badge">Penicillin — flagged</span>
+          <span class="badge-imm">Consent verified</span>
+        </div>
+        <div class="enc-orders">
+          <div class="order"><span class="o-ic">LB</span><span class="o-n">CBC + differential</span><span class="o-v">Hb 11.2 g/dL</span><span class="o-s">resulted</span></div>
+          <div class="order"><span class="o-ic">LB</span><span class="o-n">HbA1c</span><span class="o-v">6.4 %</span><span class="o-s">resulted</span></div>
+          <div class="order"><span class="o-ic">IM</span><span class="o-n">Chest X-ray, PA</span><span class="o-v">—</span><span class="o-s">in flight</span></div>
+          <div class="order"><span class="o-ic">RX</span><span class="o-n">Ferrous sulfate 200mg</span><span class="o-v">BD · 30d</span><span class="o-s">signed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B: audit chain (UI left, text right) -->
+    <div class="split rev reveal">
+      <div class="txt">
+        <p class="eyebrow">Audit ledger</p>
+        <h2 class="h-sec">No silent reads.</h2>
+        <p>Every grant, denial and access is appended to an immutable chain. A clinic can prove exactly who saw what — and a patient can too.</p>
+        <ul class="spec">
+          <li><i></i><span><b>Append-only</b> — 26 tables, immutable, hash-linked.</span></li>
+          <li><i></i><span><b>Patient-visible</b> — the same ledger the clinic sees.</span></li>
+          <li><i></i><span><b>Tamper-evident</b> — 748 assertions guard the chain.</span></li>
+        </ul>
+      </div>
+      <div class="canvas-wrap">
+        <div class="frame-bar" style="border-radius:0;border-left:0;border-right:0;border-top:0">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">audit / chain · patient record</span>
+          <span class="tag">Immutable</span>
+        </div>
+        <div class="chain">
+          <div class="entry"><span class="mark">#1</span><span class="body"><span class="a">Scope <b>Lab chemistry</b> granted</span><span class="h">0x8f2a…c41b</span></span><span class="ts">09:14:02</span></div>
+          <div class="entry"><span class="mark">#2</span><span class="body"><span class="a">Dr. Sana read encounter notes</span><span class="h">0x1c9d…7e60</span></span><span class="ts">09:31:48</span></div>
+          <div class="entry"><span class="mark">#3</span><span class="body"><span class="a">Scope <b>Private notes</b> denied by patient</span><span class="h">0x44b0…9a12</span></span><span class="ts">09:33:10</span></div>
+          <div class="entry"><span class="mark">#4</span><span class="body"><span class="a">Lab result published to record</span><span class="h">0x77e1…0d3f</span></span><span class="ts">10:02:55</span></div>
+          <div class="entry"><span class="mark">#5</span><span class="body"><span class="a">Access attempt <b>blocked</b> — no scope</span><span class="h">0xa20c…b8e4</span></span><span class="ts">10:07:19</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · CONSENT DEMO ============ -->
+<section class="section demo" id="consent" style="border-top:0">
+  <div class="wrap">
+    <div class="demo-head reveal">
+      <p class="eyebrow" style="margin-bottom:16px">Consent, live</p>
+      <h2 class="h-sec">The patient decides who sees what.</h2>
+      <p>Scoped, revocable, and appended to the ledger. Try it — denial always wins.</p>
+    </div>
+    <div class="demo-app reveal">
+      <div class="app-head">
+        <div class="t">Consent scopes<small id="demoCount">2 of 4 granted</small></div>
+        <span class="acid-badge">Ledgered</span>
+      </div>
+      <div class="scopes" id="demoScopes">
+        <div class="scope granted" data-scope="encounter" role="button" tabindex="0" aria-pressed="true">
+          <span class="ic">EN</span><span class="meta"><span class="n">Encounter notes</span><span class="d">Diagnoses · treatment plans · visit history</span></span><span class="state">Granted</span><span class="sw" aria-hidden="true"></span>
+        </div>
+        <div class="scope granted" data-scope="chemistry" role="button" tabindex="0" aria-pressed="true">
+          <span class="ic">LB</span><span class="meta"><span class="n">Lab chemistry</span><span class="d">Results publish straight to the record</span></span><span class="state">Granted</span><span class="sw" aria-hidden="true"></span>
+        </div>
+        <div class="scope denied" data-scope="imaging" role="button" tabindex="0" aria-pressed="false">
+          <span class="ic">IM</span><span class="meta"><span class="n">Imaging</span><span class="d">Radiology reports and scans</span></span><span class="state">Denied</span><span class="sw" aria-hidden="true"></span>
+        </div>
+        <div class="scope denied" data-scope="notes" role="button" tabindex="0" aria-pressed="false">
+          <span class="ic">PN</span><span class="meta"><span class="n">Private notes</span><span class="d">Free-text PHI · encrypted at rest</span></span><span class="state">Denied</span><span class="sw" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="demo-status">
+        <span class="s" id="demoStatus" role="status" aria-live="polite">2 scopes granted · ledger appended</span>
+        <button class="deny-all" id="demoDeny" type="button">Deny all</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · THESIS ============ -->
+<section class="section thesis" id="thesis">
+  <div class="wrap">
+    <div class="thesis-grid reveal">
+      <div class="side">
+        <p class="eyebrow" style="margin-bottom:16px">Thesis</p>
+        <h2 class="h-sec">Infrastructure, not an app.</h2>
+        <p>Wumi is rails every clinic rides — not a feature one clinic buys. Start in Pakistan, carry the model into MENA.</p>
+      </div>
+      <dl class="dossier">
+        <div class="d"><dt>Patient-held</dt><dd>The record is anchored to the patient's <b>CNIC</b> and carried on a <b>scannable QR health card</b>. It belongs to the patient, not the institution.</dd></div>
+        <div class="d"><dt>Consent-governed</dt><dd>Access is scoped and revocable. Every grant and denial is <b>appended to an immutable ledger</b> — 26 tables, no silent reads, fail-closed by default.</dd></div>
+        <div class="d"><dt>Rails, not features</dt><dd>Labs publish straight to the record. Pharmacy checks interactions <b>fail-closed</b>. These are rails, not upsells.</dd></div>
+        <div class="d"><dt>Pakistan first</dt><dd>Built for CNIC identity, local pricing and local clinics. <b>MENA next</b>, once the rails carry load at home.</dd></div>
+        <div class="d"><dt>Encrypted at rest</dt><dd>Free-text PHI is encrypted; identity numbers are <b>masked everywhere</b> they render — including in this page.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · TRUST / IDENTITY ============ -->
+<section class="section proofui" id="trust">
+  <div class="wrap">
+    <div class="split reveal">
+      <div class="txt">
+        <p class="eyebrow">Identity &amp; trust</p>
+        <h2 class="h-sec">Identity the patient carries.</h2>
+        <p>Records are anchored to the national identity number and a scannable health card, so a patient's history follows the person — not the building.</p>
+        <ul class="spec">
+          <li><i></i><span><b>CNIC-anchored</b> — one identity, one continuous record.</span></li>
+          <li><i></i><span><b>QR health card</b> — scan to surface the record in seconds.</span></li>
+          <li><i></i><span><b>Masked by default</b> — identity numbers never render in full.</span></li>
+        </ul>
+        <div class="founders-note" style="margin-top:28px;border-top:1px solid var(--line);padding-top:24px">
+          <p style="font-size:13px;color:var(--tx-2);line-height:1.65;margin:0">Built by <b style="color:var(--tx-1);font-weight:500">Muhammed Musa</b> (Founder &amp; CEO, Ph.D. CS — leads all engineering) and <b style="color:var(--tx-1);font-weight:500">Ayaz Ahmed Awan, MD</b> (Co-founder, practicing physician, 12+ publications).</p>
+        </div>
+      </div>
+      <div class="cnic-wrap">
+        <div class="cnic">
+          <div class="cnic-top"><span class="lbl">Wumi Health Card</span><span class="flag">PK · CNIC</span></div>
+          <div class="cnic-body">
+            <div>
+              <div class="lbl" style="color:var(--tx-3);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase">Identity number</div>
+              <div class="num">42201-••••••7-1</div>
+              <div class="nm">Ayesha Malik</div>
+              <div class="meta">QR · scan to open record<br/>Scopes: 3 of 4 granted</div>
+            </div>
+            <div class="qr" aria-hidden="true">
+              <svg viewBox="0 0 29 29" shape-rendering="crispEdges">
+                <rect width="29" height="29" fill="#191a1e"/>
+                <g fill="#f7f8f8">
+                  <rect x="1" y="1" width="7" height="7"/><rect x="2" y="2" width="5" height="5" fill="#191a1e"/><rect x="3" y="3" width="3" height="3"/>
+                  <rect x="21" y="1" width="7" height="7"/><rect x="22" y="2" width="5" height="5" fill="#191a1e"/><rect x="23" y="3" width="3" height="3"/>
+                  <rect x="1" y="21" width="7" height="7"/><rect x="2" y="22" width="5" height="5" fill="#191a1e"/><rect x="3" y="23" width="3" height="3"/>
+                  <rect x="10" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/>
+                  <rect x="10" y="5" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/>
+                  <rect x="1" y="10" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/>
+                  <rect x="10" y="10" width="3" height="3"/><rect x="15" y="10" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="21" y="12" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="27" y="10" width="1" height="1"/>
+                  <rect x="11" y="15" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="26" y="17" width="1" height="1"/>
+                  <rect x="1" y="15" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/>
+                  <rect x="10" y="20" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/>
+                  <rect x="10" y="25" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="15" y="25" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="19" y="25" width="1" height="1"/><rect x="21" y="26" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="cnic-foot"><span>Issued by Wumi Health · PK</span><span class="v">● Verified</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · CLOSING ============ -->
+<section class="section closing" id="contact" style="border-top:1px solid var(--line)">
+  <div class="wrap-narrow">
+    <h2 class="h-display reveal" style="font-size:clamp(34px,5.6vw,76px)">Run your clinic on rails the patient controls.</h2>
+    <p class="reveal">See the consent ledger, Clinic OS and audit chain on a live walkthrough.</p>
+    <div class="ctas reveal">
+      <a class="btn btn-acid" href="mailto:hello@wumihealth.com?subject=Demo%20request">Request a demo <span class="ar">→</span></a>
+      <a class="btn btn-ghost" href="mailto:hello@wumihealth.com">hello@wumihealth.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap row">
+    <span>© 2026 Wumi Health · Pakistan</span>
+    <span class="st">
+      <span><i class="d" style="background:#3fb950"></i>Clinic OS — Live</span>
+      <span><i class="d" style="background:#00cec9"></i>Pharmacy rail — In flight</span>
+    </span>
+    <span><a href="mailto:hello@wumihealth.com">hello@wumihealth.com</a></span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add("js");
+
+/* header: solid after top, hide on scroll down */
+(() => {
+  const h = document.getElementById("top");
+  let last = 0;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    h.classList.toggle("solid", y > 12);
+    h.classList.toggle("hide", y > last + 6 && y > 160);
+    if (Math.abs(y - last) > 6 || y < 160) last = y;
+  }, { passive: true });
+})();
+
+/* reveals */
+(() => {
+  const els = [...document.querySelectorAll(".reveal")];
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  const io = new IntersectionObserver((en) => {
+    for (const e of en) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: .14, rootMargin: "0px 0px -8% 0px" });
+  els.forEach(e => io.observe(e));
+})();
+
+/* consent toggles: hero + demo */
+function wireConsent(rootId, statusId, denyId, countId) {
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  const rows = [...root.querySelectorAll(".scope")];
+  const status = document.getElementById(statusId);
+  const deny = document.getElementById(denyId);
+  const count = countId ? document.getElementById(countId) : null;
+  const render = () => {
+    const granted = rows.filter(r => r.classList.contains("granted")).length;
+    rows.forEach(r => {
+      const on = r.classList.contains("granted");
+      const st = r.querySelector(".state");
+      if (st) st.textContent = on ? "Granted" : "Denied";
+      if (r.hasAttribute("aria-pressed")) r.setAttribute("aria-pressed", String(on));
+    });
+    const txt = granted === 0
+      ? "all denied — denial always wins"
+      : granted + " scope" + (granted > 1 ? "s" : "") + " granted · ledger appended";
+    if (status) status.textContent = granted === 0 ? "all denied · denial always wins" : granted + " scope" + (granted > 1 ? "s" : "") + " granted · ledger appended";
+    if (count) count.textContent = granted + " of " + rows.length + " granted";
+  };
+  const flip = (row) => { row.classList.toggle("granted"); row.classList.toggle("denied"); render(); };
+  rows.forEach(r => {
+    r.addEventListener("click", () => flip(r));
+    r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(r); } });
+  });
+  if (deny) deny.addEventListener("click", () => { rows.forEach(r => { r.classList.remove("granted"); r.classList.add("denied"); }); render(); });
+  render();
+}
+wireConsent("heroScopes", "heroStatus", "heroDeny");
+wireConsent("demoScopes", "demoStatus", "demoDeny", "demoCount");
+</script>
+</body>
+</html>

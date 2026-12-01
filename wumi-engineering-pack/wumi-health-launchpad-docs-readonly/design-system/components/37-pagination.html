@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 37 Pagination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 540px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+.demo { border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-tight); padding: 28px; margin-bottom: 48px; }
+.demo-rows { display: grid; gap: 0; margin-bottom: 22px; }
+.demo-row { display: flex; justify-content: space-between; gap: 14px; padding: 12px 2px; border-bottom: 1px solid var(--hairline-soft); font-family: var(--font-mono); font-size: 12.5px; }
+.demo-row .h { color: var(--muted); font-size: 11px; }
+
+/* ── pagination ───────────────────────────────────
+   ledger paging: mono keys, ink thumb under current,
+   ellipsis collapse. Prev/next are hairline arrows. */
+.pg { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.pg button {
+  min-width: 38px; height: 38px; padding: 0 8px; border: 0; border-radius: var(--radius-1); background: transparent;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer;
+  position: relative; transition: background-color .15s var(--ease), transform .14s var(--ease);
+}
+.pg button::after { /* thumb */
+  content: ""; position: absolute; left: 6px; right: 6px; bottom: 3px; height: 2px; border-radius: 2px;
+  background: var(--ink); transform: scaleX(0); transform-origin: center; transition: transform .25s var(--ease);
+}
+.pg button:hover { background: color-mix(in oklch, var(--ink), transparent 94%); }
+.pg button:active { transform: scale(.98); }
+.pg button[aria-current="page"]::after { transform: scaleX(1); }
+.pg button[aria-current="page"] { font-weight: 600; }
+.pg button:focus-visible { outline: none; box-shadow: var(--focus); }
+.pg button:disabled { color: var(--hairline); cursor: not-allowed; background: transparent; transform: none; }
+.pg button:disabled svg { opacity: .35; }
+.pg .gap { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding: 0 2px; }
+.pg svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pg-count { margin-top: 14px; text-align: center; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .pg button::after { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 37 · pagination</p>
+    <h1>Pages of the <em>ledger</em>.</h1>
+    <p class="lead">Ledger paging: mono keys, ink thumb under the current page, ellipsis collapse in the middle, hairline arrows at the edges. Pages don't smear — they stamp.</p>
+  </header>
+
+  <div class="demo">
+    <div class="demo-rows" id="rows" aria-live="polite"></div>
+    <nav class="pg" id="pg" aria-label="Pagination"></nav>
+    <p class="pg-count" id="pgCount"></p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const TOTAL = 42, PER = 4, PAGES = Math.ceil(TOTAL / PER);
+  const pg = document.getElementById('pg');
+  const rows = document.getElementById('rows');
+  const count = document.getElementById('pgCount');
+  let cur = 5;
+  const entries = [
+    ['grant', 'Dr. A. Awan — encounter + chemistry'],
+    ['denial', 'Third-party request — refused'],
+    ['labs', 'Chemistry panel published'],
+    ['identity', 'QR health card issued'],
+    ['grant', 'Pharmacy rail — read-only'],
+    ['denial', 'Insurer access — refused'],
+    ['labs', 'CBC result published'],
+    ['identity', 'CNIC match confirmed'],
+    ['grant', 'Dr. S. Kazi — referral scope'],
+    ['system', 'Audit chain checkpoint'],
+  ];
+  const renderRows = () => {
+    const slice = entries.slice(((cur - 1) * PER) % entries.length, ((cur - 1) * PER) % entries.length + PER);
+    const use = slice.length === PER ? slice : entries.slice(0, PER);
+    rows.innerHTML = use.map((e, i) =>
+      `<div class="demo-row"><span class="h">#${String((cur-1)*PER + i + 1).padStart(3, '0')}</span><span>${e[1]}</span><span class="h">${e[0]}</span></div>`).join('');
+    count.textContent = `page ${cur} of ${PAGES} · ${TOTAL} ledger events`;
+  };
+  const render = () => {
+    let pages = [1];
+    if (cur > 3) pages.push('…');
+    for (let p = Math.max(2, cur - 1); p <= Math.min(PAGES - 1, cur + 1); p++) pages.push(p);
+    if (cur < PAGES - 2) pages.push('…');
+    pages.push(PAGES);
+    pg.innerHTML = '';
+    const mk = (label, page, opts = {}) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      if (opts.svg) b.innerHTML = opts.svg;
+      if (opts.disabled) b.disabled = true;
+      if (page) { b.addEventListener('click', () => { cur = page; render(); renderRows(); }); }
+      if (page === cur) b.setAttribute('aria-current', 'page');
+      b.setAttribute('aria-label', opts.aria || `Page ${page}`);
+      pg.appendChild(b);
+    };
+    mk('', cur - 1, { svg: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg>', disabled: cur === 1, aria: 'Previous page' });
+    pages.forEach(p => p === '…' ? (s => { s.className = 'gap'; s.textContent = '…'; pg.appendChild(s); })(document.createElement('span')) : mk(p, p));
+    mk('', cur + 1, { svg: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>', disabled: cur === PAGES, aria: 'Next page' });
+  };
+  render(); renderRows();
+})();
+</script>
+</body>
+</html>

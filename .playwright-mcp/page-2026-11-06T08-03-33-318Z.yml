@@ -1,0 +1,78 @@
+- generic [active] [ref=f4e1]:
+  - alert [ref=f4e53]: PKR 2,700 · ISSUED
+  - main [ref=f4e150]:
+    - navigation [ref=f4e151]:
+      - generic [ref=f4e152]: Wumi
+      - link "Overview" [ref=f4e153] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f4e154] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f4e155] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f4e156] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f4e157] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f4e158] [cursor=pointer]:
+        - /url: /billing
+      - button "Sign out" [ref=f4e160]
+    - generic [ref=f4e161]:
+      - generic [ref=f4e162]:
+        - paragraph [ref=f4e163]: INV-20261106-00003
+        - heading "PKR 2,700 · issued" [level=1] [ref=f4e205]:
+          - text: PKR 2,700
+          - generic [ref=f4e165]: · issued
+        - paragraph [ref=f4e166]: paid PKR 0 · outstanding PKR 2,700
+      - link "Patient record →" [ref=f4e167] [cursor=pointer]:
+        - /url: /patients/e0000000-0000-0000-0000-0000000000d1
+    - paragraph [ref=f4e168]: Saved.
+    - table [ref=f4e170]:
+      - rowgroup [ref=f4e171]:
+        - row [ref=f4e172]:
+          - columnheader "Description" [ref=f4e173]
+          - columnheader "Qty" [ref=f4e174]
+          - columnheader "Unit" [ref=f4e175]
+          - columnheader "Amount" [ref=f4e176]
+      - rowgroup [ref=f4e177]:
+        - row [ref=f4e178]:
+          - cell "Outpatient consultation" [ref=f4e179]
+          - cell "1" [ref=f4e180]
+          - cell "PKR 1,500" [ref=f4e181]
+          - cell "PKR 1,500" [ref=f4e182]
+        - row [ref=f4e183]:
+          - cell "HbA1c" [ref=f4e184]
+          - cell "1" [ref=f4e185]
+          - cell "PKR 1,200" [ref=f4e186]
+          - cell "PKR 1,200" [ref=f4e187]
+    - generic [ref=f4e206]:
+      - generic [ref=f4e207]:
+        - heading "Take payment" [level=2] [ref=f4e208]
+        - generic [ref=f4e209]:
+          - generic [ref=f4e210]:
+            - text: Amount
+            - spinbutton "Amount" [ref=f4e211]: "2700"
+          - generic [ref=f4e212]:
+            - text: Method
+            - combobox "Method" [ref=f4e213]:
+              - option "cash" [selected]
+              - option "card"
+              - option "bank transfer"
+              - option "wallet"
+              - option "other"
+          - generic [ref=f4e214]:
+            - text: Reference
+            - textbox "Reference" [ref=f4e215]:
+              - /placeholder: POS slip, transfer id…
+        - button "Record payment" [ref=f4e216]
+      - generic [ref=f4e217]:
+        - heading "Void" [level=2] [ref=f4e218]
+        - generic [ref=f4e219]:
+          - text: Reason
+          - textbox "Reason" [ref=f4e220]:
+            - /placeholder: Wrong patient
+        - paragraph [ref=f4e221]: Only possible while no payment is recorded.
+        - button "Void invoice" [ref=f4e222]
+    - generic [ref=f4e201]:
+      - heading "Payments · 0" [level=2] [ref=f4e202]
+      - list [ref=f4e203]:
+        - listitem [ref=f4e204]: Nothing received yet.

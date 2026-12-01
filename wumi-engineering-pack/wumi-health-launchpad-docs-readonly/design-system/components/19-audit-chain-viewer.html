@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 19 AuditChainViewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(820px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── audit chain viewer ───────────────────────────
+   append-only mono rows; hash-prefix chips that
+   chain (each row's prev = last row's hash); a lock
+   glyph means NO DELETE. Rows reveal on scroll. */
+.chain { border-top: 1px solid var(--hairline); }
+.crow {
+  display: grid; grid-template-columns: 118px minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  padding: 18px 6px; border-bottom: 1px solid var(--hairline-soft);
+  font-family: var(--font-mono); font-size: 13px;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+.crow.lit { opacity: 1; transform: none; }
+.crow:hover { background: color-mix(in oklch, var(--editorial), transparent 65%); }
+.crow .when { color: var(--muted); font-size: 11.5px; }
+.crow .what { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.crow .what b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hash-chip {
+  flex: 0 0 auto; padding: 3px 9px; border-radius: var(--radius-1);
+  background: var(--card); box-shadow: inset 0 0 0 1px var(--hairline);
+  font-size: 11px; color: var(--muted); letter-spacing: .02em;
+}
+.hash-chip.prev { color: color-mix(in oklch, var(--muted), var(--paper) 22%); }
+.crow .lock { flex: 0 0 auto; width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--radius-1); background: var(--editorial); }
+.crow .lock svg { width: 12px; height: 12px; stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* chain link: hairline connects prev-hash chip of this row to hash chip of prior */
+.chain-note { display: flex; gap: 10px; align-items: center; margin-top: 26px; }
+.chain-note .mono { color: var(--muted); }
+.chain-note .lock { width: 22px; height: 22px; display: grid; place-items: center; border-radius: var(--radius-1); background: var(--editorial); }
+.chain-note svg { width: 11px; height: 11px; stroke: var(--ink); stroke-width: 2; fill: none; }
+
+@media (prefers-reduced-motion: reduce) { .crow { transition-duration: 1ms; } }
+@media (max-width: 640px) {
+  .crow { grid-template-columns: 1fr; gap: 8px; }
+  .crow .when { order: 3; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 19 · audit chain viewer</p>
+    <h1>Twenty-six tables, <em>append-only</em>.</h1>
+    <p class="lead">The immutable audit chain rendered as mono rows: every entry carries its own hash and the previous entry's. Nothing deletes. Hover a row to inspect; the lock glyph is not decoration — it's the contract.</p>
+  </header>
+
+  <section class="chain" id="chain" aria-label="Immutable audit chain">
+    <!-- rows rendered from a deterministic chain -->
+  </section>
+
+  <div class="chain-note">
+    <span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+    <span class="mono">append-only · hash-chained · no deletions — 26 tables</span>
+  </div>
+</main>
+
+<script>
+(() => {
+  // deterministic hash chain: same events → same chain, every render
+  const EVENTS = [
+    ['11:42', 'Consent granted — clinician access · Dr. A. Awan'],
+    ['10:18', 'Lab result published — chemistry panel · Aga Khan Labs'],
+    ['09:56', 'PHI access — record read under active grant'],
+    ['09:12', 'QR health card issued — CNIC match confirmed'],
+    ['08:40', 'Consent revoked — pharmacy rail · patient-owned'],
+    ['08:15', 'Denial recorded — third-party request refused'],
+  ];
+  let h = 0x9e3779b9;
+  const hash = (s) => {
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x85ebca6b) >>> 0; h ^= h << 13; h >>>= 0; }
+    return h.toString(16).padStart(8, '0');
+  };
+
+  const chain = document.getElementById('chain');
+  let prev = 'genesis';
+  EVENTS.forEach(([when, what]) => {
+    const mine = hash(what + prev);
+    const row = document.createElement('div');
+    row.className = 'crow';
+    row.innerHTML = `
+      <span class="when">${when} PKT</span>
+      <span class="what"><b>${what}</b>
+        <span class="hash-chip">↳ ${mine.slice(0, 10)}</span>
+        <span class="hash-chip prev">← ${prev.slice(0, 10)}</span>
+      </span>
+      <span class="lock" title="Immutable — append-only"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>`;
+    chain.appendChild(row);
+    prev = mine;
+  });
+
+  const io = new IntersectionObserver((rows) => {
+    for (const r of rows) if (r.isIntersecting) r.target.classList.add('lit');
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+  document.querySelectorAll('.crow').forEach(r => io.observe(r));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.crow').forEach(r => r.classList.add('lit'));
+})();
+</script>
+</body>
+</html>

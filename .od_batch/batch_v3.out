@@ -1,0 +1,30 @@
+09-08 15:46:39 batch start: 2 todo, model tokenrouter/z-ai/glm-5.3-free
+09-08 15:46:44 mcp up on :50531
+09-08 15:46:44 mcp up on :50531
+09-08 15:46:48 [02] proj bc8e start
+09-08 15:46:49 [01] proj bc89 start
+09-08 15:47:05 [02] 0s running
+09-08 15:47:05 [01] 0s running
+09-08 16:09:44 [01] 1350s failed
+09-08 16:09:44 [01] fail a1: run failed
+09-08 16:09:54 [02] 1360s failed
+09-08 16:09:54 [02] fail a1: run failed
+09-08 16:09:59 [01] proj aac0 start
+09-08 16:10:09 [02] proj 3546 start
+09-08 16:10:11 [01] 0s running
+09-08 16:10:21 [02] 0s running
+09-08 16:11:01 [01] 50s queued
+09-08 16:11:11 [01] 60s running
+09-08 16:11:41 [01] 90s failed
+09-08 16:11:41 [01] fail a2: run failed
+09-08 16:11:56 [01] proj 8ba2 start
+09-08 16:12:07 [01] 0s running
+09-08 16:12:57 [01] 50s failed
+09-08 16:12:57 [01] fail a3: run failed
+09-08 16:22:02 [02] 700s failed
+09-08 16:22:02 [02] fail a2: run failed
+09-08 16:22:17 [02] proj 3f6c start
+09-08 16:22:28 [02] 0s running
+09-08 16:23:48 [02] 80s failed
+09-08 16:23:48 [02] fail a3: run failed
+09-08 16:24:03 BATCH END ok=0/27

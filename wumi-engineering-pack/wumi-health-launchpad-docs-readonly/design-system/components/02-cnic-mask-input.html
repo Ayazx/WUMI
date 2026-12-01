@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 02 CnicMaskInput</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-soft: 0 18px 50px rgba(10,10,10,.08), 0 1px 0 rgba(255,255,255,.9) inset;
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "The Seasons", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 48px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 560px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── CNIC field ─────────────────────────────────── */
+.field { display: grid; gap: 10px; }
+.field-label { display: flex; justify-content: space-between; align-items: baseline; }
+.field-label label { font-size: 13px; font-weight: 700; }
+.hint { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .03em; }
+
+/* the input shell: soft card that elevates on focus — signature is the scanning underline */
+.cnic-shell {
+  position: relative; display: grid; grid-template-columns: 1fr auto;
+  background: var(--card); border-radius: var(--radius-2); padding: 4px;
+  box-shadow: var(--shadow-tight);
+  transition: box-shadow .18s var(--ease);
+}
+.cnic-shell:hover { box-shadow: 0 14px 38px rgba(10,10,10,.09), 0 0 0 1px rgba(10,10,10,.08); }
+.cnic-shell:focus-within {
+  box-shadow: var(--shadow-tight),
+    0 0 0 1.5px color-mix(in oklch, var(--emerald), transparent 30%),
+    0 0 0 5px color-mix(in oklch, var(--leaf), transparent 86%);
+}
+.cnic-shell.is-verified { box-shadow: var(--shadow-tight), inset 0 0 0 1.5px color-mix(in oklch, var(--leaf), var(--card) 55%); }
+.cnic-input {
+  border: 0; background: transparent; color: var(--ink);
+  font-family: var(--font-mono); font-size: 20px; letter-spacing: .06em;
+  padding: 16px 4px 16px 16px; min-width: 0; border-radius: var(--radius-1); outline: none;
+}
+.cnic-input::placeholder { color: color-mix(in oklch, var(--muted), var(--paper) 25%); }
+/* caret block — mono identity */
+.cnic-input:focus { caret-color: var(--emerald); }
+
+/* scanning underline: grows while typing, emerald when complete */
+.scan-line { position: relative; height: 3px; margin: 0 16px; border-radius: 3px; background: var(--hairline-soft); overflow: hidden; }
+.scan-line i {
+  position: absolute; inset: 0; border-radius: inherit; transform-origin: left; transform: scaleX(var(--fill, 0));
+  background: var(--emerald);
+  transition: transform .25s var(--ease), background-color .3s var(--ease);
+}
+.scan-line.is-done i { background: var(--leaf); }
+
+/* reveal button: press-and-hold to unmask — hold = intentional act, not a toggle slip.
+   Flat editorial treatment: no fill wash, no glow. A hairline bar meters the hold. */
+.reveal-btn {
+  position: relative; overflow: hidden; border: 0; cursor: pointer;
+  border-radius: var(--radius-1); min-width: 92px; min-height: 56px; padding-bottom: 4px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--card); color: var(--muted);
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: color .2s var(--ease), box-shadow .2s var(--ease);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.reveal-btn:hover { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(10,10,10,.24); }
+.reveal-btn:active { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.reveal-btn.is-holding { color: var(--ink); }
+.reveal-btn.is-open { color: var(--emerald); box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--emerald), transparent 35%); }
+/* hold meter: bottom hairline, ink→emerald, flat */
+.reveal-btn .hold-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
+  background: var(--hairline-soft);
+}
+.reveal-btn .hold-bar i {
+  position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--hold, 0));
+  background: var(--emerald);
+}
+.reveal-btn.is-open .hold-bar i { background: var(--leaf); }
+
+/* masked view overlay — dots for digits, hyphens literal */
+.cnic-mask {
+  position: absolute; inset: 4px; left: 16px; display: none; align-items: center;
+  font-family: var(--font-mono); font-size: 20px; letter-spacing: .06em; color: var(--ink);
+  pointer-events: none; background: var(--card); border-radius: var(--radius-1) 0 0 12px; padding-right: 110px;
+}
+.is-masked .cnic-mask { display: flex; }
+
+/* verification status row — appears with slide once complete */
+.verify-row {
+  display: flex; align-items: center; gap: 12px; min-height: 34px;
+  color: var(--muted); font-size: 14px;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.verify-row.show { opacity: 1; transform: none; }
+.verify-check { width: 22px; height: 22px; flex: 0 0 auto; }
+.verify-check path { stroke: var(--leaf); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 26; stroke-dashoffset: 26; }
+.verify-row.show .verify-check path { animation: check-draw .5s var(--ease) .1s forwards; }
+.verify-row.is-error { color: var(--ink); }
+.verify-row.is-error .verify-check path { stroke: var(--ink); }
+@keyframes check-draw { to { stroke-dashoffset: 0; } }
+
+/* pulses while matching — "identity is being confirmed" */
+.pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); animation: idbreathe 1.6s ease-in-out infinite; }
+@keyframes idbreathe { 50% { transform: scale(.78); opacity: .55; } }
+
+.stage-note { margin-top: 64px; border-top: 1px solid var(--hairline); padding-top: 24px; }
+.stage-note p { color: var(--muted); font-size: 15px; max-width: 560px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line i, .verify-row, .reveal-btn::before { transition-duration: 1ms; }
+  .verify-check path { animation: none; stroke-dashoffset: 0; }
+  .pulse-dot { animation: none; opacity: .7; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 02 · cnic-mask-input</p>
+    <h1>CNIC entry, <em>masked</em> by default.</h1>
+    <p class="lead">Type the number — the field formats itself (42201-1234567-1), meters completion on the scan line, and verifies the identity match. Full digits show only while you press-and-hold reveal.</p>
+  </header>
+
+  <section class="field" aria-label="CNIC input">
+    <div class="field-label">
+      <label for="cnic">National identity (CNIC)</label>
+      <span class="hint">format 42201-1234567-1</span>
+    </div>
+
+    <div class="cnic-shell" id="shell">
+      <div style="position: relative; display: grid;">
+        <input id="cnic" class="cnic-input" type="text" inputmode="numeric" autocomplete="off"
+               spellcheck="false" placeholder="42201-1234567-1" aria-describedby="verify">
+        <div class="cnic-mask" id="mask" aria-hidden="true"></div>
+      </div>
+      <button class="reveal-btn" id="reveal" type="button" aria-label="Press and hold to reveal full CNIC"><span id="reveal-label">Hold to reveal</span><span class="hold-bar" aria-hidden="true"><i></i></span></button>
+    </div>
+    <div class="scan-line" id="scan" aria-hidden="true"><i></i></div>
+
+    <p class="verify-row" id="verify" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="stage-note">
+    <p>The mask is the resting state. Reveal is a deliberate, continuous gesture — release and the digits are gone again. Overview screens never carry full CNICs; the ledger records who revealed, when, and why.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const input = document.getElementById('cnic');
+  const shell = document.getElementById('shell');
+  const scan = document.getElementById('scan');
+  const scanI = scan.querySelector('i');
+  const verify = document.getElementById('verify');
+  const reveal = document.getElementById('reveal');
+  const mask = document.getElementById('mask');
+  const FULL = /^\d{5}-\d{7}-\d$/;
+  let holding = false, holdStart = 0, rafId = null;
+
+  const fmt = (raw) => {
+    const d = raw.replace(/\D/g, '').slice(0, 13);
+    let out = d.slice(0, 5);
+    if (d.length > 5) out += '-' + d.slice(5, 12);
+    if (d.length > 12) out += '-' + d.slice(12);
+    return out;
+  };
+  const masked = (v) => {
+    if (!v) return '';
+    const parts = v.split('-');
+    return [
+      parts[0] ? '•'.repeat(parts[0].length) : '',
+      parts[1] ? '•'.repeat(parts[1].length) : '',
+      parts[2] || ''
+    ].filter(Boolean).join('-');
+  };
+
+  function render() {
+    const v = input.value;
+    const fill = Math.min(1, v.replace(/\D/g, '').length / 13);
+    scan.style.setProperty('--fill', fill.toFixed(2));
+    const complete = FULL.test(v);
+    scan.classList.toggle('is-done', complete);
+    shell.classList.toggle('is-verified', complete);
+    if (complete) {
+      verify.className = 'verify-row show';
+      verify.innerHTML = '<svg class="verify-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"></path></svg>Identity matched — CNIC anchored. Ledger entry recorded.';
+    } else if (v) {
+      verify.className = 'verify-row show is-error';
+      verify.innerHTML = '<span class="pulse-dot" aria-hidden="true"></span>' + (v.replace(/\D/g,'').length < 13 ? 'Awaiting complete number…' : 'Format unmatched — expected 42201-1234567-1.');
+    } else {
+      verify.className = 'verify-row'; verify.textContent = '';
+    }
+    mask.textContent = masked(v);
+  }
+
+  input.addEventListener('input', () => {
+    const pos = input.selectionStart, len = input.value.length;
+    input.value = fmt(input.value);
+    // keep caret sane after reformat (cursor at end if it was at/near end)
+    const newPos = pos >= len - 1 ? input.value.length : Math.min(pos, input.value.length);
+    input.setSelectionRange(newPos, newPos);
+    render();
+    maskVisibility();
+  });
+  input.addEventListener('blur', () => maskVisibility());
+
+  // masked resting state: show mask when input has value AND not focused
+  function maskVisibility() {
+    shell.classList.toggle('is-masked', !!input.value && document.activeElement !== input && !holding);
+  }
+
+  // press-and-hold reveal; 650ms commitment. Flat hairline meter, label swap at full hold.
+  const label = document.getElementById('reveal-label');
+  const startHold = (e) => {
+    if (e.cancelable) e.preventDefault();
+    if (!input.value) return;
+    holding = true; holdStart = performance.now();
+    reveal.classList.add('is-holding');
+    const tick = () => {
+      const p = Math.min(1, (performance.now() - holdStart) / 650);
+      reveal.style.setProperty('--hold', p.toFixed(3));
+      if (p >= 1) { reveal.classList.add('is-open'); label.textContent = 'Revealed'; }
+      if (holding && p < 1) rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    shell.classList.remove('is-masked'); // reveal on hold for instant feedback
+  };
+  const endHold = () => {
+    holding = false; cancelAnimationFrame(rafId);
+    reveal.classList.remove('is-holding', 'is-open'); reveal.style.setProperty('--hold', '0');
+    label.textContent = 'Hold to reveal';
+    maskVisibility();
+  };
+  reveal.addEventListener('pointerdown', startHold);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => reveal.addEventListener(ev, endHold));
+  reveal.addEventListener('contextmenu', e => e.preventDefault());
+
+  // keyboard: hold Space/Enter on the reveal button
+  reveal.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) startHold(e); });
+  reveal.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') endHold(); });
+
+  // demo: preload a valid CNIC so the component shows its verified state on open
+  input.value = '42201-1234567-1';
+  render(); maskVisibility();
+})();
+</script>
+</body>
+</html>

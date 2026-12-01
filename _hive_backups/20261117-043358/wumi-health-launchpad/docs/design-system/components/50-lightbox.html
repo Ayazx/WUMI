@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 50 Lightbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 520px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+/* report strip — the trigger surface */
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.shot {
+  aspect-ratio: 4/3; border-radius: var(--radius-2); overflow: clip; cursor: zoom-in;
+  box-shadow: var(--shadow-tight); background: var(--card); border: 0; padding: 0;
+  display: grid; position: relative; transition: transform .18s var(--ease);
+}
+.shot:active { transform: scale(.98); }
+.shot:focus-visible { outline: none; box-shadow: var(--shadow-tight), var(--focus); }
+/* deterministic CSS "scans" — printed report look */
+.shot .page { position: absolute; inset: 0; background: var(--card); }
+.shot .page::before { content: ""; position: absolute; inset: 10% 12%; background: repeating-linear-gradient(var(--hairline-soft) 0 1px, transparent 1px 9px); }
+.shot .page::after { content: ""; position: absolute; left: 12%; right: 40%; top: 16%; height: 5px; background: var(--ink); }
+.shot .stamp { position: absolute; left: 14%; bottom: 12%; font-family: var(--font-mono); font-size: 9px; letter-spacing: .07em; color: var(--muted); text-transform: uppercase; }
+
+/* ── lightbox ─────────────────────────────────────
+   scanned-report viewer: ink scrim, paper stage,
+   arrows roam, Esc/outside-click close, scroll lock,
+   focus trap, caption strip. */
+.scrim {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;
+  background: color-mix(in oklab, var(--ink), transparent 86%); backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none; transition: opacity .3s var(--ease);
+}
+.scrim.open { opacity: 1; pointer-events: auto; }
+.stage { position: relative; width: min(680px, 92vw); }
+.sheet {
+  background: var(--paper); border-radius: var(--radius-card); padding: clamp(20px, 4vw, 44px);
+  transform: translateY(14px) scale(.98); transition: transform .34s var(--ease);
+  box-shadow: 0 40px 100px -20px rgba(0,0,0,.5); position: relative; overflow: clip;
+}
+.scrim.open .sheet { transform: none; }
+.sheet .scan { aspect-ratio: 4/3; position: relative; background: var(--card); border-radius: var(--radius-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+.sheet .scan::before { content: ""; position: absolute; inset: 9% 11%; background: repeating-linear-gradient(var(--hairline-soft) 0 1px, transparent 1px 11px); }
+.sheet .scan::after { content: ""; position: absolute; left: 11%; right: 45%; top: 15%; height: 6px; background: var(--ink); }
+.cap { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin-top: 18px; }
+.cap b { font-family: var(--font-display); font-weight: 400; font-size: 22px; }
+.cap .mono { font-size: 10px; color: var(--muted); }
+.nav-arrows { position: absolute; inset: auto 0 calc(50% + 10px); display: flex; justify-content: space-between; pointer-events: none; }
+.nav-arrows button {
+  pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--paper); color: var(--ink); display: grid; place-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35); transition: transform .14s var(--ease), background-color .15s;
+}
+.nav-arrows button:hover { background: var(--editorial); }
+.nav-arrows button:active { transform: scale(.98); }
+.nav-arrows button:focus-visible { outline: none; box-shadow: 0 2px 10px rgba(0,0,0,.35), var(--focus); }
+.nav-arrows svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; background: var(--paper); display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.3); transition: transform .14s var(--ease); }
+.x:active { transform: scale(.98); }
+.x:focus-visible { outline: none; box-shadow: 0 2px 10px rgba(0,0,0,.3), var(--focus); }
+.x svg { width: 15px; height: 15px; stroke: var(--ink); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .scrim, .sheet { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 50 · lightbox</p>
+    <h1>Scans, <em>on the light table</em>.</h1>
+    <p class="lead">The report lightbox: ink scrim, paper stage, arrows roam between pages, Esc and outside-click close, focus stays inside.</p>
+  </header>
+
+  <div class="strip">
+    <button class="shot" data-i="0"><span class="page"></span><span class="stamp">cbc · page 1</span></button>
+    <button class="shot" data-i="1"><span class="page"></span><span class="stamp">chemistry · p.2</span></button>
+    <button class="shot" data-i="2"><span class="page"></span><span class="stamp">chemistry · p.3</span></button>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-label="Report viewer" aria-hidden="true">
+  <div class="stage">
+    <div class="sheet" id="sheet">
+      <button class="x" id="x" aria-label="Close viewer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      <div class="scan" aria-hidden="true"></div>
+      <div class="cap"><b id="capTitle"></b><span class="mono" id="capMeta"></span></div>
+    </div>
+    <div class="nav-arrows">
+      <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const PAGES = [
+    ['CBC — complete blood count', 'aga khan labs · 09:56'],
+    ['Chemistry panel — page 2', 'aga khan labs · 09:57'],
+    ['Chemistry panel — page 3', 'aga khan labs · 09:57'],
+  ];
+  const scrim = document.getElementById('scrim');
+  const capT = document.getElementById('capTitle');
+  const capM = document.getElementById('capMeta');
+  const shots = [...document.querySelectorAll('.shot')];
+  const focusables = [document.getElementById('x'), document.getElementById('prev'), document.getElementById('next')];
+  let idx = 0, lastFocus = null, openState = false;
+
+  const sync = () => { capT.textContent = PAGES[idx][0]; capM.textContent = `${PAGES[idx][1]} · ${idx + 1}/${PAGES.length}`; };
+  const open = (i) => {
+    idx = i; lastFocus = document.activeElement; openState = true;
+    sync(); scrim.classList.add('open'); scrim.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    document.getElementById('x').focus();
+  };
+  const close = () => {
+    openState = false; scrim.classList.remove('open'); scrim.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    lastFocus?.focus();
+  };
+  shots.forEach(s => s.addEventListener('click', () => open(+s.dataset.i)));
+  document.getElementById('x').addEventListener('click', close);
+  document.getElementById('prev').addEventListener('click', () => { idx = (idx - 1 + PAGES.length) % PAGES.length; sync(); document.getElementById('prev').focus(); });
+  document.getElementById('next').addEventListener('click', () => { idx = (idx + 1) % PAGES.length; sync(); document.getElementById('next').focus(); });
+  scrim.addEventListener('pointerdown', (e) => { if (e.target === scrim) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!openState) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') document.getElementById('prev').click();
+    else if (e.key === 'ArrowRight') document.getElementById('next').click();
+    else if (e.key === 'Tab') {
+      const f = focusables.filter(x => x.offsetParent !== null);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

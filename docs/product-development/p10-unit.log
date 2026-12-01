@@ -1,0 +1,49 @@
+
+> hospital-web@0.1.0 test:unit
+> node --test scripts/*.test.mjs
+
+✔ valid payload passes (1.812696ms)
+✔ missing required fields, bad types, invalid enum and unknown fields are rejected (1.515619ms)
+✔ incompatible schema version is an error when handled by caller logic (0.219654ms)
+(node:1324) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/src/lib/dashboard-nav.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all capabilities granted -> 13 links, no sub-route or receipt links (1.75244ms)
+✔ all capabilities denied -> no links (1.019225ms)
+✔ no capability set (no facility / RPC refused) -> no links (0.177787ms)
+✔ missing, unknown, or non-boolean keys fail closed (0.351611ms)
+✔ 15 fixed keys, one per contract route (0.21038ms)
+✔ active org: one distinct organization resolves, even with two roles (0.280844ms)
+✔ active org: zero, several, or malformed rows fail closed (1.117215ms)
+✔ capability RPC: strict booleans under known keys only (0.326588ms)
+✔ capability RPC: error, non-object, no org -> null (0.280542ms)
+(node:1325) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/src/lib/facility-selection.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ two organizations: a cookie choice selects that org, not the first row (1.481456ms)
+✔ forged or stale cookie cannot widen scope (0.294493ms)
+✔ revoked membership is absent from the live list and cannot be selected (0.224829ms)
+✔ zero or several unresolved organizations fail closed (0.172185ms)
+✔ exactly one organization resolves without a cookie (0.196999ms)
+✔ refresh: a new valid choice takes effect on the next read (0.172697ms)
+✔ require failure is a named refusal, not an empty organization (0.338694ms)
+✔ client-supplied reference range cannot change the stored range (9.675876ms)
+✔ sex-specific range wins over both/any (0.299968ms)
+✔ non-numeric and blank values are handled safely (0.380693ms)
+✔ no authoritative range leaves range fields null (1.896315ms)
+✔ billing list and receipt share a two-decimal money format (49.543447ms)
+✔ non-finite amounts never render as NaN or a fabricated number (0.298341ms)
+✔ reason vocabulary is per finding kind, matching Flutter (9.97888ms)
+✔ valid per-finding ack is accepted (0.544948ms)
+✔ arbitrary, wrong-kind, stale and duplicate acks are rejected (0.834833ms)
+✔ missing and blank major acks are rejected; contraindicated alone needs no ack (9.334586ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.959077

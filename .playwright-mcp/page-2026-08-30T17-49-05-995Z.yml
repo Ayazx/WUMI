@@ -1,0 +1,248 @@
+- generic [ref=f7e2]:
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - link "Skip to content" [ref=f7e3] [cursor=pointer]:
+    - /url: "#main"
+  - main [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - generic [ref=f7e8]:
+        - link [ref=f7e10] [cursor=pointer]:
+          - /url: /
+          - img "Wumi Health" [ref=f7e11]
+        - navigation [ref=f7e12]:
+          - link "Home" [ref=f7e13] [cursor=pointer]:
+            - /url: /
+          - link "About" [ref=f7e14] [cursor=pointer]:
+            - /url: /about
+          - link "Field Notes" [ref=f7e15] [cursor=pointer]:
+            - /url: /blog
+          - link "Contact" [ref=f7e16] [cursor=pointer]:
+            - /url: /contact
+        - generic [ref=f7e17]:
+          - button "Switch to dark theme" [ref=f7e18] [cursor=pointer]
+          - link [ref=f7e19] [cursor=pointer]:
+            - /url: /signin
+            - button "Sign In" [ref=f7e20]
+          - link [ref=f7e21] [cursor=pointer]:
+            - /url: /request-demo
+            - button "Request Demo" [ref=f7e22]
+      - generic [ref=f7e25]:
+        - paragraph [ref=f7e26]: Pakistan-first · MENA next · pre-seed build
+        - heading "One record for every Pakistani patient" [level=1] [ref=f7e28]:
+          - generic [ref=f7e29]: One record for
+          - generic [ref=f7e31]: every Pakistani patient
+        - paragraph [ref=f7e34]: Wumi Health unifies clinics, labs and pharmacies around a single consent-governed health record anchored to each patient's CNIC — so care follows the person, not the paper file.
+        - generic [ref=f7e35]:
+          - link "Join the Waitlist" [ref=f7e36] [cursor=pointer]:
+            - /url: /join-waitlist
+          - link "See How It Works" [ref=f7e37] [cursor=pointer]:
+            - /url: /see-demo
+        - generic [ref=f7e40]:
+          - generic [ref=f7e41]: 6/13 phases closed
+          - generic [ref=f7e42]: RLS on every table
+          - generic [ref=f7e43]: immutable audit · 26 tables
+          - generic [ref=f7e44]: PHI encrypted at rest
+      - region "Product preview" [ref=f7e45]:
+        - generic [ref=f7e46]:
+          - generic [ref=f7e47]:
+            - generic [ref=f7e48]: Inside the product
+            - heading "One screen where the whole clinic meets" [level=2] [ref=f7e49]
+            - paragraph [ref=f7e50]: Check-in, encounters, lab results and dispensing — every rail writes to the same patient-owned record, each entry consent-checked and audited.
+          - generic [ref=f7e52]:
+            - generic [ref=f7e53]:
+              - generic [ref=f7e57]: wumi.health / clinic
+              - generic [ref=f7e58]: Consent enforced
+            - generic [ref=f7e62]:
+              - complementary [ref=f7e63]:
+                - generic [ref=f7e64]: Overview
+                - generic [ref=f7e70]: Patient queue
+                - generic [ref=f7e76]: Encounters
+                - generic [ref=f7e81]: Lab inbox
+                - generic [ref=f7e84]: Pharmacy
+                - generic [ref=f7e88]: Consent ledger
+                - generic [ref=f7e92]: Dr. S. Ahmed · clinician
+              - generic [ref=f7e97]:
+                - tablist "Dashboard views" [ref=f7e98]:
+                  - tab "Patient queue" [selected] [ref=f7e99] [cursor=pointer]
+                  - tab "Patient timeline" [ref=f7e100] [cursor=pointer]
+                  - tab "Lab inbox" [ref=f7e101] [cursor=pointer]
+                - tabpanel "Patient queue" [ref=f7e102]:
+                  - generic [ref=f7e103]:
+                    - generic [ref=f7e104]: Today · 4 waiting
+                    - generic [ref=f7e105]: CNIC / QR lookup
+                  - generic [ref=f7e109]:
+                    - generic [ref=f7e110]:
+                      - generic [ref=f7e111]: A
+                      - generic [ref=f7e112]:
+                        - generic [ref=f7e113]: A. Raza
+                        - generic [ref=f7e114]: 42201-•••••••-1 · Follow-up · hypertension
+                      - generic [ref=f7e115]: Checked in
+                    - generic [ref=f7e117]:
+                      - generic [ref=f7e118]: S
+                      - generic [ref=f7e119]:
+                        - generic [ref=f7e120]: S. Malik
+                        - generic [ref=f7e121]: 35202-•••••••-4 · Lab results review
+                      - generic [ref=f7e122]: Results ready
+                    - generic [ref=f7e124]:
+                      - generic [ref=f7e125]: M
+                      - generic [ref=f7e126]:
+                        - generic [ref=f7e127]: M. Iqbal
+                        - generic [ref=f7e128]: 61101-•••••••-9 · New patient · registration
+                      - generic [ref=f7e129]: Waiting
+                    - generic [ref=f7e131]:
+                      - generic [ref=f7e132]: F
+                      - generic [ref=f7e133]:
+                        - generic [ref=f7e134]: F. Khan
+                        - generic [ref=f7e135]: 17301-•••••••-2 · Prescription refill
+                      - generic [ref=f7e136]: Checked in
+          - paragraph [ref=f7e139]: Product preview — interface in active development. Names and values shown are illustrative.
+      - generic [ref=f7e141]:
+        - generic [ref=f7e142]:
+          - heading "Records that follow the patient" [level=2] [ref=f7e144]
+          - paragraph [ref=f7e146]: In most of Pakistan, a patient's medical history lives in paper files and shopping bags — or nowhere at all. Wumi replaces that with one record the patient owns and every provider they choose can act on.
+        - generic [ref=f7e147]:
+          - generic [ref=f7e149]:
+            - generic [ref=f7e150]: "01"
+            - heading "CNIC-anchored identity" [level=3] [ref=f7e162]
+            - generic [ref=f7e163]:
+              - paragraph [ref=f7e164]: Every record anchors to the patient's CNIC with a scannable QR health card — the same ID they already carry, verified at every encounter. No registration queues, no repeated forms.
+              - paragraph [ref=f7e165]: Identity core — live
+          - generic [ref=f7e167]:
+            - generic [ref=f7e168]: "02"
+            - heading "Consent-governed access" [level=3] [ref=f7e174]
+            - generic [ref=f7e175]:
+              - paragraph [ref=f7e176]: The patient decides who sees what. Permissions are enforced in the database itself — role defaults plus per-patient grants, and denial always wins over any override.
+              - paragraph [ref=f7e177]: Enforced in row-level security
+          - generic [ref=f7e179]:
+            - generic [ref=f7e180]: "03"
+            - heading "Security designed first" [level=3] [ref=f7e186]
+            - generic [ref=f7e187]:
+              - paragraph [ref=f7e188]: 748 passing database security assertions, an immutable append-only audit trail across 26 tables, and free-text PHI encrypted at rest. The foundation shipped before the features.
+              - paragraph [ref=f7e189]: Foundation-first architecture
+      - generic [ref=f7e192]:
+        - generic [ref=f7e193]:
+          - heading "One loop, end to end" [level=2] [ref=f7e194]
+          - paragraph [ref=f7e195]: Clinic, labs, pharmacy — three rails writing to a single patient-owned record. Every entry lands with a full audit trail.
+        - generic [ref=f7e196]:
+          - generic [ref=f7e198]:
+            - generic [ref=f7e199]: "1"
+            - heading "Patient checks in by CNIC or QR" [level=3] [ref=f7e204]
+            - paragraph [ref=f7e205]: No queues, no repeated forms. The clinician pulls up the longitudinal timeline — past encounters, results and prescriptions — instantly.
+          - generic [ref=f7e207]:
+            - generic [ref=f7e208]: "2"
+            - heading "Clinician documents and prescribes" [level=3] [ref=f7e214]
+            - paragraph [ref=f7e215]: Encounters, e-prescriptions and test orders are written to the shared clinical core, each entry landing on the patient-owned record.
+          - generic [ref=f7e217]:
+            - generic [ref=f7e218]: "3"
+            - heading "Labs publish straight to the record" [level=3] [ref=f7e222]
+            - paragraph [ref=f7e223]: Structured results arrive in the lab inbox, publish to the record and notify the patient — no phone calls, no lost paper slips.
+      - generic [ref=f7e226]:
+        - paragraph [ref=f7e227]: Built in the open · measured against the repository
+        - generic [ref=f7e228]:
+          - generic [ref=f7e230]:
+            - generic [ref=f7e231]:
+              - generic [ref=f7e232]: "6"
+              - generic [ref=f7e237]: /13
+            - generic [ref=f7e240]: Build phases closed
+          - generic [ref=f7e242]:
+            - generic [ref=f7e246]:
+              - generic [ref=f7e247]: "4"
+              - generic [ref=f7e249]: "0"
+            - generic [ref=f7e251]: Tables under row-level security
+          - generic [ref=f7e253]:
+            - generic [ref=f7e257]:
+              - generic [ref=f7e258]: "7"
+              - generic [ref=f7e260]: "4"
+              - generic [ref=f7e262]: "8"
+            - generic [ref=f7e264]: Database security assertions passing
+          - generic [ref=f7e266]:
+            - generic [ref=f7e270]:
+              - generic [ref=f7e271]: "2"
+              - generic [ref=f7e273]: "6"
+            - generic [ref=f7e275]: Tables with immutable audit
+      - generic [ref=f7e277]:
+        - generic [ref=f7e278]:
+          - heading "What's live today" [level=2] [ref=f7e280]
+          - paragraph [ref=f7e282]: Six of thirteen phases closed. Each new module inherits the same security core — scheduling, billing, messaging and analytics are next, and not claimed as shipped.
+        - generic [ref=f7e283]:
+          - generic [ref=f7e285]:
+            - generic [ref=f7e286]:
+              - heading "Identity & Authorization" [level=3] [ref=f7e294]
+              - generic [ref=f7e295]: Live
+            - paragraph [ref=f7e297]: CNIC-anchored identity with QR health cards, nine roles with database-enforced permissions, MFA before role routing.
+          - generic [ref=f7e299]:
+            - generic [ref=f7e300]:
+              - heading "FHIR-aligned Clinical Core" [level=3] [ref=f7e305]
+              - generic [ref=f7e306]: Live
+            - paragraph [ref=f7e308]: Encounters, e-prescribing and test orders on a standards-aligned clinical core with consent built into row-level security.
+          - generic [ref=f7e310]:
+            - generic [ref=f7e311]:
+              - heading "Patient Longitudinal Record" [level=3] [ref=f7e316]
+              - generic [ref=f7e317]: Live
+            - paragraph [ref=f7e319]: A lifetime timeline with trends and a PIN-gated vault for sensitive entries — the record the patient holds.
+          - generic [ref=f7e321]:
+            - generic [ref=f7e322]:
+              - heading "Clinician Workflow" [level=3] [ref=f7e328]
+              - generic [ref=f7e329]: Live
+            - paragraph [ref=f7e331]: CNIC/QR lookup, encounter documentation, uploads and prescribing in one clinical loop.
+          - generic [ref=f7e333]:
+            - generic [ref=f7e334]:
+              - heading "Labs Vertical" [level=3] [ref=f7e338]
+              - generic [ref=f7e339]: Live
+            - paragraph [ref=f7e341]: Realtime order inbox, structured results, publish-to-record with patient notification.
+          - generic [ref=f7e343]:
+            - generic [ref=f7e344]:
+              - heading "Pharmacy Rail" [level=3] [ref=f7e349]
+              - generic [ref=f7e350]: In flight
+            - paragraph [ref=f7e352]: Prescriptions flow to dispensing with a fail-closed drug-interaction checker; dispense events land back on the record. The last rail before the first cohort goes live.
+      - generic [ref=f7e355]:
+        - heading "If you run a clinic, a lab, or a pharmacy — talk to us" [level=2] [ref=f7e356]
+        - generic [ref=f7e357]:
+          - link [ref=f7e358] [cursor=pointer]:
+            - /url: /request-demo
+            - button "Request a demo" [ref=f7e359]
+          - link "Or join the waitlist" [ref=f7e360] [cursor=pointer]:
+            - /url: /join-waitlist
+      - generic [ref=f7e363]:
+        - generic [ref=f7e365]:
+          - generic [ref=f7e366]:
+            - heading "Bring your clinic onto the record" [level=2] [ref=f7e367]
+            - paragraph [ref=f7e368]: Join the waitlist for early access — the first cohort of clinics goes live once the pharmacy vertical closes.
+          - generic [ref=f7e369]:
+            - link "Join the Waitlist" [ref=f7e370] [cursor=pointer]:
+              - /url: /join-waitlist
+            - link "Talk to the Team" [ref=f7e371] [cursor=pointer]:
+              - /url: /contact
+        - generic [ref=f7e373]:
+          - generic [ref=f7e374]:
+            - generic [ref=f7e375]:
+              - img "Wumi Health" [ref=f7e376]
+              - paragraph [ref=f7e377]: The clinic operating system for Pakistan — one consent-governed health record anchored to each patient's CNIC, with labs and pharmacies on the same rails.
+            - generic [ref=f7e378]:
+              - heading "Company" [level=3] [ref=f7e379]
+              - list [ref=f7e380]:
+                - listitem [ref=f7e381]:
+                  - link "About" [ref=f7e382] [cursor=pointer]:
+                    - /url: /about
+                - listitem [ref=f7e383]:
+                  - link "Field Notes" [ref=f7e384] [cursor=pointer]:
+                    - /url: /blog
+                - listitem [ref=f7e385]:
+                  - link "Contact" [ref=f7e386] [cursor=pointer]:
+                    - /url: /contact
+            - generic [ref=f7e387]:
+              - heading "Get Involved" [level=3] [ref=f7e388]
+              - list [ref=f7e389]:
+                - listitem [ref=f7e390]:
+                  - link "Join the Waitlist" [ref=f7e391] [cursor=pointer]:
+                    - /url: /join-waitlist
+                - listitem [ref=f7e392]:
+                  - link "Request a Demo" [ref=f7e393] [cursor=pointer]:
+                    - /url: /request-demo
+                - listitem [ref=f7e394]:
+                  - link "Partnerships" [ref=f7e395] [cursor=pointer]:
+                    - /url: /contact
+          - generic [ref=f7e396]:
+            - paragraph [ref=f7e397]: © 2026 Wumi Health. All rights reserved.
+            - paragraph [ref=f7e398]: Built in Pakistan · Patient records owned by patients

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record not found — Wumi Health</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d0e">
+<link rel="icon" href="favicon.ico" sizes="64x64">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="assets/theme.js"></script>
+<link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root {
+  --s0:#0b0d0e; --s1:#121517; --s2:#181c1f; --s3:#1f2429;
+  --line: rgba(255,255,255,.10); --line-strong: rgba(255,255,255,.16);
+  --fg:#f4f8f5; --fg-2:#d2e0d9; --muted:#93a8a0; --meta:#84988f;
+  --tide:#00cec9;
+  --scrim-nav: rgba(11,13,14,.72);
+  --font-display:"Geist","Inter",system-ui,sans-serif;
+  --font-ui:"Geist","Inter",system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --r-md:8px; --ease-out-expo: cubic-bezier(0.22,1,0.36,1);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --s0:#f1f4ef; --s1:#ffffff; --s2:#e7eee7; --s3:#d9e2d8;
+  --line:rgba(13,20,16,.12); --line-strong:rgba(13,20,16,.22);
+  --fg:#0d120f; --fg-2:#222b25; --muted:#3f4a42; --meta:#4e5a51;
+  --tide:#006b66;
+  --scrim-nav:rgba(241,244,239,.8);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--s0); color:var(--fg); font-family:var(--font-ui); font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased; }
+img { display:block; max-width:100%; } a { color:inherit; } button { font-family:inherit; }
+:focus-visible { outline:none; box-shadow:0 0 0 2px var(--s0), 0 0 0 4px var(--tide); border-radius:var(--r-md); }
+.mono-label { font-family:var(--font-mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--meta); display:flex; align-items:center; gap:10px; }
+.mono-label::before { content:""; width:22px; height:1px; background:var(--tide); flex:0 0 auto; }
+.rv-line { display:block; overflow:hidden; } .rv-line > span { display:block; transform:translateY(105%); transition:transform .6s var(--ease-out-expo); }
+.rise { opacity:0; transform:translateY(2px); transition:opacity .32s var(--ease-out-expo), transform .32s var(--ease-out-expo); }
+.in .rv-line > span, .rv-line.in > span { transform:none; } .in .rise, .rise.in { opacity:1; transform:none; }
+.no-js .rv-line > span, .reduced .rv-line > span, .no-js .rise, .reduced .rise { transform:none; opacity:1; }
+#nav { position:fixed; top:0; left:0; right:0; z-index:100; border-bottom:1px solid transparent; transition:background-color .18s, border-color .18s, backdrop-filter .18s; }
+#nav.scrolled { background:var(--scrim-nav); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--line); }
+.nav-inner { width:min(1200px, calc(100% - 48px)); margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:64px; gap:20px; }
+.brand { display:flex; align-items:center; text-decoration:none; }
+.brand img { height:30px; width:auto; filter:brightness(0) invert(1); }
+:root[data-theme="light"] .brand img { filter:brightness(0); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; border:0; cursor:pointer; text-decoration:none; white-space:nowrap; font-weight:500; border-radius:var(--r-md); transition:background-color .18s, box-shadow .18s, color .18s; }
+.btn-acid { background:var(--acid); color:#0a0c05; height:40px; padding:0 20px; font-size:13.5px; }
+.btn-acid:hover { filter:brightness(1.05); }
+.stage { min-height:calc(100vh - 64px); display:grid; place-content:center; justify-items:center; text-align:center; gap:18px; padding:64px 24px; }
+.big404 { font-family:var(--font-mono); font-weight:500; font-size:clamp(120px,22vw,280px); line-height:1; letter-spacing:-.04em; color:transparent; -webkit-text-stroke:1.5px var(--line-strong); user-select:none; }
+.gub { display:inline-flex; flex-direction:column; align-items:center; border:0; background:transparent; padding:8px 4px 10px; color:var(--fg); position:relative; overflow:hidden; cursor:pointer; font:inherit; font-size:15px; font-weight:500; text-decoration:none; }
+.gub .t { position:relative; z-index:1; transition:transform .5s var(--ease-out-expo); display:inline-block; }
+.gub .u { position:absolute; bottom:6px; left:0; height:1px; width:0; background:linear-gradient(90deg, transparent 0%, rgba(0,206,201,.35) 30%, var(--tide) 50%, rgba(0,206,201,.35) 70%, transparent 100%); transition:width .5s var(--ease-out-expo); }
+.gub:hover .t, .gub:focus-visible .t { transform:scale(1.08); }
+.gub:hover .u, .gub:focus-visible .u { width:100%; }
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after { animation-duration:1ms !important; transition-duration:1ms !important; } }
+
+/* cursor wash — site-wide pointer glow (one ambient per page) */
+.cursor-wash { position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(560px circle at var(--wx,50vw) var(--wy,30vh), rgba(0,206,201,.07), transparent 70%); }
+:root[data-theme="light"] .cursor-wash { background:radial-gradient(560px circle at var(--wx,50vw) var(--wy,30vh), rgba(0,107,102,.05), transparent 70%); }
+@media (hover:none) { .cursor-wash { display:none; } }
+</style>
+</head>
+<body class="no-js">
+<div class="cursor-wash" aria-hidden="true"></div>
+<header id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img src="assets/logo-header.png" alt="Wumi Health"></a>
+    <div class="nav-right"><a class="btn btn-acid" href="/request-demo">Request access</a></div>
+  </div>
+</header>
+<main class="stage">
+  <span class="mono-label rise" data-rise>404 · record not found</span>
+  <div class="big404 rv-line" data-masklines aria-hidden="true"><span>404</span></div>
+  <p class="rise" data-rise style="margin:0; color:var(--muted);">This page isn't in the record.</p>
+  <a class="gub rise" data-rise href="/"><span class="t">Back to the record</span><span class="u"></span></a>
+</main>
+<script>
+'use strict';
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.remove('no-js');
+if (REDUCED) document.body.classList.add('reduced');
+(function () {
+  const btn = document.getElementById('themeToggle');
+  const apply = (light) => {
+    light ? document.documentElement.setAttribute('data-theme', 'light') : document.documentElement.removeAttribute('data-theme');
+    if (btn) btn.setAttribute('aria-pressed', String(light));
+  };
+  apply(document.documentElement.getAttribute('data-theme') === 'light');
+})();
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+(function () {
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('[data-masklines], [data-rise]').forEach(el => io.observe(el));
+  addEventListener('load', () => setTimeout(() => document.querySelectorAll('.rv-line, .rise').forEach(el => el.classList.add('in')), 900));
+
+/* scroll fallback — reveal failures are impossible, not just rare */
+(function () {
+  let raf = 0;
+  const check = () => {
+    raf = 0;
+    document.querySelectorAll('.rv-line:not(.in), .rise:not(.in), .wipe:not(.in), [data-masklines]:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight - 24 && r.bottom > 0) el.classList.add('in');
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  check();
+})();
+
+})();
+</script>
+<script>
+/* cursor wash — lerp-tracked, whole page, reduced-motion + touch off */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches) return;
+  const wash = document.querySelector('.cursor-wash');
+  if (!wash) return;
+  let wx = innerWidth / 2, wy = innerHeight * 0.3, tx = wx, ty = wy, raf = 0;
+  const tick = () => {
+    wx += (tx - wx) * 0.12; wy += (ty - wy) * 0.12;
+    wash.style.setProperty('--wx', wx.toFixed(1) + 'px');
+    wash.style.setProperty('--wy', wy.toFixed(1) + 'px');
+    if (Math.abs(tx - wx) > 0.5 || Math.abs(ty - wy) > 0.5) raf = requestAnimationFrame(tick); else raf = 0;
+  };
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[
+  {
+    "label": "short-role",
+    "team": "founder",
+    "finish": "stop",
+    "tool_result": "[]",
+    "decision": null,
+    "cleanup": {
+      "delete": 204,
+      "verify": 404
+    }
+  },
+  {
+    "label": "canonical-team",
+    "team": "00-founder",
+    "finish": "stop",
+    "tool_result": "[]",
+    "decision": {
+      "id": "72ca92c9-c9cb-4b27-975d-9913c3584eea",
+      "author": "hive-00-founder",
+      "scope": "report:diag-canonical-team-mwxmqvsp",
+      "decision": "ACCEPT"
+    },
+    "cleanup": {
+      "delete": 204,
+      "verify": 404
+    }
+  }
+]

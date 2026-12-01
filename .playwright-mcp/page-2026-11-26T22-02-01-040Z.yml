@@ -1,0 +1,60 @@
+- generic [ref=f8e1]:
+  - main [ref=f8e2]:
+    - navigation "Main" [ref=f8e3]:
+      - generic [ref=f8e4]: Wumi
+      - link "Overview" [ref=f8e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f8e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f8e7] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f8e8] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f8e9] [cursor=pointer]:
+        - /url: /worklist
+      - link "Sessions" [ref=f8e10] [cursor=pointer]:
+        - /url: /sessions
+      - link "Offline queue" [ref=f8e11] [cursor=pointer]:
+        - /url: /outbox
+      - button "Sign out" [ref=f8e13]
+    - paragraph [ref=f8e14]: "Facility: Wumi Dev Clinic"
+    - generic [ref=f8e15]:
+      - heading "Patient lookup" [level=1] [ref=f8e16]
+      - paragraph [ref=f8e17]: Scan a health card, or type the 13 digits of a CNIC. This desk shows who the patient is — name, sex, year of birth and whether their app is active. It never shows the chart.
+      - generic [ref=f8e18]:
+        - generic [ref=f8e19]:
+          - generic [ref=f8e20]: CNIC or card
+          - textbox "CNIC or card" [active] [ref=f8e21]:
+            - /placeholder: 33300-1234567-8
+            - text: "9990000111333"
+        - button "Search" [ref=f8e22]
+      - table [ref=f8e25]:
+        - rowgroup [ref=f8e26]:
+          - row [ref=f8e27]:
+            - columnheader "App id" [ref=f8e28]
+            - columnheader "Name" [ref=f8e29]
+            - columnheader "Sex" [ref=f8e30]
+            - columnheader "Born" [ref=f8e31]
+            - columnheader "CNIC" [ref=f8e32]
+            - columnheader "App status" [ref=f8e33]
+            - columnheader "Identity" [ref=f8e34]
+            - columnheader [ref=f8e35]
+        - rowgroup [ref=f8e36]:
+          - row [ref=f8e37]:
+            - cell [ref=f8e38]:
+              - link "WMH-M1J2CYZS" [ref=f8e39] [cursor=pointer]:
+                - /url: /patients/3ed0907c-813d-4cc3-b72e-3a48e2962d5d
+            - cell [ref=f8e40]:
+              - link "DemoNov30 Synthetic" [ref=f8e41] [cursor=pointer]:
+                - /url: /patients/3ed0907c-813d-4cc3-b72e-3a48e2962d5d
+            - cell "Female" [ref=f8e42]
+            - cell "1990" [ref=f8e43]
+            - cell "****-1333" [ref=f8e44]
+            - cell "App not claimed" [ref=f8e45]
+            - cell [ref=f8e46]:
+              - text: Not checked
+              - button "Verify CNIC (Mock verifier (development))" [ref=f8e48]
+            - cell [ref=f8e49]:
+              - link "Book a visit →" [ref=f8e50] [cursor=pointer]:
+                - /url: /schedule?q=9990000111333
+  - alert [ref=f8e51]

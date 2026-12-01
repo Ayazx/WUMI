@@ -1,0 +1,52 @@
+✔ eligibility rejects unmet criteria and missing evidence (82.647068ms)
+✖ existing failed wake key does not suppress re-delivery (root cause) (230.158385ms)
+✔ persisted decision prevents any further wake (54.596292ms)
+✔ prompt accepted without decision is not re-prompted; timeout never becomes acceptance (168.489688ms)
+✖ failed dispatch is bounded, observable and retried by reconciliation (453.53129ms)
+✔ report ledger reuses same payload, quarantines conflicts (63.593534ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2208.505111
+
+✖ failing tests:
+
+test at tests/wake-lifecycle.test.mjs:40:1
+✖ existing failed wake key does not suppress re-delivery (root cause) (230.158385ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /:retry:1$/. Input:
+  
+  'wake:c63cfa2c-93d2-4b72-9f4b-5ddcd08fac27'
+  
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/wake-lifecycle.test.mjs:48:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'wake:c63cfa2c-93d2-4b72-9f4b-5ddcd08fac27',
+    expected: /:retry:1$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/wake-lifecycle.test.mjs:76:1
+✖ failed dispatch is bounded, observable and retried by reconciliation (453.53129ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(out.results.some((x) => x.report_id === f.reportId && x.status === 'sent'))
+  
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/wake-lifecycle.test.mjs:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

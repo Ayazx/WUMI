@@ -1,0 +1,57 @@
+- generic [active] [ref=f4e1]:
+  - main [ref=f4e2]:
+    - navigation [ref=f4e3]:
+      - generic [ref=f4e4]: Wumi
+      - link "Overview" [ref=f4e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f4e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f4e7] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f4e8] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f4e9] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f4e10] [cursor=pointer]:
+        - /url: /billing
+      - button "Sign out" [ref=f4e12]
+    - generic [ref=f4e13]:
+      - generic [ref=f4e14]:
+        - heading "Front desk queue" [level=1] [ref=f4e15]
+        - paragraph [ref=f4e16]: Wumi Dev Clinic · Asia/Karachi
+      - link "Book a visit →" [ref=f4e17] [cursor=pointer]:
+        - /url: /schedule
+    - generic [ref=f4e18]:
+      - generic [ref=f4e19]:
+        - paragraph [ref=f4e20]: "1"
+        - paragraph [ref=f4e21]: in the waiting room
+      - generic [ref=f4e22]:
+        - paragraph [ref=f4e23]: "0"
+        - paragraph [ref=f4e24]: still expected
+      - generic [ref=f4e25]:
+        - paragraph [ref=f4e26]: "1"
+        - paragraph [ref=f4e27]: on the board
+    - table [ref=f4e29]:
+      - rowgroup [ref=f4e30]:
+        - row [ref=f4e31]:
+          - columnheader "Local" [ref=f4e32]
+          - columnheader "Patient" [ref=f4e33]
+          - columnheader "Provider" [ref=f4e34]
+          - columnheader "Status" [ref=f4e35]
+          - columnheader "Visit" [ref=f4e36]
+          - columnheader "Actions" [ref=f4e37]
+      - rowgroup [ref=f4e38]:
+        - row [ref=f4e39]:
+          - cell "12:30" [ref=f4e40]
+          - cell [ref=f4e41]:
+            - link "Dev Patient" [ref=f4e42] [cursor=pointer]:
+              - /url: /patients/e0000000-0000-0000-0000-0000000000d1
+          - cell "Doctor" [ref=f4e43]
+          - cell "arrived" [ref=f4e44]
+          - cell "Walk-in consultation" [ref=f4e45]
+          - cell "Cancel in waiting room Bill" [ref=f4e46]:
+            - generic [ref=f4e47]:
+              - button "Cancel" [ref=f4e49]
+              - generic [ref=f4e50]: in waiting room
+              - button "Bill" [ref=f4e52]
+  - alert [ref=f4e53]

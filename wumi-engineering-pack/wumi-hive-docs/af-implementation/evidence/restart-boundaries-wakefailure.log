@@ -1,0 +1,14 @@
+✔ boundary 1: artifact exists but report not written — restart does not duplicate or lose work (1637.103973ms)
+✔ boundary 2: report persisted but event unconsumed — restart consumes once (1287.916281ms)
+✔ boundary 3: event exists but Founder decision missing — restart records one decision (1164.54574ms)
+✔ boundary 4: decision persisted before dispatch — restart does not re-dispatch same task (1142.007419ms)
+✔ wake delivery failure during startup reconciliation is recorded, not fatal (427.748189ms)
+✔ duplicate report.ready events never produce duplicate Founder wake (864.539319ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6866.304905

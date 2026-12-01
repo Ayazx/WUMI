@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 38 Table Sort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 540px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+/* ── table sort ───────────────────────────────────
+   queue-table grammar: sticky head, hairline rows.
+   Sortable headers cycle idle → asc → desc; active
+   column carries an ink underline + mono arrow. */
+.tbl { border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-tight); overflow: clip; }
+table { width: 100%; border-collapse: collapse; }
+thead th { position: sticky; top: 0; background: var(--card); padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--hairline); z-index: 1; }
+th button.sort {
+  display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; padding: 4px 2px;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer; position: relative; transition: color .15s var(--ease);
+}
+th button.sort::after { /* ink underline appears on active sort */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: var(--ink);
+  transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease);
+}
+th button.sort:hover { color: var(--ink); }
+th button.sort:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
+th button.sort .arr { font-family: var(--font-mono); font-size: 10px; color: var(--hairline); transition: color .15s; }
+th[aria-sort] button.sort { color: var(--ink); font-weight: 600; }
+th[aria-sort] button.sort::after { transform: scaleX(1); }
+th[aria-sort="ascending"] .arr { color: var(--emerald); }
+th[aria-sort="descending"] .arr { color: var(--emerald); }
+td { padding: 13px 18px; border-bottom: 1px solid var(--hairline-soft); font-size: 14px; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background-color .18s var(--ease); }
+tbody tr:hover { background: color-mix(in oklch, var(--editorial), transparent 55%); }
+td.mono-val { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+td .st { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; padding: 3px 9px; border-radius: var(--radius-pill); }
+td .st.live { background: var(--emerald); color: var(--paper); }
+td .st.flight { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--hairline); }
+.tbl-foot { padding: 12px 18px; border-top: 1px solid var(--hairline); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { th button.sort::after { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 38 · table sort</p>
+    <h1>Order, <em>stated once</em>.</h1>
+    <p class="lead">Sortable headers on the queue-table grammar: idle carries no arrow, active column gets the ink underline, the direction is a single mono glyph. Click cycles idle → ascending → descending.</p>
+  </header>
+
+  <div class="tbl" role="region" aria-label="Sortable queue">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" data-key="patient"><button class="sort" aria-label="Sort by patient">Patient <span class="arr"></span></button></th>
+          <th scope="col" data-key="cnic"><button class="sort" aria-label="Sort by CNIC">Masked CNIC <span class="arr"></span></button></th>
+          <th scope="col" data-key="rail"><button class="sort" aria-label="Sort by rail">Rail <span class="arr"></span></button></th>
+          <th scope="col" data-key="status"><button class="sort" aria-label="Sort by status">Status <span class="arr"></span></button></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="tbl-foot" id="tfoot"></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const data = [
+    { patient: 'A. Raza', cnic: '42201-******7-1', rail: 'Encounter', status: 'Live', live: true },
+    { patient: 'B. Khan', cnic: '42101-******3-7', rail: 'Labs', status: 'In flight', live: false },
+    { patient: 'C. Sheikh', cnic: '35202-******1-9', rail: 'Pharmacy', status: 'Live', live: true },
+    { patient: 'D. Malik', cnic: '42201-******2-3', rail: 'Encounter', status: 'In flight', live: false },
+    { patient: 'E. Farooq', cnic: '33100-******8-4', rail: 'Labs', status: 'Live', live: true },
+    { patient: 'F. Hussain', cnic: '42301-******5-6', rail: 'Pharmacy', status: 'In flight', live: false },
+  ];
+  const tbody = document.getElementById('tbody');
+  const foot = document.getElementById('tfoot');
+  let sortKey = null, dir = 1; // 1 asc, -1 desc
+
+  const render = () => {
+    const rows = sortKey ? [...data].sort((a, b) => dir * String(a[sortKey]).localeCompare(String(b[sortKey]))) : data;
+    tbody.innerHTML = rows.map(r => `<tr>
+      <td><b>${r.patient}</b></td>
+      <td class="mono-val">${r.cnic}</td>
+      <td>${r.rail}</td>
+      <td><span class="st ${r.live ? 'live' : 'flight'}">${r.status}</span></td>
+    </tr>`).join('');
+    foot.textContent = sortKey ? `sorted by ${sortKey} · ${dir === 1 ? 'ascending' : 'descending'}` : `${data.length} in queue · unsorted`;
+  };
+
+  document.querySelectorAll('th[data-key]').forEach(th => {
+    const key = th.dataset.key;
+    th.querySelector('button').addEventListener('click', () => {
+      if (sortKey === key && dir === 1) dir = -1;
+      else if (sortKey === key && dir === -1) { sortKey = null; dir = 1; }
+      else { sortKey = key; dir = 1; }
+      document.querySelectorAll('th[data-key]').forEach(t => {
+        t.removeAttribute('aria-sort');
+        t.querySelector('.arr').textContent = t === th && sortKey ? (dir === 1 ? '↑' : '↓') : '';
+      });
+      if (sortKey) th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

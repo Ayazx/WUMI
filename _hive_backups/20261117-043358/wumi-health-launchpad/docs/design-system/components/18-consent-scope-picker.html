@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 18 ConsentScopePicker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── consent scope picker ─────────────────────────
+   grant matrix: grantors × scopes. Cells toggle emerald.
+   The DENIAL ROW always wins: activating it strikes
+   through every grant — visually and logically. */
+.matrix { border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-tight); overflow: clip; }
+.matrix-head, .mrow { display: grid; grid-template-columns: 190px repeat(4, 1fr); align-items: center; }
+.matrix-head { background: color-mix(in oklab, var(--card) 86%, var(--paper) 14%); border-bottom: 1px solid var(--hairline); }
+.matrix-head span { padding: 14px 16px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.mrow { border-bottom: 1px solid var(--hairline-soft); position: relative; }
+.mrow:last-child { border-bottom: 0; }
+.mrow .who { padding: 16px; display: grid; gap: 2px; }
+.mrow .who b { font-size: 14.5px; }
+.mrow .who span { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.cell button {
+  width: 100%; height: 100%; min-height: 52px; border: 0; cursor: pointer; padding: 0;
+  background: transparent; position: relative;
+  transition: background-color .18s var(--ease);
+}
+.cell button::before { /* rail: hairline groove, the switch track */
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 34px; height: 18px; border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--paper), var(--ink) 4%);
+  box-shadow: inset 0 1px 2px rgba(10,10,10,.12), inset 0 -1px 0 rgba(255,255,255,.65), inset 0 0 0 1px var(--hairline-soft);
+  transition: background-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.cell button::after { /* the knob */
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-21px, -50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--card); box-shadow: 0 1px 2px rgba(10,10,10,.22), 0 0 0 .75px rgba(10,10,10,.10);
+  transition: transform .3s var(--ease), background-color .25s var(--ease);
+}
+.cell button:hover::before { box-shadow: inset 0 1px 2px rgba(10,10,10,.12), inset 0 -1px 0 rgba(255,255,255,.65), inset 0 0 0 1px rgba(10,10,10,.2); }
+.cell button:active::after { width: 18px; }
+.cell button:focus-visible { outline: none; }
+.cell button:focus-visible::before { box-shadow: inset 0 0 0 1px var(--hairline-soft), 0 0 0 3px var(--paper), 0 0 0 4.5px color-mix(in oklch, var(--leaf), transparent 78%); }
+.cell button.on::before { background: var(--leaf); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--emerald), transparent 40%); }
+.cell button.on::after { transform: translate(7px, -50%); }
+/* scope letter under each rail switch — mono, quietly informative */
+.cell .sc {
+  position: absolute; left: 50%; top: calc(50% + 14px); transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); opacity: 0; transition: opacity .2s var(--ease); pointer-events: none;
+}
+.cell button.on ~ .sc, .cell:hover .sc { opacity: .85; }
+.cell button.on ~ .sc { color: var(--emerald); }
+
+/* denial row: full-width armed bar — one switch governs all */
+.mrow.deny { background: color-mix(in oklch, var(--editorial), transparent 55%); }
+.mrow.deny .who b { font-weight: 700; }
+.deny-cell button { min-height: 52px; }
+.deny-cell button::before {
+  width: 100%; max-width: 420px; height: 34px; border-radius: var(--radius-1);
+  background: var(--card); box-shadow: inset 0 1px 2px rgba(10,10,10,.14), inset 0 0 0 1.5px var(--ink);
+}
+.deny-cell button::after {
+  width: 74px; height: 26px; border-radius: var(--radius-1); transform: translate(-97px, -50%);
+  background: var(--ink); box-shadow: none;
+  transition: transform .34s var(--ease), background-color .25s var(--ease);
+  background-image: linear-gradient(var(--ink), var(--ink));
+}
+.deny-cell button .deny-lbl {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--paper); pointer-events: none; white-space: nowrap;
+  opacity: 1; transition: opacity .2s;
+}
+.deny-cell button:hover::before { box-shadow: inset 0 1px 2px rgba(10,10,10,.14), inset 0 0 0 2px var(--ink); }
+.deny-cell button:active::after { width: 82px; }
+.deny-cell button:focus-visible::before { box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 3px var(--paper), 0 0 0 4.5px color-mix(in oklch, var(--leaf), transparent 78%); }
+.deny-cell button.on::before { background: var(--ink); box-shadow: none; }
+.deny-cell button.on::after { transform: translate(23px, -50%); background: var(--leaf); box-shadow: inset 0 0 0 1px rgba(10,10,10,.14); }
+.deny-cell button.on .deny-lbl { color: var(--ink); }
+.mrow.deny.armed .who b { text-decoration: line-through; text-decoration-thickness: 2px; }
+.mrow.deny.armed { background: color-mix(in oklch, var(--ink), transparent 94%); }
+/* strike shadows across the grant columns when denial armed */
+.mrow.deny.armed ~ .grants-veil { opacity: 1; }
+.matrix-foot { display: flex; justify-content: space-between; padding: 14px 16px; border-top: 1px solid var(--hairline); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+#readout { color: var(--ink); }
+
+@media (max-width: 640px) {
+  .matrix-head, .mrow { grid-template-columns: 120px repeat(4, 1fr); }
+  .matrix-head span { padding: 11px 6px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .cell button { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 18 · consent scope picker</p>
+    <h1>Who sees what — <em>the matrix</em>.</h1>
+    <p class="lead">Grantors down the side, scopes across. One row is different: the patient's own DENIAL. Arm it and every grant above is struck through. Denial always wins — in the UI, not just the docs.</p>
+  </header>
+
+  <section class="matrix" aria-label="Consent scope matrix">
+    <div class="matrix-head">
+      <span>Grantor → Scope</span><span>Encounter</span><span>Labs</span><span>Meds</span><span>Referral</span>
+    </div>
+
+    <div class="mrow">
+      <div class="who"><b>Dr. A. Awan</b><span>internal medicine</span></div>
+      <div class="cell"><button aria-label="Encounter scope" class="on"></button><span class="sc">enc</span></div>
+      <div class="cell"><button aria-label="Labs scope" class="on"></button><span class="sc">labs</span></div>
+      <div class="cell"><button aria-label="Meds scope"></button><span class="sc">meds</span></div>
+      <div class="cell"><button aria-label="Referral scope"></button><span class="sc">ref</span></div>
+    </div>
+
+    <div class="mrow">
+      <div class="who"><b>Aga Khan Labs</b><span>chemistry panel</span></div>
+      <div class="cell"><button aria-label="Encounter scope"></button><span class="sc">enc</span></div>
+      <div class="cell"><button aria-label="Labs scope" class="on"></button><span class="sc">labs</span></div>
+      <div class="cell"><button aria-label="Meds scope"></button><span class="sc">meds</span></div>
+      <div class="cell"><button aria-label="Referral scope"></button><span class="sc">ref</span></div>
+    </div>
+
+    <div class="mrow">
+      <div class="who"><b>City Pharmacy</b><span>dispensing rail</span></div>
+      <div class="cell"><button aria-label="Encounter scope"></button><span class="sc">enc</span></div>
+      <div class="cell"><button aria-label="Labs scope"></button><span class="sc">labs</span></div>
+      <div class="cell"><button aria-label="Meds scope" class="on"></button><span class="sc">meds</span></div>
+      <div class="cell"><button aria-label="Referral scope"></button><span class="sc">ref</span></div>
+    </div>
+
+    <div class="mrow deny" id="denyRow">
+      <div class="who"><b>Patient denial</b><span>a. raza · patient-owned</span></div>
+      <div class="cell deny-cell" style="grid-column: 2 / -1; place-items: center;">
+        <button id="denyBtn" aria-label="Arm patient denial — strikes all grants"><span class="deny-lbl">Arm denial</span></button>
+      </div>
+    </div>
+
+    <div class="matrix-foot">
+      <span>every change writes the ledger</span>
+      <span id="readout">3 grants active</span>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const readout = document.getElementById('readout');
+  const denyRow = document.getElementById('denyRow');
+  const denyBtn = document.getElementById('denyBtn');
+  const grantBtns = [...document.querySelectorAll('.mrow:not(.deny) .cell button')];
+
+  const paint = () => {
+    const armed = denyBtn.classList.contains('on');
+    const grants = grantBtns.filter(b => b.classList.contains('on')).length;
+    readout.textContent = armed ? 'denial armed — all grants void' : `${grants} grants active`;
+    // strike the grant rows visually when denial armed
+    document.querySelectorAll('.mrow:not(.deny) .who b').forEach(b => {
+      b.style.textDecoration = armed ? 'line-through 2px' : '';
+      b.style.opacity = armed ? .45 : '';
+    });
+  };
+
+  grantBtns.forEach(b => b.addEventListener('click', () => {
+    if (denyBtn.classList.contains('on')) return; // locked while denial armed
+    b.classList.toggle('on');
+    paint();
+  }));
+  denyBtn.addEventListener('click', () => {
+    denyBtn.classList.toggle('on');
+    denyRow.classList.toggle('armed');
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

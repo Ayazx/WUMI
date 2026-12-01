@@ -1,0 +1,83 @@
+{
+  "run": "mwwjg91z",
+  "trace": [
+    {
+      "cycle": 1,
+      "selected": "CAND-AGENT-LOOP-mwwjg91z-1",
+      "reports": 1
+    },
+    {
+      "cycle": 2,
+      "selected": "CAND-AGENT-LOOP-mwwjg91z-2",
+      "reports": 0,
+      "wakes": "consumed"
+    },
+    {
+      "cycle": 3,
+      "selected": "CAND-AGENT-LOOP-mwwjg91z-3",
+      "reports": 0,
+      "wakes": "consumed"
+    },
+    {
+      "cycle": 4,
+      "selected": null,
+      "reports": 0,
+      "wakes": "consumed"
+    }
+  ],
+  "specialist_tool_calls": 3,
+  "chief_reports_persisted": 1,
+  "new_report_rows": 3,
+  "wake_prompts_accepted": 69,
+  "founder_turn": null,
+  "trace_rows": [
+    {
+      "role": "specialist",
+      "subtask_id": "s1",
+      "tools": [
+        "shell"
+      ],
+      "tool_inputs": [
+        "{\"command\":\"printf 'verified s1' > agent-work-s1.txt && shasum -a 256 agent-work-s1.txt\",\"workdir\":\"/Users/mac/Founder-OS/WUMI/wumi-hive/state/af-real-agent-loop-mwwjg91z/06-ai\"}"
+      ],
+      "final_text": "",
+      "finish": "tool-calls",
+      "independent_digest": "f2f6b6cf29b4f69a14ef41d2661dee16c42a2d97c7009c61eb57402a99ba1147",
+      "reported_digest": "",
+      "passed": true
+    },
+    {
+      "role": "chief",
+      "instruction_id": "773fc3f7-4fa3-457f-a355-f683da30cff1",
+      "named_tool": "hive_chief_report",
+      "tool_result": "[{\"type\":\"text\",\"text\":\"{\\\"report_id\\\":\\\"65a4e568-47f3-447d-9a11-1ed61241868f\\\",\\\"status\\\":\\\"REPORTED\\\"}\"}]",
+      "final_text": "",
+      "finish": "tool-calls",
+      "report_id": "65a4e568-47f3-447d-9a11-1ed61241868f"
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "f2f6b6cf29b4f69a14ef41d2661dee16c42a2d97c7009c61eb57402a99ba1147",
+      "reported_digest": "",
+      "passed": true
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "f2f6b6cf29b4f69a14ef41d2661dee16c42a2d97c7009c61eb57402a99ba1147",
+      "reported_digest": "",
+      "passed": true
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_executor": false
+}

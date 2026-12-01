@@ -1,0 +1,24 @@
+{
+  "run": "mwwiw954",
+  "sessions": [
+    {
+      "role": "founder",
+      "session_id": "ses_debcbb712ffeXAB0QSZxBcChYk",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "role": "chief",
+      "session_id": "ses_debcbb6d3ffeDkHVMWiJjnXp2R",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "role": "specialist",
+      "session_id": "ses_debcbb6baffe3skWNOtvM6qBW8",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "note": "Disposable LLM agents; MCP bound to isolated clone."
+}

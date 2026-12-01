@@ -1,0 +1,202 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Information Security</p>
+<h1>Current-State Encryption and Data Protection Report</h1>
+<p class="sub">An evidence-gated statement of how encryption and data protection stand in the Wumi platform as measured — what is implemented, what is only designed, and what is absent. Written for diligence; not an assurance, attestation or certification.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Document type</div><div class="meta-value">Current-state encryption and data protection report · internal diligence</div></div>
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-21-encryption</div></div>
+<div class="meta-row"><div class="meta-label">Method</div><div class="meta-value">Read-only review of controlling diligence registers, platform constitution, engineering briefing and repository artefacts</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Measured current state — gaps open</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Purpose, scope, method and limitations</h2>
+<p class="lead">This report states the measured current state of encryption and data protection in the Wumi platform, names the fields that are protected and the fields that are not, records the key-management lifecycle with its gap identifiers, corrects the historical cipher-strength claim, and lists acceptance criteria and open items with owners as roles. Every statement resolves to a source in section 9. No control, cipher setting or test result is asserted that the sources do not support.</p>
+<p><span class="tag">HEADLINE</span> Free-text clinical narrative and national identifiers are encrypted at rest in the database with Vault-managed keys. The demographic, scheduling, financial and numeric envelope is plaintext. Encryption is partial by design, not complete.</p>
+<p><span class="tag">PROHIBITED WORDING</span> The claim "all PHI encrypted" is prohibited. The claim "AES-256 application-layer encryption" is prohibited. Both are contradicted by the measured state and by the controlling registers. The required wording is given in section 7.</p>
+<h3>Purpose</h3>
+<p>To give a technical diligence reviewer a single, accurate account of the encryption posture: which data is encrypted and how, which is not, where the keys live, what is missing, and what would have to be true before an "encryption is done" statement could be made. It is a current-state description, not a designed end state.</p>
+<h3>Scope</h3>
+<p>The entity is WUMI HEALTH (PRIVATE) LIMITED, incorporated 28 July 2025 in Pakistan. Scope covers the platform as measured: the Flutter patient application, the Next.js clinical workstation, Supabase Postgres with Vault, the private Storage buckets, the append-only audit and consent machinery, the local development tooling, and the seeded hosted demonstration. It covers application-layer field encryption, database encryption helpers, key storage and access, blind indexes, transport encryption as evidenced, and the key lifecycle. It does not certify host or container hardening, operating-system patching, physical security of clinic hardware, or any legal compliance determination.</p>
+<h3>Method</h3>
+<p>Read-only review, in this order: the controlling diligence registers 00.4 Canonical Facts, 00.3 Evidence Register, 00.6 Gaps and Risk Register, 08 DPIA Template and 20 Threat Model; then ENCRYPTION.md (WUMI-SEC-004) in full, PRIVACY.md (WUMI-SEC-006), REMAINING.md, BUILD_FACTS.md and the engineering briefing extract. Migration and test filenames were read only to attribute the artefacts named in the sources. No source file was modified; no credential value was read or reproduced; no build or test suite was run in this pass.</p>
+<h3>Limitations</h3>
+<p>The posture is pre-production: a hosted seeded-demo workstation exists, but there is no production clinical service, no real patient data, zero real clinics, zero paying customers and zero usability or screen-reader sessions. No penetration test, independent security assessment or certification exists. Cryptographic tamper-evidence is scoped to Phase 9 and is explicitly not built; the append-only audit holds against application roles only, because a database owner or superuser can disable a trigger. There is no key rotation, no key versioning and no KMS or HSM. No independent test of transport encryption appears in the sources. Legal determinations are PENDING LEGAL. The audit restatement and credential-rotation blockers remain open and gate the data room independently of this report.</p>
+<p><span class="tag">COUNT CONFLICT</span> The cipher-column count is 13 in the July 2026 source and 18 in the 7 November 2026 measurement. Both are named; the conflict is not reconciled here. The later value is used as the measured current state.</p>
+<p class="small">Internal diligence material. Not for external publication, regulatory submission or use as a compliance artifact. See section 9 for reference resolution.</p>
+</section>
+
+<section>
+<h2>2. Measured current state</h2>
+<p class="lead">The key hierarchy as implemented, verified against the live local database on 7 November 2026, has three Vault-held secrets and one data key for all PHI.</p>
+<p><span class="tag">IMPLEMENTED</span> Free-text PHI is encrypted at rest in the database with Vault-managed keys via <span class="tag">pgp_sym_encrypt</span>. Eighteen <span class="tag">*_cipher bytea</span> columns exist in <span class="tag">public</span> in the November measurement; a July source records 13. Equality search on a cipher column is impossible by design because a random session key and salt are used per call (E-01). Searchable identity uses an HMAC blind index with a Vault pepper, stored in <span class="tag">patient_identifiers.value_bidx</span> (E-02). Decryption happens only inside a <span class="tag">SECURITY DEFINER</span> function that has already checked authority, and no client receives a cipher column (E-03). Keys live in Vault, never in source or migrations; a missing key raises <span class="tag">phi_key_not_found</span> rather than returning plaintext or NULL (E-04). Audit rows store ciphertext for cipher columns, so the audit trail is not a plaintext copy of the chart (E-05).</p>
+<p><span class="tag">KEY DOMAINS</span> The CNIC blind index and the claim-code hash use separate Vault peppers (<span class="tag">cnic_hmac_pepper_v1</span> and <span class="tag">claim_code_hmac_pepper_v1</span>). Compromise of one domain gives nothing in the other. This separation does not extend to PHI ciphertext: one DEK, <span class="tag">phi_dek_v1</span>, encrypts every PHI column for every facility (E-06).</p>
+<h3>Weaknesses carried in the source</h3>
+<table>
+<thead><tr><th>ID</th><th>Measured weakness</th><th>Consequence</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>E-06</td><td>One DEK for every facility and every PHI column.</td><td>One key compromise exposes all tenants; largest cryptographic gap.</td><td>ENCRYPTION §1, §5</td></tr>
+<tr><td>E-07</td><td>Controlling status: CLOSED for all 18 cipher columns (G-79, 12-Nov-2026; 18 triggers, 32 of 32 ciphertext rows bound, zero unbound). The "17 of 18 unbound" line in ENCRYPTION.md v1.0 and the DPIA template is superseded — it counted NULL ciphers as unbound.</td><td>Residual risk is the hosted-database backfill window; no cryptographic tamper-evidence exists.</td><td>ARCHITECTURAL-GAPS.md §14; ENCRYPTION §5 (superseded); 08 DPIA (superseded)</td></tr>
+<tr><td>E-08</td><td>No rotation procedure and no key versioning.</td><td>A suspected key leak has no safe remedy.</td><td>ENCRYPTION §5</td></tr>
+<tr><td>E-09</td><td>No KMS or HSM; Vault passphrase is a local secret.</td><td>A host compromise yields the key.</td><td>ENCRYPTION §5</td></tr>
+<tr><td>E-10</td><td>Numeric observations and demographics are plaintext.</td><td>"Encrypted at rest" is partial; a database leak identifies the person and exposes lab values.</td><td>ENCRYPTION §3, §5</td></tr>
+<tr><td>E-11</td><td>Local development Postgres runs without TLS on localhost.</td><td>Low risk on loopback, but trains the wrong habit; the boundary is documented, not tested independently here.</td><td>ENCRYPTION §5</td></tr>
+<tr><td>E-12</td><td>No automated check that a new clinical column is <span class="tag">*_cipher</span>.</td><td>Drift: a plaintext clinical column can be added without a gate failing.</td><td>ENCRYPTION §5</td></tr>
+</tbody>
+</table>
+<p><span class="tag">RULES IN FORCE</span> E-13 requires a new clinical narrative column to be <span class="tag">*_cipher</span> and read through an authority-checking function; E-14 requires a new searchable identifier to use an HMAC blind index with a Vault pepper; E-15 forbids adding a cipher column to an RPC return set; E-16 forbids key material in migrations, seeds, logs, errors or fixtures; E-17 requires rotation to be a documented migration. These are written rules, not evidence that every future column complies; E-12 records the missing automated gate.</p>
+</section>
+
+<section>
+<h2>3. Protected fields versus plaintext fields</h2>
+<p class="lead">Data classification drives the encryption requirement: a C4 clinical-narrative column that is not <span class="tag">*_cipher</span> is a defect (E-13). C3 identifiers use <span class="tag">value_cipher</span> plus a blind index. C2 demographics, schedule and financial data are plaintext by design.</p>
+<table>
+<thead><tr><th>Class</th><th>Field examples</th><th>At-rest state</th><th>Consequence if the database leaks</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>C4 · clinical narrative</td><td>Encounter notes, assessment, reason narratives, result conclusions, addenda, diagnoses, dispense/override reasons</td><td>Encrypted: <span class="tag">*_cipher</span>, authority-checked decrypt, audited reads</td><td>Narrative is protected by the DEK; confidentiality depends on Vault and decrypt authority</td><td>ENCRYPTION §2; PRIVACY §4</td></tr>
+<tr><td>C3 · identifiers</td><td>CNIC, claim codes, patient identifier values</td><td>Encrypted <span class="tag">value_cipher</span> for display; deterministic HMAC blind index for search/unique; separate peppers per domain</td><td>Raw identifier not stored in the clear; whoever holds the pepper can enumerate offline</td><td>ENCRYPTION §§1–2; E-02; T-20 in 20 Threat Model</td></tr>
+<tr><td>C2 · demographics</td><td><span class="tag">patients.given_name</span>, <span class="tag">family_name</span>, <span class="tag">birth_date</span>, <span class="tag">gender</span></td><td>Plaintext in the database; RLS-scoped; masked in shared UI</td><td>The person is identifiable</td><td>ENCRYPTION §3; PRIVACY §4</td></tr>
+<tr><td>C2 · record tokens</td><td><span class="tag">patients.app_id</span>, <span class="tag">card_token</span></td><td>Plaintext in the database</td><td>A token that can be presented at a desk</td><td>ENCRYPTION §3</td></tr>
+<tr><td>C2 · scheduling</td><td><span class="tag">appointments.start_time</span>, <span class="tag">practitioner_id</span></td><td>Plaintext in the database</td><td>Who saw which doctor, when</td><td>ENCRYPTION §3</td></tr>
+<tr><td>C2 · financial</td><td>Invoice and payment amounts</td><td>Plaintext in the database; RPC-only writes; audited</td><td>Financial profile</td><td>ENCRYPTION §3; PRIVACY §4</td></tr>
+<tr><td>C2 · numeric observations</td><td><span class="tag">observations.value_*</span> numeric fields</td><td>Plaintext in the database</td><td>Lab results in the clear; no ADR decision on column encryption or an encrypted volume (E-10, G-66)</td><td>ENCRYPTION §3; E-10; G-66</td></tr>
+<tr><td>Audit payload</td><td><span class="tag">authz.audit_log.old_data/new_data</span></td><td>Ciphertext for cipher columns; plaintext for the rest</td><td>The audit trail can carry demographic and numeric values in the clear</td><td>ENCRYPTION §3</td></tr>
+</tbody>
+</table>
+<p><span class="tag">EXACT COLUMNS</span> The 18 <span class="tag">*_cipher</span> columns measured on 7 November 2026 are: <span class="tag">allergy_intolerances.note_cipher</span>; <span class="tag">conditions.note_cipher</span>; <span class="tag">diagnostic_reports.conclusion_cipher</span> and <span class="tag">specimen_note_cipher</span>; <span class="tag">encounter_addenda.note_cipher</span>; <span class="tag">encounter_diagnoses.note_cipher</span>; <span class="tag">encounters.assessment_cipher</span>, <span class="tag">note_cipher</span> and <span class="tag">reason_narrative_cipher</span>; <span class="tag">medication_dispenses.interaction_override_reason_cipher</span>; <span class="tag">medication_requests.decline_reason_cipher</span>, <span class="tag">dosage_instruction_narrative_cipher</span>, <span class="tag">note_cipher</span> and <span class="tag">prescribe_interaction_override_cipher</span>; <span class="tag">observations.note_cipher</span>; <span class="tag">patient_identifiers.value_cipher</span>; <span class="tag">service_requests.note_cipher</span> and <span class="tag">reason_narrative_cipher</span>.</p>
+<p class="small">The accurate claim is: clinical narrative and national identifiers are encrypted; the demographic and scheduling envelope is not. This statement must replace "all PHI encrypted" in any customer-facing or diligence material.</p>
+</section>
+
+<section>
+<h2>4. Data in transit — evidenced and not evidenced</h2>
+<p class="lead">Transport protection is stated only to the extent the sources state it. No TLS test, scan, certificate-chain check, cipher-suite check or HSTS assertion was executed or located in this pass.</p>
+<table>
+<thead><tr><th>Area</th><th>What is evidenced</th><th>What is not evidenced</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Hosted delivery</td><td>The marketing site is live on Vercel; a seeded demo workstation is deployed on Vercel behind Vercel Authentication. Hosting-provider TLS termination is the transport posture implied by that deployment.</td><td>No independent TLS test, no TLS scan result, no certificate-chain or cipher-suite verification, no HSTS assertion, no proof of TLS configuration strength.</td><td>00.3 TECH-11; 08 DPIA scope; 20 Threat Model §2</td></tr>
+<tr><td>Client to backend</td><td>The Flutter client uses the Supabase SDK for Auth, Postgres, Storage and Realtime; private Storage objects are reached by short-lived signed URLs.</td><td>No test result demonstrating enforced TLS on every client path; no certificate-pinning evidence on the mobile client.</td><td>Engineering briefing §3</td></tr>
+<tr><td>Local development</td><td>Local Postgres runs without TLS on localhost.</td><td>No independent test; the source rates the risk low on loopback and documents the boundary (E-11).</td><td>ENCRYPTION §5 E-11</td></tr>
+<tr><td>Device-local store</td><td>The client uses platform secure storage for session and key material; offline eligibility is limited to four safe, idempotent operations and clinical writes are never queued.</td><td>Real handset or platform keystore backing the offline envelope is UNPROVEN; no joined two-device test. This is device-local, not transport encryption.</td><td>Engineering briefing §3; REMAINING.md milestone 003</td></tr>
+<tr><td>Planned integrations</td><td>NADRA, messaging, payment and AI adapters are disabled or absent; no clinical data leaves the tenant (P-10, G-47).</td><td>No transport assessment for any contemplated processor; region undecided [PENDING LEGAL]; no transfer map.</td><td>PRIVACY P-10; 00.6 dd-07; REG-06</td></tr>
+</tbody>
+</table>
+<p><span class="tag">BOUNDARY</span> Transport protection and field encryption are separate controls. A TLS termination point at the hosting provider does not change the at-rest classification in section 3, and neither control supplies tamper-evidence to the audit trail.</p>
+</section>
+
+<section>
+<h2>5. Key-management lifecycle</h2>
+<p class="lead">Lifecycle stages are stated as implemented, partial or absent. The gap identifiers are those in ENCRYPTION.md §5 and the rules in §6.</p>
+<table>
+<thead><tr><th>Stage</th><th>Evidenced state</th><th>Status / gap</th><th>Owner (role)</th></tr></thead>
+<tbody>
+<tr><td>Generation</td><td>Three secrets are generated out of source with <span class="tag">extensions.gen_random_bytes(32)</span> at migration-apply time into <span class="tag">vault.secrets</span>: <span class="tag">phi_dek_v1</span>, <span class="tag">cnic_hmac_pepper_v1</span> and <span class="tag">claim_code_hmac_pepper_v1</span>. Bootstrap is idempotent. Local resets regenerate local values by design; ciphertext is not portable across environments.</td><td>Implemented. No separate key for each facility.</td><td>Engineering (cryptography)</td></tr>
+<tr><td>Storage</td><td>Keys live in Supabase Vault, encrypted at rest by Vault; never in source, never in a migration literal. Vault secret values are project-local and are not synced between projects.</td><td>Implemented, but Vault is protected by a local secret and no external seal exists (E-09).</td><td>Infrastructure lead; Engineering (cryptography)</td></tr>
+<tr><td>Access</td><td>Four helper functions are <span class="tag">SECURITY DEFINER SET search_path = ''</span>, revoked from PUBLIC/anon/authenticated: <span class="tag">encrypt_phi</span>, <span class="tag">decrypt_phi</span>, <span class="tag">cnic_blind_index</span>, <span class="tag">claim_code_hash</span>. Decrypt is reached through authority-checked wrappers; a missing key raises an error; no client receives a cipher column.</td><td>Implemented (E-03, E-04). No evidence of audited human access to key material.</td><td>Engineering; Security function</td></tr>
+<tr><td>Use</td><td>One DEK for all PHI columns and all facilities. Blind-index peppers are separate for CNIC and claim codes.</td><td>Known gap E-06; domain separation exists only for the two HMAC peppers.</td><td>Engineering (cryptography)</td></tr>
+<tr><td>Rotation</td><td>No rotation procedure and no key versioning. A <span class="tag">phi_dek_v2</span> read-old/write-new migration is described as the fix, not performed.</td><td>Absent (E-08). E-17 requires rotation be a documented migration.</td><td>Engineering (cryptography)</td></tr>
+<tr><td>Destruction / retirement</td><td>No key-destruction, retirement or revocation procedure is evidenced. The unrelated Flutter AES-GCM-256 component deletes its own key at logout; that is a client-side, unwired component, not retirement of the DEK.</td><td>Absent. Not assigned a separate ID in ENCRYPTION.md; carried with E-08.</td><td>Engineering (cryptography)</td></tr>
+</tbody>
+</table>
+<p class="small">Sources: ENCRYPTION.md §§1, 4–7; migration 017 (20260618000017_phi_crypto_helpers.sql); engineering briefing §8. No destruction or rotation test result exists in the evidence set.</p>
+</section>
+
+<section>
+<h2>6. Cipher-strength history and required wording</h2>
+<p class="lead">The platform's own documentation previously overstated the cipher. The correction is recorded in the engineering briefing and in BUILD_FACTS.md as MUST-CORRECT #1.</p>
+<p><span class="tag">OLD CLAIM — WRONG</span> "Sensitive columns are encrypted with AES-GCM-256 at the application layer." This is wrong for two independent reasons, both verified against source.</p>
+<ul>
+<li>Database side: the 13 live encrypted columns in the July snapshot use pgcrypto's <span class="tag">pgp_sym_encrypt</span> called with no options, which per PostgreSQL's pgcrypto documentation defaults to AES-128. No options string selects AES-256. The count is 18 in the November measurement.</li>
+<li>Application side: an AES-GCM-256 cipher exists in the Flutter app and is unit-tested, but it is wired to nothing. Its only production use is deleting its own key at logout. It is not the mechanism protecting database fields.</li>
+</ul>
+<p><span class="tag">REQUIRED WORDING</span> "Free-text PHI is encrypted at rest in the database with Vault-managed keys." Use this exact formulation. Raising the cipher to AES-256 is a one-line options string and a decision that has not been recorded; do not describe it as done. Do not say "AES-256", "AES-GCM-256 at the application layer", or "all PHI encrypted" in decks, applications or diligence material.</p>
+<p><span class="tag">CONFLICT</span> The Canonical Fact Register lists "AES-GCM-256 application-layer encryption" under CONTRADICTED/OUTDATED with action "MUST-CORRECT #1, fix wording in all decks"; the Evidence Register carries SEC-03 to the same effect; cross-source conflict 5 names the 13-versus-18 cipher-column conflict and the undisclosed single-DEK gap. None of these conflicts is resolved by this report.</p>
+</section>
+
+<section>
+<h2>7. Acceptance criteria for "encryption is done"</h2>
+<p class="lead">ENCRYPTION.md §7 sets five acceptance conditions. None is recorded as met. This section is a statement of criteria, not a claim of completion.</p>
+<table>
+<thead><tr><th>#</th><th>Acceptance criterion</th><th>Current status</th><th>Owner (role)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Per-facility or per-tenant key separation (E-06).</td><td>Not met — one DEK for all PHI.</td><td>Engineering (cryptography)</td></tr>
+<tr><td>2</td><td>Ciphertext bound to its row (E-07), proven by a pgTAP test that swaps two ciphertexts and expects a failure.</td><td>Resolved by the authoritative register: G-79 CLOSED 12-Nov-2026 with 32 of 32 rows bound; the 17-of-18 line in ENCRYPTION.md and the DPIA is superseded.</td><td>Engineering; QA reviewer</td></tr>
+<tr><td>3</td><td>A rotation performed once end to end on dev data (E-08).</td><td>Not met — no rotation or versioning.</td><td>Engineering (cryptography)</td></tr>
+<tr><td>4</td><td>The plaintext-column gate green (E-12).</td><td>Not met — no automated gate.</td><td>Engineering; Security function</td></tr>
+<tr><td>5</td><td>A written statement of what is not encrypted, published internally and reflected in any customer-facing claim.</td><td>Partly met by section 3 of this report and the constitution; not reflected across all decks and applications, where the prohibited wording persists.</td><td>Security function; Founders</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>8. Open items E-06 to E-12 and required fixes</h2>
+<p class="lead">Owners are roles, not named individuals; several roles do not yet exist in evidence. No item is recorded as done by this report.</p>
+<table>
+<thead><tr><th>ID</th><th>Open item</th><th>Required fix</th><th>Owner (role)</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>E-06</td><td>One DEK for all PHI.</td><td>Per-facility envelope: DEK wrapped by a KMS or external-seal key.</td><td>Engineering (cryptography); Infrastructure lead</td><td>ENCRYPTION §§1, 5, 7</td></tr>
+<tr><td>E-07</td><td>Resolved by the authoritative register: G-79 CLOSED 12-Nov-2026, all 18 columns bound, 32 of 32 ciphertext rows bound after backfill. The v1.0 "17 of 18" line is superseded.</td><td>No binding work remains; retain the hosted-database backfill window as the residual and preserve the swap-rejection test evidence.</td><td>Engineering; QA reviewer</td><td>ARCHITECTURAL-GAPS §14 G-79; ENCRYPTION §5 (superseded)</td></tr>
+<tr><td>E-08</td><td>No rotation procedure or key versioning.</td><td><span class="tag">phi_dek_v2</span> read-old/write-new migration; rehearse once end to end on dev data.</td><td>Engineering (cryptography)</td><td>ENCRYPTION §§5, 7</td></tr>
+<tr><td>E-09</td><td>No KMS or HSM; local Vault passphrase.</td><td>Managed KMS, or Vault with an external seal.</td><td>Infrastructure lead; Engineering</td><td>ENCRYPTION §5</td></tr>
+<tr><td>E-10</td><td>Numeric observations and demographics plaintext.</td><td>ADR decision: column encryption or an encrypted-at-rest volume, then implement.</td><td>Engineering; Legal counsel</td><td>ENCRYPTION §5; G-66</td></tr>
+<tr><td>E-11</td><td>Local dev Postgres without TLS on localhost.</td><td>Document the boundary; keep hosted TLS enforced. Low risk, habit-forming.</td><td>Infrastructure lead</td><td>ENCRYPTION §5</td></tr>
+<tr><td>E-12</td><td>No automated plaintext-clinical-column gate.</td><td>Extend the audit-coverage gate to fail on a plaintext clinical column.</td><td>Engineering; Security function</td><td>ENCRYPTION §5</td></tr>
+</tbody>
+</table>
+<p><span class="tag">RELATED, NOT IN E-SERIES</span> G-40 (no per-tenant key separation) is the architecture-gap-register counterpart of E-06; G-66 (numeric observations in plaintext) is the counterpart of E-10; G-79 is the counterpart of E-07. No key-access audit is evidenced for the blind-index peppers. No tamper-evidence is built (Phase 9), so row binding alone cannot detect a privileged tamperer.</p>
+</section>
+
+<section>
+<h2>9. Evidence appendix</h2>
+<p class="lead">Every assertion in this report resolves to a source below. Where sources conflict, both sides are named in section 1, section 6 and section 10; where the authoritative gap register resolves a conflict, its status is used and the stale source is named as superseded.</p>
+<table>
+<thead><tr><th>Reference</th><th>Source</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.3</td><td>_control/html/00.3_Evidence_Register.html</td><td>SEC-01…SEC-10; SEC-03 wording constraint; SEC-04 cipher-count conflict; SEC-05 single DEK; cross-source conflicts 5 and 6.</td></tr>
+<tr><td>00.4</td><td>_control/html/00.4_Canonical_Facts.html</td><td>Admission rule; "never AES-256"; E-06; 13 versus 18 conflict; contradicted-claim list including the AES-GCM-256 wording.</td></tr>
+<tr><td>00.6</td><td>_control/html/00.6_Gaps_and_Risk_Register.html</td><td>dd-21 and dd-24 gaps; R-11 single DEK and cipher-count conflict; seven gating blockers.</td></tr>
+<tr><td>08</td><td>_control/html/08_DPIA_Template.html</td><td>C0–C4 classes; partial encryption; "do not state AES-256 or all PHI encrypted"; 17 of 18 unbound; DPIA-R-02/03.</td></tr>
+<tr><td>20</td><td>_control/html/20_Threat_Model.html</td><td>T-06 single DEK, T-07 no rotation, T-19 plaintext envelope, T-20 blind-index pepper; evidence ID resolution.</td></tr>
+<tr><td>WUMI-SEC-004</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/ENCRYPTION.md</td><td>Key hierarchy; 18 cipher columns; plaintext fields; E-01…E-17; five acceptance criteria; E-07 binding status.</td></tr>
+<tr><td>WUMI-SEC-006</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/PRIVACY.md</td><td>C0–C4 classification; P-10 no de-identification; P-11 processor minimisation; rules P-06…P-12; legal-unresolved table.</td></tr>
+<tr><td>GAPS (security / reliability / AI rows)</td><td>wumi-platform/docs/constitution/13-ROADMAP/ARCHITECTURAL-GAPS.md — security-gaps table (E-06…E-12, G-40), reliability-gaps row (G-66), AI-gaps row (G-79). Section 14 is program run status and does not carry these rows.</td><td>E-06…E-12 register row; G-40; G-66; G-79 closed 12 November 2026 with 32 of 32 ciphertext rows bound after backfill.</td></tr>
+<tr><td>REMAINING</td><td>wumi-platform/docs/REMAINING.md</td><td>Retention family G-66; G-31 CI secret; G-05 hosted PITR unmeasured; claims this product may not make yet.</td></tr>
+<tr><td>BUILD_FACTS</td><td>vault/02_verification/BUILD_FACTS.md</td><td>MUST-CORRECT #1 and the exact true line; 13 columns, July snapshot; CNIC and claim-code fingerprints separately keyed.</td></tr>
+<tr><td>BRIEFING</td><td>vault/00_inbox/Wumi-Health-Stack-Briefing.extract.md</td><td>§5 encryption description; §8 correction 1: pgp_sym_encrypt defaults to AES-128, AES-GCM-256 component unwired; no tamper-evidence (Phase 9).</td></tr>
+<tr><td>MIG-017</td><td>wumi-health/supabase/migrations/20260618000017_phi_crypto_helpers.sql</td><td>Creates the three Vault secrets from gen_random_bytes(32); encrypt_phi/decrypt_phi/cnic_blind_index/claim_code_hash; pgp_sym_encrypt called with no options; SECURITY DEFINER and revoked helpers; separate CNIC and claim-code peppers.</td></tr>
+<tr><td>MIG-021</td><td>wumi-health/supabase/migrations/20260618000021_patient_identifiers.sql</td><td>patient_identifiers.value_cipher and value_bidx; partial UNIQUE CNIC blind index; RPC-only writes.</td></tr>
+<tr><td>MIG-135 / MIG-137</td><td>wumi-health/supabase/migrations/20261111000135_ciphertext_row_binding.sql; 20261112000137_phi_row_binding_generic.sql</td><td>Ciphertext row-binding migrations behind the E-07 / G-79 status; named only as artefacts, not as proof of any test result.</td></tr>
+<tr><td>BACKFILL</td><td>wumi-health/scripts/backfill_phi_binding.sql</td><td>Backfill of legacy ciphertext rows (dry_run / apply) cited by G-79; hosted backfill still to be run in its own window.</td></tr>
+<tr><td>TESTS</td><td>wumi-health/supabase/tests/phi_row_binding_test.sql; owner_decrypt_test.sql; identity_test.sql; claim_flow_test.sql; clinical_write_rpc_test.sql; consent_rls_test.sql</td><td>Test artefacts present in the repository for row binding, owner decrypt, identity, claim flow, clinical write RPC and consent RLS. ENCRYPTION.md §5 reports 7 pgTAP assertions for the patient_identifiers binding fix; G-79 reports pgTAP 6–7 proving the backfill. No suite was run in this pass.</td></tr>
+</tbody>
+</table>
+<p class="small">Migration and test filenames are reproduced to attribute evidence. They are not a claim that any suite passed in this session, nor that every listed test covers a control asserted here.</p>
+</section>
+
+<section>
+<h2>10. Conflicts, missing evidence and status statement</h2>
+<h3>Conflicts carried forward, not resolved</h3>
+<ul>
+<li>Cipher-column count: 13 in the July 2026 source versus 18 measured 7 November 2026.</li>
+<li>Cipher-strength wording: ENCRYPTION.md v1.0 records pgp_sym_encrypt with no cipher options; BUILD_FACTS.md and the engineering briefing record AES-128 default and an unwired AES-GCM-256 component. The old "AES-GCM-256 application-layer" claim remains in the contradicted list and in decks pending correction.</li>
+<li>E-07 binding: ENCRYPTION.md v1.0 (7 November) and the DPIA template (18 November) record 17 of 18 cipher columns unbound; ARCHITECTURAL-GAPS.md (AI-gaps row) records G-79 closed 12 November 2026 with 18 triggers and 32 of 32 ciphertext rows bound after backfill. Resolved by the authoritative register: the 17-of-18 figure counted NULL ciphers as unbound and is superseded by G-79 CLOSED with 18 of 18 bound.</li>
+<li>Build census: 321/99/748 (July), 135/398/1254 (7 November), 183/1566 (17 November) and 91 pgTAP / 1,617 assertions (18 November). This report uses no build count as a control result.</li>
+</ul>
+<h3>Missing evidence</h3>
+<ul>
+<li>No independent penetration test, security assessment, TLS test or cipher-strength verification exists in the evidence set.</li>
+<li>No rotation or key-destruction procedure, rehearsal or test result; no KMS or HSM configuration.</li>
+<li>No automated plaintext-clinical-column gate result; no key-access audit for the blind-index peppers.</li>
+<li>No measured p95, no complete processor register, no signed DPA, no hosting-region decision [PENDING LEGAL], no breach register or incident drill.</li>
+<li>No named clinical safety officer or data-protection officer; the September 2025 audit restatement and credential rotation remain open and gate the data room independently of this report.</li>
+</ul>
+<h3>Status statement</h3>
+<p><span class="tag">NO CERTIFICATION</span> Nothing in this document claims or permits a claim of compliance with ISO 27001, SOC 2, HIPAA, GDPR, the Pakistan Personal Data Protection Bill or any other standard or law. Legal determinations are PENDING LEGAL and no counsel opinion exists in the evidence set. Controls are built in some places and designed in others; certification and legal determination are not done.</p>
+<p><span class="tag">MEASURED CURRENT STATE</span> This is a current-state report on a pre-production system running seeded demonstration data. It does not describe a deployed production posture, does not assert any control that the sources do not support, and does not close any gap. All gaps in sections 7 and 8 remain open.</p>
+<p class="small">Session dd-21-encryption · v1.0 · 18 November 2026 · Confidential · internal diligence. No source file was modified in the preparation of this document.</p>
+</section>
+</body></html>

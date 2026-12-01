@@ -1,0 +1,52 @@
+- generic [active] [ref=f28e1]:
+  - main [ref=f28e2]:
+    - navigation [ref=f28e3]:
+      - generic [ref=f28e4]: Wumi
+      - link "Overview" [ref=f28e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f28e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Worklist" [ref=f28e7] [cursor=pointer]:
+        - /url: /worklist
+      - button "Sign out" [ref=f28e9]
+    - generic [ref=f28e10]:
+      - heading "Dev Patient" [level=1] [ref=f28e11]
+      - paragraph [ref=f28e12]: WMH-SH36G8PD · male · born 1990-04-12
+    - paragraph [ref=f28e13]: "consent posture: private · encounters not granted · labs not granted · prescriptions not granted"
+    - generic [ref=f28e14]:
+      - generic [ref=f28e15]:
+        - heading "Active problems · 2" [level=2] [ref=f28e16]
+        - list [ref=f28e17]:
+          - listitem [ref=f28e18]: Type 2 diabetes mellitus without complications
+          - listitem [ref=f28e19]: Essential (primary) hypertension
+      - generic [ref=f28e20]:
+        - heading "Allergies · 2" [level=2] [ref=f28e21]
+        - list [ref=f28e22]:
+          - listitem [ref=f28e23]: House dust mite
+          - listitem [ref=f28e24]: Penicillin
+      - generic [ref=f28e25]:
+        - heading "Current medications · 9" [level=2] [ref=f28e26]
+        - list [ref=f28e27]:
+          - listitem [ref=f28e28]: —
+          - listitem [ref=f28e29]: —
+          - listitem [ref=f28e30]: —
+          - listitem [ref=f28e31]: —
+          - listitem [ref=f28e32]: —
+          - listitem [ref=f28e33]: —
+      - generic [ref=f28e34]:
+        - heading "Recent results · 8" [level=2] [ref=f28e35]
+        - list [ref=f28e36]:
+          - listitem [ref=f28e37]: Systolic blood pressure
+          - listitem [ref=f28e38]: Body temperature
+          - listitem [ref=f28e39]: Lipid panel — resulted
+          - listitem [ref=f28e40]: Heart rate
+          - listitem [ref=f28e41]: Systolic blood pressure
+          - listitem [ref=f28e42]: Fasting glucose
+    - generic [ref=f28e43]:
+      - heading "New encounter" [level=2] [ref=f28e44]
+      - generic [ref=f28e45]:
+        - textbox "Reason for visit" [ref=f28e46]
+        - textbox "Clinical note" [ref=f28e47]
+        - textbox "Assessment" [ref=f28e48]
+        - button "Save encounter" [ref=f28e49]
+  - alert [ref=f28e50]

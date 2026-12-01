@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 13 ConsentToggle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 72px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── consent rail: rows with toggles that write the ledger ──
+   The toggle itself: track has an inner "denial tick" mark that
+   appears when off — denial is not empty, it's a recorded state. */
+.rail-card { background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-tight); overflow: clip; }
+.rail-head { padding: 20px 24px 16px; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.rail-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; }
+.rail-head .mono { color: var(--muted); }
+.crow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--hairline-soft); position: relative; }
+.crow:last-child { border-bottom: 0; }
+.crow-main { display: grid; gap: 4px; min-width: 0; }
+.crow b { font-size: 15.5px; }
+.crow .sub { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .03em; }
+.crow .stamp { position: absolute; right: 92px; top: 50%; transform: translateY(-50%) rotate(-8deg); border: 1.5px solid var(--ink); border-radius: 4px; padding: 1px 6px; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transition: opacity .3s var(--ease); pointer-events: none; }
+.crow.is-off .stamp { opacity: .85; }
+
+.ctoggle { position: relative; width: 58px; height: 32px; flex: 0 0 auto; display: inline-flex; }
+.ctoggle input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.ctoggle input:focus-visible + .track { box-shadow: var(--focus); }
+.track { position: absolute; inset: 0; border-radius: var(--radius-pill); background: color-mix(in oklch, var(--muted), var(--paper) 64%); box-shadow: inset 0 0 0 1px var(--hairline); transition: background-color .28s var(--ease), box-shadow .28s var(--ease); }
+/* denial tick: visible mark when denied */
+.track::after { content: ""; position: absolute; right: 11px; top: 50%; width: 8px; height: 8px; transform: translateY(-50%) scale(0); transition: transform .25s var(--ease); border: 1.5px solid rgba(255,255,255,.9); }
+.ctoggle input:not(:checked) + .track::after { transform: translateY(-50%) scale(1); }
+.ctoggle input:not(:checked) + .track { background: var(--ink); }
+.ctoggle input:checked + .track { background: var(--leaf); }
+.knob { position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(10,10,10,.22); transition: transform .3s var(--ease), width .18s var(--ease); pointer-events: none; }
+.ctoggle input:active:not(:checked) ~ .knob { width: 29px; }
+.ctoggle input:active:checked ~ .knob { width: 29px; transform: translateX(21px); }
+.ctoggle input:checked ~ .knob { transform: translateX(26px); }
+/* micro check on knob when granted */
+.knob svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.knob path { stroke: var(--emerald); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .35s var(--ease) .1s; }
+.ctoggle input:checked ~ .knob path { stroke-dashoffset: 0; }
+
+/* ledger ticker under the card */
+.ticker { margin-top: 18px; padding: 14px 18px; border-radius: var(--radius-2); background: var(--card); box-shadow: var(--shadow-tight); font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.ticker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); flex: 0 0 auto; }
+#log { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { .track, .knob, .knob path, .crow .stamp { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 13 · consent toggle</p>
+    <h1>Every flip <em>writes</em> the ledger.</h1>
+    <p class="lead">Toggles don't just switch state — each change posts a ledger line beneath. Off is not empty: denial is a marked, recorded state. The patient decides who sees what.</p>
+  </header>
+
+  <section class="rail-card" aria-label="Consent controls">
+    <div class="rail-head">
+      <h2>A. Raza — consent scopes</h2>
+      <span class="mono">patient-owned</span>
+    </div>
+
+    <div class="crow is-off">
+      <div class="crow-main"><b>Clinician access — Dr. A. Awan</b><span class="sub">encounter record + chemistry panel</span></div>
+      <span class="stamp">denied</span>
+      <label class="ctoggle"><input type="checkbox" checked aria-label="Clinician access for Dr. A. Awan"><span class="track"></span><span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 7.5"></path></svg></span></label>
+    </div>
+
+    <div class="crow is-off">
+      <div class="crow-main"><b>Lab publishing — Aga Khan Labs</b><span class="sub">results to record on arrival</span></div>
+      <span class="stamp">denied</span>
+      <label class="ctoggle"><input type="checkbox" checked aria-label="Lab publishing for Aga Khan Labs"><span class="track"></span><span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 7.5"></path></svg></span></label>
+    </div>
+
+    <div class="crow is-off">
+      <div class="crow-main"><b>Pharmacy rail — fail-closed checker</b><span class="sub">interaction screening on dispense</span></div>
+      <span class="stamp">denied</span>
+      <label class="ctoggle"><input type="checkbox" aria-label="Pharmacy rail access"><span class="track"></span><span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 7.5"></path></svg></span></label>
+    </div>
+
+    <div class="crow is-off">
+      <div class="crow-main"><b>Third-party sharing</b><span class="sub">no consent on file — off by default</span></div>
+      <span class="stamp">denied</span>
+      <label class="ctoggle"><input type="checkbox" aria-label="Third party sharing"><span class="track"></span><span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 7.5"></path></svg></span></label>
+    </div>
+  </section>
+
+  <div class="ticker" role="status" aria-live="polite">
+    <span class="dot"></span>
+    <span id="log">ledger idle — awaiting scope changes</span>
+  </div>
+</main>
+
+<script>
+(() => {
+  const log = document.getElementById('log');
+  const stamps = document.querySelectorAll('.crow');
+  const time = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+  document.querySelectorAll('.ctoggle input').forEach((inp, i) => {
+    const row = stamps[i];
+    const name = row.querySelector('b').textContent.split('—')[0].trim();
+    const sync = () => row.classList.toggle('is-off', !inp.checked);
+    inp.addEventListener('change', () => {
+      sync();
+      log.textContent = inp.checked
+        ? `granted · ${name} · ${time()} · entry chained`
+        : `denied · ${name} · ${time()} · entry chained — denial wins`;
+    });
+  });
+  document.querySelectorAll('.ctoggle input').forEach((inp, i) => {
+    stamps[i].classList.toggle('is-off', !inp.checked);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+(node:3744) Warning: node:test run() is being called recursively within a test file. skipping running files.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 15-step synthetic Founder–Chief cycle on disposable sessions (32437.534284ms)
+✔ gateway delivers exactly once by idempotency key (170.851832ms)
+✔ stale fencing token is refused at the gateway (8.009009ms)
+✔ report.ready wakes Founder once and survives restart reconciliation (67.478785ms)
+✔ failed provider turn is not recorded as completed (30.7505ms)
+✔ report with open criteria is rejected at write time (42.292458ms)
+✔ valid report progresses SUBMITTED -> VERIFYING -> VERIFIED -> ACCEPTED (68.861986ms)
+✔ invalid transitions and unverified evidence are rejected (25.533749ms)
+✔ revision and escalation paths are explicit (42.055062ms)
+✔ migrations apply and replay idempotently (58.413841ms)
+✔ backfill maps legacy statuses without overwriting backfilled rows (10.799885ms)
+✔ report insert emits exactly one report.ready signal (9.519209ms)
+✔ one in-flight turn per agent is enforced (26.487129ms)
+✔ failure classification separates quota, auth, missing, busy and success (29.782557ms)
+✔ lease fencing rejects stale owner after takeover (221.084449ms)
+✔ governor denies unknown tools and escalates class C/D (25.961251ms)
+✔ event bus advances cursor once and tolerates replay (92.878565ms)
+✔ watchdog emits one stuck signal for an old CREATED instruction (36.304372ms)
+✔ control-room snapshot is derived from real registry state (63.40188ms)
+✔ finding fingerprint is stable under whitespace and line-number noise (1.219951ms)
+✔ findings dedupe; only verified value-linked findings enter review queue (32.942894ms)
+✔ allowed Founder operations remain allowed (1.95057ms)
+✔ unauthorized filesystem and production targets are denied by ruleset and Governor (0.53238ms)
+✔ approval-required operations escalate, never auto-proceed (0.341993ms)
+✔ Chief cannot message a session outside its allow-list; scope is enforced (0.27659ms)
+✔ proposed ruleset matches Permission.Ruleset schema shape (2.806375ms)
+✔ proposed ruleset denies writes and protected paths (0.427812ms)
+✔ capability matrix is deny-by-default for Founder (0.823227ms)
+✔ points 1-3: instruction survives pre-send, post-send and post-ack interruptions (485.247434ms)
+✔ points 4-5: no invented report; persisted report wakes Founder exactly once (235.647173ms)
+✔ points 6-7: wake-before-review and review-before-next-instruction do not duplicate (179.427599ms)
+✔ point 8: lease expiry allows new leader and rejects stale owner (74.203189ms)
+✔ point 9: provider-quota error turn is never recorded as completed (64.640118ms)
+✔ feature flags default to OFF (53.636977ms)
+✔ controller acquires lease, starts, rejects duplicate owner, releases on stop (108.47286ms)
+✔ controller consumes report.ready and wakes Founder through the gateway (142.6679ms)
+✔ controller watchdog emits stuck signal through integrated tick (77.888703ms)
+✔ supervisor --once with flags off still ticks on isolated DB (222.021706ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37188.048659

@@ -1,0 +1,254 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Data Governance</p>
+<h1>Data De-identification and Anonymisation Standard</h1>
+<p class="sub">A proposed control standard and gap statement for the corporate due-diligence data room. This document specifies a future capability; it does not certify an existing one.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-09-deidentification</div></div>
+<div class="meta-row"><div class="meta-label">Domain lead</div><div class="meta-value">Privacy Lead (document lead); no separate runtime agent ID assigned in the Session Register</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Proposed standard — not implemented</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Purpose, scope, method and limitations</h2>
+<p class="lead">This standard states what Wumi Health would have to build, sign and evidence before any statement about de-identified, anonymised or research-ready data could be made. It is written as a proposed control framework because the capability it describes does not exist.</p>
+<p><span class="tag">HARD FACT 1</span> De-identification does not exist in the current build. Privacy rule P-10 states: "De-identification does not exist. Until it does, no clinical data leaves the tenant for research, analytics, or model training. This is a hard rule, not a preference." Gap G-47 is recorded as "No de-identification, therefore no research use." Evidence: PRIVACY.md §2 P-10 and §6 G-47; SEC-06 (class VERIFIED); Canonical Facts §1; Evidence Register conflict 6.</p>
+<p><span class="tag">HARD FACT 2</span> Gap G-47 remains open. The decision note is marked "NEEDS DECISION · decision note only, no code · 2026-11-15". No schema, table, view, function, dataset register or pipeline has been built from it. Evidence: G-47-de-identification.md header and §2 ("Nothing research-shaped exists. No research schema, table, view, function or dataset register appears in any of the 150 migrations").</p>
+<p><span class="tag">HARD FACT 3</span> No clinical data leaves the tenant. P-10 is a hard rule in force; the Research Engine specification is "Status: specification. Nothing is built" and lists "No PHI de-identification" as a blocker. Evidence: PRIVACY.md P-10; RESEARCH-ENGINE.md header and §6; 03 Privacy Notice §§7, 13.</p>
+<p><span class="tag">HARD FACT 4</span> This is a PROPOSED standard, not an implemented control. The control register records dd-09 as "Document impossible as scoped — must be reframed as a gap statement", and the missing-evidence list includes "de-identification method". Nothing in this document may be read as evidence that a control operates. Evidence: 00.6 §1 dd-09; 00.4 §6.</p>
+<p>Scope covers the Wumi platform data estate: clinical records, national identifiers, demographics and schedule, billing, consents, audit, derived observations, attachment bytes and any future research dataset. It covers the full path from source record to released artefact. It does not cover the processor register (dd-04), retention and deletion schedule (dd-05), breach plan (dd-06), cross-border transfer policy (dd-07), DPIA template (dd-08) or research ethics (dd-34), each a sibling session with its own evidence gap.</p>
+<p>Method: read-only review of the controlling registers (00.3, 00.4, 00.6), the Privacy Notice (03) and the Legal and Regulatory Counsel Memorandum (01); then read-only review of PRIVACY.md, G-47-de-identification.md, G-44-deletion-anonymisation.md, REMAINING.md and RESEARCH-ENGINE.md. Proposed acceptance criteria are taken from the seven-test proof set already written into G-47 §5; no new numeric threshold is invented. No source file was modified.</p>
+<p><span class="tag">LIMITATION</span> No counsel has determined which de-identification standard applies to Wumi, and no field list has been imported from a foreign statute (G-47 §6 marks this [UNVERIFIED]). Whether patient consent is required for secondary use, and whether the platform or the facility may release a dataset, is [PENDING LEGAL] (G-47 §6; Legal Memorandum Q16, Q23). No data-protection officer and no named clinical or research reviewer has been appointed. The whole data room inherits two open gating blockers: the September 2025 audit restatement and rotation of three exposed credentials (00.6 §2, R-01/R-02).</p>
+<p class="small">Build counts in cited sources conflict across dates: G-47 (15 Nov 2026) references 150 migrations; REMAINING.md (17 Nov 2026) records 183 migrations / 87 pgTAP files / 1,566 assertions; the latest baseline (18 Nov 2026) is 91 pgTAP files / 1,617 assertions and 55 Playwright tests (20 axe routes). This standard uses no build figure as a control claim. Sources: G-47 §2; REMAINING.md header and §ADR-0016; TECH-03/TECH-04 in 00.3.</p>
+</section>
+
+<section>
+<h2>2. Definitions and the legal threshold</h2>
+<p class="lead">Working definitions for this standard. These define the engineering vocabulary; they are not a legal determination. The applicable instrument and the required legal threshold remain [PENDING LEGAL].</p>
+<table>
+<thead><tr><th>Term</th><th>Working definition used here</th><th>Wumi position</th></tr></thead>
+<tbody>
+<tr><td>Pseudonymisation</td><td>Direct identifiers are replaced by one or more artificial identifiers; additional information needed to re-link to a person is kept separately and subject to technical and organisational controls. The data remains personal data because linkage remains possible.</td><td>House pattern exists for identifiers: authz.cnic_blind_index and authz.claim_code_hash are keyed HMACs over separate Vault secrets (…0017). A patient pseudonym would be a third, separate key domain. No research pseudonym exists.</td></tr>
+<tr><td>Key-coded data</td><td>A subtype of pseudonymisation: a code substitutes for the identifier and the code-to-person key is held apart from the dataset. Separating the key reduces exposure; it does not turn the data into anonymous data.</td><td>The blind indexes are key-coded. G-47 §2 warns that the CNIC pepper must not be reused for a patient pseudonym, for the same reason the two existing secrets are separate.</td></tr>
+<tr><td>De-identification</td><td>The controlled process of removing or generalising identifiers and quasi-identifiers so that a dataset can be used for a secondary purpose with a documented, tested and approved residual re-identification risk.</td><td>Does not exist (P-10, G-47). This standard proposes the process; it does not assert the process runs.</td></tr>
+<tr><td>Anonymisation</td><td>Irreversible transformation after which the person can no longer be identified by any means reasonably likely to be used, so the artefact is no longer personal data. Requires the transformation to be non-reversible and the residual risk to be assessed and accepted.</td><td>Not achieved. No anonymisation workflow exists; G-44 recommends recording erasure requests first and deferring in-place anonymisation until legal answers two questions.</td></tr>
+<tr><td>Aggregation</td><td>Release of grouped statistics rather than row-level records. Aggregate counts can still re-identify where cells are small or differencing between releases is possible; aggregation is not anonymity by itself.</td><td>No research aggregate release exists. G-47 notes a partner wanting only counts would collapse options A and B into a smaller summary table — still a decision, not a build.</td></tr>
+<tr><td>Synthetic data</td><td>Artificially generated records that do not correspond to real individuals. It is a different data class from de-identified real data and requires its own provenance and fidelity controls.</td><td>Absent. No synthetic data generator, model or dataset is evidenced anywhere in the sources inspected.</td></tr>
+</tbody>
+</table>
+<p><span class="tag">LEGAL THRESHOLD</span> The conceptual test separating pseudonymised from anonymous data is whether identification is reasonably possible by means likely to be used, taking account of all data reasonably available to a recipient. Pseudonymised and key-coded data remains in scope because the mapping or the key exists; anonymous data requires that re-identification is not reasonably achievable and that the transformation is irreversible. Which legal instrument governs Wumi, whether consent is required for research secondary use, and whether any release would satisfy safeguards such as GDPR Art 9(2)(j) with Art 89 or EHDS Chapter IV from 26 March 2029 are [PENDING LEGAL] questions for counsel. Evidence: G-47 §6 [UNVERIFIED] and [PENDING LEGAL]; Legal Memorandum §§5.1, 8.2, Q16, Q23.</p>
+<h3>Why CNIC-linked data is not anonymous</h3>
+<ul>
+<li>CNIC is a direct national identifier and serves as the permanent medical record number under Pakistan's One Patient One ID initiative (April 2025, REG-03, corroborated). An identifier whose function is to uniquely identify a person cannot be the basis of an anonymity claim.</li>
+<li>The patients table carries plaintext direct identifiers: given_name, family_name, birth_date, app_id and card_token (…0020). app_id and card_token are UNIQUE NOT NULL, so they can be overwritten with a tombstone but not nulled (G-44 §2).</li>
+<p class="small">Direct identifiers also sit in patient_identifiers.value_cipher and the deterministic CNIC blind index value_bidx (…0021), and in full-row copies of every write in authz.audit_log.old_data / new_data (…0018). The audit log is append-only by trigger and unreadable by application roles — but the data persists, and a database owner or superuser can disable a trigger (03 Privacy Notice §14). Sources: G-47 §2; G-44 §2; PRIVACY.md §5; 03 §14.</p>
+<li>The existing HMAC blind index is deterministic: the same CNIC always produces the same keyed value. Determinism is what makes equality lookup work; it is also what permits linkage. That is the defining property of a pseudonym, not of anonymous data. G-47 §2 states a research pseudonym needs its own secret for the same reason the CNIC and claim-code secrets must never be shared.</li>
+<li>A per-dataset salt (G-47 §4) prevents a recipient from joining two datasets by pseudonym. It is a linkage control. It does not erase the source identifier, does not make the transformation irreversible for the platform, and does not by itself discharge an anonymity test.</li>
+<li>Patient identity can be reconstructed from non-identifier fields: dates, rare codes, small facilities, clinician identity and free text. Section 5 enumerates these vectors. Anonymity cannot be asserted from a field list alone, and G-47 §6 forbids importing a field list from a foreign statute.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Current state — what exists and what does not</h2>
+<p class="lead">Every row below is a design or build observation traced to a source. "Exists" means the mechanism is described as implemented in engineering documentation; it is not independent verification of operation.</p>
+<h3>3.1 Controls the platform already offers</h3>
+<table>
+<thead><tr><th>Control</th><th>What is actually there</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>HMAC blind indexes with separate key domains</td><td>authz.cnic_blind_index and authz.claim_code_hash are keyed HMACs over separate Vault secrets; the header explains why the keys must never be shared. C3 identifiers use value_cipher plus HMAC blind index for equality search.</td><td>G-47 §2 (…0017); PRIVACY.md §4; 03 §§3, 14</td></tr>
+<tr><td>Consent gate</td><td>Scoped consents (whole record, encounters, labs, prescriptions), record_shares and vault_grants; denial-always-wins enforced in row-level security; revocation effective on the next read because the check is in the read path. pdpb_consents records notice version, timestamp and IP per acceptance and versions rows rather than editing.</td><td>PRIVACY.md §§1–2; 03 §§10–11; SEC-01</td></tr>
+<tr><td>Audit</td><td>Append-only audit log on create/update/delete and cross-patient read; actor taken server-side; every C4 decrypt writes a row; actor identity per derived row in provenance.agent_user_id and .agent_practitioner_id (…0036).</td><td>PRIVACY.md §5; 03 §14; G-47 §2 (…0018, …0036)</td></tr>
+<tr><td>Typed observation fields</td><td>observations.value_type, value_quantity, value_unit, value_integer, value_string, value_codeable_system/code; code_system, code_code, code_display, effective_time; interpretation and reference range computed server-side. patients.gender and .birth_date available as demographic axes.</td><td>G-47 §2 (…0033, …0080, …0020)</td></tr>
+<tr><td>Merge resolution</td><td>patients.merged_into and public.patient_root(uuid) (…0146) let a future dataset resolve a merged duplicate to one person. ADR-0012 rules that a merge records a relationship and never deletes or moves a row.</td><td>G-47 §2; G-44 §2; ADR-0012</td></tr>
+</tbody>
+</table>
+<h3>3.2 Capabilities that do not exist</h3>
+<table>
+<thead><tr><th>Missing capability</th><th>Evidence of absence</th><th>Consequence</th></tr></thead>
+<tbody>
+<tr><td>De-identification pipeline and research dataset</td><td>No research schema, table, view, function or dataset register in any migration reviewed by G-47; P-10 is a hard rule; "de-identification method" is on the missing-evidence list.</td><td>No research use, no dataset to review, no artefact for lineage to point at.</td></tr>
+<tr><td>Deletion / anonymisation workflow</td><td>G-44 §2: patients has no DELETE policy and grants only SELECT, UPDATE; no erasure RPC; 61 ON DELETE CASCADE clauses (23 on patient_id); two RESTRICT FKs; audit log retains identifiers; reports-bucket bytes unreachable from SQL. "There is no operation today that erases a patient."</td><td>Erasure cannot be performed; G-44 recommends D (record and refuse) now and B (in-place anonymisation) only after legal answers.</td></tr>
+<tr><td>Release approval and named approver</td><td>G-47 §6: Data Protection Lead / legal counsel sign-off [PENDING LEGAL]; named clinical or research reviewer [UNVERIFIED]; no approval record, release agreement or approved_by field exists.</td><td>No one is authorised to sign a release; no artefact records who approved what.</td></tr>
+<tr><td>Research opt-out / research consent category</td><td>consents.category is constrained to ('labs','prescriptions','encounters','imaging') (…0024:55); per-patient posture defaults to 'private' (…0065). Neither expresses research use.</td><td>G-47 §4: a refresh that omits an opt-out join would be "unlawful by construction" if research opt-out becomes a consent category.</td></tr>
+<tr><td>Research ethics framework and research engine</td><td>00.6 dd-34: no ethics framework. RESEARCH-ENGINE.md: "status: specification. Nothing is built"; no adapters exist; "No PHI de-identification" blocker.</td><td>Research thesis cannot be documented; no evaluation dataset or named reviewer.</td></tr>
+<tr><td>De-identification standard determination</td><td>G-47 §6 [UNVERIFIED] which standard applies; instruction not to import a foreign statutory field list. Legal Memorandum Q23 unanswered.</td><td>No defensible field list or risk threshold can be asserted as legally sufficient.</td></tr>
+</tbody>
+</table>
+<p class="small">P-10 and G-47 are class VERIFIED in the controlling registers (SEC-06). The storage facts are engineering observations in G-44/G-47 dated 15 November 2026 and are not independently re-measured here. Sources: 00.4 §1; 00.3 SEC-06; 00.6 §1 dd-05/dd-09/dd-34; G-44 §2; G-47 §§2, 6.</p>
+</section>
+
+<section>
+<h2>4. Proposed pipeline with measurable acceptance criteria</h2>
+<p class="lead">Ten ordered steps. Each acceptance criterion is stated as a check that could be executed and failed. The criteria in steps 1–5 are drawn from the seven-assertion pgTAP proof set proposed in G-47 §5 for wumi-health/supabase/tests/research_deidentification_test.sql (plan(7)); that test file is proposed, not written. Step 7 is a derived check proposed by this standard, not one of G-47's seven assertions. Thresholds in steps 6, 7 and 8 are unsigned; no k value is asserted.</p>
+<table>
+<thead><tr><th>#</th><th>Step</th><th>Control to build</th><th>Acceptance criterion (measurable)</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Dataset definition</td><td>Frozen, versioned materialised dataset: research_datasets(id, version, created_by, created_at, method, row_count, approved_by) plus research_observations(dataset_id, pseudonym, age_band, sex, code_code, value_quantity, value_unit, effective_time, interpretation). Not a live view.</td><td>A dataset row exists with non-null version, method, row_count, created_by and created_at; re-running the same version is idempotent (is(count, before)); the artefact does not change under a reviewer's feet. G-47 test 7.</td><td>Proposed — G-47 option B recommended, not built</td></tr>
+<tr><td>2</td><td>Purpose and consent check</td><td>Exclusion predicate joined to a research opt-out category that must first be decided and created. Record the permitted purpose and notice version on the dataset row.</td><td>A patient with a recorded research opt-out is absent from the dataset (is(count, 0)). G-47 test 6. Purpose string and notice version present on release. Whether consent is required at all is [PENDING LEGAL].</td><td>Blocked — no consent category exists (…0024:55, …0065)</td></tr>
+<tr><td>3</td><td>Field suppression</td><td>Allow-list of released columns. Structural exclusion — not post-hoc redaction — of direct identifiers and all free-text cipher columns.</td><td>Serialised row text contains no app_id, no card_token, no name and no CNIC digits (one ok assertion over concatenated row). hasnt_column('public','research_observations','note_cipher') and the same for conclusion_cipher. G-47 tests 1 and 4.</td><td>Proposed</td></tr>
+<tr><td>4</td><td>Identifier treatment</td><td>One-way per-dataset pseudonym, never equal to patient_id and never equal to the CNIC blind index hex. Resolve identity through patient_root() before pseudonymisation so a merged duplicate is one person.</td><td>Pseudonym isnt patient_id and isnt encode(authz.cnic_blind_index(cnic),'hex'). Two observations of one patient in one dataset share a pseudonym (is). A merged duplicate's observations appear once (is(count, 1)). G-47 tests 2, 3 and 5.</td><td>Proposed</td></tr>
+<tr><td>5</td><td>Salting and key separation</td><td>Pseudonym salted per dataset using a dedicated Vault secret; salt stored with the dataset row; patient-to-pseudonym mapping not stored at all. CNIC pepper and claim-code key not reused.</td><td>Same patient in two datasets yields two different pseudonyms (isnt). Mapping table absent from schema. Salt stored on dataset row. G-47 test 3 and §4 sub-decisions.</td><td>Proposed</td></tr>
+<tr><td>6</td><td>Small-cell suppression</td><td>Suppress cells below a signed threshold; generalise age to bands and effective_time to month from the first migration. Rare diagnoses will be suppressed.</td><td>Numeric threshold recorded and signed by the named reviewer; no released cell below it; age_band and month-level effective_time columns present in the first migration. Threshold value is [UNVERIFIED] — G-47 defers C until a reviewer signs.</td><td>Unsigned — G-47 option C deferred</td></tr>
+<tr><td>7</td><td>k-anonymity threshold</td><td>Every released equivalence class over the quasi-identifier set (age_band, sex, code_code, month) meets the signed minimum class size k, tested before release, not after.</td><td>A query over released rows returns zero classes with count &lt; k, where k is the signed value from step 6. No k is asserted in this standard; none has been signed.</td><td>Unsigned — proposed control, no value</td></tr>
+<tr><td>8</td><td>Re-identification testing</td><td>Adversarial test against the Wumi-specific vectors in section 5 before every release, plus the seven-test proof set. Where counsel requires a formal re-identification-risk assessment, run it before the first dataset.</td><td>All seven G-47 assertions pass; a documented attempt using each section 5 vector fails to single out an individual; result recorded in the release file. If legal mandates a formal assessment, option C becomes mandatory before first release (G-47 §4).</td><td>Proposed — no assessment standard adopted</td></tr>
+<tr><td>9</td><td>Release approval</td><td>Three named signatures: Data Protection Lead / legal counsel (field list, opt-out, agreement terms); named clinical or research reviewer (threshold and fitness for question); Founder &amp; CEO (countersign and partner relationship).</td><td>approved_by and approver role non-null on the dataset row before release; the release agreement names the permitted fields, version, purpose, recipient and retention/return terms. No signature exists today.</td><td>Blocked — [PENDING LEGAL] and [UNVERIFIED] appointees</td></tr>
+<tr><td>10</td><td>Audit and lineage record</td><td>Release event written to the append-only audit log; dataset version is the lineage anchor for every derived figure (G-49); notice version in force travels with any export (P-09).</td><td>Release event records actor, timestamp, dataset id/version and field list; any published figure can be traced to one dataset version; export carries notice version. Append-only holds against application roles only — a superuser can disable a trigger.</td><td>Proposed</td></tr>
+</tbody>
+</table>
+<p class="small">The seven assertions are a test design recorded in G-47 §5, not measured results. No test has been run because no dataset exists. Acceptance in step 7 depends on a k value nobody has signed, so the criterion is specified but cannot currently pass. Sources: G-47 §§4–5; PRIVACY.md P-09; 00.6 dd-09; 03 §10.</p>
+</section>
+
+<section>
+<h2>5. Re-identification threat model specific to Wumi</h2>
+<p class="lead">These vectors come from the actual schema and build described in G-47 and G-44, not from a generic health-data checklist. Each is a reason a released dataset is not automatically anonymous.</p>
+<table>
+<thead><tr><th>Vector</th><th>Where it lives / why it is dangerous here</th><th>Proposed control</th><th>Residual risk</th></tr></thead>
+<tbody>
+<tr><td>CNIC and direct identifiers</td><td>CNIC is the permanent medical record number (REG-03). given_name, family_name, birth_date, app_id, card_token are plaintext in patients (…0020); value_cipher and deterministic value_bidx in patient_identifiers (…0021); identifiers persist in audit_log.old_data (…0018).</td><td>Suppress direct identifiers structurally; pseudonym via a dedicated per-dataset secret; never reuse the CNIC pepper; never release value_bidx.</td><td>Deterministic blind index supports linkage wherever it is exposed; per-dataset salt limits cross-dataset joining, not source re-identification by the platform.</td></tr>
+<tr><td>Rare disease / rare code</td><td>observations.code_code and code_display (…0033) can carry a rare diagnosis. G-47 option C names the consequence: "Rare diagnoses get suppressed; a partner may call the dataset useless."</td><td>Small-cell suppression and the signed k threshold; generalise codes where a reviewer permits.</td><td>Suppression trades research utility against risk; threshold unsigned, and fine-grained subgroup research becomes impossible.</td></tr>
+<tr><td>Small facility</td><td>Facility names and practitioner names are C1 operational data in plaintext (PRIVACY.md §4). In a single small facility, a role plus a date can isolate one patient or one clinician.</td><td>Exclude facility and practitioner fields from the release allow-list; apply cell suppression on any grouped facility dimension.</td><td>External knowledge of which patients attended a small clinic is not removable from the dataset alone.</td></tr>
+<tr><td>Dates</td><td>observations.effective_time (…0033) is a full timestamp; birth_date is a direct identifier in patients (…0020). Exact dates combined with other quasi-identifiers narrow a match.</td><td>Truncate effective_time to month and generalise birth_date to age_band from the first migration, per G-47 §4.</td><td>Month-level dates still narrow a cohort; date shifting is not proposed or evaluated.</td></tr>
+<tr><td>Lab values</td><td>value_quantity, value_unit, value_integer, value_string, value_codeable_system/code plus interpretation and reference range (…0033, …0080) form a high-dimensional fingerprint. G-66 records numeric observations in plaintext in the source estate.</td><td>Release only the minimum typed fields the approved question needs; apply k-anonymity to the quasi-identifier combination including coded results.</td><td>Distinctive numeric combinations can single out a patient even with identifiers removed.</td></tr>
+<tr><td>Clinician identity</td><td>provenance.agent_user_id and .agent_practitioner_id (…0036); break-glass and audit records carry the actor; practitioner names are C1 plaintext. A unique treating clinician can identify a patient.</td><td>Exclude actor columns; never release provenance fields with a dataset; suppress cells where clinician identity is implicit.</td><td>A recipient who knows the clinician and encounter date may still infer the patient.</td></tr>
+<tr><td>Free text</td><td>18 *_cipher columns including encounters.note_cipher, reason_narrative_cipher, assessment_cipher, observations.note_cipher, diagnostic_reports.conclusion_cipher and specimen_note_cipher (G-47 §2; ENCRYPTION.md). Free text can name people, places and rare circumstances.</td><td>Structural exclusion via hasnt_column assertions for note_cipher and conclusion_cipher; allow-list means no cipher column can enter by accident.</td><td>Any future derived text field must pass the same structural check; a new column is a new release gate.</td></tr>
+<tr><td>Merged patients and audit copies</td><td>patients.merged_into + patient_root() (…0146) mean a naive GROUP BY patient_id double-counts one person (ADR-0012). audit_log.old_data carries full-row copies of every write; reports bucket PDFs sit at &lt;patient_id&gt;/… (…0053).</td><td>Resolve through patient_root() before pseudonymisation; exclude audit and storage artefacts from any release path.</td><td>Duplicate counting is a correctness defect as well as a privacy one; storage bytes remain unreachable from SQL (G-44 §2).</td></tr>
+</tbody>
+</table>
+<p class="small">Cipher-column counts conflict across measurement dates: 13 (July 2026 census) versus 18 (7 Nov 2026, used by G-47 and ENCRYPTION.md). The higher, later figure is used here and the conflict is not resolved. Sources: G-47 §2; G-44 §2; PRIVACY.md §4; 00.3 SEC-04/SEC-05; 03 §14; REG-03.</p>
+</section>
+
+<section>
+<h2>6. Release governance</h2>
+<p class="lead">Governance must exist before a pipeline is built. Today every role in this section is unfilled and every legal precondition is unresolved.</p>
+<table>
+<thead><tr><th>Requirement</th><th>Current position</th><th>What must be in place before a release</th></tr></thead>
+<tbody>
+<tr><td>Research opt-in / opt-out</td><td>P-10 forbids any clinical data leaving the tenant. consents.category has no research category (…0024:55) and the default posture is 'private' (…0065). No patient has opted in to anything research-shaped.</td><td>A decided and implemented research consent posture, with the exclusion predicate carried by every dataset refresh. Whether consent is the lawful basis is [PENDING LEGAL]; G-47 §4 warns that omitting the join makes a dataset unlawful by construction.</td></tr>
+<tr><td>Ethics review</td><td>No research-ethics framework exists; dd-34 is blocked by the same P-10/G-47 absence. No reviewer is named.</td><td>An ethics framework and a named reviewer who can attest the question is real and the threshold appropriate. G-47 §6 marks the clinical/research reviewer [UNVERIFIED].</td></tr>
+<tr><td>Named approver</td><td>G-47 §6 names three signature roles but none is filled: Data Protection Lead / legal counsel [PENDING LEGAL], named clinical or research reviewer [UNVERIFIED], Founder &amp; CEO countersign. No DPO is appointed (03 §16).</td><td>Three named signatures on the dataset row and release agreement; approved_by non-null before release; no release on founder signature alone.</td></tr>
+<tr><td>Purpose limitation</td><td>P-06 permits collection only for care or billing. There is no lawful-purpose analysis for research secondary use. The second answer bank claims "all research data is strictly anonymized" and data licensing — contradicted and quarantined (conflict 6, canonical §5, risk R-05).</td><td>One documented permitted purpose per dataset, a named recipient, a field allow-list, and no reuse for a different purpose without a new version and new approval. GDPR Art 9(2)(j)/Art 89 and EHDS Chapter IV applicability are [PENDING LEGAL] (Legal Memorandum Q23).</td></tr>
+<tr><td>Revocation handling</td><td>Consent revocation takes effect on the next read in the live product (P-07). A released frozen snapshot cannot be un-read.</td><td>Release agreement must state that revocation cannot recall an issued snapshot; define re-issue, recipient notification and destruction duties. The per-dataset salt limits joining but does not retract data. This is an unresolved design tension, not a solved control.</td></tr>
+<tr><td>Destruction / return</td><td>G-44: no erasure operation exists; hard delete is blocked by RESTRICT FKs, would leave audit and PDF bytes behind, and would destroy the chart. No recipient return or destruction mechanism is defined.</td><td>Contractual return/destroy-at-end terms, a recorded destruction event, and a separate G-44 decision on what "erase" means. G-44 recommends recording the request and refusing until legal answers whether erasure reaches clinical records and what happens to invoices and identity verifications.</td></tr>
+</tbody>
+</table>
+<p class="small">The Legal Memorandum §8.2 records that no research-ethics framework exists and poses Q23: can any research secondary use be lawful before de-identification exists. That question is unanswered. Sources: PRIVACY.md P-06/P-07/P-10; G-47 §§4, 6; G-44 §§2, 4; Legal Memorandum §8.2, Q23; 00.6 dd-34; 03 §§11, 16.</p>
+</section>
+
+<section>
+<h2>7. Decision record from G-47</h2>
+<p class="lead">G-47 is a decision note, not an implementation. It poses four questions — live view or frozen snapshot, permitted fields, stable or per-dataset pseudonym, and who signs — and answers them as follows.</p>
+<table>
+<thead><tr><th>Option</th><th>What it is</th><th>Cost</th><th>What it makes impossible</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Read-only view over live data with a pseudonym expression.</td><td>1 view, ~1 day, zero storage.</td><td>A frozen dataset; numbers change under a reviewer; no lineage anchor (G-49).</td></tr>
+<tr><td>B</td><td>Materialised, versioned dataset: research_datasets + research_observations, 1 RPC, refresh job.</td><td>1 migration, 2 tables, 1 RPC, ~4–6 days; one row per observation per dataset.</td><td>Nothing technically; pseudonym is one-way, so a wrong dataset can only be replaced, never repaired.</td></tr>
+<tr><td>C</td><td>B plus generalisation and suppression gate (age bands, month dates, small-cell suppression).</td><td>+2–3 days plus a threshold a reviewer must sign.</td><td>Fine-grained subgroup research; rare diagnoses suppressed.</td></tr>
+<tr><td>D</td><td>CSV export script, no table.</td><td>~1 day.</td><td>Re-issuing a corrected dataset; any lineage claim; answering "which version did this figure come from".</td></tr>
+</tbody>
+</table>
+<h3>Recommendation recorded in G-47 §4</h3>
+<p><span class="tag">RECOMMENDED</span> Option B, with generalisation columns (age_band, effective_time truncated to month) present from the first migration; option C's suppression threshold deferred until a reviewer signs one. Reason: research value comes from a stable artefact; a view cannot be reviewed, versioned or cited. Duplication is the cheapest cost in the note; generalising from day one is the one change expensive to retrofit because every published figure would shift.</p>
+<ul>
+<li>The pseudonym is salted per dataset: the same patient in two datasets gets two pseudonyms so datasets cannot be joined by a recipient. The salt is stored with the dataset row; the patient-to-pseudonym mapping is not stored at all.</li>
+<li>Rows resolve through patient_root() before pseudonymisation, or a merged duplicate is counted twice (ADR-0012's named consequence).</li>
+</ul>
+<h3>What would change the recommendation</h3>
+<ul>
+<li>A partner wanting only aggregate counts: A and B collapse into a much smaller summary table.</li>
+<li>Legal requiring a formal re-identification-risk assessment before any release: C becomes mandatory before the first dataset, not after.</li>
+<li>A research opt-out becoming a consent category: the exclusion predicate becomes a join to consents, carried by every B refresh.</li>
+</ul>
+<h3>What remains blocked</h3>
+<ul>
+<li>G-47 status is NEEDS DECISION; no code was written from it. The "line to sign" — a frozen, versioned snapshot with per-dataset pseudonym, generalised age and month dates, no free text, and a named field list — has not been signed.</li>
+<li>Which de-identification standard applies is [UNVERIFIED]; no field list may be imported from a foreign statute.</li>
+<li>Patient consent for secondary use and who may release a dataset are [PENDING LEGAL].</li>
+<li>The suppression threshold and the named clinical/research reviewer are unsigned; no k value exists.</li>
+<li>No research opt-out category exists, no research-ethics framework exists (dd-34), and P-10 remains a hard rule.</li>
+<li>G-44 is also NEEDS DECISION: there is no erasure workflow, and the two legal questions that gate option B (does erasure reach clinical records; what happens to invoices and identity verifications) are unanswered.</li>
+</ul>
+<p class="small">G-47 is dated 15 November 2026 and references 150 migrations; the measured build had 183 migrations by 17 November 2026. The gap status is unchanged in REMAINING.md §"Needs a person, not more code": the retention family G-42/G-44/G-47/G-50/G-66 are "Legal or product rulings, not code". Sources: G-47 §§1–6; REMAINING.md; 00.6 §2 blocker 7; ADR-0012.</p>
+</section>
+
+<section>
+<h2>8. Prohibited and required language</h2>
+<p class="lead">Until every criterion in section 4 is met, signed and independently reviewed, the following wording rules apply to every deck, FAQ, notice, data-room document and external communication.</p>
+<table>
+<thead><tr><th>Prohibited</th><th>Why prohibited</th><th>Required wording instead</th></tr></thead>
+<tbody>
+<tr><td>"anonymous", "anonymized", "anonymised"</td><td>No anonymisation exists; an irreversible, assessed transformation has not been performed. CNIC-linked data is not anonymous (section 2).</td><td>"De-identification does not exist in the current build (P-10/G-47); no clinical data leaves the tenant."</td></tr>
+<tr><td>"cryptographically anonymized", "strictly anonymized"</td><td>The second answer bank (S6 §B) says "all research data is strictly anonymized" and claims data licensing. It is contradicted by SEC-06/P-10, quarantined, and must never be reproduced (conflict 6; canonical §5; risk R-05).</td><td>Quote the contradiction only in a reconciliation or gap context: "legacy answer-bank claim, contradicted and quarantined".</td></tr>
+<tr><td>"de-identified research data available", "research-ready dataset"</td><td>No pipeline, dataset, approval or release exists.</td><td>"Research data use is a design thesis, blocked by P-10/G-47. A pipeline is proposed in dd-09 and not implemented."</td></tr>
+<tr><td>"we protect data by hashing CNIC"</td><td>HMAC blind indexes are deterministic key-coded pseudonyms for equality search, not anonymisation, and the current build has a single data key for all PHI (E-06).</td><td>"C3 identifiers use value_cipher plus an HMAC blind index over a separate Vault-held secret. This is key-coded pseudonymisation, not anonymisation."</td></tr>
+<tr><td>"GDPR/EHDS compliant research release", "HIPAA de-identification achieved"</td><td>No compliance determination exists; no HIPAA claim may appear; legal questions Q16/Q23 are unanswered; no foreign field list may be imported.</td><td>"Applicability and lawful basis are [PENDING LEGAL]. No compliance certification is claimed."</td></tr>
+<tr><td>"patient data may be licensed to pharma", "region-locked anonymised real-world data licensed"</td><td>Commercial thesis only; no data can leave the tenant and no dataset exists. Contradicted lineage.</td><td>"Population-tailored data licensing is a design thesis, not a current capability."</td></tr>
+</tbody>
+</table>
+<p><span class="tag">RULE</span> Future tense is mandatory. A released artefact may be described as a "pseudonymised, versioned research snapshot" only after the ten steps in section 4 pass and all three signatures in section 6 exist. Until then, this standard itself is the only permitted description of the capability, and it must carry the status label "Proposed standard — not implemented".</p>
+</section>
+
+<section>
+<h2>9. Implementation sequence and owners</h2>
+<p class="lead">Sequence follows dependency, not effort. No build step starts before its decision owner signs. Roles are named because no individuals have been appointed; inventing names would be a fabrication.</p>
+<table>
+<thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Dependency / gate</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Sign G-47: choose B with day-one generalisation columns; name the field allow-list and the three signatories; decide whether a formal re-identification-risk assessment is required.</td><td>Founder &amp; CEO with Data Protection Lead / legal counsel (to be appointed) and named clinical/research reviewer (to be appointed)</td><td>Legal determination of secondary-use basis and release authority (Q16/Q23)</td><td>OPEN — NEEDS DECISION</td></tr>
+<tr><td>2</td><td>Sign G-44 and G-42 together: decide what erasure reaches, what happens to invoices and identity verifications, and the retention periods that override a request. Ship the request record and dry run first.</td><td>Legal counsel / Data Protection Lead; Founder &amp; CEO countersign; named clinician for the unlinked-chart hazard</td><td>Retention obligations must be named before an anonymise RPC exists</td><td>OPEN — NEEDS DECISION</td></tr>
+<tr><td>3</td><td>Create a research opt-out consent category and a documented purpose/notice version record; make the exclusion predicate available to the refresh.</td><td>Privacy Lead with engineering (Musa, who leads all engineering)</td><td>Step 1; legal answer on whether consent is required</td><td>BLOCKED — no category exists</td></tr>
+<tr><td>4</td><td>Build option B: research_datasets and research_observations with age_band and month-level effective_time from the first migration; per-dataset salt and dedicated Vault secret; patient_root() resolution; no stored mapping.</td><td>Engineering (Musa)</td><td>Steps 1 and 3 signed</td><td>NOT BUILT</td></tr>
+<tr><td>5</td><td>Sign the suppression threshold and the k value; implement small-cell suppression and the k-anonymity check (steps 6 and 7).</td><td>Named clinical/research reviewer; Data Protection Lead / legal counsel</td><td>Step 1 complete; if legal mandates a formal assessment, C is required before first release</td><td>BLOCKED — no named reviewer, no value</td></tr>
+<tr><td>6</td><td>Write and run the seven-assertion pgTAP test plus the adversarial re-identification test from section 5; record results in the release file.</td><td>Engineering with the named reviewer</td><td>Steps 4 and 5 complete</td><td>NOT WRITTEN — test design exists in G-47 §5 only</td></tr>
+<tr><td>7</td><td>Establish the ethics framework (dd-34), the release agreement template and the three-signature approval record; define return/destruction and revocation handling.</td><td>Privacy Lead / legal counsel; Founder &amp; CEO</td><td>Steps 1, 2 and 5 complete</td><td>BLOCKED — dd-34 has no evidence base</td></tr>
+<tr><td>8</td><td>Independent QA review at the DD gate; reconcile this document against dd-05 retention schedule, dd-08 DPIA template and dd-34 research ethics; update the control registers.</td><td>Independent QA reviewer (TBA in Session Register); Chief DD lead for register updates</td><td>All prior steps evidenced</td><td>OPEN — reviewer TBA</td></tr>
+<tr><td>9</td><td>Clear inherited gating blockers before any data-room share: audit restatement and rotation of three exposed credentials.</td><td>Founder &amp; CEO / Chief DD lead</td><td>Applies to the whole data room</td><td>OPEN — R-01/R-02</td></tr>
+</tbody>
+</table>
+<p class="small">This standard is READ-ONLY on all source documents. It writes only to _control/html/09_Deidentification_Standard.html and its exported PDF in 03_DATA_GOVERNANCE_AND_PRIVACY. No schema, migration, test or product code was created or changed. Sources: G-47 §§4–6; G-44 §4; REMAINING.md; Session_Register.html; 00.6 §2.</p>
+</section>
+
+<section>
+<h2>10. Evidence appendix</h2>
+<p class="lead">Sources inspected read-only for this standard. S-codes follow the master evidence register; internal document names and paths are given where no S-code applies.</p>
+<table>
+<thead><tr><th>Reference</th><th>Source</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.4 Canonical Facts</td><td>_control/html/00.4_Canonical_Facts.html</td><td>Admission rule; SEC-06 de-identification absent (VERIFIED); contradicted "strictly anonymized" claim; missing-evidence list including de-identification method (§§1, 5, 6)</td></tr>
+<tr><td>00.3 Evidence Register</td><td>_control/html/00.3_Evidence_Register.html</td><td>SEC-06, SEC-03/04/05, TECH-03/04; cross-source conflict 6 (§§1–2)</td></tr>
+<tr><td>00.6 Gaps and Risk Register</td><td>_control/html/00.6_Gaps_and_Risk_Register.html</td><td>dd-09 gap statement; dd-34 research ethics; gating blocker 7; risks R-05, R-11 (§§1–3)</td></tr>
+<tr><td>03 Privacy Notice</td><td>_control/html/03_Privacy_Notice.html</td><td>Classification C0–C4; encryption and audit limits; no research purpose; consent mechanics; no DPO; no registers (§§3, 7, 10–14, 16–18)</td></tr>
+<tr><td>01 Legal and Regulatory Counsel Memorandum</td><td>_control/html/01_Legal_and_Regulatory_Counsel_Memorandum.html</td><td>Research secondary use and Q23; GDPR Art 9(2)(j)/Art 89; EHDS Chapter IV; no HIPAA claim; Q16 lawful basis (§§5, 8–10)</td></tr>
+<tr><td>PRIVACY.md</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/PRIVACY.md · WUMI-SEC-006 v1.0</td><td>P-06, P-07, P-09, P-10, P-11, P-12; gaps G-42–G-47; data classification; legal-unresolved table (§§1–7)</td></tr>
+<tr><td>G-47-de-identification.md</td><td>wumi-platform/docs/decisions/G-47-de-identification.md · NEEDS DECISION · 2026-11-15</td><td>Options A–D; recommendation B with C deferred; per-dataset salt; patient_root(); seven-test proof set; sign-off and [UNVERIFIED]/[PENDING LEGAL] items (§§1–6)</td></tr>
+<tr><td>G-44-deletion-anonymisation.md</td><td>wumi-platform/docs/decisions/G-44-deletion-anonymisation.md · NEEDS DECISION · 2026-11-15</td><td>No erasure operation; cascade and RESTRICT facts; audit persistence; options A–D; recommendation D then B; signature roles (§§1–6)</td></tr>
+<tr><td>REMAINING.md</td><td>wumi-platform/docs/REMAINING.md · measured 2026-11-17/18</td><td>Retention family as legal/product rulings; no named reviewer; latest measurement baseline; claims product may not make (§§Needs a person, Claims)</td></tr>
+<tr><td>RESEARCH-ENGINE.md</td><td>wumi-platform/docs/constitution/06-ARTIFICIAL-INTELLIGENCE/RESEARCH-ENGINE.md · WUMI-AI-005 v1.0</td><td>"Status: specification. Nothing is built"; no adapters; "No PHI de-identification" blocker (header, §§2, 6)</td></tr>
+<tr><td>Session_Register.html</td><td>_control/html/Session_Register.html</td><td>dd-09 session, output path, Privacy Lead domain lead, reviewer TBA, dependency dd-00-canonical-facts</td></tr>
+</tbody>
+</table>
+<p class="small">No credential values are reproduced. No field list was imported from a foreign statute. No approval, appointment, standard determination, threshold or test result has been invented. Build figures are dated and conflicts are stated rather than resolved.</p>
+</section>
+
+<section>
+<h2>11. Open items</h2>
+<ul>
+<li>G-47 remains NEEDS DECISION; no code, no signed field list, no named signatories. [PENDING LEGAL] and [UNVERIFIED] items in §6 unresolved.</li>
+<li>No determination of which de-identification standard applies; no field list may be imported from a foreign statute (G-47 §6).</li>
+<li>Legal answer required: whether patient consent is needed for research secondary use, and whether the platform or the facility may release a dataset (G-47 §6; Legal Q23).</li>
+<li>No research consent category exists (consents.category constrained to four clinical categories; default posture 'private').</li>
+<li>No suppression threshold and no k value; no named clinical/research reviewer to sign either.</li>
+<li>G-44 remains NEEDS DECISION; no erasure workflow, and the two legal questions gating in-place anonymisation are unanswered. G-42 retention periods also unset; the two notes must be signed together.</li>
+<li>No research-ethics framework (dd-34); no DPO; no verified privacy contact (03 §16).</li>
+<li>The seven-assertion test file is designed but not written; no test has been run because no dataset exists.</li>
+<li>Second answer-bank lineage still contains "strictly anonymized" and data-licensing claims; quarantined, requires founder decision on deletion (conflict 6; R-05).</li>
+<li>Inherited data-room blockers: September 2025 audit restatement ($0 equity vs 51/49) and rotation of three exposed credentials (R-01/R-02).</li>
+<li>Independent QA review at the DD gate; reviewer recorded as TBA in the Session Register.</li>
+<li>Build-census conflict across dated sources (150 / 183 migrations; 13 / 18 cipher columns) remains unreconciled; no figure in this standard is used as a control claim.</li>
+</ul>
+<p class="small">This document must not be used to assert that Wumi has a de-identification capability, to support a compliance certification, or as evidence that any dataset has been reviewed or released. It is a proposed standard and gap statement only.</p>
+</section>
+</body></html>

@@ -1,0 +1,17 @@
+09-04 03:29:59 batch start: 19 todo, model nvidia/moonshotai/kimi-k3
+09-04 03:30:01 mcp up on :51940
+09-04 03:30:01 mcp up on :51940
+09-04 03:30:03 [09] proj 1375 start
+09-04 03:30:03 [08] proj 8200 start
+09-04 03:30:17 [09] 0s queued
+09-04 03:30:17 [08] 0s queued
+09-04 03:30:27 [09] 10s running
+09-04 03:30:27 [08] 10s running
+09-04 03:40:29 [08] 610s succeeded
+09-04 03:40:49 [09] 630s succeeded
+09-04 03:40:59 [08] fail a1: no artifact
+09-04 03:41:16 [08] proj 92bb start
+09-04 03:41:19 [09] fail a1: no artifact
+09-04 03:41:28 [08] 0s running
+09-04 03:41:35 [09] proj 3a8f start
+09-04 03:41:47 [09] 0s running

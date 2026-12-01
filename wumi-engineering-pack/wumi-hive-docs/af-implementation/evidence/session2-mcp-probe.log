@@ -1,0 +1,1 @@
+{"out":"docs/af-implementation/evidence/autonomy-completion/mcp-real-execution.json","tool_events":2,"states":{"available":true,"callable":true,"executed_named":true,"result_returned":true,"authorisation":"Founder read-only allow-list (Governor + config)","completed":true,"verified":true}}

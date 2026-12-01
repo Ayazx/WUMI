@@ -1,0 +1,207 @@
+- generic [active] [ref=f13e1]:
+  - alert [ref=f13e144]: Create Next App
+  - main [ref=f13e292]:
+    - navigation [ref=f13e293]:
+      - generic [ref=f13e294]: Wumi
+      - link "Overview" [ref=f13e295] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f13e296] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f13e297] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f13e298] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f13e299] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f13e300] [cursor=pointer]:
+        - /url: /billing
+      - link "Rails" [ref=f13e301] [cursor=pointer]:
+        - /url: /rails
+      - button "Sign out" [ref=f13e303]
+    - generic [ref=f13e304]:
+      - heading "Dev Patient" [level=1] [ref=f13e305]
+      - paragraph [ref=f13e306]: WMH-QK3WGSN7 · male · born 1990-04-12
+    - paragraph [ref=f13e307]: "consent posture: private · encounters not granted · labs not granted · prescriptions not granted"
+    - paragraph [ref=f13e308]: Saved (prescribed).
+    - generic [ref=f13e309]:
+      - generic [ref=f13e310]:
+        - heading "Active problems · 2" [level=2] [ref=f13e311]
+        - list [ref=f13e312]:
+          - listitem [ref=f13e313]: Type 2 diabetes mellitus without complications
+          - listitem [ref=f13e314]: Essential (primary) hypertension
+      - generic [ref=f13e315]:
+        - heading "Allergies · 2" [level=2] [ref=f13e316]
+        - list [ref=f13e317]:
+          - listitem [ref=f13e318]: House dust mite
+          - listitem [ref=f13e319]: Penicillin
+      - generic [ref=f13e320]:
+        - heading "Current medications · 12" [level=2] [ref=f13e321]
+        - list [ref=f13e322]:
+          - listitem [ref=f13e323]: Amoxicillin 250mg capsule
+          - listitem [ref=f13e324]: Amlodipine 10mg tablet
+          - listitem [ref=f13e325]: Metformin 500mg tablet
+          - listitem [ref=f13e326]: Metformin 500mg tablet
+          - listitem [ref=f13e327]: Atorvastatin 20mg tablet
+          - listitem [ref=f13e328]: Ciprofloxacin 500mg tablet
+      - generic [ref=f13e329]:
+        - heading "Recent results · 8" [level=2] [ref=f13e330]
+        - list [ref=f13e331]:
+          - listitem [ref=f13e332]: Systolic blood pressure
+          - listitem [ref=f13e333]: Body temperature
+          - listitem [ref=f13e334]: Lipid panel — resulted
+          - listitem [ref=f13e335]: Heart rate
+          - listitem [ref=f13e336]: Systolic blood pressure
+          - listitem [ref=f13e337]: Fasting glucose
+    - generic [ref=f13e338]:
+      - generic [ref=f13e339]:
+        - heading "Order a test" [level=2] [ref=f13e340]
+        - generic [ref=f13e341]:
+          - combobox [ref=f13e342]:
+            - option "CBC panel (58410-2)" [selected]
+            - option "HbA1c (4548-4)"
+            - option "Glucose (2345-7)"
+            - option "Creatinine (2160-0)"
+          - textbox "Test name" [ref=f13e343]: CBC panel
+          - textbox "Clinical reason" [ref=f13e344]
+          - button "Send to lab" [ref=f13e345]
+      - generic [ref=f13e346]:
+        - heading "Prescribe" [level=2] [ref=f13e347]
+        - generic [ref=f13e348]:
+          - combobox [ref=f13e349]:
+            - option "Amlodipine 10mg tablet" [selected]
+            - option "Amlodipine 5mg tablet"
+            - option "Amoxicillin 250mg capsule"
+            - option "Amoxicillin/clavulanate 625mg tablet"
+            - option "Aspirin 75mg tablet"
+            - option "Atenolol 50mg tablet"
+            - option "Atorvastatin 20mg tablet"
+            - option "Azithromycin 500mg tablet"
+            - option "Bisoprolol 5mg tablet"
+            - option "Cefixime 400mg capsule"
+            - option "Cephradine 500mg capsule"
+            - option "Cetirizine 10mg tablet"
+            - option "Ciprofloxacin 500mg tablet"
+            - option "Co-trimoxazole 960mg tablet"
+            - option "Diclofenac sodium 50mg tablet"
+            - option "Esomeprazole 40mg capsule"
+            - option "Ferrous sulfate 200mg tablet"
+            - option "Folic acid 5mg tablet"
+            - option "Furosemide 40mg tablet"
+            - option "Gliclazide 80mg tablet"
+            - option "Glimepiride 2mg tablet"
+            - option "Hydrochlorothiazide 25mg tablet"
+            - option "Ibuprofen 400mg tablet"
+            - option "Levothyroxine 100mcg tablet"
+            - option "Losartan 50mg tablet"
+            - option "Mefenamic acid 500mg tablet"
+            - option "Metformin 500mg tablet"
+            - option "Metformin 850mg tablet"
+            - option "Metronidazole 400mg tablet"
+            - option "Montelukast 10mg tablet"
+            - option "Omeprazole 20mg capsule"
+            - option "Oral rehydration salts (WHO formula) sachet"
+            - option "Pantoprazole 40mg tablet"
+            - option "Paracetamol 500mg tablet"
+            - option "Paracetamol 650mg tablet"
+            - option "Prednisolone 5mg tablet"
+            - option "Rosuvastatin 10mg tablet"
+            - option "Salbutamol 100mcg/actuation inhaler"
+            - option "Zinc sulfate 20mg dispersible tablet"
+          - generic [ref=f13e350]:
+            - combobox [ref=f13e351]:
+              - option "OD" [selected]
+              - option "BD"
+              - option "TDS"
+              - option "QID"
+            - spinbutton [ref=f13e352]: "7"
+            - spinbutton [ref=f13e353]: "14"
+          - textbox "Instructions (after meals…)" [ref=f13e354]
+          - generic [ref=f13e355]:
+            - checkbox "override allergy block" [ref=f13e356]
+            - text: override allergy block
+          - textbox "Override reason" [ref=f13e357]
+          - button "Prescribe" [ref=f13e358]
+    - generic [ref=f13e359]:
+      - heading "This encounter · 11" [level=2] [ref=f13e360]
+      - list [ref=f13e361]:
+        - listitem [ref=f13e362]:
+          - generic [ref=f13e363]: medication request
+          - generic [ref=f13e364]: Amoxicillin 250mg capsule
+          - generic [ref=f13e365]: active
+        - listitem [ref=f13e366]:
+          - generic [ref=f13e367]: medication request
+          - generic [ref=f13e368]: Amlodipine 10mg tablet
+          - generic [ref=f13e369]: active
+        - listitem [ref=f13e370]:
+          - generic [ref=f13e371]: service request
+          - generic [ref=f13e372]: HbA1c
+          - generic [ref=f13e373]: active
+        - listitem [ref=f13e374]:
+          - generic [ref=f13e375]: medication request
+          - generic [ref=f13e376]: Metformin 500mg tablet
+          - generic [ref=f13e377]: active
+        - listitem [ref=f13e378]:
+          - generic [ref=f13e379]: service request
+          - generic [ref=f13e380]: CBC panel
+          - generic [ref=f13e381]: active
+        - listitem [ref=f13e382]:
+          - generic [ref=f13e383]: medication request
+          - generic [ref=f13e384]: Metformin 500mg tablet
+          - generic [ref=f13e385]: active
+        - listitem [ref=f13e386]:
+          - generic [ref=f13e387]: encounter
+          - generic [ref=f13e388]: AMB
+          - generic [ref=f13e389]: in-progress
+        - listitem [ref=f13e390]:
+          - generic [ref=f13e391]: diagnostic report
+          - generic [ref=f13e392]: Lipid panel — resulted
+          - generic [ref=f13e393]: final
+        - listitem [ref=f13e394]:
+          - generic [ref=f13e395]: medication request
+          - generic [ref=f13e396]: Metformin 500mg tablet
+          - generic [ref=f13e397]: active
+        - listitem [ref=f13e398]:
+          - generic [ref=f13e399]: encounter
+          - generic [ref=f13e400]: Type 2 diabetes mellitus without complications
+          - generic [ref=f13e401]: finished
+        - listitem [ref=f13e402]:
+          - generic [ref=f13e403]: service request
+          - generic [ref=f13e404]: Lipid panel
+          - generic [ref=f13e405]: completed
+    - generic [ref=f13e406]:
+      - heading "Encounter history · 5" [level=2] [ref=f13e407]
+      - list [ref=f13e408]:
+        - listitem [ref=f13e409]:
+          - generic [ref=f13e410]:
+            - generic [ref=f13e411]: in-progress
+            - generic [ref=f13e412]: —
+            - generic [ref=f13e413]: 2026-11-06 07:42
+        - listitem [ref=f13e414]:
+          - generic [ref=f13e415]:
+            - generic [ref=f13e416]: finished
+            - generic [ref=f13e417]: —
+            - generic [ref=f13e418]: 2026-11-06 04:47
+        - listitem [ref=f13e419]:
+          - generic [ref=f13e420]:
+            - generic [ref=f13e421]: finished
+            - generic [ref=f13e422]: Presented with sore throat and low-grade fever.
+            - generic [ref=f13e423]: 2026-10-30 07:47
+          - paragraph [ref=f13e424]: Sore throat and mild fever x3 days. Throat mildly injected, no exudate. Advised rest, fluids, symptomatic care; review if not settling.
+        - listitem [ref=f13e425]:
+          - generic [ref=f13e426]:
+            - generic [ref=f13e427]: finished
+            - generic [ref=f13e428]: Follow-up for blood pressure and glucose review.
+            - generic [ref=f13e429]: 2026-10-07 07:47
+          - paragraph [ref=f13e430]: Follow-up. Fasting glucose improved on metformin. Continue current plan.
+        - listitem [ref=f13e431]:
+          - generic [ref=f13e432]:
+            - generic [ref=f13e433]: finished
+            - generic [ref=f13e434]: —
+            - generic [ref=f13e435]: 2026-07-09 07:47
+    - generic [ref=f13e436]:
+      - heading "New encounter" [level=2] [ref=f13e437]
+      - generic [ref=f13e438]:
+        - textbox "Reason for visit" [ref=f13e439]
+        - textbox "Clinical note" [ref=f13e440]
+        - textbox "Assessment" [ref=f13e441]
+        - button "Save encounter" [ref=f13e442]

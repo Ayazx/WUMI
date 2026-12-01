@@ -1,0 +1,6 @@
+label,ref,tracked_files,source_files,source_loc,source_by_ext,test_files,pgtap_assertions,playwright_or_dart_test_calls,migrations,api_rpcs,doc_files,doc_loc,adr_headings,decision_notes
+baseline-health,75c8592,909,735,185964,"{"".dart"": 445, "".java"": 1, "".kt"": 1, "".py"": 2, "".sh"": 11, "".sql"": 272, "".swift"": 3}",220,1566,928,183,279,10,1527,0,0
+baseline-platform,1031d41,186,70,5888,"{"".mjs"": 5, "".sql"": 1, "".ts"": 36, "".tsx"": 28}",10,0,23,0,0,89,7278,15,7
+current-health,HEAD,921,747,187754,"{"".dart"": 449, "".java"": 1, "".kt"": 1, "".py"": 2, "".sh"": 11, "".sql"": 280, "".swift"": 3}",227,1617,939,187,288,10,1527,0,0
+current-platform,HEAD,203,79,6484,"{"".mjs"": 6, "".sql"": 1, "".ts"": 41, "".tsx"": 31}",12,0,29,0,0,97,8292,16,7
+current-hive,HEAD,30,11,737,"{"".mjs"": 1, "".sh"": 9, "".sql"": 1}",0,0,0,0,0,4,141,0,0

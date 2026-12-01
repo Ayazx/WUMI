@@ -1,0 +1,442 @@
+{
+  "at": "2026-11-25T19:57:57.674Z",
+  "database": "hive-registry",
+  "source": "hive-registry:postgres@port-5432:read-only",
+  "af_ready": false,
+  "counts": {
+    "instructions": 3,
+    "reports": 7,
+    "escalations": 1,
+    "tasks": 11,
+    "events": 68,
+    "active_cycle": 1
+  },
+  "sessions": [
+    {
+      "id": "00-founder:ses_e125f68d0ffe87djV0Men74Pth",
+      "team": "00-founder",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "01-chief:ses_e1935522fffegHFE3OaFjT0AQj",
+      "team": "01-chief",
+      "status": "active",
+      "model": "beam-free"
+    },
+    {
+      "id": "02-architecture:ses_e19359973ffeQC57LPRtUKVQR5",
+      "team": "02-architecture",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "03-backend:ses_e19359730ffeBcr5pUSXTItd0Z",
+      "team": "03-backend",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "04-database:ses_e193594f6ffegWyKB3TR2lsR4X",
+      "team": "04-database",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "05-frontend:ses_e193592c7ffeQGTOPrC3P70kPt",
+      "team": "05-frontend",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "06-ai:ses_e1935904cffeleS3D7j3onaBBg",
+      "team": "06-ai",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "07-clinical:ses_e19358e16ffevtS8d5vyX1J1z1",
+      "team": "07-clinical",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "08-security:ses_e19358bf8ffefr3yiqaXn51nkj",
+      "team": "08-security",
+      "status": "active",
+      "model": "beam-free"
+    },
+    {
+      "id": "09-qa:ses_e19358989ffeTzp7pB1ItLDgHC",
+      "team": "09-qa",
+      "status": "active",
+      "model": "beam-free"
+    },
+    {
+      "id": "10-infra:ses_e1935873dffehC1opWH7Y6rEkv",
+      "team": "10-infra",
+      "status": "active",
+      "model": "beam-free"
+    },
+    {
+      "id": "lane-contracts-migrations:ses_df286a2deffeePzzBV2kRRBAev",
+      "team": "lane-contracts-migrations",
+      "status": "active",
+      "model": "hy4-flash"
+    },
+    {
+      "id": "lane-pharmacy-db:ses_df286ab81ffejQcU7XF4tWNT8Y",
+      "team": "lane-pharmacy-db",
+      "status": "active",
+      "model": "hy4-flash"
+    },
+    {
+      "id": "lane-pharmacy-web:ses_df286b4b0ffe5NbGE50R26NOQm",
+      "team": "lane-pharmacy-web",
+      "status": "active",
+      "model": "hy4-flash"
+    },
+    {
+      "id": "lane-rails-web:ses_df2869a50ffe3ILZFpjeuy4Hdm",
+      "team": "lane-rails-web",
+      "status": "active",
+      "model": "hy4-flash"
+    }
+  ],
+  "cycle_heartbeat_age_ms": {
+    "seconds": 14,
+    "milliseconds": 204.569
+  },
+  "af": {
+    "status": "AF_MIGRATIONS_NOT_APPLIED"
+  },
+  "fields": {
+    "instructions": {
+      "value": 3,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "reports": {
+      "value": 7,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "escalations": {
+      "value": 1,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "tasks": {
+      "value": 11,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "events": {
+      "value": 68,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "active_cycle": {
+      "value": 1,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "sessions": {
+      "value": [
+        "00-founder:ses_e125f68d0ffe87djV0Men74Pth",
+        "01-chief:ses_e1935522fffegHFE3OaFjT0AQj",
+        "02-architecture:ses_e19359973ffeQC57LPRtUKVQR5",
+        "03-backend:ses_e19359730ffeBcr5pUSXTItd0Z",
+        "04-database:ses_e193594f6ffegWyKB3TR2lsR4X",
+        "05-frontend:ses_e193592c7ffeQGTOPrC3P70kPt",
+        "06-ai:ses_e1935904cffeleS3D7j3onaBBg",
+        "07-clinical:ses_e19358e16ffevtS8d5vyX1J1z1",
+        "08-security:ses_e19358bf8ffefr3yiqaXn51nkj",
+        "09-qa:ses_e19358989ffeTzp7pB1ItLDgHC",
+        "10-infra:ses_e1935873dffehC1opWH7Y6rEkv",
+        "lane-contracts-migrations:ses_df286a2deffeePzzBV2kRRBAev",
+        "lane-pharmacy-db:ses_df286ab81ffejQcU7XF4tWNT8Y",
+        "lane-pharmacy-web:ses_df286b4b0ffe5NbGE50R26NOQm",
+        "lane-rails-web:ses_df2869a50ffe3ILZFpjeuy4Hdm"
+      ],
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "cycle_heartbeat_age_ms": {
+      "value": {
+        "seconds": 14,
+        "milliseconds": 204.569
+      },
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "af_ready": {
+      "value": false,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "AF_MIGRATIONS_NOT_APPLIED"
+    },
+    "af": {
+      "value": null,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "AF_MIGRATIONS_NOT_APPLIED"
+    },
+    "readiness.registry_connectivity": {
+      "value": true,
+      "detail": "select 1 succeeded",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "readiness.schema": {
+      "value": false,
+      "detail": "required tables missing",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "readiness.migration": {
+      "value": false,
+      "detail": "AF_MIGRATIONS_NOT_APPLIED",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "AF_MIGRATIONS_NOT_APPLIED"
+    },
+    "readiness.registry_target": {
+      "value": true,
+      "detail": "registry DSN must not target product port 64322",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "EXPLICIT_TARGET_RULE"
+    },
+    "readiness.supervisor": {
+      "value": false,
+      "detail": "AF_DATABASE_ENABLED=0",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "FLAG_STATE"
+    },
+    "readiness.governor": {
+      "value": false,
+      "detail": "AF_GOVERNOR_ENABLED=0",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "FLAG_STATE"
+    },
+    "readiness.task_generation": {
+      "value": false,
+      "detail": "AF_SELF_DIRECTION_ENABLED=0",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "FLAG_STATE"
+    },
+    "readiness.report_processing": {
+      "value": false,
+      "detail": "AF_FOUNDER_WAKE_ENABLED=0",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "FLAG_STATE"
+    },
+    "readiness.recovery": {
+      "value": false,
+      "detail": "AF_RECOVERY_ENABLED=0",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "FLAG_STATE"
+    },
+    "readiness.founder": {
+      "value": false,
+      "detail": "no live Founder turn evidence",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "NOT_VERIFIED"
+    },
+    "readiness.chief": {
+      "value": false,
+      "detail": "no live Chief turn evidence",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "NOT_VERIFIED"
+    },
+    "readiness.mcp": {
+      "value": false,
+      "detail": "no named tool execution evidence",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "NOT_VERIFIED"
+    },
+    "readiness.provider": {
+      "value": false,
+      "detail": "provider availability not verified",
+      "source": "hive-registry:read-only",
+      "at": "2026-11-25T19:57:57.716Z",
+      "verification": "NOT_VERIFIED"
+    },
+    "gate0.state": {
+      "value": "PASS",
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "DESIGNED_AND_ISOLATED_TESTED"
+    },
+    "gate1.state": {
+      "value": "NOT_PASSED",
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "DERIVED_FROM_REAL_CYCLE_COUNT_AND_READINESS"
+    },
+    "gate2.state": {
+      "value": "NOT_TESTED",
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "EXPLICIT_NOT_TESTED"
+    },
+    "gate3.state": {
+      "value": "NOT_STARTED",
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T19:57:57.674Z",
+      "verification": "EXPLICIT_NOT_AUTHORIZED"
+    }
+  },
+  "effective_flags": {
+    "database": false,
+    "gateway": false,
+    "lease": false,
+    "eventbus": false,
+    "governor": false,
+    "conductor": false,
+    "watchdog": false,
+    "founderWake": false,
+    "selfDirection": false,
+    "recovery": false,
+    "chiefOrchestration": false
+  },
+  "readiness": {
+    "at": "2026-11-25T19:57:57.716Z",
+    "source": "hive-registry:read-only",
+    "af_ready": false,
+    "checks": {
+      "registry_connectivity": {
+        "ready": true,
+        "detail": "select 1 succeeded",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "QUERY_VERIFIED"
+      },
+      "schema": {
+        "ready": false,
+        "detail": "required tables missing",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "QUERY_VERIFIED"
+      },
+      "migration": {
+        "ready": false,
+        "detail": "AF_MIGRATIONS_NOT_APPLIED",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "AF_MIGRATIONS_NOT_APPLIED"
+      },
+      "registry_target": {
+        "ready": true,
+        "detail": "registry DSN must not target product port 64322",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "EXPLICIT_TARGET_RULE"
+      },
+      "supervisor": {
+        "ready": false,
+        "detail": "AF_DATABASE_ENABLED=0",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "FLAG_STATE"
+      },
+      "governor": {
+        "ready": false,
+        "detail": "AF_GOVERNOR_ENABLED=0",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "FLAG_STATE"
+      },
+      "task_generation": {
+        "ready": false,
+        "detail": "AF_SELF_DIRECTION_ENABLED=0",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "FLAG_STATE"
+      },
+      "report_processing": {
+        "ready": false,
+        "detail": "AF_FOUNDER_WAKE_ENABLED=0",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "FLAG_STATE"
+      },
+      "recovery": {
+        "ready": false,
+        "detail": "AF_RECOVERY_ENABLED=0",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "FLAG_STATE"
+      },
+      "founder": {
+        "ready": false,
+        "detail": "no live Founder turn evidence",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "NOT_VERIFIED"
+      },
+      "chief": {
+        "ready": false,
+        "detail": "no live Chief turn evidence",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "NOT_VERIFIED"
+      },
+      "mcp": {
+        "ready": false,
+        "detail": "no named tool execution evidence",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "NOT_VERIFIED"
+      },
+      "provider": {
+        "ready": false,
+        "detail": "provider availability not verified",
+        "source": "hive-registry:read-only",
+        "at": "2026-11-25T19:57:57.716Z",
+        "verification": "NOT_VERIFIED"
+      }
+    }
+  },
+  "gates": {
+    "gate0": {
+      "state": "PASS",
+      "verification": "DESIGNED_AND_ISOLATED_TESTED"
+    },
+    "gate1": {
+      "state": "NOT_PASSED",
+      "verification": "DERIVED_FROM_REAL_CYCLE_COUNT_AND_READINESS"
+    },
+    "gate2": {
+      "state": "NOT_TESTED",
+      "verification": "EXPLICIT_NOT_TESTED"
+    },
+    "gate3": {
+      "state": "NOT_STARTED",
+      "verification": "EXPLICIT_NOT_AUTHORIZED"
+    },
+    "real_cycles_verified": 0
+  },
+  "control_room": {
+    "status": "AF_MIGRATIONS_NOT_APPLIED"
+  }
+}

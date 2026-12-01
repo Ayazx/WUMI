@@ -1,0 +1,9 @@
+- generic [active] [ref=f24e1]:
+  - main [ref=f24e2]:
+    - paragraph [ref=f24e3]: Reception · js ready
+    - heading "Patient lookup" [level=1] [ref=f24e4]
+    - generic [ref=f24e5]:
+      - textbox "CNIC 33300-1234567-8 or card WMH-XXXXXXXX" [ref=f24e6]: "1111100000999"
+      - button "Search" [ref=f24e7]
+    - generic [ref=f24e9]: "{ \"found\": true, \"app_id\": \"WMH-YBF31T9K\", \"gender\": \"other\", \"birth_date\": \"1990-01-01\", \"given_name\": \"Dev\", \"patient_id\": \"c9000000-0000-0000-0000-000000000001\", \"photo_path\": null, \"claim_state\": \"unclaimed\", \"family_name\": \"UnclaimedPatient\" }"
+  - alert [ref=f24e8]

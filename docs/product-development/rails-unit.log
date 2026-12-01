@@ -1,0 +1,46 @@
+
+> hospital-web@0.1.0 test:unit
+> node --test scripts/*.test.mjs
+
+(node:86088) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/src/lib/dashboard-nav.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all capabilities granted -> 13 links, no sub-route or receipt links (4.576825ms)
+✔ all capabilities denied -> no links (5.202186ms)
+✔ no capability set (no facility / RPC refused) -> no links (0.58506ms)
+✔ missing, unknown, or non-boolean keys fail closed (2.366909ms)
+✔ 15 fixed keys, one per contract route (0.58268ms)
+✔ active org: one distinct organization resolves, even with two roles (0.68924ms)
+✔ active org: zero, several, or malformed rows fail closed (0.762206ms)
+✔ capability RPC: strict booleans under known keys only (3.384451ms)
+✔ capability RPC: error, non-object, no org -> null (3.75266ms)
+(node:86089) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/src/lib/facility-selection.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ two organizations: a cookie choice selects that org, not the first row (4.531936ms)
+✔ forged or stale cookie cannot widen scope (0.861523ms)
+✔ revoked membership is absent from the live list and cannot be selected (0.678973ms)
+✔ zero or several unresolved organizations fail closed (0.493767ms)
+✔ exactly one organization resolves without a cookie (0.494898ms)
+✔ refresh: a new valid choice takes effect on the next read (0.456883ms)
+✔ require failure is a named refusal, not an empty organization (0.975299ms)
+✔ client-supplied reference range cannot change the stored range (12.342248ms)
+✔ sex-specific range wins over both/any (2.212789ms)
+✔ non-numeric and blank values are handled safely (1.007216ms)
+✔ no authoritative range leaves range fields null (9.810355ms)
+✔ billing list and receipt share a two-decimal money format (312.797487ms)
+✔ non-finite amounts never render as NaN or a fabricated number (1.17944ms)
+✔ reason vocabulary is per finding kind, matching Flutter (6.046716ms)
+✔ valid per-finding ack is accepted (1.724817ms)
+✔ arbitrary, wrong-kind, stale and duplicate acks are rejected (1.194653ms)
+✔ missing and blank major acks are rejected; contraindicated alone needs no ack (4.086777ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2095.436989

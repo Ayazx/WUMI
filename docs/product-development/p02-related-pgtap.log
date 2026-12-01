@@ -1,0 +1,544 @@
+=== result_entry_test ===
+ plan  
+-------
+ 1..25
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+              set_config              
+--------------------------------------
+ 64c3655c-37e9-497d-ad96-b49561394b33
+(1 row)
+
+                                             ok                                             
+--------------------------------------------------------------------------------------------
+ ok 1 - (1) C4 ALLOW: a held order yields exactly one lab-owned draft diagnostic_reports id
+(1 row)
+
+                                        is                                         
+-----------------------------------------------------------------------------------
+ ok 2 - (2) C4 idempotent: a second get-or-create returns the SAME draft report id
+(1 row)
+
+                                           is                                           
+----------------------------------------------------------------------------------------
+ ok 3 - (3) C4 idempotent: exactly ONE diagnostic_reports row exists for the held order
+(1 row)
+
+                                                ok                                                 
+---------------------------------------------------------------------------------------------------
+ ok 4 - (4) C12: the report specimen_type persists and specimen_note round-trips ENCRYPTED (bytea)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                                                                           set_config                                                                                           
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"report_id": "64c3655c-37e9-497d-ad96-b49561394b33", "collected_at": "2026-11-25T18:58:31.791049+00:00", "specimen_note": "Fasting sample; slight hemolysis noted", "specimen_type": "blood"}
+(1 row)
+
+                                                                      ok                                                                      
+----------------------------------------------------------------------------------------------------------------------------------------------
+ ok 5 - (4b) W-7: api_get_lab_specimen reads the specimen back — type + collected_at + the DECRYPTED note round-trip (draft survives restart)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000002","role":"authenticated"}
+(1 row)
+
+                                                 throws_ok                                                 
+-----------------------------------------------------------------------------------------------------------
+ ok 6 - (5) C4 DENY: a lab NOT holding the order cannot create/open its report (order-holding gate, DF-49)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5d000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                      throws_ok                                       
+--------------------------------------------------------------------------------------
+ ok 7 - (6) C4 DENY: a non-lab caller (ordering doctor) cannot create/open the report
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+              set_config              
+--------------------------------------
+ 2a5719d3-ccd8-428b-81e8-17b06ec1f442
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ 0a70707e-05c3-4835-9d96-e66cce7e06b8
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ b1a67c3c-e733-4897-b2f0-8d328be3da40
+(1 row)
+
+              set_config              
+--------------------------------------
+ a383df23-02ab-4644-9763-eea8a0ccfc35
+(1 row)
+
+              set_config              
+--------------------------------------
+ afc04692-0b6d-4f69-a37c-a6303799d701
+(1 row)
+
+              set_config              
+--------------------------------------
+ 52c354bf-8fb9-46a0-9b34-9f635c09dbcd
+(1 row)
+
+              set_config              
+--------------------------------------
+ 186f6146-a500-4a2b-a76a-cbdd3cbfb0cc
+(1 row)
+
+              set_config              
+--------------------------------------
+ e55e12d7-058f-406e-9118-b78da595bdbe
+(1 row)
+
+                                      is                                      
+------------------------------------------------------------------------------
+ ok 8 - (7) a unit-matched quantity BELOW its range computes interpretation L
+(1 row)
+
+                                      is                                      
+------------------------------------------------------------------------------
+ ok 9 - (8) a unit-matched quantity ABOVE its range computes interpretation H
+(1 row)
+
+                                       is                                       
+--------------------------------------------------------------------------------
+ ok 10 - (9) a unit-matched quantity WITHIN its range computes interpretation N
+(1 row)
+
+                                                          is                                                           
+-----------------------------------------------------------------------------------------------------------------------
+ ok 11 - (10) UNIT MISMATCH (range mEq/L vs value mmol/L) → NO auto-flag (interpretation NULL, footguns short-circuit)
+(1 row)
+
+                                                 is                                                  
+-----------------------------------------------------------------------------------------------------
+ ok 12 - (11) a manual critical below range stores the DIRECTIONAL critical code LL (never a bare A)
+(1 row)
+
+                                                       ok                                                        
+-----------------------------------------------------------------------------------------------------------------
+ ok 13 - (12) C11 canonical marker: interpretation IN (LL,HH) OR (overridden AND A) is TRUE for the critical row
+(1 row)
+
+                                             ok                                             
+--------------------------------------------------------------------------------------------
+ ok 14 - (13) a lab override sets interpretation_overridden=true and stores the chosen code
+(1 row)
+
+                                            ok                                             
+-------------------------------------------------------------------------------------------
+ ok 15 - (14) C11: a bare A (interpretation_overridden=false) is abnormal but NOT critical
+(1 row)
+
+                                                ok                                                
+--------------------------------------------------------------------------------------------------
+ ok 16 - (15) C12: a per-analyte p_note round-trips to observations.note_cipher (encrypted bytea)
+(1 row)
+
+                                                            ok                                                             
+---------------------------------------------------------------------------------------------------------------------------
+ ok 17 - (16) C15: a value_type=codeable observation with a seeded analyte_value_sets answer inserts cleanly (FK resolves)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+        api_amend_observation         
+--------------------------------------
+ 2a5719d3-ccd8-428b-81e8-17b06ec1f442
+(1 row)
+
+                                            ok                                             
+-------------------------------------------------------------------------------------------
+ ok 18 - (17) AMEND flips the SAME observation's value (60→95) + status=amended (in place)
+(1 row)
+
+                                                           ok                                                            
+-------------------------------------------------------------------------------------------------------------------------
+ ok 19 - (18) AMEND wrote an old→new UPDATE audit row and left exactly ONE observation row (not a new row, not a DELETE)
+(1 row)
+
+              set_config              
+--------------------------------------
+ b1a67c3c-e733-4897-b2f0-8d328be3da40
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+        api_amend_observation         
+--------------------------------------
+ b1a67c3c-e733-4897-b2f0-8d328be3da40
+(1 row)
+
+                                                      is                                                      
+--------------------------------------------------------------------------------------------------------------
+ ok 20 - (18b) W-3: AMEND recomputes interpretation — Na 140(N) amended to 900 (>145) flips to H, not stale N
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+        api_amend_observation         
+--------------------------------------
+ 52c354bf-8fb9-46a0-9b34-9f635c09dbcd
+(1 row)
+
+                                                  ok                                                  
+------------------------------------------------------------------------------------------------------
+ ok 21 - (18c) W-3: AMEND preserves a manual override — an overridden H stays H (not recomputed to N)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000002","role":"authenticated"}
+(1 row)
+
+                                       throws_ok                                        
+----------------------------------------------------------------------------------------
+ ok 22 - (19) DENY: a lab NOT holding the order cannot upsert a result (not_authorized)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5d000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                          throws_ok                                          
+---------------------------------------------------------------------------------------------
+ ok 23 - (20) DENY: a non-lab caller (ordering doctor) cannot upsert a result at the lab org
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ b7afb560-ade5-4dc5-98ce-cd77cc13b61c
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ b7afb560-ade5-4dc5-98ce-cd77cc13b61c
+(1 row)
+
+                                                             is                                                             
+----------------------------------------------------------------------------------------------------------------------------
+ ok 24 - (21) I-9: a free-text (NULL code) line re-saved with the same display UPDATEs the same row (deduped, not appended)
+(1 row)
+
+                                                            throws_ok                                                            
+---------------------------------------------------------------------------------------------------------------------------------
+ ok 25 - (22) I-4: a duplicate (service_request_id, organization_id) diagnostic_reports insert is rejected by the partial UNIQUE
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+exit=0
+=== result_interpretation_onesided_test ===
+ plan  
+-------
+ 1..13
+(1 row)
+
+                                     is                                      
+-----------------------------------------------------------------------------
+ ok 1 - (1) one-sided HIGH: 200 > 150 with low NULL -> H (the bug: was NULL)
+(1 row)
+
+                              is                              
+--------------------------------------------------------------
+ ok 2 - (2) one-sided within the upper bound: 100 <= 150 -> N
+(1 row)
+
+                                         is                                         
+------------------------------------------------------------------------------------
+ ok 3 - (3) one-sided LOW: 30 < 40 with high NULL -> L (HDL-style lower-bound-only)
+(1 row)
+
+                             is                             
+------------------------------------------------------------
+ ok 4 - (4) one-sided within the lower bound: 50 >= 40 -> N
+(1 row)
+
+                       is                       
+------------------------------------------------
+ ok 5 - (5) two-sided STILL works: 20 > 15 -> H
+(1 row)
+
+                      is                      
+----------------------------------------------
+ ok 6 - (6) two-sided STILL works: 2 < 5 -> L
+(1 row)
+
+                is                
+----------------------------------
+ ok 7 - (7) two-sided within -> N
+(1 row)
+
+                                     is                                     
+----------------------------------------------------------------------------
+ ok 8 - (8) UNIT MISMATCH short-circuits -> NULL (footguns guard preserved)
+(1 row)
+
+                 is                 
+------------------------------------
+ ok 9 - (9) NO bound at all -> NULL
+(1 row)
+
+               is                
+---------------------------------
+ ok 10 - (10) NULL value -> NULL
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"3a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+              set_config              
+--------------------------------------
+ f9551893-5545-4a1a-83a6-e7cf60de024f
+(1 row)
+
+                                            is                                            
+------------------------------------------------------------------------------------------
+ ok 11 - (11) wrapper STORES H for a one-sided triglyceride 200 > 150 (was NULL pre-0089)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"3a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ f9551893-5545-4a1a-83a6-e7cf60de024f
+(1 row)
+
+                                 is                                  
+---------------------------------------------------------------------
+ ok 12 - (12) re-upsert within the one-sided bound (100 <= 150) -> N
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"3a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ f9551893-5545-4a1a-83a6-e7cf60de024f
+(1 row)
+
+                                          is                                           
+---------------------------------------------------------------------------------------
+ ok 13 - (13) unit mismatch (mg/dL value vs mmol/L range) still short-circuits -> NULL
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+exit=0
+=== ordering_provider_result_test ===
+ plan 
+------
+ 1..8
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000002"}
+(1 row)
+
+                                       is                                        
+---------------------------------------------------------------------------------
+ ok 1 - (1) ordered_by_caller is true for an order on the caller's own encounter
+(1 row)
+
+                                              ok                                               
+-----------------------------------------------------------------------------------------------
+ ok 2 - (2) the ordering clinician's summary lists the report released against their own order
+(1 row)
+
+                         is                         
+----------------------------------------------------
+ ok 3 - (3) no labs consent exists for this patient
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000005"}
+(1 row)
+
+                                            is                                             
+-------------------------------------------------------------------------------------------
+ ok 4 - (4) DENY: a clinician who did not record the encounter gains nothing from the rule
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000005"}
+(1 row)
+
+                                  is                                   
+-----------------------------------------------------------------------
+ ok 5 - (5) a lab report inherits its order's display name at creation
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000002"}
+(1 row)
+
+                       ok                       
+------------------------------------------------
+ ok 6 - (6) a released report is never nameless
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000002"}
+(1 row)
+
+                                                ok                                                 
+---------------------------------------------------------------------------------------------------
+ ok 7 - (7) the ordering clinician reads the value AND the abnormal flag, not just the report name
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000005"}
+(1 row)
+
+                                              is                                              
+----------------------------------------------------------------------------------------------
+ ok 8 - (8) DENY: ordered_by_report is false for a clinician who did not record the encounter
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+exit=0
+=== lab_results_read_test ===
+ plan  
+-------
+ 1..12
+(1 row)
+
+                          has_function                           
+-----------------------------------------------------------------
+ ok 1 - (1) public.api_get_lab_results(text,text,int,int) exists
+(1 row)
+
+                         is                         
+----------------------------------------------------
+ ok 2 - (2) api_get_lab_results is SECURITY DEFINER
+(1 row)
+
+                                                      ok                                                      
+--------------------------------------------------------------------------------------------------------------
+ ok 3 - (3) api_get_lab_results body has NO name column and NO decrypt — App-ID/status/test/date only (D5-31)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"2a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                   is                                    
+-------------------------------------------------------------------------
+ ok 4 - (4) ALLOW: Lab A sees exactly its 2 held reports (draft + final)
+(1 row)
+
+                                   ok                                   
+------------------------------------------------------------------------
+ ok 5 - (5) each Results row has patient_app_id and NO name key (D5-31)
+(1 row)
+
+                                     is                                     
+----------------------------------------------------------------------------
+ ok 6 - (6) FILTER: status=draft narrows to the 1 registered (draft) report
+(1 row)
+
+                              is                               
+---------------------------------------------------------------
+ ok 7 - (7) FILTER: status=final narrows to the 1 final report
+(1 row)
+
+                                         is                                         
+------------------------------------------------------------------------------------
+ ok 8 - (8) DENY: Lab A does NOT see Lab B's report (accepted_by_org bypass, DF-49)
+(1 row)
+
+                                       is                                       
+--------------------------------------------------------------------------------
+ ok 9 - (9) SEARCH: p_search=Blood matches only the Complete Blood Count report
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"2a000000-0000-0000-0000-000000000002","role":"authenticated"}
+(1 row)
+
+                            is                            
+----------------------------------------------------------
+ ok 10 - (10) ALLOW: Lab B sees exactly its 1 held report
+(1 row)
+
+                                            is                                             
+-------------------------------------------------------------------------------------------
+ ok 11 - (11) DENY: Lab B does NOT see either of Lab A's reports (bypass, both directions)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"2c000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                       throws_ok                        
+--------------------------------------------------------
+ ok 12 - (12) DENY: a non-lab caller → not_a_lab_member
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+exit=0

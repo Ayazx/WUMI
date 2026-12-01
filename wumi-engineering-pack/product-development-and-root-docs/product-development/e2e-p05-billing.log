@@ -1,0 +1,45 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [setup] › tests/auth.setup.ts:12:1 › authenticate as staff (2.7s)
+  ✘  2 [chromium] › tests/billing.spec.ts:8:1 › billing list and invoice detail agree on amount and status (5.9s)
+
+
+  1) [chromium] › tests/billing.spec.ts:8:1 › billing list and invoice detail agree on amount and status 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('row', { name: /INV-SEED-00001/ })
+    Expected substring: "PKR 1,500.00"
+    Received string:    "INV-SEED-00001Dev PatientissuedPKR 1,500PKR 0PKR 1,500open"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('row', { name: /INV-SEED-00001/ }) with timeout 5000ms
+      - waiting for getByRole('row', { name: /INV-SEED-00001/ })
+        14 × locator resolved to <tr class="border-t border-line">…</tr>
+           - unexpected value "INV-SEED-00001Dev PatientissuedPKR 1,500PKR 0PKR 1,500open"
+
+
+      11 |
+      12 |   const row = page.getByRole("row", { name: /INV-SEED-00001/ });
+    > 13 |   await expect(row).toContainText("PKR 1,500.00");
+         |                     ^
+      14 |   await expect(row.getByText("Issued", { exact: true })).toBeVisible();
+      15 |
+      16 |   await row.getByRole("link", { name: "open" }).click();
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/billing.spec.ts:13:21
+
+    Error Context: test-results/billing-billing-list-and-i-13d7d--agree-on-amount-and-status-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/billing-billing-list-and-i-13d7d--agree-on-amount-and-status-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/billing-billing-list-and-i-13d7d--agree-on-amount-and-status-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/billing.spec.ts:8:1 › billing list and invoice detail agree on amount and status 
+  1 passed (12.1s)

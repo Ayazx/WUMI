@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 51 Filter Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 540px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+/* ── filter chips ────────────────────────────────
+   facet grammar: idle = hairline pill; active = ink
+   fill, count swaps to paper; each carries its count
+   so the ledger never lies about volume. Clear-all
+   states the current predicate. */
+.facets { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 0; cursor: pointer; font: inherit;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .03em;
+  padding: 8px 14px; border-radius: var(--radius-pill);
+  background: var(--card); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: background-color .18s var(--ease), color .18s, box-shadow .18s, transform .14s var(--ease);
+}
+.chip:hover { box-shadow: inset 0 0 0 1px rgba(10,10,10,.3); }
+.chip:active { transform: scale(.98); }
+.chip:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--hairline), var(--focus); }
+.chip .n { font-size: 10px; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
+.chip[aria-pressed="true"] .n { color: color-mix(in oklch, var(--paper), transparent 30%); }
+.chip .x { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; transition: background-color .15s; }
+.chip[aria-pressed="true"]:hover .x { background: color-mix(in oklch, var(--paper), transparent 80%); }
+.chip .x svg { width: 8px; height: 8px; stroke: currentColor; stroke-width: 2.6; fill: none; stroke-linecap: round; }
+.state { margin-top: 18px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; gap: 16px; align-items: center; }
+.clear { border: 0; background: transparent; cursor: pointer; font: inherit; color: var(--emerald); text-decoration: underline; text-underline-offset: 4px; padding: 0; }
+.clear:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
+.clear[hidden] { display: none; }
+
+/* results row — reacts to predicate */
+.results { margin-top: 32px; border-top: 1px solid var(--hairline); }
+.res { display: flex; justify-content: space-between; gap: 16px; padding: 14px 2px; border-bottom: 1px solid var(--hairline-soft); font-size: 14.5px; transition: opacity .25s var(--ease); }
+.res .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.res.hide { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 51 · filter chips</p>
+    <h1>The ledger, <em>interrogated</em>.</h1>
+    <p class="lead">Facet chips over the audit feed: each carries its true count, active chips go ink, the predicate line states what you're looking at.</p>
+  </header>
+
+  <div class="facets" role="group" aria-label="Filter ledger">
+    <button class="chip" data-f="grant" aria-pressed="false">grants <span class="n">2</span></button>
+    <button class="chip" data-f="denial" aria-pressed="true">denials <span class="n">2</span><span class="x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></span></button>
+    <button class="chip" data-f="labs" aria-pressed="false">labs <span class="n">1</span></button>
+    <button class="chip" data-f="identity" aria-pressed="false">identity <span class="n">1</span></button>
+  </div>
+  <div class="state">
+    <span id="pred">denials · 2 entries</span>
+    <button class="clear" id="clear" hidden>clear all</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="res" data-f="grant"><span>Dr. A. Awan — encounter grant</span><span class="tag">grant</span></div>
+    <div class="res" data-f="grant"><span>Pharmacy rail — read-only grant</span><span class="tag">grant</span></div>
+    <div class="res" data-f="denial"><span>Third-party request — refused</span><span class="tag">denial</span></div>
+    <div class="res" data-f="denial"><span>Insurer access — refused</span><span class="tag">denial</span></div>
+    <div class="res" data-f="labs"><span>Chemistry panel published</span><span class="tag">labs</span></div>
+    <div class="res" data-f="identity"><span>QR health card issued</span><span class="tag">identity</span></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const chips = [...document.querySelectorAll('.chip')];
+  const rows = [...document.querySelectorAll('.res')];
+  const pred = document.getElementById('pred');
+  const clear = document.getElementById('clear');
+
+  const active = () => chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.dataset.f);
+  const sync = () => {
+    const on = active();
+    rows.forEach(r => r.classList.toggle('hide', on.length && !on.includes(r.dataset.f)));
+    const n = rows.filter(r => !r.classList.contains('hide')).length;
+    pred.textContent = on.length ? `${on.join(' + ')} · ${n} ${n === 1 ? 'entry' : 'entries'}` : `all events · ${rows.length}`;
+    clear.hidden = !on.length;
+  };
+  chips.forEach(c => c.addEventListener('click', () => {
+    const on = c.getAttribute('aria-pressed') === 'true';
+    c.setAttribute('aria-pressed', String(!on));
+    sync();
+  }));
+  clear.addEventListener('click', () => { chips.forEach(c => c.setAttribute('aria-pressed', 'false')); sync(); });
+  sync();
+})();
+</script>
+</body>
+</html>

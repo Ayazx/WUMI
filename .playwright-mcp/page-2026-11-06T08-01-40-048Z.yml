@@ -1,0 +1,65 @@
+- generic [active] [ref=f4e1]:
+  - alert [ref=f4e53]: PKR 1,500 · DRAFT
+  - main [ref=f4e100]:
+    - navigation [ref=f4e101]:
+      - generic [ref=f4e102]: Wumi
+      - link "Overview" [ref=f4e103] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f4e104] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f4e105] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f4e106] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f4e107] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f4e108] [cursor=pointer]:
+        - /url: /billing
+      - button "Sign out" [ref=f4e110]
+    - generic [ref=f4e111]:
+      - generic [ref=f4e112]:
+        - paragraph [ref=f4e113]: INV-20261106-00003
+        - heading "PKR 1,500 · draft" [level=1] [ref=f4e114]:
+          - text: PKR 1,500
+          - generic [ref=f4e115]: · draft
+        - paragraph [ref=f4e116]: paid PKR 0 · outstanding PKR 1,500
+      - link "Patient record →" [ref=f4e117] [cursor=pointer]:
+        - /url: /patients/e0000000-0000-0000-0000-0000000000d1
+    - paragraph [ref=f4e118]: Saved.
+    - table [ref=f4e120]:
+      - rowgroup [ref=f4e121]:
+        - row [ref=f4e122]:
+          - columnheader "Description" [ref=f4e123]
+          - columnheader "Qty" [ref=f4e124]
+          - columnheader "Unit" [ref=f4e125]
+          - columnheader "Amount" [ref=f4e126]
+      - rowgroup [ref=f4e127]:
+        - row [ref=f4e128]:
+          - cell "Outpatient consultation" [ref=f4e129]
+          - cell "1" [ref=f4e130]
+          - cell "PKR 1,500" [ref=f4e131]
+          - cell "PKR 1,500" [ref=f4e132]
+    - generic [ref=f4e133]:
+      - generic [ref=f4e134]:
+        - heading "Add a line" [level=2] [ref=f4e135]
+        - generic [ref=f4e136]:
+          - generic [ref=f4e137]:
+            - text: Service
+            - combobox "Service" [ref=f4e138]:
+              - option "Outpatient consultation — PKR 1,500 (consultation)" [selected]
+              - option "Complete blood count — PKR 800 (lab)"
+              - option "HbA1c — PKR 1,200 (lab)"
+              - option "Metformin 500mg (30 tablets) — PKR 350 (pharmacy)"
+              - option "Electrocardiogram — PKR 1,000 (procedure)"
+          - generic [ref=f4e139]:
+            - text: Quantity
+            - spinbutton "Quantity" [ref=f4e140]: "1"
+          - button "Add line" [ref=f4e141]
+      - generic [ref=f4e142]:
+        - heading "Issue" [level=2] [ref=f4e143]
+        - paragraph [ref=f4e144]: Issuing freezes the lines. Nothing can be added or edited afterwards — a mistake is fixed with a void and a fresh invoice.
+        - button "Issue invoice" [ref=f4e145]
+    - generic [ref=f4e146]:
+      - heading "Payments · 0" [level=2] [ref=f4e147]
+      - list [ref=f4e148]:
+        - listitem [ref=f4e149]: Nothing received yet.

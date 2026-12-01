@@ -1,0 +1,70 @@
+- generic [active] [ref=f4e1]:
+  - alert [ref=f4e53]: Create Next App
+  - main [ref=f4e150]:
+    - navigation [ref=f4e151]:
+      - generic [ref=f4e152]: Wumi
+      - link "Overview" [ref=f4e153] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f4e154] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f4e155] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f4e156] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f4e157] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f4e158] [cursor=pointer]:
+        - /url: /billing
+      - button "Sign out" [ref=f4e160]
+    - generic [ref=f4e161]:
+      - generic [ref=f4e162]:
+        - paragraph [ref=f4e163]: INV-20261106-00003
+        - heading "PKR 2,700 · draft" [level=1] [ref=f4e164]:
+          - text: PKR 2,700
+          - generic [ref=f4e165]: · draft
+        - paragraph [ref=f4e166]: paid PKR 0 · outstanding PKR 2,700
+      - link "Patient record →" [ref=f4e167] [cursor=pointer]:
+        - /url: /patients/e0000000-0000-0000-0000-0000000000d1
+    - paragraph [ref=f4e168]: Saved.
+    - table [ref=f4e170]:
+      - rowgroup [ref=f4e171]:
+        - row [ref=f4e172]:
+          - columnheader "Description" [ref=f4e173]
+          - columnheader "Qty" [ref=f4e174]
+          - columnheader "Unit" [ref=f4e175]
+          - columnheader "Amount" [ref=f4e176]
+      - rowgroup [ref=f4e177]:
+        - row [ref=f4e178]:
+          - cell "Outpatient consultation" [ref=f4e179]
+          - cell "1" [ref=f4e180]
+          - cell "PKR 1,500" [ref=f4e181]
+          - cell "PKR 1,500" [ref=f4e182]
+        - row [ref=f4e183]:
+          - cell "HbA1c" [ref=f4e184]
+          - cell "1" [ref=f4e185]
+          - cell "PKR 1,200" [ref=f4e186]
+          - cell "PKR 1,200" [ref=f4e187]
+    - generic [ref=f4e188]:
+      - generic [ref=f4e189]:
+        - heading "Add a line" [level=2] [ref=f4e190]
+        - generic [ref=f4e191]:
+          - generic [ref=f4e192]:
+            - text: Service
+            - combobox "Service" [ref=f4e193]:
+              - option "Outpatient consultation — PKR 1,500 (consultation)" [selected]
+              - option "Complete blood count — PKR 800 (lab)"
+              - option "HbA1c — PKR 1,200 (lab)"
+              - option "Metformin 500mg (30 tablets) — PKR 350 (pharmacy)"
+              - option "Electrocardiogram — PKR 1,000 (procedure)"
+          - generic [ref=f4e194]:
+            - text: Quantity
+            - spinbutton "Quantity" [ref=f4e195]: "1"
+          - button "Add line" [ref=f4e196]
+      - generic [ref=f4e197]:
+        - heading "Issue" [level=2] [ref=f4e198]
+        - paragraph [ref=f4e199]: Issuing freezes the lines. Nothing can be added or edited afterwards — a mistake is fixed with a void and a fresh invoice.
+        - button "Issue invoice" [ref=f4e200]
+    - generic [ref=f4e201]:
+      - heading "Payments · 0" [level=2] [ref=f4e202]
+      - list [ref=f4e203]:
+        - listitem [ref=f4e204]: Nothing received yet.

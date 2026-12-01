@@ -1,0 +1,405 @@
+[     873ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=8119368d:14337
+[     985ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/admin/api/cms/me:0
+[     995ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/admin/api/cms/me:0
+[   32775ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/admin/api/cms/login:0
+[   44351ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/admin/api/cms/login:0
+[   53655ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/admin/api/cms/login:0
+[   63713ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/admin/api/cms/login:0
+[   75361ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/admin/api/cms/login:0
+[   88723ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[  211652ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[  334658ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[  457663ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[  580670ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[  703788ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[  826797ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[  949810ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 1072814ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 1195823ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 1318836ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 1441845ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 1564854ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 1687809ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 1810814ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 1933820ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 2056828ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 2179833ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 2302841ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 2425845ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 2548851ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 2671857ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 2794863ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 2917870ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 3040874ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 3163881ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 3286885ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 3409891ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 3532897ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 3655904ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 3778914ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 3901924ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 4024932ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 4147942ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 4270947ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 4393886ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 4516891ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 4639897ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 4762905ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 4885913ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5008920ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5131925ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5254933ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5377941ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5500949ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5623957ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5746963ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5869966ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 5992974ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 6115982ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 6238933ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 6361937ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[ 6413021ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:5173/admin/api/ai/mcp/access-tokens:0
+[ 6413126ms] [VERBOSE] [DOM] Password forms should have (optionally hidden) username fields for accessibility: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:5173/admin/ai:0
+[13017017ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[13139988ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[13262995ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[13386029ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[13509035ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[13632042ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[13755060ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[13878080ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14001090ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14124099ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14239534ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=8119368d:14337
+[14241730ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14364790ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14487810ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14610814ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14733842ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14856856ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[14979864ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[15102870ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[15225877ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[15348882ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[15471892ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[15594900ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[15717906ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[15840914ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[15963921ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[16086930ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[16209935ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[16332950ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[16455956ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[16578965ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[16701976ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[16824980ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[16947989ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[17070999ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[17194007ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[17317014ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[17440024ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[17563032ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[17686042ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[17809051ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[17932059ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[18055067ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[18178074ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[18301080ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[18424087ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[18547094ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[18670101ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[18793106ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[18916018ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[19039028ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[19162034ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[19285046ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[19408052ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[19531058ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[19654065ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[19777070ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[19900077ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[20023086ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[20146093ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[20269100ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[20392104ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[20515110ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[20638118ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[20761122ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[20884132ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21007139ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21130145ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21253152ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21376159ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21499167ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21622175ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21745183ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21868187ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[21991196ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[22114207ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[22237214ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[22360223ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[22483230ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[22606238ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[22729245ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[22852253ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[22975263ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[23098269ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[23221278ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[23344286ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[23467294ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[23590301ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[23713309ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[23836314ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[23959320ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[24082329ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[24205339ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[24328229ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[24451237ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[24574242ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[24697249ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[24820255ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[24943263ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[25066270ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[25189275ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[25312280ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[25435287ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[25558294ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[25681302ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[25804309ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[25927314ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[26050319ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[26173326ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[26296332ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[26419339ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[26542345ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[26665352ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[26788358ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[26911364ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[27034371ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[27157308ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[27280314ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[27403320ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[27526325ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[27649329ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[27772337ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[27895344ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[28018349ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[28141358ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[28264364ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[28387368ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[28510374ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[28633382ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[28756394ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[28879400ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29002407ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29125413ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29248420ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29371424ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29494444ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29617447ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29740453ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29863457ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[29986598ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[30109606ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[30232613ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[30355619ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[30478628ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[30601634ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[30724643ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[30847652ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[30970657ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[31093666ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[31216674ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[31339681ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[31462687ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[31585692ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[31708700ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[31831709ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[31954723ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[32077732ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[32200742ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[32323750ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[32446774ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[32569781ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[32692694ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[32815703ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[32938711ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[33061719ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[33184725ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[33307738ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[33430746ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[33553754ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[33676763ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[33799770ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[33922777ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[34045786ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[34168793ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[34291799ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[34414807ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[34537814ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[34660821ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[34783831ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[34906837ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[35029845ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[35152854ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[35275861ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[35398870ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[35521876ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[35644884ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[35767893ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[35890898ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36013906ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36136913ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36259919ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36382928ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36505936ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36628945ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36751949ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36874958ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[36997965ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[37120974ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[37243985ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[37366991ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[37489997ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[37613005ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[37736011ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[37859018ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[37982024ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[38105031ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[38228037ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[38351046ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[38474054ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[38597060ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[38720068ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[38843077ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[38966085ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[39089093ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[39212098ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[39335105ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[39458110ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[39581117ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[39704123ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[39827133ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[39950139ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[40073150ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[40196158ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[40319164ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[40442172ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[40565180ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[40688185ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[40811192ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[40934202ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[41057210ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[41180218ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[41303223ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[41426231ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[41549238ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[41672244ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[41795253ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[41918260ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[42041267ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[42164275ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[42287284ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[42410291ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[42533297ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[42656303ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[42779308ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[42902318ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[43025325ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[43148331ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[43271341ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[43394349ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[43517357ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[43640364ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[43763373ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[43886382ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44009390ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44132397ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44255404ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44378413ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44501421ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44624428ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44747435ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44870443ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[44993448ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[45116457ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[45239463ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[45362471ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[45485477ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[45608485ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[45731491ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[45854498ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[45977504ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[46100512ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[46223519ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[46346526ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[46469532ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[46592536ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[46715544ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[46838550ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[46961556ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[47084563ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[47207569ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[47330578ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[47453584ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[47576590ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[47699603ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[47822611ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[47945620ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[48068627ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[48191634ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[48314642ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[48437650ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[48560654ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[48683659ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[48806667ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[48929675ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[49052683ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[49175689ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[49298698ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[49421706ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[49544715ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[49667722ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[49790727ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[49913734ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[50036740ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[50159749ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[50282759ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[50405765ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[50528774ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[50651781ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[50774789ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[50897797ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[51020804ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[51143812ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[51266824ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[51389833ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[51512173ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[51635180ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[51758209ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[51881215ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52004225ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52127234ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52250239ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52373245ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52496253ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52619261ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52742266ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52865274ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[52988281ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[53111290ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[53234296ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[53357302ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[53480308ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[53603313ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[53726321ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[53849327ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[53972337ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[54095344ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[54218350ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[54341357ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[54464364ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[54587371ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[54710380ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[54833389ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68
+[54956396ms] [INFO] [mcp-workspace-bridge:site] connected @ http://localhost:5173/src/admin/ai/useMcpWorkspaceBridge.ts:68

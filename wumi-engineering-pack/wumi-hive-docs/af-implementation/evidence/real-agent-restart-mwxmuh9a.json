@@ -1,0 +1,237 @@
+{
+  "run": "mwxmuh9a",
+  "clone": "postgresql://postgres:postgres@127.0.0.1:64330/wumi_hive_af_recovery13_20261126",
+  "server_version": "2.3.2",
+  "cli_version": "2.4.1 (not used by disposable sessions)",
+  "fatal": null,
+  "trace": [
+    {
+      "boundary": "specialist",
+      "tag": "s1-1d4d8011",
+      "turn_id": "msg_218345ea1001Tm67Ia1WSK1gA1",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "3658702afa425a0bb762f921ea4d2cf7d941f86eb3967cdbf3198add55b1e4f0",
+      "evd_id": "EVD-RSTAG-mwxmuh9a-s1-1d4d8011"
+    },
+    {
+      "boundary": "specialist_reuse",
+      "tag": "s1-1d4d8011",
+      "reused": true,
+      "digest": "3658702afa425a0bb762f921ea4d2cf7d941f86eb3967cdbf3198add55b1e4f0",
+      "evd_id": "EVD-RSTAG-mwxmuh9a-s1-1d4d8011"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "1d4d8011-b859-43da-960b-943c0d800dc2",
+      "report_id": "83beb368-acfa-4135-a525-d0a934a7e7b6",
+      "turn_id": "msg_21834bc73001e8Fh0GKuGO14A2",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "founder_evaluation",
+      "report_id": "83beb368-acfa-4135-a525-d0a934a7e7b6",
+      "prompt_id": "msg_69a594d3de15876f1a82f0ed",
+      "turn_id": "msg_21834f55e0015aShcDXLFz3Qvu",
+      "complete": true,
+      "decision": "ACCEPT",
+      "tools": [
+        "execute"
+      ]
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-97633196",
+      "turn_id": "msg_218352470001SlVyuzr6teJ0cq",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "1b28de63acb813e974676ce99171e7d45f304d5fb50d2b75db265f1c38b5b3cd",
+      "evd_id": "EVD-RSTAG-mwxmuh9a-s1-97633196"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "97633196-af5b-43e1-8cae-e518bd8b80c5",
+      "report_id": "46a9be86-a972-460d-aabb-e2a02591621a",
+      "turn_id": "msg_218354759001gTMiG8J7uX7UoA",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "founder_evaluation",
+      "report_id": "46a9be86-a972-460d-aabb-e2a02591621a",
+      "prompt_id": "msg_643be39c92ccb43a0f8281f5",
+      "turn_id": "msg_2183575a7001p2mTpOed4Zfe7p",
+      "complete": true,
+      "decision": "ACCEPT",
+      "tools": [
+        "execute"
+      ]
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-6eb57c21",
+      "turn_id": "msg_2183595910010mo2dGd6IduGPN",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "cc58f07a736f883b3d9b74b15e33a2ae2a1cdae81203c3ad794496dbeeefe8ad",
+      "evd_id": "EVD-RSTAG-mwxmuh9a-s1-6eb57c21"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "6eb57c21-6b9d-4578-ad5f-97cd54b4f189",
+      "report_id": "3d172d6c-237a-4e47-bbd5-741412535b0b",
+      "turn_id": "msg_21835b8bf001B9DoVfPKXoqruy",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "founder_evaluation",
+      "report_id": "3d172d6c-237a-4e47-bbd5-741412535b0b",
+      "prompt_id": "msg_9cc7d6f83f9a92f6a99141da",
+      "turn_id": "msg_21835e0300013kgCHK1y686Rru",
+      "complete": true,
+      "decision": "ACCEPT",
+      "tools": [
+        "execute"
+      ]
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-f6967ae6",
+      "turn_id": "msg_218360259001NqBAWVl9of9F5h",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "82b50b88b4b4014b69c140ec539e2c155f81da0c049aa448903ca8421d15eaa7",
+      "evd_id": "EVD-RSTAG-mwxmuh9a-s1-f6967ae6"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "f6967ae6-3ae5-4e9e-b949-d65112d9f7ed",
+      "report_id": "a3a3dbd1-7d1b-4365-8b06-bec5ce31ae03",
+      "turn_id": "msg_218362df7001EfS59AIfdPcKgi",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "founder_evaluation",
+      "report_id": "a3a3dbd1-7d1b-4365-8b06-bec5ce31ae03",
+      "prompt_id": "msg_ac6844b1e2c8624ad4d82fe3",
+      "turn_id": "msg_218364f23001Cj18AtvPYkl0Yb",
+      "complete": true,
+      "decision": "ACCEPT",
+      "tools": [
+        "execute"
+      ]
+    },
+    {
+      "boundary": "cleanup",
+      "role": "founder",
+      "session_id": "ses_de7cbd2c4ffeGgrosPEi3kky78",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "chief",
+      "session_id": "ses_de7cbd27dffeMM9xu1E4wFlI11",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "specialist",
+      "session_id": "ses_de7cbd26affeLvgfB7wVSpChsn",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "assertResults": [
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "founder terminal decision",
+      "ok": true
+    },
+    {
+      "invariant": "A: report resumed once",
+      "ok": true
+    },
+    {
+      "invariant": "A: artifact not repeated",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "founder terminal decision",
+      "ok": true
+    },
+    {
+      "invariant": "B: no duplicate report",
+      "ok": true
+    },
+    {
+      "invariant": "B: event → Founder decision",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "founder terminal decision",
+      "ok": true
+    },
+    {
+      "invariant": "C: wake failure recorded",
+      "ok": false
+    },
+    {
+      "invariant": "C: wake recovered once",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "founder terminal decision",
+      "ok": true
+    },
+    {
+      "invariant": "D: no duplicate proposal",
+      "ok": true
+    },
+    {
+      "invariant": "D: runtime resumed",
+      "ok": true
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_stubs": false
+}

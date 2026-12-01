@@ -1,0 +1,1 @@
+{"out":"docs/af-implementation/evidence/real-agent-restart-mwxe7ia6.json","failed":[{"invariant":"B: event → Founder decision","ok":false},{"invariant":"C: wake recovered once","ok":false}],"fatal":null,"trace_count":12}

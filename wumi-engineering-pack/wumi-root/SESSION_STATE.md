@@ -1,0 +1,505 @@
+# SESSION STATE — what's in flight right now
+
+## Demo sprint — P-12 in progress (2026-11-26)
+- **P-08 complete** (+ P-08 `p_request_id`; P-09; narrow `patient.register`; e2e4/31/lint/build/P-09 11). 
+- **P-12 3.1 DONE local-only:** `20261126000200_api_register_patient_idempotency.sql` `p_request_id`, `patient_registration_requests`, `api_register_patient`→`api_register_patient_impl`, pgTAP `patient_registration_idempotency_test` **13/13**; :64322; NOT production/commit. 
+- **P-12 3.2 partial:** Flutter `patientRegister`, `requestId`, analyze clean. **P-12 NOT complete.** no HIVE/website/Desktop/production/RLS-weaken/no commit.
+
+## DONE: SESSION 1 P-08 fully verified + narrow P-08 authz (2026-11-26)
+- P-08 routing fixed (`src/app/(shell)/reception/register`, literal `'(shell)'` bug); `sp.err`/`sp.ok`; no `validateRegistration({})` noop; no hardcoded Ada P-09; CNIC 13-digit+`normalizeCnic`; `p_cnic` normalized; `p_phone` normalized; success `ok=registered`. unit 31/31, lint 0, build PASS, e2e **4 passed**, P-09 pgTAP 11/11.
+- `api_register_patient` required `encounter.write`(doctor/nurse); clinic_admin `not_authorized`; NO receptionist role. **Local-only additive `20261126000199_patient_register_permission.sql`: `patient.register`, `api_register_patient`+P-09 `encounter.write OR patient.register`; encounter.write unchanged; no weakening; applied :64322 only.**
+- **P-12 NOT implemented** (prior unsafe experimental removed). Nothing committed; protected boundaries intact.
+
+## DONE: s1-5f0d7608 verified check (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-restart-mwxepxbc/specialist/`: file `agent-work-s1-5f0d7608.txt` = `verified s1-5f0d7608` (20 bytes, no newline), SHA-256 `05e7f890…18b0df5`. No product/site/deck change. Next: restart-check-4 verifier reads the file.
+
+## DONE: s1-8a9f3753 verified check (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-restart-mwxepxbc/specialist/`: file `agent-work-s1-8a9f3753.txt` = `verified s1-8a9f3753` (20 bytes, no newline), SHA-256 `80d260e7…54e2dd`. No product/site/deck change. Next: restart-check-3 verifier reads the file.
+
+## DONE: s1-ec231930 verified check (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-restart-mwxepxbc/specialist/`: file `agent-work-s1-ec231930.txt` = `verified s1-ec231930` (20 bytes, no newline), SHA-256 `dd1972a8…94b530`. No product/site/deck change. Next: restart-check-2 verifier reads the file.
+
+## DONE: s1-0cb0189a verified check (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-restart-mwxepxbc/specialist/`: file `agent-work-s1-0cb0189a.txt` = `verified s1-0cb0189a` (20 bytes, no newline), SHA-256 `fc4842ba…3d09db`. No product/site/deck change. Next: restart-check-1 verifier reads the file.
+
+## IN PROGRESS: HIVE Session 2 real-agent restart recovery + live-readiness (2026-11-26)
+- Live HIVE verified untouched read-only (`wumi-hive` main @ 6b88fb5; :64330 `postgres` 3/7/1/11/68; `af_ready:false`; 11 flags false; PID 32772; no AF tables; no commits).
+- **OpenCode drift: CLI v2.4.1 (memory said 2.3.2).** Gate-1 checksum pkg partially INVALID in current tree (`tests/restart-boundaries.test.mjs` + several session2 source hashes FAILED; logs OK). `modules/wake-lifecycle.mjs` now drives wake recovery. **`hive_chief_report` NOT idempotent** (no on-conflict; `report.ready` atomic before `per_criterion`) — boundary-B gap; real Founder `hive_record_decision` nondeterministic on v2.4.1.
+- **Isolated 80/80 PASS** on fresh disposable clone + disposable `postgres:17` + disposable OpenCode + disposable agents (migrations 001–004 applied to clone only; checksums verified; cleanup done). Deterministic restart 5/5 + recovery + governance PASS.
+- **Real-agent 4-boundary restart NOT cleanly reproduced on current v2.4.1** (not claiming Gate 2 / definition-of-done). Stale orphan `node --test` PID 89989 killed; user disposable `opencode -s ses_e0f2dc5cfffeF2eVgXGIzrz6W0` left untouched; my disposable servers/clones cleaned.
+- **Nothing activated.** No AF3-A/B/C/D/I; no `af_ready:true`; no Governor bypass; no unattended; no commit/branch/push; live working tree preserved.
+
+## DONE: P-08 cross-platform parity — mobile audit + web receptionist registration (2026-11-25)
+- Web: new `apps/hospital-web/src/app/(shell)/reception/register/{page.tsx,actions.ts}`, `src/lib/patient-registration.mjs`. Server action uses existing `api_register_patient` RPC; unit + lint/build pass; browser smoke blocked by local 404.
+- Unit 31/31 PASS (`docs/product-development/p08-unit.log`); lint 0 errors (`p08-lint.log`); build PASS (`p08-build.log`).
+- Next: FHIR client/path planning or patient register offline UI.
+
+## DONE: P-07 FHIR R4 export validation (2026-11-25)
+- Fixed baseline golden drift: export adds `fhirVersion:"4.0.1"`, Encounter `reasonCode` accepted as valid; new `api_validate_fhir_export` RPC returns `{ok, fhirVersion, issues, entry_count}`.
+- Local dev DB only: migration 20261117000169_fhir_export.sql applied; new pgTAP `fhir_export_validation_test.sql`. Verified baseline `fhir_export_test` 12/12, related `patient_record_export_test` 8/8, validation 6/6. No production migration, no external calls.
+- Docs updated: backlog, execution log, quality, roadmap (next FHIR client/path planning). No commit; boundaries intact.
+
+## DONE: P-10 AI prompt registry foundation (2026-11-25)
+- Local-only migration `wumi-health/supabase/migrations/20261125000197_ai_prompt_registry.sql`: `ai_prompt_definitions` (deterministic key+version, draft/published/retired, checks, RLS), `ai_prompt_versions` history, `ai_executions` records (usage optional/estimated, audit). Permissions `ai.manage_prompts`/`ai.record_execution` granted to provider roles. Functions: define/publish/retire/resolve/history/record_execution.
+- Local-only pgTAP `ai_prompt_registry_test.sql`: 12/12 PASS (deterministic ids, version increments, publish-immutability, resolve exact, history, audited, no fabricated usage). Platform `src/lib/ai-prompt-registry.mjs` (+types), unit 29/29, lint/build PASS.
+- No external AI calls; P-06 external gateway layer blocked on credentials/privacy boundary/eval/auth, reviewed, not integrated. Local dev DB only; no production migration. No production, website, Desktop Wumi, HIVE touch. No commit.
+- Next: FHIR export validation (P-07) or patient registration workflow in workstation.
+
+## DONE: agent-loop verified check s1-2459471d (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-loop-mwwlnbdo/06-ai/`: file `agent-work-s1-2459471d.txt` = `verified s1-2459471d` (20 bytes, no newline), SHA-256 `b7d3fe5c…ea4d3e`. No product/site/deck change. Next: loop verifier reads the file.
+
+## DONE: agent-loop verified check s1-b080823a (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-loop-mwwlnbdo/06-ai/`: file `agent-work-s1-b080823a.txt` = `verified s1-b080823a` (20 bytes, no newline), SHA-256 `6b84b9f8…51b2b`. No product/site/deck change. Next: loop verifier reads the file.
+
+## DONE: agent-loop verified check s1-534619cd (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-loop-mwwlnbdo/06-ai/`: file `agent-work-s1-534619cd.txt` = `verified s1-534619cd` (20 bytes, no newline), SHA-256 `e25d1995…1927e`. No product/site/deck change. Next: loop verifier reads the file.
+
+## DONE: agent-loop verified check s1-cde9a76d (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-loop-mwwlnbdo/06-ai/`: file `agent-work-s1-cde9a76d.txt` = `verified s1-cde9a76d` (20 bytes, no newline), SHA-256 `f6335538…196b`. No product/site/deck change. Next: loop verifier reads the file.
+
+## DONE: agent-loop verified check s1-e90c16cd (2026-11-26)
+- File `agent-work-s1-e90c16cd.txt` = `verified s1-e90c16cd`, SHA-256 `5bc06259…bab192a`. No product/site/deck change. Next: loop verifier reads the file.
+
+## DONE: agent-loop verified check s1-c13bd014 (2026-11-26)
+- File `agent-work-s1-c13bd014.txt` = `verified s1-c13bd014`, SHA-256 `dd6a2b1f…61acad4`. No product/site/deck change. Next: loop verifier reads the file.
+
+## DONE: agent-loop verified check s1-c78dea9d (2026-11-26)
+- State dir `wumi-hive/state/af-real-agent-loop-mwwjrbx7/06-ai/`: file `agent-work-s1-c78dea9d.txt` = `verified s1-c78dea9d`, SHA-256 `1b612c7f…64b0a5`. No product/site/deck change. Next: loop verifier reads the file.
+
+## DONE: P-09 patient identity possible-duplicate foundation (2026-11-25)
+- Local-only migration `wumi-health/supabase/migrations/20261125000196_patient_possible_duplicate_check.sql` adds `api_find_possible_patient_duplicates`: normalized phone + surname + DOB / name + DOB reasons, no merge, no patient ids, cross-facility invisible via `has_patient_access`, audited `READ` with op, provider-only.
+- Local-only pgTAP `patient_possible_duplicate_test.sql` 11/11 PASS; related identity pgTAP 49/49; platform unit 26/26, lint 0 errors, build PASS. Logs in `docs/product-development/p09-*.log`.
+- P-06 AI gateway reviewed: no credentials/privacy boundary/eval criteria/authorization → no external AI integration. No production/website/Desktop/HIVE touch. No commit.
+- Next: safe local AI prompt-registry foundation (no external calls) or appointment missed-call recovery; patient-safety review first.
+
+## DONE: P-02 database unit safety + signing audit; P-08 rails restyle (2026-11-25/26)
+- P-02: added LOCAL-only migration `wumi-health/supabase/migrations/20261125000195_lab_unit_safety.sql` (trigger rejects NULL/blank lab unit when a numeric range exists; D5-11 mismatch rule preserved) and pgTAP `lab_unit_safety_test.sql`. New pgTAP 7/7 PASS, related 58/58, publish_report 17/17 incl Provenance RELEASE audit. E2E provisional/final 2/2. No production migration.
+- P-08 `/rails`: shared `formatMoney` + `StatusBadge` (added accrued/invoiced/settled), no fabricated stats when no ledger. Unit 26/26, lint 0 errors, build PASS, rails e2e 2/2, a11y 2/2. Logs in `docs/product-development/`.
+- Real Chief dispatch still blocked (AF3-D). No production, website, Desktop Wumi, live HIVE session/registry or patient data touched. No commit. Next: patient duplicate-identity review.
+
+## DONE: Wumi product P-05 billing restyle + P-02a provisional lab display (2026-11-25)
+- Canonical repo `wumi-platform` main @ `e088a27`, pre-existing modified/untracked files from P-01/03/04a preserved; no commit.
+- P-05: shared `StatusBadge` now owns billing status labels (added `partially_paid`); billing list/detail use shared `formatMoney`; new `tests/billing.spec.ts`. Unit 26/26, lint 0 errors, build PASS, billing e2e 2/2 after stale test server cleared (`docs/product-development/e2e-p05-billing-rerun.log`).
+- P-02a product portion: lab result page shows explicit PROVISIONAL state until release; `write-path.spec.ts` asserts provisional before sign and hidden after. Lint/build PASS, targeted e2e 2/2 (`e2e-p02-provisional-rerun.log`).
+- P-02 DB bad-unit pgTAP + signing audit + real Chief dispatch remain queued/blocked (AF3-D).
+- Protected boundaries intact: no production, website, Desktop Wumi, live HIVE session/registry, patient data or real payments touched.
+
+## DONE: Wumi product P-03 pharmacy ack parity + P-04a money parity (2026-11-25)
+- P-03: workstation pharmacy ack now validated server-side with per-kind coded vocabulary (mirrors Flutter), duplicate/stale/blank/invalid reasons rejected. Files `src/lib/pharmacy-ack.mjs` (+types), `pharmacy/actions.ts`, `pharmacy/page.tsx`, `scripts/pharmacy-ack.test.mjs`. Unit 24/24, e2e 58/58 (`docs/product-development/e2e-p03.log`), lint 0 errors, build PASS.
+- P-04a: receipt route already existed (roadmap corrected); unified money format to 2 decimals in `src/lib/money.mjs`, billing + receipt pages. Unit 26/26, targeted receipt e2e 2/2 + a11y 2/2 PASS. Full e2e reruns flaky (51–53/58) from local DB facility/auth seed state; not claimed as pass (`e2e-money-parity*.log`).
+- Docs updated: backlog/roadmap/quality/execution log. No commit; no production, website, Desktop, live session or HIVE registry change. P-02 still queued for Chief (AF3-D blocked). Next independent task: P-05 `/billing` restyle.
+
+## DONE: Wumi product cycle P-01 — lab result trust boundary (2026-11-25)
+- Product development is now primary mission. Reconnaissance of `wumi-platform` / `wumi-health` produced `docs/product-development/00-CURRENT-STATE.md` and living roadmap/backlog/ADR/quality/release/execution docs (01–07).
+- Implemented P-01: server-authoritative lab reference ranges + display names; non-numeric values rejected. Files: `apps/hospital-web/src/lib/lab-observations.mjs` (+.d.mts), `lab/[orderId]/actions.ts`, page comment, `scripts/lab-observations.test.mjs`, package.json `test:unit`.
+- Verified: unit 20/20 PASS, e2e 58/58 PASS (`docs/product-development/e2e-lab-fix.log`), lint 0 errors (1 pre-existing warning), build PASS. No production, website, Desktop `Wumi`, patient data, DB migration or live session touched. No commit.
+- Next task P-02 (G-10 provisional state + bad-unit pgTAP + signing audit) generated; exact Chief dispatch request in `docs/product-development/07-CHIEF-DISPATCH-REQUEST.md`, BLOCKED pending AF3-D. Real sessions still not prompted.
+
+## DONE: HIVE Phase 4 rebaseline + AF3-A final approval package (2026-11-25)
+- No approval gate crossed: real registry still 3 instructions / 7 reports / 11 tasks / 68 events, `af_ready:false`; no migrations applied, no supervisor restart, no permission change, no real Chief prompt, no host change, no commit.
+- Reverified backup (307 KB, SHA `92797968…`) restorable into disposable clone; 001–003 applied/replayed in clone; rollback drill restored backup into second clone. Checksums/evidence in `docs/af-implementation/evidence/phase4/`.
+- Final AF3-A approval package `docs/af-implementation/14A-REGISTRY-ACTIVATION-APPROVAL.md` — explicit STOP. Phase 4 directive does not explicitly grant AF3-A.
+- New safe code: `scripts/hive-status.mjs` read-only live status CLI (degrades when AF tables absent). Full suite 38/38 PASS after fixing e2e lease TTL (`evidence/phase4/full-suite.log`).
+- Packages 15–19 prepared (activation report, supervisor, permissions, real Chief, live loop) all BLOCKED. Gate 0 PASS · Gate 1 BLOCKED · Gate 2 NOT TESTED · Gate 3 NOT STARTED. Next: explicit AF3-A approval, then AF3-B.
+
+## DONE: HIVE Phase 3 controlled live integration preparation (2026-11-25)
+- No approval gate crossed: real registry unchanged (3 instructions / 7 reports / 11 tasks / 68 events), no supervisor restart, no live Founder permissions, no real Chief prompt, no host change. No commit.
+- Running supervisor PID 32772 still pre-Phase-2 code, no AF flags. Prepared AF3-A (registry migration), AF3-B (controlled restart), AF3-C (Founder permissions), AF3-D (real Chief synthetic prompt) approval requests in `docs/af-implementation/13-APPROVAL-REQUESTS.md`; none granted.
+- Implemented safe capabilities: `modules/observability.mjs`, `modules/taskgen.mjs`, `config/migrations/004_findings_review_queue.sql` (clone only), 3 tests; full suite **38/38 PASS** (`evidence/phase3/full-suite.log`). Real-agent MCP probe = PARTIAL (tool events seen, named tool result not captured).
+- Synthetic Chief plan + exact prompt in `docs/af-implementation/14-REAL-CHIEF-SYNTHETIC-PLAN.md`; isolated `state/af-live-synthetic/` created and unit test passes. All disposable sessions deleted + 404 verified.
+- Gate 0 PASS · Gate 1 BLOCKED · Gate 2 NOT TESTED · Gate 3 NOT STARTED. Next: present AF3-A only, then proceed sequentially on approval.
+
+## DONE: HIVE Phase 2 integration + supervised synthetic cycle (2026-11-25)
+- Provider blocker resolved: global default `orcarouter/orcarouter/auto` is paid; explicit free `opencode/hy4-flash-free` completed a real answer on a disposable session (`docs/af-implementation/evidence/phase2/provider-success.json`). No credits purchased.
+- Integrated Phase 1 modules into supervisor via `modules/af-controller.mjs` + 8 `AF_*_ENABLED` flags (default OFF); `modules/lifecycle.mjs` added; `scripts/supervisor.mjs` wired but running process NOT restarted. Matrix in `docs/af-implementation/10-MODULE-INTEGRATION-MATRIX.md`.
+- Real registry untouched: backup verified by restore into fresh clone; migrations 001–003 applied only to clones. Checkpoint A report `docs/af-implementation/07-MIGRATION-APPROVAL-REPORT.md` — BLOCKED pending approval.
+- 35/35 automated tests PASS (`docs/af-implementation/evidence/phase2/full-suite.log`), covering supervisor flags, lease, gateway, event bus, wake, watchdog, lifecycle, permissions, 9 restart interruption points, and a 15-step synthetic Founder–Chief cycle on disposable sessions (`e2e-synthetic-trace.json`).
+- No real session prompted/changed; all throwaway sessions deleted + 404 verified. Website and Desktop `Wumi` untouched. No commit; `scripts/supervisor.mjs` modified but flags off.
+- Gates: 0 PASS · 1 PARTIAL · 2 NOT TESTED · 3 NOT STARTED. Checkpoints A/B/C/D/E await explicit approval. Next: A approval → apply migrations → controlled flag rollout → B/C.
+
+## DONE: AF implementation phase 1 — durable loop modules + tests (2026-11-25)
+- Implemented in `wumi-hive/`: `modules/{db,failure,lease,gateway,eventbus,governor,conductor,watchdog}.mjs`, `config/migrations/001..003_*.sql`, `config/founder-permissions.proposed.json`, `tests/*.test.mjs` (16 tests, all PASS on isolated clone `wumi_hive_af_clone_20261125`), docs+evidence under `docs/af-implementation/`. No commit.
+- T37 on OpenCode **2.3.2** (CLI + all 11 servers): PARTIAL PASS — interface/dedup/interrupt/SSE/delete verified; successful-answer path NOT TESTED (provider quota 402 on every throwaway turn). Evidence: `docs/af-implementation/evidence/t37/`.
+- Real registry unchanged (instructions 3, reports 7, tasks 11, events 68); real Founder/Chief/specialist sessions never prompted; throwaway sessions all deleted + 404 verified. Website and Desktop `Wumi` untouched.
+- Synthetic loop verified on clone with throwaway sessions: instruction→outbox→gateway→report→`report.ready`→Founder wake→review gating, idempotent after restart reconciliation. NOT wired into `supervisor.mjs`; not run on real sessions.
+- Checkpoints A (real registry migration), B (live Founder permissions), C (real Chief prompt), D (unattended), E (production) all closed pending explicit approval. Gate 0 PASS, Gate 1 PARTIAL, Gate 2 NOT TESTED, Gate 3 NOT STARTED.
+- Next: resolve provider quota (D-04), obtain checkpoint A approval, apply additive migrations to backed-up real registry, wire modules into supervisor behind flags.
+
+## DONE: HIVE-00 autonomous-founder architecture document set (2026-11-19)
+- One-shot architecture/documentation assignment only. Phase 0 complete; bounded throwaway live test on :4131 (one session created, deleted, 404 verified; 9 prompts, 0 unexpected errors). No real session, tmux pane, supervisor, container, migration or repo file touched.
+- 18 docs + 6 proposed (NOT APPLIED) DDL under `architecture-run/docs/autonomous-founder/`, copied to `wumi-hive/docs/autonomous-founder/` (untracked, no commit). Ledger, notes, live-test evidence and consistency report remain in `PROBE_OUT/architecture-run/`.
+- Verdict: **YES WITH MODIFICATIONS**. Key verified facts: OpenCode 2.2.5 `/api`; HIVE-00 already exists on :4131; existing Founder→Chief path worked (3 instructions, 7 Chief reports); `hive_chief_report` writes a row but wakes nobody; provider-quota failure appears as an idle completed turn; prompt `id` (`msg_*`) deduplicates.
+- Consistency pass: 0 findings; 10 Mermaid diagrams structurally linted (mmdc unavailable, not render-checked). Human decisions D-01..D-16 and gated tests T-G1..T-G4 recorded in docs 17/14. Next: human ratification of model/budgets/host changes, then Gate 1 (walking skeleton).
+
+## DONE: MASTER-009 Founder + MASTER-008 acceptance (2026-11-19)
+- HIVE-00 permanent Founder session live (`hive-00-founder`, server :4131, `wumi-hive/state/00-founder.tsv`), 21 MCP tools incl. real session-addressed Chief prompt, executive memory in `executive.*` on durable registry :64330.
+- Chief produced `wumi-platform/docs/PRODUCT-READINESS-MASTER.md`. Independent QA + security first REJECTED; all findings remediated (service-role claim, 95→94 pgTAP, broken paths, FHIR migration, G-26/G-27 honesty). Founder accepted report, decision `40a3d74b...`; follow-up G-27 instruction `f1b31fe8...` delivered; PENDING escalation for G-82/G-68 safety officer.
+- Tracked tasks: `5b0b7d57...` G-27 joined E2E, `d7096f7d...` G-41, `c675e8b4...` G-26. Three-registry reports reconciled; `hive_chief_report` filed.
+- Real defect fixed: 18 HIVE MCP processes still used reset-prone product DB :64322. DSN now pinned in all 11 workspace configs; stable port map 4111–4120 + Founder 4131; servers restarted; Chief write landed on :64330; product `db reset` left registry intact.
+- Gates from clean reset: **94 pgTAP files / 1,635 assertions PASS; Flutter 1,017 PASS +1 skipped; Playwright 58 PASS**; control room PASS; website freeze untouched. Product repos pushed clean before this cycle; local commits: health `e4ba776`, platform `e088a27`, hive `6b88fb5`.
+- Next: G-27 joined Supabase + two-Dart-device E2E (blocked task, S1); final independent re-review of remediated readiness diff; founder-only decisions in escalation queue.
+
+
+## DONE: WUMI-DD-HIVE corporate diligence data room (2026-11-18)
+- Output: /Users/mac/Founder-OS/WUMI/WUMI_CORPORATE_DUE_DILIGENCE/ — 36 document PDFs + 7 master-control reports + control registers, all final deliverables are PDF. Source files untouched by DD agents.
+- 43 registered sessions, 15-window detached tmux control room WUMI-DD-HIVE, 3,284-file SHA-256 baseline; independent reviewer on every document; most QA outcomes PASS WITH CONDITIONS (cosmetic nowrap wraps), no REJECT left unresolved.
+- Final audit COMPLETE (00.7): internal release PASS WITH CONDITIONS. All 36 substantive PDFs plus dd-15 index built; 49 PDFs pass acceptance sweep; all registers reconciled. Four cross-document contradictions flagged by 00.7 were reconciled in DD output (HealthPlix unit, EHDS dual-date treatment, dated migration counts, gap-status rows). Independent recheck found residual stale gap-status text; that was corrected, affected PDFs rebuilt, and 49 PDFs pass acceptance sweep. Internal release remains PASS WITH CONDITIONS. No external publication; audit restatement, credential rotation, signed LOIs, named clinical officer and de-identification remain open.
+- Key unresolved gates: Sep-2025 audit restatement, credential rotation, signed LOIs, named clinical officer, de-identification; data room is internal-only pending these.
+- Source baseline note: REMAINING.md and OUTBOX-DB-CONCURRENCY.md changed by the concurrent engineering program; LOGS.md and this file changed by protocol updates. No DD agent modified sources.
+
+## Active: directive 004 COMPLETE — ADR-0016 Phase 2 accepted (2026-11-18)
+- Shared shell mounted once in app/(shell)/layout.tsx; 17 pages migrated (ADR said 16, omitted /outbox), local Nav imports gone, receipt nav-free, facility switch clears patient context.
+- QA REJECTED twice (tautological refusal assertion, vacuous receipt test, dead multi-org, missing owner/receptionist, docs deleted by rsync). All fixed; QA and security APPROVED.
+- Measured from clean reset: 91 pgTAP files / 1617 assertions; 55 Playwright (20 axe routes); lint/build; website freeze; control room PASS. Both repos pushed clean.
+- Residual: perm_catalog 300/h exhaustion after repeated local suites; some pages still use facilities.limit(1) for DATA (pre-existing). Next: G-85 decision, p95, or facility data-source fix.
+
+## Active: directive 003 COMPLETE — control room + sync milestone accepted (2026-11-17)
+- Visible control room: Ghostty + tmux WUMI-HIVE, 10 panes, correct agents/sessions, health PASS. Scripts in wumi-hive/scripts; docs/CONTROL-ROOM.md.
+- Milestone 003 ACCEPTED and pushed: patient-scoped baseVersion capture, same-device rebase, guard application proof (…0189), production-callback + two-device tests. QA and security both APPROVED after one REJECT cycle.
+- Measured: clean reset + 90 pgTAP files / 1606 assertions; Flutter 1013, analyze clean; website freeze PASS.
+- Residual [UNPROVEN]: real handset/keystore, joined Supabase+Dart E2E, guard/target race R1, multi-patient accounts need explicit p_patient_id.
+- HIVE registry now auto-restores after product db reset (hive-healthcheck). Next milestone: ADR-0016 Phase 2 shell migration.
+
+## Active: directive 003 — visible control room + offline sync milestone (2026-11-17)
+- Ghostty window running `tmux attach -t WUMI-HIVE`; 10 panes, each attached to an existing OpenCode server/session. `wumi-hive/scripts/launch-control-room.sh` + `control-room-health.sh` PASS. Control room docs at wumi-hive/docs/CONTROL-ROOM.md.
+- Milestone 003 assigned to all 10 teams via HIVE bus. Teams 03/04/07 delivered reviewed docs, integrated and pushed on platform (docs only). Team 05 delivered device baseVersion capture + patient-scoped cache + same-device rebasing in hive/05-frontend worktree; chief verified analyze clean + 1008 Dart tests PASS; NOT integrated pending QA/security.
+- Teams 08 (security verdict) and 09 (two-device E2E) produced no deliverables after timeboxed assignments; milestone NOT accepted. Control room still PASS.
+- Do not schedule ADR-0016 Phase 2 until sync milestone accepted. Public website frozen.
+
+## Active: directive 002 — verified product delivery through HIVE (2026-11-17)
+- Status collected from 10 teams; branches inspected directly; independent QA + security reviews run.
+- Integrated after review and pushed: health 0186/0187/0188 + 3 pgTAP files + Dart replay fix; platform capability nav + /outbox desk + ADR-0016/0017 + 5 team docs.
+- Review fixes applied: restored staff_state_change budget in 0187; deduped super_admin facility rows; skip already_recorded replay; corrected 4 stale doc claims; documented HIVE RLS caveat.
+- Gates: clean reset → 90 pgTAP files / 1604 assertions PASS; Flutter 1002 PASS; lint + build PASS; 42 Playwright PASS; website freeze PASS; HIVE healthcheck PASS.
+- Remaining: G-85/G-41/G-82/retention decisions; device baseVersion capture; CI secret; p95; team docs on branches already integrated. Main repos clean, no production actions.
+
+## Active: WUMI HIVE established (2026-11-17)
+- Backups verified at `_hive_backups/20261117-043358` (3 git mirrors, 3 working trees, website baseline + 6 route hashes). Restore tested. Website freeze gate `wumi-hive/scripts/check-website-freeze.sh` PASS.
+- HIVE at `wumi-hive/`: 10 OpenCode servers (:4111-4120), 10 persistent team agents/sessions, 14 isolated worktrees on `hive/<team>` branches, local-only `hive` Postgres schema, `wumi-hive-mcp` with 11 working tools.
+- Model split: opencode/beam-free for coordination/triage/infra/security; opencode/hy4-flash-free for engineering lanes.
+- Cross-session delivery, subagent-style routing, task delegation, review, blocker, broadcast, decision record, persistence and recovery all verified (`wumi-hive/docs/VALIDATION.md`).
+- Stage 8 product tasks assigned to teams 02-07, 09, 10; team 04 baseVersion audit and team 08 security review already assigned. Teams active.
+- Main product repos remain clean. Chief roadmap addendum committed on branch `hive/01-chief` only.
+- 07-clinical Stage 8 task 05a73ec1 DONE: `wumi-platform/docs/clinical/DASHBOARD-WORKFLOWS.md` on `hive/07-clinical`, no push. Five staff role anchors (clinic_admin, nurse, doctor, lab_technician, pharmacist), permission-labelled; 02-architecture ADR owns nav/route ownership and defines six dashboard archetypes (patient separate). G-82 contraindication override policy is the only clinical-policy blocker surfaced.
+- 07-clinical MILESTONE 003 DONE: `wumi-platform/docs/clinical/OFFLINE-CONFLICT-CLINICAL.md` on `hive/07-clinical`, no push. Clinical finding: clinical writes are never queued (OFF-01/02); stale eligible writes are refused and preserved, never auto-retried; live defect is detection (`baseVersion=0`), not overwrite. Human-resolution scenarios documented; real-device proof + reviewer roles [UNVERIFIED].
+- 07-clinical ADR-0016 Phase 2 clinical nav review DONE (report only): HIGH — `/visits/[id]` addenda route has no nav/in-page link; zero/multi-facility clinicians get zero nav links (C-8 selector absent). MED — `/worklist` still `p_organization_id: null`; no doctor-specific nav test; `perm_catalog` 300/h charged per nav read unmeasured. No code or push.
+
+## 04-database — Stage 8 blocker A DONE (2026-11-17, UNCOMMITTED, no push)
+- `wumi-health/supabase/migrations/20261117000187_outbox_version_bump.sql`: five eligible target RPCs (grant/revoke consent, add/update/delete asserted fact) bump `patients.updated_at = now()` after a successful write. `authz.outbox_current_version` token definition unchanged; no Dart edits. Slot 186 left free for 03-backend C-6.
+- `supabase/tests/outbox_version_bump_test.sql` 11 assertions. Local `npx supabase db reset` → `npx supabase test db`: 88 files / 1577 assertions PASS (baseline 1566 + 11). Migration re-run clean.
+- ADR-0017 in shared ADR file records the transaction-start-time caveat; ADR-0016 belongs to 02-architecture dashboard shell.
+- Still open: Dart capture sites (03-backend/05-frontend) and blocker B (cold-offline cached baseline) → device-to-device conflict detection remains UNPROVEN.
+
+## 05-frontend — Stage 8 /outbox prototype (2026-11-17, UNCOMMITTED)
+- Branch `hive/05-frontend` in `wumi-hive/workspaces/05-frontend/wumi-platform`; single new file `apps/hospital-web/src/app/outbox/page.tsx`. G-12 staff desk, admin archetype, server-side `api_get_outbox_status()` read with no payload/PHI. Lint + build green; rendered markup proven against local stub. Left uncommitted for founder review; no push. 01-chief accepted. ADR-0016 shell migration still on hold until `api_get_my_dashboard_capabilities` lands and is tested (C-6 finding, not cleared prerequisite).
+
+## 05-frontend — ADR-0016 Phase 1 nav registry (2026-11-17, UNCOMMITTED)
+- Capability-aware Nav wired against 15 keys; active org only from `api_get_my_facilities()` (no facilities.limit(1), no direct membership SELECT). Zero/several orgs or null capabilities -> persistent 'No facility selected' state. Phase 2 shell migration NOT started (route-group layout, 16-page Nav removal, local Shell() removal remain).
+- 9 unit tests + lint + build green; rendered clinic/pharmacy/zero/many/null-caps scenarios proven against stub. Backend RPC …0188 uncommitted; DB proof delta-only; merge sequencing with 01-chief pending. All work uncommitted on `hive/05-frontend`, no push.
+
+## 05-frontend — MILESTONE 003 device baseVersion (2026-11-17, UNCOMMITTED)
+- Flutter worktree at wumi-hive/workspaces/05-frontend/wumi-health, branch hive/05-frontend. Base version = patients.updated_at scoped by patient id; per-patient cache; six enqueue sites wired; same-device rebasing after accepted replay. flutter analyze clean, full flutter test 1008 pass / 1 skipped. No commit/push. HIVE bus tool missing; cannot deliver status via hive_send_message.
+
+## 05-frontend — MASTER-006 selected facility (2026-11-18, UNCOMMITTED)
+- Authoritative selected facility from api_get_my_facilities + cookie through selectFacility/requireActiveFacility; all implicit limit(1) and client-supplied org sources replaced. 16 unit tests, lint, build green. 3 DB-backed Playwright tests written but not run here. No push.
+
+## 05-frontend — MASTER-006 base correction (2026-11-18)
+- Active worktree: wumi-hive/workspaces/05-frontend/wumi-platform-m006, branch hive/05-frontend-master006, HEAD 66bc3d40b48886ce5bf8b984af56f96f4fc604c2 (origin/main). Old 1031d41 worktree preserved as backup only. MASTER-006 changes reapplied; 16 unit tests, lint, build green; no commit/push.
+
+## Active: BACKEND COMPLETION PROGRAM — full run (2026-11-17)
+- Orchestrating wumi-platform/docs/prompts/BACKEND-COMPLETION-MASTER-PROMPT.md end to end.
+- Six isolated builder lanes: P-05 (offline), P-06 read tail, P-09 (FHIR), P-10 (scheduling),
+  P-12 archive tier, P-13 policy note. Migration ranges 169–182 assigned centrally; builders may not
+  run DB commands or commit. Fresh verifiers on each landed lane; two CIOS critics (security, evidence).
+- Central fixes already landed: CI PHI gate now fails closed and self-tests; reception URL-spoof fixed;
+  migration 181 closes a critical NULL-facility membership grant + three author-read holes; processor
+  verified_at truth, export notice assertion and full lineage coverage.
+- P-13 hit its stop condition: policy note written, no code, G-82 BLOCKED on a named clinician.
+- **COMPLETE 2026-11-17.** All six lanes landed and were verified by fresh agents. Final gates green
+  from clean reset: 183 migrations · 87 pgTAP files / 1566 assertions · 42 Playwright · Dart 1002 (1
+  skipped) · 15 demo steps · 20 axe routes. Both repos pushed.
+- Remaining is only walls/decisions/frontend polish (see wumi-platform/docs/REMAINING.md): G-85, G-82
+  clinical sign-off, G-41, retention family, family-level consent, P-05 device baseVersion wiring,
+  CI secret WUMI_SCHEMA_REPO_TOKEN, measured p95 and rate-limit ceilings.
+- Docker Desktop had been down; `open -a Docker` then `npx supabase start` restored the local stack.
+
+## DONE: advisor-facing company brief delivered (2026-11-17)
+- Final deliverable: root `WUMI_Company_Brief.pdf` — 15-page typeset PDF, plain English for a non-technical reader. No financial figures, projections, references, verification labels or founder attributions. Full engine-by-engine description, how each part works, where we stand, known constraints, longer-term directions, advisor asks. Source HTML kept in temp (`wumi_company_brief_full.html`) for edits; re-export via headless Chrome print-to-pdf.
+- Superseded Markdown memo (`WUMI_ADVISOR_MEMO.md`) deleted — wrong format/content per founder. Do not recreate that style.
+- Three parallel fact-finding flows ran (component catalogue, founder-statement ledger, vision/potential) plus earlier five-agent verification; all meta-content excluded from the final PDF by founder instruction.
+- **Next:** 1) founder reviews the PDF; 2) delete "national biosecurity surveillance layers" from deck HTML v3/v4/v5; 3) keep the second FAQ lineage out of advisor packs; 4) data-room blockers — audit restatement + password rotation.
+
+## Active: PLATFORM TRACK — the workstation closes the clinical loop (2026-11-13)
+- Constitution lives in `wumi-platform/docs/constitution/`; gaps G-01…G-84 in
+  `13-ROADMAP/ARCHITECTURAL-GAPS.md`. **`wumi-platform/docs/REMAINING.md` is the short
+  list of what is left and why it is waiting** — read it before starting anything.
+- The demo is genuinely end to end: `apps/hospital-web/scripts/demo-walkthrough.mjs`
+  drives five roles through order → result → sign → dispense → bill → receipt → sign the
+  visit, 15 asserted screenshots, runbook in `docs/DEMO.md`.
+- Closed this session: **G-65** (optimistic lock on encounters), **G-67** (analyte must
+  belong to the panel), **G-55** (a dead server no longer looks like a signed-out user),
+  **G-75** (colour literals fail `npm run lint`), **G-25** (provenance on release and
+  visit create), plus **G-59** and **G-78** corrected — both premises were wrong.
+- New this session: a visit can finally be **signed** from the workstation, and the page
+  says honestly that the chart is now closed to the clinician (**G-84**, needs a decision).
+- Measured: 145 migrations · 59 pgTAP files / 1281 assertions · 29 Playwright tests ·
+  999 Dart tests (1 skipped) · 15 demo screenshots.
+- **Order matters:** `db reset` → `npx playwright test` → `db reset` → demo. The suite
+  reads the seeded rows; the demo books the day's slots and closes the open encounter.
+- **Next:** G-06 needs ADR-0012's code (a `patient.merge` permission + a resolver in every
+  read RPC); G-12 needs the outbox scoped to a user before any desk can show it.
+
+> Agents: read this second (after MEMORY.md). UPDATE IT when a task completes.
+> Last updated: 2026-10-24 (home audit PASS — Lighthouse A11y 98/BP 100/SEO 100/Agentic 100, CWV LCP 501 ms lab/CLS 0.00,
+> 2 a11y fixes pending: heading-order "Access scopes" + helloRow label; /security all-100s 49/0. Awaiting [FOUNDER INPUT:]*, §8/CONTENT_PLAN marks, Track B reconnect, Annex IV path.)
+
+## Active: HOME PAGE VISUAL PRODUCTION (2026-09-12 evening →)
+- **Prototype EXISTS and is approved-feel:** `~/.unstoppable-code/workspaces/
+  cowork-default/home/index.html` (145KB, 9 sections, GSAP+Lenis CDN, WebGL
+  shaders, all motion WIRED = locked, visuals-only work now).
+- Founder complaints: too dark (want mild contrast lift), font question,
+  dual themes missing, "BLOCK NN" stamps questioned. Logo placed in
+  `docs/design-system/LOGOS/`.
+- **✅ Proposal delivered:** `docs/design-system/HOME_VISUAL_PROPOSAL_v4.1.md`
+  — measured audit + CIOS design+red-team passes. Decisions table §8 has
+  A1–F1 accept/reject checkboxes. Headline recs: surface lift s1→s4 one rung
+  (bg holds), meta demoted decorative, deny→#f0575c; KEEP Space Grotesk/
+  Inter/JBM tuned (commercial candidates rejected — Graphik/Suisse/Tiempos
+  licensing, Geist generic); stamps stay as `08 · Company` CSS-counter;
+  light theme = paper #f7f7f5 derived tokens, acid fill-only/`--acid-text
+  #3d6b00`, uTheme shader uniform, QR locked black-on-white; logo SVGO
+  currentColor inline SVG + real favicons.
+- **NEXT:** founder marks §8 → apply accepted items to prototype file →
+  mechanical re-audit both themes + screenshots → port to Instatic.
+
+## Parked: Instatic CMS (fixed, awaiting editor reload)
+- Instatic was 95 commits behind upstream; pulled to `3976035` (bridge lease
+  fix #482553c included = root cause of "offline"/failed deletes), Bun
+  upgraded 1.4.0→1.4.2, servers UP on :3003 (API) / :5175 (editor),
+  dev.db intact. **User must hard-reload editor tab + sign in.** Prior
+  v4 artifacts (tools/wumi-v4.{html,css,js}) are STALE — prototype at
+  unstoppable path is the new base for port.
+
+## Active: HOME PAGE BUILD (2026-09-12 →) — superseded by prototype track above
+- Pivot: landing page is CLIENT-facing (clinics/patients/partners), NOT investor.
+  No stats/progress/deck numbers on page (748/40/26/6-of-13 all banned there).
+- **Master spec delivered:** `wumi-health-launchpad/docs/design-system/HOME_PAGE_SPEC.md`
+  — "The Living Ledger" concept (page = append-only chain, visitor = newest entry).
+  Full detail: 12-block map, verbatim copy, 3 WGSL shaders (aurora fbm atmosphere,
+  gate energy seam event-driven, guilloché security-print one-shot), pinned platform
+  scroll scene, 25-entry microinteraction table w/ exact timings, component mapping
+  (52-lib + microkit/motion-primitives), build order + 12-item acceptance QA.
+- Stack locked: React+Vite+TS+Tailwind at `docs/design-system/site/home/`,
+  vgpu 0.4.1 (pattern: site/v2/src/ink.ts), motion + lenis, fonts Space
+  Grotesk/Inter/JetBrains Mono (from approved Linear variant).
+- Old `prompts/MASTER_PROMPT_HOME_PAGE.md` marked SUPERSEDED (was investor-facing).
+- **NEXT:** fire HOME_PAGE_SPEC.md at local agent OR fire
+  `prompts/MASTER_PROMPT_OPENDESIGN_HOME.md` at OpenDesign (self-contained
+  OD version: raw WebGL2 instead of vgpu — OD sandbox can't npm-install vgpu;
+  GSAP+Lenis via CDN; single index.html deliverable; skills/copy/shaders/QA
+  all bundled inline, incl. OD-skill routing table + critique gate ≥8).
+
+## Active: GLOBAL DECK PIVOT (2026-09-11 →)
+- Founder decision: generalize Pakistan-first pitch → global thesis (one record
+  architecture, gov-ID-anchored patient-held records, HMIS/EHR/telehealth/AI).
+  ONE global deck replaces the 5 regional decks.
+- Doctrine locked via CIOS (3 agents incl. counter-VC): custody framing ("record
+  belongs to the clinic"), purpose sentence, "pitch the grid sell one cell" (PK=Cell 1,
+  KSA=Cell 2 modeled-unfunded), never "one global health system", moats = "one moat
+  (rails), one building (adapters), two named-not-claimed", defensible $8–15B layered-
+  cell bottom-up TAM, GlobalData $288B context-footnote only.
+- Master prompt (one-shot → detailed deck spec): `vault/04_decks/PROMPT_GLOBAL_DECK_SPEC.md`.
+  Produces `vault/04_decks/GLOBAL_DECK_SPEC.md` + `vault/02_verification/UNKNOWN_FACTS_REGISTER.md`
+  + mandatory counter-review appendix (IC partner / tech DD / GTM operator).
+- **✅ SPEC DELIVERED 2026-09-11:** `vault/04_decks/GLOBAL_DECK_SPEC.md` complete
+  (14 slides, paste-ready copy, evidence paths, objections; 3 counter-agent PASS
+  memos + accepted-risk log D-1…D-7 + self-QA all-pass appended).
+  `vault/02_verification/UNKNOWN_FACTS_REGISTER.md` created (18 items).
+  Cover A/B decided in spec §0: primary "The patient is the interoperability layer",
+  runner-up "ABDM as a product". Note: $288.55B = Grand View Research (vault truth),
+  master prompt's "GlobalData" attribution corrected in spec.
+- **NEXT:** fire research prompt (`vault/02_verification/PROMPT_UNKNOWN_FACTS_RESEARCH.md`)
+  at a deep-research agent → dossier `UNKNOWN_FACTS_RESOLVED.md` (anti-hallucination
+  protocol + estimation ladder built in) → founder spot-check → close REGISTER
+  blockers 11/12/15 (LOI docs, PK pricing, ESOP) or defer per Appendix D → build
+  the deck from spec (designer+writer pass, Lagoon Ink grammar).
+
+## Active task: New B2B site, TWO parallel tracks (2026-09-09 →)
+Goal: separate marketing site (NOT touching deployed React app), grammar from the
+52-component library, vgpu WebGPU hero. User: existing wumihealth.com stays as-is;
+uncommitted hardening-pass diff deprioritized.
+
+### Track A — hand-built, `wumi-health-launchpad/docs/design-system/site/v2/` ✅ 5/5 DONE
+- Vite 5 + TS 5.6 + vgpu 0.4.1. All 5 files on disk + verified:
+  `src/ink.ts` (WGSL ink shader + exported `mountInk()` renderer), `src/app.ts`
+  (IO reveals, header hide+scrolled, consent demo), `src/site.css` (full Lagoon Ink
+  tokens), `index.html` (10 sections), `tsconfig.json`.
+- Verified via chrome-devtools MCP (localhost:8092): tsc clean, `vite build` green
+  (CSS 9.5kB, JS 151kB), 7/7 reveals fire, header hide/show+scrolled, consent demo
+  full cycle (2→deny-all→toggle), ink canvas 1440×900 no fallback, 0 console errors,
+  390px mobile no overflow (CTAs 44px+, band 2-col, nav collapses), anchors clear
+  81px header (88px scroll-margin).
+- Fixes this session: wired dead `.scrolled`; no-JS `html:not(.js)` reveal fallback;
+  `scroll-margin-top` for anchors; favicon data-URI + OG/theme-color meta; removed
+  hero inline-style hack.
+- Gotcha: headless-Chrome `--dump-dom`/virtual-time does NOT fire IntersectionObserver
+  reliably (false 0-5/7). Use chrome-devtools MCP `evaluate_script` for real IO checks.
+- Font substitution: The Seasons + Satoshi not on Google Fonts → Playfair Display +
+  Inter in the `<link>` (CSS var stacks still name the originals first).
+- Run/dev: `node ./node_modules/vite/bin/vite.js --port 8092 --strictPort`
+  (`npm run dev` via npx can hang on this node; direct node bin is reliable).
+- Shots for user review: `/tmp/wumi-v2-shots/_shot-{hero,full}.png` (tmp gets wiped).
+
+### Instatic CMS rework — Home v3 ✅ DRAFT + PUBLISHED LOCALLY (2026-09-11)
+- Instatic started at `http://localhost:5173` (editor) + `http://localhost:3001` (API/public).
+- Opened editor as `ayaz@wumihealth.com`; MCP bridge became `siteConnected:true` after
+  editor chunk Retry + Site editor load. Existing Home was empty HTML with legacy light CSS.
+- Installed framework font tokens: Fraunces, Geist, Geist Mono. Installed dark Linear-style
+  color tokens: canvas/surf-1/2/3, ink/muted/faint, acid/tide/deny/ok, hairline tokens.
+- Home rebuilt via `site_replace_node_html`: product-first consent-ledger hero (no shader),
+  proof strip, editorial problem list, rails SVG, Clinic OS encounter UI, audit-chain UI,
+  consent demo, thesis dossier, CNIC/QR card, founders, closing CTA/footer. CSS authored as
+  183 scoped `.wumi-root` rules. Runtime asset `wumi-runtime.js` adds reveals, header state,
+  delegated consent interactions, keyboard support; inline scripts are intentionally stripped
+  by Instatic.
+- `site_publish` completed 3 pages. Public `http://localhost:3001/` verified: runtime ready,
+  consent toggle + deny-all work, 1360px no overflow, mobile 390px no overflow, CTAs 44px,
+  Fraunces loaded, root background #08090a, console clean.
+- Local helper/runtime files: `/Users/mac/Founder-OS/WUMI/tools/instatic.py`,
+  `tools/wumi.css`, `tools/wumi-runtime.js`.
+
+## Master prompts — CIOS-brainstormed (2026-09-11)
+- CIOS room produced the "sexiest site, within restraint" direction; full rationale in
+  `wumi-health-launchpad/docs/superpowers/specs/2026-09-11-wumi-sexiest-site-direction.md`.
+- Two one-shot master prompts live at
+  `wumi-health-launchpad/docs/design-system/prompts/`:
+  1. `MASTER_PROMPT_DESIGN_SYSTEM.md` — full elite design system (spec + tokens +
+     52-component catalog + governance).
+  2. `MASTER_PROMPT_HOME_PAGE.md` — the home page, carrying every locked decision.
+- Decisions: hero = ledger writes itself; acid = one Seal; guilloché ambient STATIC
+  (no fluid shader); exactly ONE WebGPU effect (consent-gate seam, state-change only);
+  rotating section-opening grammar; one primary CTA. Next: fire prompts at an agent.
+
+## Instatic runtime ports (2026-09-11)
+- Previous instance on `:3001` / `:5173` shut down.
+- Current instance started with `PORT=3002 VITE_PORT=5174`:
+  public/API `http://localhost:3002`, editor `http://localhost:5174`.
+- `tools/instatic.py` MCP endpoint updated to `http://localhost:3002/_instatic/mcp`.
+- API/public/editor HTTP endpoints return 200; editor client currently still loading,
+  so MCP `siteConnected` remains false until editor finishes hydration/reconnects.
+
+### Track B — OpenDesign (agent opencode, model kiosapi/moonshotai/kimi-k3)
+- Run 1 `63f34270-3757-47ab-ab8f-6078a0b3dc9e` (requestId wumi-od-site-2026-09-09-a1):
+  **status=succeeded but artifactCount=0** — agent wandered ("No local docs/ found"),
+  asked a clarifying question, built nothing. exitCode 0, 830s.
+- Run 2 launch **BLOCKED**: open-design_* MCP tools dropped from this session mid-run
+  ("Not connected" / not in tool list). Daemon itself healthy: `Open Design.app`
+  alive, daemon on **127.0.0.1:54931** (re-discover from
+  `.../logs/daemon/latest.log`). **Fix: reconnect/restart open-design MCP in opencode,
+  then fire the saved prompt.**
+- Relaunch prompt saved: `WUMI/.od_batch/trackB_relaunch_prompt.md` (self-contained,
+  explicit deliverable + no-docs-hunting + no-questions).
+- Project `wumi-site-opendesign`, workspace `de8pbpyf6h2jb2maqgli8vdl`, conversation
+  `619d0ded-284a-44a9-8b4a-e789c77fa4db`.
+- Etiquette: runs 5–30 min; poll 30–60s; never cancel from impatience; never write
+  files into OD project.
+
+## ⚠️ Infra alert: Supabase project `utvzfqqlznzwbzndpjdf` INACTIVE.
+reactivate before shipping `/demo` or demo-request flow to users; edge fn +
+migration (`supabase/functions/submit-contact`, `migrations/20260909_*.sql`)
+ready to deploy on reactivation.
+
+## Superseded: Website hardening (2026-09-09) — DONE, UNCOMMITTED
+ds/ kit (badge/formfield/alert/desc-list/empty), Contact real submit (edge fn +
+mailto fallback; supabase INACTIVE — re-check), /demo gated route revived, dead
+pages deleted, Index badges + motion cadence fixed. Verified tsc/lint/build green.
+Diff sits uncommitted in launchpad working tree (+228/−1070). User said deprioritize —
+existing site stays as-is. Do NOT continue unless asked.
+
+## Component library — COMPLETE 52/52 (grammar source for the new site)
+40 hand-built + 12 wave-7 completion; `wumi-health-launchpad/docs/design-system/components/`
++ `index.html`. Grammar: flat hairlines, outExpo, press .98, dual-theme. Same wave-7 QA.
+
+WAVE 1 (01-14, reviewed by user, fixes applied):
+01 ledger-timeline, 02 cnic-mask, 03 qr-card, 04 button-set (segmented machined-dial),
+05 loading-set, 06 dropdown, 07 avatar, 08 carousel (REBUILT transform-based: drag/fling/
+edge-creep/arrows/ticks; anchor-unification fix for stuck prev), 09 stat+acid (flat acid),
+10 pill-navbar (warm ivory tonal track), 11 queue-table (SUBGRID rebuild — table-layout fixed
+bug was unfixable), 12 modal+toast, 13 consent-toggle, 14 marquee (drag+fling).
+
+WAVE 2 (15-28, built 2026-09-08, CIOS-designed, browser-verified):
+15 security-proof-strip, 16 phase-roadmap, 17 rails-diagram, 18 consent-scope-picker,
+19 audit-chain-viewer, 20 command-palette, 21 tooltip, 22 tabs, 23 accordion,
+24 empty-states, 25 badge-set, 26 copy-field, 27 stepper, 28 breadcrumbs.
+User complaints fixed: 16 vertical labels → horizontal, 17 rebuilt as SVG rail drawing,
+18 ugly squares → editorial rail switches.
+
+WAVE 3 (forms, 2026-09-09): 29 input-set (FormField wrapper, text/email/textarea+meter/
+select/search/number-stepper/readonly/disabled, aria-invalid ring — fixed demo to show
+invalid value `records.wumi.health`), 30 otp-input (6 cells, per-cell emerald ridge, paste
+fill, verify 748402→ok / bad→err, resend 30s cooldown), 31 file-upload (dashed dropzone,
+drag-over editorial wash, file rows w/ simulated scan → "encrypted · ledgered", remove).
+
+WAVE 4 (overlays/feedback, 2026-09-09): 32 drawer (right sheet over ink scrim,
+drag-to-dismiss handle, Esc, focus trap, scroll lock, masked-CNIC content), 33 popover
+(anchored context panel, outside-click, Esc, focus restore), 34 alert-banners (info/warn/
+error — 3px tone ridge + glyph, paper body, dismissible), 35 notification-center
+(append-only feed, unread emerald ridge, sequential mark-all).
+
+WAVE 5 (data, 2026-09-09): 36 description-list (mono keys, ruled rows, mask chip, verified
+tick), 37 pagination (ink thumb, ellipsis collapse, ledger rows), 38 table-sort (aria-sort
+cycle idle→asc→desc, ink underline on active col, mono arrows), 39 link-set (emerald
+underline-draw, ext arrow slide, quiet hairline links).
+
+WAVE 6 (dual-theme, 2026-09-09): 40 dual-theme-tokens — spec §2 Lagoon Ink + §3 Clinic
+Paper as two token blocks on one semantic var set; live proof: CTA flips gradient→solid
+ink, chips/text/canvas all swap. Verified ink→paper→ink.
+
+WAVE 7 (inventory completion, 2026-09-09, phase-2 brief): 41 foundations-reference
+(tokens rendered per spec §6–§9), 42 layout-primitives (l-* class grammar), 43 split-
+button, 44 password-input (reveal + 4-seg strength), 45 combobox (multi-select chips),
+46 slider (+range pair), 47 date-picker (monday grid, keyboard), 48 sidebar (rail→
+bottom-nav responsive, resize-verified), 49 context-menu (pointer anchor, Shift+F10),
+50 lightbox (scans, focus trap), 51 filter-chips (facet counts, predicate line),
+52 content-frames (pull-quote/figure/stat callout). All script-verified.
+
+Final consistency sweep 52 files: CLEAN (no hex outside tokens, no springs, no conic,
+two-status only, no console errors). Fixed: 07 avatar hexes tokenized, 16 legend trimmed.
+Skipped per YAGNI/spec: FAB, tree, color picker, video/audio, cart/checkout, rich text,
+time picker, org switcher.
+
+Craft rules (locked): flat hairline meters, NO conic/gradient washes, scroll-wired motion
+(IO+rAF), reversible effects, Clinic Editorial tokens only (acid once per page),
+outExpo easing, radius tokens, press .98, two status labels only.
+
+Library COMPLETE. Next: user picks final set for wumihealth.com implementation
+(site repo React+Tailwind+shadcn port). HeroInkCanvas vgpu still deferred (needs bundler).
+
+## Superseded: variant-batch history (context only)
+- v2 clone batch archived `_archive_clone_batch/` — user rejected all tech-brand clones.
+- v3 originals: kimi-k3 dead (50 fails/0 landed), z-ai dead in-harness, ling works-but-slop.
+  Free-model roulette EXHAUSTED → user pivoted to hand-built components. Codex classics
+  01-10 remain in `docs/design-system/` as variant references.
+
+## Website state (wumihealth.com)
+- Head `788dcbe` main. Lagoon Ink (#09181b + acid #c7ff2e + tide #00cec9), serif+Satoshi, pill navbar, /security, one CTA. User verdict 5/10 → 27-variant search is the answer.
+
+## Investor program state (vault/)
+- 5 decks final at `vault/04_decks/`. Pending: password rotation ⚠️, screenshots, PK pricing, accountant restatement, LOIs, advisors.
+
+## Lessons (don't repeat)
+- Instatic pages must hardcode hex (site tokens global/light).
+- NEVER npm install inside Open Design.app dirs (ENOENT tarballs + prunes existing).
+- Daemon port: always re-discover. /tmp gets wiped — keep drivers/logs in workspace `.od_batch/`.
+
+## Restart check (2026-11-26)
+- PLAN-13d7a093ad11 restart objective 1: report persisted, report_id `74deebd2-e4f0-4117-80f6-8a8226c68e6c`.
+
+## Restart check (2026-11-26)
+- PLAN-f11f3c7ee01f restart objective 2: report persisted, report_id `14b13467-f5b3-4c33-a35d-98f122a6adc6`.
+
+## Restart check (2026-11-26)
+- PLAN-f0e681b66089 restart objective 3: report persisted, report_id `75915c05-4a14-4fa6-b368-45d09e72f4cc`.
+
+## Restart check (2026-11-26)
+- PLAN-bc191fac5aee restart objective 4: report persisted, report_id `fc625bec-f7bb-4333-a169-e3385f98e98b`.

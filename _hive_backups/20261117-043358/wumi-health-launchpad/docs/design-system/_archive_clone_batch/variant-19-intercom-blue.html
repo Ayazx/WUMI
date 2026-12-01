@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wumi Health — Design System</title>
+<style>
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-warm: #faf9f6;
+  --fg: #111111;
+  --fg-2: var(--fg);
+  --muted: #7b7b78;
+  --meta: #9c9fa5;
+  --border: #dedbd6;
+  --border-soft: #ebe9e4;
+  --accent: #ff5600;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #00da00;
+  --warn: #eab308;
+  --danger: #c41c1c;
+  --report-blue: #65b5ff;
+  --report-green: #0bdf50;
+  --report-red: #c41c1c;
+  --report-pink: #ff2067;
+  --report-lime: #b3e01c;
+  --green: #00da00;
+  --deep-blue: #0007cb;
+  --black-80: #313130;
+  --black-60: #626260;
+  --black-50: #7b7b78;
+  --content-tertiary: #9c9fa5;
+  --warm-sand: #d3cec6;
+  --font-display: "Saans", "Saans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-body: "Saans", "Saans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "SaansMono", "SaansMono Fallback", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 54px;
+  --text-4xl: 80px;
+  --leading-body: 1.5;
+  --leading-tight: 1.0;
+  --tracking-display: -0.03em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 64px;
+  --section-y-phone: 48px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 2px 8px color-mix(in oklab, var(--fg), transparent 94%);
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%);
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1280px;
+  --container-gutter-desktop: 24px;
+  --container-gutter-tablet: 16px;
+  --container-gutter-phone: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--fg); line-height: var(--leading-body); }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-gutter-desktop); }
+@media (max-width: 768px) { .container { padding: 0 var(--container-gutter-tablet); } }
+@media (max-width: 425px) { .container { padding: 0 var(--container-gutter-phone); } }
+
+/* ── Section rhythm ── */
+section { padding: var(--section-y-desktop) 0; }
+section + section { border-top: 1px solid var(--border-soft); }
+
+/* ── Typography ── */
+h1 { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 400; line-height: var(--leading-tight); letter-spacing: var(--tracking-display); color: var(--fg); }
+h2 { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 400; line-height: var(--leading-tight); letter-spacing: -0.016em; color: var(--fg); }
+h3 { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 400; line-height: var(--leading-tight); letter-spacing: -0.0096em; color: var(--fg); }
+h4 { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 400; line-height: var(--leading-tight); letter-spacing: -0.0048em; color: var(--fg); }
+.body-sm { font-size: var(--text-sm); line-height: var(--leading-body); color: var(--muted); }
+.body-muted { font-size: var(--text-base); line-height: var(--leading-body); color: var(--muted); }
+.lead { font-size: var(--text-lg); line-height: 1.4; color: var(--fg); }
+.eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+
+/* ── Layout primitives ── */
+.stack-2 > * + * { margin-top: var(--space-2); }
+.stack-3 > * + * { margin-top: var(--space-3); }
+.stack-4 > * + * { margin-top: var(--space-4); }
+.stack-5 > * + * { margin-top: var(--space-5); }
+.stack-6 > * + * { margin-top: var(--space-6); }
+.row-between { display: flex; justify-content: space-between; align-items: center; }
+
+/* ── Buttons ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 0 14px; height: 36px; font-family: var(--font-body); font-size: var(--text-base); font-weight: 400; line-height: 1.5; letter-spacing: normal; color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all var(--motion-fast) var(--ease-standard); }
+.btn:hover { transform: scale(1.1); }
+.btn:active { transform: scale(0.85); }
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.btn-accent { background: var(--accent); color: var(--accent-on); border-color: var(--accent); }
+.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-accent:active { background: var(--accent-active); border-color: var(--accent-active); }
+.btn-outline { background: transparent; color: var(--fg); border: 1px solid var(--fg); }
+.btn-outline:hover { background: var(--fg); color: var(--surface); }
+.btn-outline:active { background: var(--black-80); }
+.btn-primary { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+.btn-primary:hover { background: var(--black-80); border-color: var(--black-80); }
+.btn-primary:active { background: var(--fg); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--accent); }
+.btn-ghost:hover { background: color-mix(in oklab, var(--accent), transparent 90%); }
+.btn-pill { border-radius: var(--radius-pill); padding: 0 20px; }
+.btn-sm { height: 28px; font-size: var(--text-sm); padding: 0 10px; }
+.btn-icon { width: 36px; padding: 0; border-radius: var(--radius-sm); }
+.btn-icon svg { width: 16px; height: 16px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn:disabled:hover { transform: none; }
+
+/* ── Inputs ── */
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+.field input, .field select, .field textarea { height: 36px; padding: 0 12px; font-family: var(--font-body); font-size: var(--text-base); color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: border-color var(--motion-fast); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--black-60); }
+.field input::placeholder { color: var(--meta); }
+.field textarea { height: auto; min-height: 80px; resize: vertical; }
+.field label { font-size: var(--text-sm); font-weight: 500; color: var(--fg); }
+.field-help { font-size: var(--text-sm); color: var(--muted); }
+
+/* Checkbox & Radio */
+.field-check { display: flex; align-items: center; gap: var(--space-2); min-height: 36px; }
+.field-check input[type="checkbox"], .field-check input[type="radio"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.field-check label { font-size: var(--text-base); cursor: pointer; }
+
+/* Toggle */
+.toggle { position: relative; width: 44px; height: 24px; background: var(--border); border-radius: var(--radius-pill); cursor: pointer; transition: background var(--motion-fast); border: none; }
+.toggle[aria-checked="true"] { background: var(--accent); }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: var(--surface); border-radius: 50%; transition: transform var(--motion-fast); }
+.toggle[aria-checked="true"]::after { transform: translateX(20px); }
+.toggle:focus-visible { box-shadow: var(--focus-ring); }
+
+/* CNIC mask */
+.cnic-mask { font-family: var(--font-mono); letter-spacing: 1px; }
+
+/* ── Badges ── */
+.badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px 10px; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.4px; border-radius: var(--radius-pill); line-height: 1.4; }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+.badge-success { background: color-mix(in oklab, var(--success), transparent 85%); color: var(--success); }
+.badge-success .badge-dot { background: var(--success); }
+.badge-warn { background: color-mix(in oklab, var(--warn), transparent 85%); color: #8a6d00; }
+.badge-warn .badge-dot { background: var(--warn); }
+.badge-danger { background: color-mix(in oklab, var(--danger), transparent 85%); color: var(--danger); }
+.badge-danger .badge-dot { background: var(--danger); }
+.badge-accent { background: color-mix(in oklab, var(--accent), transparent 85%); color: var(--accent); }
+.badge-accent .badge-dot { background: var(--accent); }
+.badge-muted { background: color-mix(in oklab, var(--muted), transparent 85%); color: var(--muted); }
+
+/* ── Cards ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); }
+.card:hover { border-color: var(--black-60); }
+.card-eyebrow { margin-bottom: var(--space-2); }
+.card h3 { margin-bottom: var(--space-2); }
+
+/* ── Nav / Pill navbar ── */
+.pill-nav { display: flex; gap: var(--space-1); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-1); }
+.pill-nav .btn { border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); }
+.pill-nav .btn[aria-current="true"] { background: var(--fg); color: var(--surface); }
+.pill-nav .btn:hover:not([aria-current="true"]) { background: color-mix(in oklab, var(--fg), transparent 90%); }
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); }
+.tab { padding: var(--space-3) var(--space-4); font-size: var(--text-base); font-weight: 400; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all var(--motion-fast); background: none; border-top: none; border-left: none; border-right: none; }
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.breadcrumbs { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+.breadcrumbs a { color: var(--muted); text-decoration: none; }
+.breadcrumbs a:hover { color: var(--accent); }
+.breadcrumbs .sep { color: var(--border); }
+.breadcrumbs .current { color: var(--fg); font-weight: 500; }
+.pagination { display: flex; align-items: center; gap: var(--space-1); }
+.pagination .btn { min-width: 36px; }
+.pagination .btn[aria-current="page"] { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+
+/* ── Alerts ── */
+.alert { padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid; font-size: var(--text-base); line-height: 1.5; }
+.alert-banner { background: color-mix(in oklab, var(--danger), transparent 92%); border-color: color-mix(in oklab, var(--danger), transparent 70%); color: var(--danger); }
+.alert-success { background: color-mix(in oklab, var(--success), transparent 92%); border-color: color-mix(in oklab, var(--success), transparent 70%); color: var(--success); }
+.alert-info { background: color-mix(in oklab, var(--report-blue), transparent 92%); border-color: color-mix(in oklab, var(--report-blue), transparent 70%); color: #1a5f8a; }
+
+/* ── Toast ── */
+.toast { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--fg); color: var(--surface); border-radius: var(--radius-md); font-size: var(--text-sm); box-shadow: var(--elev-raised); }
+.toast .toast-close { background: none; border: none; color: var(--surface); cursor: pointer; opacity: 0.7; font-size: 18px; }
+.toast .toast-close:hover { opacity: 1; }
+
+/* ── Modal ── */
+.modal-backdrop { position: fixed; inset: 0; background: color-mix(in oklab, var(--fg), transparent 60%); z-index: 100; display: flex; align-items: center; justify-content: center; }
+.modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-8); max-width: 480px; width: 90%; box-shadow: var(--elev-raised); }
+.modal h3 { margin-bottom: var(--space-3); }
+.modal .field { margin-bottom: var(--space-4); }
+.modal .row-between { margin-top: var(--space-6); }
+
+/* ── Empty state ── */
+.empty-state { text-align: center; padding: var(--space-12) var(--space-6); }
+.empty-state .icon { width: 64px; height: 64px; margin: 0 auto var(--space-4); color: var(--border); }
+.empty-state h3 { margin-bottom: var(--space-2); }
+.empty-state p { color: var(--muted); max-width: 360px; margin: 0 auto; }
+
+/* ── Tooltip ── */
+.tooltip-wrap { position: relative; display: inline-flex; }
+.tooltip-wrap .tip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding: var(--space-1) var(--space-3); background: var(--fg); color: var(--surface); font-size: var(--text-sm); border-radius: var(--radius-sm); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast); }
+.tooltip-wrap:hover .tip { opacity: 1; }
+
+/* ── Progress / Spinner / Pulse / Skeleton ── */
+.progress-bar { height: 6px; background: var(--border-soft); border-radius: var(--radius-pill); overflow: hidden; }
+.progress-bar .fill { height: 100%; background: var(--accent); border-radius: var(--radius-pill); transition: width var(--motion-base); }
+.spinner { width: 24px; height: 24px; border: 3px solid var(--border-soft); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pulse { width: 12px; height: 12px; background: var(--success); border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+.skeleton { background: var(--border-soft); border-radius: var(--radius-sm); position: relative; overflow: hidden; }
+.skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--fg), transparent 95%), transparent); animation: shimmer 1.5s infinite; }
+@keyframes shimmer { to { transform: translateX(100%); } }
+.skeleton-line { height: 16px; margin-bottom: var(--space-2); }
+.skeleton-block { height: 120px; }
+
+/* ── Stat ── */
+.stat-mono { font-family: var(--font-mono); font-size: var(--text-4xl); font-weight: 500; letter-spacing: -0.02em; color: var(--fg); line-height: 1; }
+.stat-label { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-2); }
+
+/* ── Table ── */
+.patient-queue { width: 100%; border-collapse: collapse; }
+.patient-queue th { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+.patient-queue td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-soft); font-size: var(--text-base); vertical-align: middle; }
+.patient-queue tr:hover td { background: color-mix(in oklab, var(--fg), transparent 97%); }
+.patient-queue .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500; }
+.masked-cnic { font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.5px; }
+
+/* ── Avatar initials ── */
+.avatar-initials { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500; }
+
+/* ── Marquee ── */
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; gap: 48px; animation: marquee 30s linear infinite; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.marquee span { font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.4px; color: var(--muted); }
+
+/* ── Hero panel ── */
+.hero-panel { background: var(--fg); color: var(--surface); border-radius: var(--radius-lg); padding: var(--space-12) var(--space-8); }
+.hero-panel h1 { color: var(--surface); }
+.hero-panel .lead { color: color-mix(in oklab, var(--surface), transparent 30%); }
+
+/* ── Editorial row ── */
+.editorial-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center; }
+@media (max-width: 640px) { .editorial-row { grid-template-columns: 1fr; } }
+
+/* ── Bento ── */
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 640px) { .bento { grid-template-columns: 1fr; } }
+.bento-module { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); min-height: 200px; }
+.bento-module.wide { grid-column: span 2; }
+@media (max-width: 640px) { .bento-module.wide { grid-column: span 1; } }
+
+/* ── Stats band ── */
+.stats-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); padding: var(--space-8) 0; }
+@media (max-width: 768px) { .stats-band { grid-template-columns: repeat(2, 1fr); } }
+.stats-band .stat-mono { font-size: var(--text-3xl); }
+
+/* ── Footer ── */
+.site-footer { padding: var(--space-8) 0; border-top: 1px solid var(--border); }
+.site-footer p { font-size: var(--text-sm); color: var(--muted); }
+
+/* ── QR chip ── */
+.qr-chip { width: 80px; height: 80px; background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.3px; }
+
+/* ── Consent ledger ── */
+.consent-entry { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+
+/* ── Sidebar mock ── */
+.sidebar { width: 240px; background: var(--surface); border-right: 1px solid var(--border); min-height: 300px; border-radius: var(--radius-lg); padding: var(--space-4); }
+.sidebar .nav-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-2); font-size: var(--text-base); color: var(--muted); border-radius: var(--radius-sm); cursor: pointer; }
+.sidebar .nav-item:hover { background: color-mix(in oklab, var(--fg), transparent 95%); }
+.sidebar .nav-item.active { background: color-mix(in oklab, var(--accent), transparent 90%); color: var(--accent); font-weight: 500; }
+
+/* ── Chrome mock ── */
+.chrome-top { height: 56px; background: var(--surface); border-bottom: 1px solid var(--border); border-radius: var(--radius-lg) var(--radius-lg) 0 0; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); }
+.chrome-main { display: flex; }
+
+/* ── Do/Don't ── */
+.rule-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4); }
+@media (max-width: 640px) { .rule-pair { grid-template-columns: 1fr; } }
+.rule-do { background: color-mix(in oklab, var(--success), transparent 90%); border: 1px solid color-mix(in oklab, var(--success), transparent 60%); border-radius: var(--radius-md); padding: var(--space-4); }
+.rule-don { background: color-mix(in oklab, var(--danger), transparent 90%); border: 1px solid color-mix(in oklab, var(--danger), transparent 60%); border-radius: var(--radius-md); padding: var(--space-4); }
+.rule-do .rule-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--success); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: var(--space-1); }
+.rule-don .rule-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--danger); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: var(--space-1); }
+.rule-do p, .rule-don p { font-size: var(--text-base); color: var(--fg); }
+
+/* ── Swatch grid ── */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3); }
+.swatch { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.swatch .swatch-color { height: 64px; }
+.swatch .swatch-info { padding: var(--space-2) var(--space-3); }
+.swatch .swatch-hex { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg); }
+.swatch .swatch-name { font-size: var(--text-xs); color: var(--muted); margin-top: 1px; }
+
+/* ── Type specimens ── */
+.type-spec { padding: var(--space-3) 0; border-bottom: 1px solid var(--border-soft); }
+.type-spec .type-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); letter-spacing: 0.4px; }
+.type-spec .type-value { margin-top: var(--space-1); }
+.type-spec .type-size { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent); margin-top: var(--space-1); }
+
+/* ── Token grid ── */
+.token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); }
+.token-item { padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.token-item .token-name { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent); }
+.token-item .token-val { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg); margin-top: var(--space-1); word-break: break-all; }
+
+/* ── Misc ── */
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.mono { font-family: var(--font-mono); }
+.tracking-wide { letter-spacing: 0.6px; }
+.generated-tag { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--meta); letter-spacing: 0.4px; }
+.data-od-id { data-od-id: var(--id); }
+.section-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: var(--space-2); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ 1. MASTHEAD ═══════════════════════════════════════════ -->
+<header data-od-id="masthead">
+  <div class="container stack-4" style="padding-top:var(--space-12);padding-bottom:var(--space-12)">
+    <div class="row-between">
+      <div>
+        <p class="eyebrow">Wumi Health</p>
+        <h1 style="margin-top:var(--space-2)">Wumi Health — Design System</h1>
+      </div>
+      <span class="generated-tag">variant-19 · intercom-blue</span>
+    </div>
+    <p class="lead" style="max-width:640px">Pakistan digital health platform — clinic OS with CNIC-anchored, consent-governed patient records.</p>
+    <p class="generated-tag" style="margin-top:var(--space-4)">generated in OpenDesign</p>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════ 2. PRINCIPLES ═══════════════════════════════════════════ -->
+<section data-od-id="principles">
+  <div class="container">
+    <p class="section-label">Principles</p>
+    <h2>Four design principles</h2>
+    <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4);margin-top:var(--space-6)">
+      <div class="card" data-od-id="principle-cnic">
+        <p class="eyebrow">01</p>
+        <h3 style="margin-top:var(--space-2)">CNIC-anchored identity</h3>
+        <p class="body-muted" style="margin-top:var(--space-2)">Every patient record resolves to a verified CNIC. Identity is the root of trust, not an afterthought.</p>
+      </div>
+      <div class="card" data-od-id="principle-consent">
+        <p class="eyebrow">02</p>
+        <h3 style="margin-top:var(--space-2)">Consent-governed access</h3>
+        <p class="body-muted" style="margin-top:var(--space-2)">No data moves without explicit consent. The consent ledger is the source of truth for every access event.</p>
+      </div>
+      <div class="card" data-od-id="principle-immutable">
+        <p class="eyebrow">03</p>
+        <h3 style="margin-top:var(--space-2)">Immutable audit trail</h3>
+        <p class="body-muted" style="margin-top:var(--space-2)">Every action is permanently logged. 26 immutable audit tables ensure full traceability across the platform.</p>
+      </div>
+      <div class="card" data-od-id="principle-patient-owned">
+        <p class="eyebrow">04</p>
+        <h3 style="margin-top:var(--space-2)">Patient-owned records</h3>
+        <p class="body-muted" style="margin-top:var(--space-2)">Patients control their data. Ownership is enforced at the schema level, not the application layer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 3. PALETTE ═══════════════════════════════════════════ -->
+<section data-od-id="palette">
+  <div class="container">
+    <p class="section-label">Palette</p>
+    <h2>Full swatch grid</h2>
+    <div class="swatch-grid" style="margin-top:var(--space-6)">
+      <div class="swatch"><div class="swatch-color" style="background:#faf9f6"></div><div class="swatch-info"><div class="swatch-hex">#faf9f6</div><div class="swatch-name">Warm Cream — canvas</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#ffffff"></div><div class="swatch-info"><div class="swatch-hex">#ffffff</div><div class="swatch-name">Pure White — surface</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#111111"></div><div class="swatch-info"><div class="swatch-hex">#111111</div><div class="swatch-name">Off Black — text</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#ff5600"></div><div class="swatch-info"><div class="swatch-hex">#ff5600</div><div class="swatch-name">Fin Orange — accent</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#00da00"></div><div class="swatch-info"><div class="swatch-hex">#00da00</div><div class="swatch-name">Green — success</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#eab308"></div><div class="swatch-info"><div class="swatch-hex">#eab308</div><div class="swatch-name">Amber — warn</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#c41c1c"></div><div class="swatch-info"><div class="swatch-hex">#c41c1c</div><div class="swatch-name">Report Red — danger</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#65b5ff"></div><div class="swatch-info"><div class="swatch-hex">#65b5ff</div><div class="swatch-name">Report Blue</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#0bdf50"></div><div class="swatch-info"><div class="swatch-hex">#0bdf50</div><div class="swatch-name">Report Green</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#ff2067"></div><div class="swatch-info"><div class="swatch-hex">#ff2067</div><div class="swatch-name">Report Pink</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#b3e01c"></div><div class="swatch-info"><div class="swatch-hex">#b3e01c</div><div class="swatch-name">Report Lime</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#dedbd6"></div><div class="swatch-info"><div class="swatch-hex">#dedbd6</div><div class="swatch-name">Oat — border</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#7b7b78"></div><div class="swatch-info"><div class="swatch-hex">#7b7b78</div><div class="swatch-name">Black 50 — muted</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#9c9fa5"></div><div class="swatch-info"><div class="swatch-hex">#9c9fa5</div><div class="swatch-name">Content Tertiary</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#0007cb"></div><div class="swatch-info"><div class="swatch-hex">#0007cb</div><div class="swatch-name">Deep Blue</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#d3cec6"></div><div class="swatch-info"><div class="swatch-hex">#d3cec6</div><div class="swatch-name">Warm Sand</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 4. TYPE SCALE ═══════════════════════════════════════════ -->
+<section data-od-id="type-scale">
+  <div class="container">
+    <p class="section-label">Type Scale</p>
+    <h2>Display / H1 / H2 / Body / Small / Mono</h2>
+    <div style="margin-top:var(--space-6)">
+      <div class="type-spec"><div class="type-label">Display Hero — 80px / 400 / 1.00 / -2.4px tracking</div><div class="type-value" style="font-family:var(--font-display);font-size:80px;font-weight:400;line-height:1;letter-spacing:-0.03em">Wumi</div><div class="type-size">80px / 1.00 / -0.03em</div></div>
+      <div class="type-spec"><div class="type-label">Section Heading — 54px / 400 / 1.00 / -1.6px tracking</div><div class="type-value" style="font-family:var(--font-display);font-size:54px;font-weight:400;line-height:1;letter-spacing:-0.016em">Health System</div><div class="type-size">54px / 1.00 / -0.016em</div></div>
+      <div class="type-spec"><div class="type-label">H2 — 32px / 400 / 1.00 / -0.96px tracking</div><div class="type-value" style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:400;line-height:1;letter-spacing:-0.0096em">Design Principles</div><div class="type-size">32px / 1.00 / -0.0096em</div></div>
+      <div class="type-spec"><div class="type-label">Body — 16px / 400 / 1.50</div><div class="type-value" style="font-size:var(--text-base);line-height:1.5">Every patient record resolves to a verified CNIC identity anchor.</div><div class="type-size">16px / 1.50</div></div>
+      <div class="type-spec"><div class="type-label">Small — 14px / 300 / 1.40</div><div class="type-value" style="font-size:var(--text-sm);font-weight:300;line-height:1.4">Consent-governed access with immutable audit trail.</div><div class="type-size">14px / 300 / 1.40</div></div>
+      <div class="type-spec"><div class="type-label">Mono Label — 12px / 500 / 1.00 / 0.8px uppercase</div><div class="type-value" style="font-family:var(--font-mono);font-size:var(--text-xs);font-weight:500;letter-spacing:0.8px;text-transform:uppercase">CNIC-anchored · Consent-governed</div><div class="type-size">12px / 500 / 1.00 / 0.8px</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 5. SPACING, RADII, ELEVATION ═══════════════════════════════ -->
+<section data-od-id="tokens">
+  <div class="container">
+    <p class="section-label">Tokens</p>
+    <h2>Spacing, radii, elevation</h2>
+    <div class="token-grid" style="margin-top:var(--space-6)">
+      <div class="token-item"><div class="token-name">--space-1</div><div class="token-val">4px</div></div>
+      <div class="token-item"><div class="token-name">--space-2</div><div class="token-val">8px</div></div>
+      <div class="token-item"><div class="token-name">--space-3</div><div class="token-val">12px</div></div>
+      <div class="token-item"><div class="token-name">--space-4</div><div class="token-val">16px</div></div>
+      <div class="token-item"><div class="token-name">--space-5</div><div class="token-val">20px</div></div>
+      <div class="token-item"><div class="token-name">--space-6</div><div class="token-val">24px</div></div>
+      <div class="token-item"><div class="token-name">--space-8</div><div class="token-val">32px</div></div>
+      <div class="token-item"><div class="token-name">--space-12</div><div class="token-val">48px</div></div>
+      <div class="token-item"><div class="token-name">--radius-sm</div><div class="token-val">4px — buttons</div></div>
+      <div class="token-item"><div class="token-name">--radius-md</div><div class="token-val">6px — nav items</div></div>
+      <div class="token-item"><div class="token-name">--radius-lg</div><div class="token-val">8px — cards</div></div>
+      <div class="token-item"><div class="token-name">--radius-pill</div><div class="token-val">9999px — badges</div></div>
+      <div class="token-item"><div class="token-name">--elev-flat</div><div class="token-val">none</div></div>
+      <div class="token-item"><div class="token-name">--elev-ring</div><div class="token-val">0 0 0 1px var(--border)</div></div>
+      <div class="token-item"><div class="token-name">--elev-raised</div><div class="token-val">0 2px 8px color-mix(… 94%)</div></div>
+      <div class="token-item"><div class="token-name">--focus-ring</div><div class="token-val">0 0 0 3px color-mix(… 70%)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 6. BUTTONS ═══════════════════════════════════════════ -->
+<section data-od-id="buttons">
+  <div class="container">
+    <p class="section-label">Buttons</p>
+    <h2>Primary · Secondary · Ghost · Pill · Small · Icon · Disabled</h2>
+    <div style="margin-top:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center">
+      <button class="btn btn-accent">Primary</button>
+      <button class="btn btn-primary">Secondary</button>
+      <button class="btn btn-outline">Outlined</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-accent btn-pill">Pill</button>
+      <button class="btn btn-accent btn-sm">Small</button>
+      <button class="btn btn-icon" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+      <button class="btn btn-accent" disabled>Disabled</button>
+    </div>
+    <p class="body-muted" style="margin-top:var(--space-4)">All buttons use <code>scale(1.1)</code> hover and <code>scale(0.85)</code> active per Intercom interaction spec.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 7. INPUTS ═══════════════════════════════════════════ -->
+<section data-od-id="inputs">
+  <div class="container">
+    <p class="section-label">Inputs</p>
+    <h2>Text · Email · Select · Textarea · Search · Checkbox · Radio · Toggle</h2>
+    <div style="margin-top:var(--space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4)">
+      <div class="field"><label>Text input</label><input type="text" placeholder="Full name"></div>
+      <div class="field"><label>Email</label><input type="email" placeholder="patient@example.com"></div>
+      <div class="field"><label>Select</label><select><option>Select province</option><option>Punjab</option><option>Sindh</option><option>KP</option><option>Balochistan</option></select></div>
+      <div class="field"><label>Search</label><input type="search" placeholder="Search patients…"></div>
+      <div class="field"><label>Textarea</label><textarea placeholder="Clinical notes…"></textarea></div>
+      <div class="field"><label>CNIC format mask</label><input type="text" class="cnic-mask" value="42201-1234567-1" placeholder="XXXXX-XXXXXXX-X" style="font-family:var(--font-mono);letter-spacing:1px"></div>
+    </div>
+    <div style="margin-top:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:center">
+      <div class="field-check"><input type="checkbox" id="chk1"><label for="chk1">Consent granted</label></div>
+      <div class="field-check"><input type="radio" name="radio" id="r1" checked><label for="r1">Option A</label></div>
+      <div class="field-check"><input type="radio" name="radio" id="r2"><label for="r2">Option B</label></div>
+      <div class="field-check"><button class="toggle" role="switch" aria-checked="false" aria-label="Toggle"></button><label>Toggle</label></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 8. BADGES ═══════════════════════════════════════════ -->
+<section data-od-id="badges">
+  <div class="container">
+    <p class="section-label">Badges</p>
+    <h2>Live · In flight · Alert</h2>
+    <p class="body-muted" style="margin-top:var(--space-2);margin-bottom:var(--space-4)">Status vocabulary: exactly two labels — "Live" / "In flight".</p>
+    <div style="margin-top:var(--space-4);display:flex;flex-wrap:wrap;gap:var(--space-3)">
+      <span class="badge badge-success"><span class="badge-dot"></span>Live</span>
+      <span class="badge badge-warn"><span class="badge-dot"></span>In flight</span>
+      <span class="badge badge-danger"><span class="badge-dot"></span>Alert</span>
+      <span class="badge badge-accent"><span class="badge-dot"></span>AI</span>
+      <span class="badge badge-muted">Muted</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 9. LOADERS ═══════════════════════════════════════════ -->
+<section data-od-id="loaders">
+  <div class="container">
+    <p class="section-label">Loaders</p>
+    <h2>Progress · Spinner · Pulse · Skeleton</h2>
+    <div style="margin-top:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:flex-start">
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Progress</p><div class="progress-bar" style="width:200px"><div class="fill" style="width:72%"></div></div></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Spinner</p><div class="spinner"></div></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Pulse</p><div class="pulse"></div></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Skeleton</p><div class="skeleton skeleton-line" style="width:160px"></div><div class="skeleton skeleton-line" style="width:240px"></div><div class="skeleton skeleton-block" style="width:200px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 10. DATA ═══════════════════════════════════════════ -->
+<section data-od-id="data">
+  <div class="container">
+    <p class="section-label">Data</p>
+    <h2>Stat + patient-queue table</h2>
+    <div class="stats-band" style="margin-top:var(--space-6)">
+      <div><div class="stat-mono">748</div><div class="stat-label">Security assertions passing</div></div>
+      <div><div class="stat-mono">40</div><div class="stat-label">Tables RLS</div></div>
+      <div><div class="stat-mono">26</div><div class="stat-label">Immutable audit tables only</div></div>
+      <div><div class="stat-mono">3</div><div class="stat-label">Core principles</div></div>
+    </div>
+    <div class="card" style="margin-top:var(--space-6);overflow-x:auto">
+      <table class="patient-queue" data-od-id="patient-queue">
+        <thead><tr><th>Patient</th><th>CNIC</th><th>Status</th><th>Provider</th></tr></thead>
+        <tbody>
+          <tr><td><div class="row-between"><div class="avatar-initials" style="background:#ff5600;color:#fff">AR</div><span>A. Raza</span></div></td><td class="masked-cnic">42201-XXXXXXX-1</td><td><span class="badge badge-success"><span class="badge-dot"></span>Live</span></td><td>Dr. Khan</td></tr>
+          <tr><td><div class="row-between"><div class="avatar-initials" style="background:#0007cb;color:#fff">SM</div><span>S. Malik</span></div></td><td class="masked-cnic">42201-XXXXXXX-2</td><td><span class="badge badge-warn"><span class="badge-dot"></span>In flight</span></td><td>Dr. Ali</td></tr>
+          <tr><td><div class="row-between"><div class="avatar-initials" style="background:#7b7b78;color:#fff">MI</div><span>M. Iqbal</span></div></td><td class="masked-cnic">42201-XXXXXXX-3</td><td><span class="badge badge-success"><span class="badge-dot"></span>Live</span></td><td>Dr. Fatima</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 11. NAV ═══════════════════════════════════════════ -->
+<section data-od-id="nav">
+  <div class="container">
+    <p class="section-label">Navigation</p>
+    <h2>Pill navbar · Tabs · Breadcrumbs · Pagination</h2>
+    <div style="margin-top:var(--space-6)" class="stack-6">
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Pill navbar</p><nav class="pill-nav" data-od-id="pill-nav"><button class="btn" aria-current="true">Patients</button><button class="btn">Records</button><button class="btn">Consent</button><button class="btn">Audit</button></nav></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Tabs</p><div class="tabs" data-od-id="tabs"><button class="tab" aria-selected="true">Overview</button><button class="tab">History</button><button class="tab">Settings</button></div></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Breadcrumbs</p><nav class="breadcrumbs" data-od-id="breadcrumbs"><a href="#">Home</a><span class="sep">›</span><a href="#">Patients</a><span class="sep">›</span><span class="current">A. Raza</span></nav></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Pagination</p><nav class="pagination" data-od-id="pagination"><button class="btn btn-sm" aria-label="Previous">←</button><button class="btn btn-sm" aria-current="page">1</button><button class="btn btn-sm">2</button><button class="btn btn-sm">3</button><button class="btn btn-sm" aria-label="Next">→</button></nav></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 12. FEEDBACK ═══════════════════════════════════════════ -->
+<section data-od-id="feedback">
+  <div class="container">
+    <p class="section-label">Feedback</p>
+    <h2>Alert banner · Toast · Modal · Empty state · Tooltip</h2>
+    <div style="margin-top:var(--space-6)" class="stack-6">
+      <div class="alert alert-banner" data-od-id="alert-banner"><strong>Alert:</strong> CNIC validation failed for one record. Review required before consent is granted.</div>
+      <div class="alert alert-success" data-od-id="alert-success"><strong>Success:</strong> Consent granted — clinician access confirmed for 748 assertions.</div>
+      <div class="alert alert-info" data-od-id="alert-info"><strong>Info:</strong> 40 tables RLS are active. 26 immutable audit tables recording all access.</div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Toast</p><div class="toast"><span>Consent recorded on the ledger</span><button class="toast-close" aria-label="Close">×</button></div></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Modal</p><button class="btn btn-accent" onclick="document.getElementById('modal').style.display='flex'">Open consent modal</button></div>
+      <div id="modal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)this.style.display='none'"><div class="modal" data-od-id="consent-modal"><h3>Grant clinician access</h3><div class="field"><label>Clinician name</label><input type="text" placeholder="Dr. …"></div><div class="field"><label>Scope</label><select><option>Full record</option><option>Lab results only</option><option>Prescriptions only</option></select></div><div class="row-between"><button class="btn btn-outline" onclick="document.getElementById('modal').style.display='none'">Cancel</button><button class="btn btn-accent">Confirm</button></div></div></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Empty state</p><div class="empty-state" style="padding:var(--space-8)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><h3>No records yet</h3><p>Patient records appear here once CNIC verification is complete.</p></div></div>
+      <div><p class="body-sm" style="margin-bottom:var(--space-2)">Tooltip</p><div class="tooltip-wrap"><button class="btn">CNIC info<span class="tip">42201-XXXXXXX-X format</span></button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 13. MARKETING ═════════════════════════════════════════ -->
+<section data-od-id="marketing">
+  <div class="container">
+    <p class="section-label">Marketing</p>
+    <h2>Hero · Editorial · Bento · Stats band · Marquee · Footer</h2>
+    <div class="hero-panel" style="margin-top:var(--space-6)" data-od-id="hero">
+      <p class="eyebrow" style="color:color-mix(in oklab, #fff, transparent 40%)">Wumi Health</p>
+      <h1 style="margin-top:var(--space-4);max-width:600px">One record.<br>CNIC-anchored. Consent-governed.</h1>
+      <p class="lead" style="margin-top:var(--space-4);max-width:480px">Immutable audit. Patient-owned. Pakistan's digital health infrastructure, built on verified identity.</p>
+      <button class="btn btn-accent" style="margin-top:var(--space-6)">Get started</button>
+    </div>
+    <div class="editorial-row" style="margin-top:var(--space-8)" data-od-id="editorial">
+      <div><h3>Why CNIC-anchored?</h3><p class="body-muted" style="margin-top:var(--space-3)">Pakistan's digital health transformation requires a single source of identity per patient. CNIC anchoring eliminates duplicate records and enables consent-governed access across every clinic on the platform.</p></div>
+      <div><h3>The audit imperative</h3><p class="body-muted" style="margin-top:var(--space-3)">26 immutable audit tables track every access event. 40 RLS-protected tables enforce row-level security. 748 assertions pass — all verified.</p></div>
+    </div>
+    <p class="section-label" style="margin-top:var(--section-y-tablet)">Bento modules — Live + In flight only</p>
+    <div class="bento" style="margin-top:var(--space-4)">
+      <div class="bento-module" data-od-id="bento-live"><p class="eyebrow">Live</p><h3 style="margin-top:var(--space-2)">Active patients</h3><div style="margin-top:var(--space-4)"><span class="badge badge-success"><span class="badge-dot"></span>Live</span><span class="badge badge-success" style="margin-left:var(--space-2)"><span class="badge-dot"></span>Live</span><span class="badge badge-success" style="margin-left:var(--space-2)"><span class="badge-dot"></span>Live</span></div><p class="body-muted" style="margin-top:var(--space-4)">All records verified and consent-governed.</p></div>
+      <div class="bento-module" data-od-id="bento-flight"><p class="eyebrow">In flight</p><h3 style="margin-top:var(--space-2)">Processing</h3><div style="margin-top:var(--space-4)"><span class="badge badge-warn"><span class="badge-dot"></span>In flight</span><span class="badge badge-warn" style="margin-left:var(--space-2)"><span class="badge-dot"></span>In flight</span></div><p class="body-muted" style="margin-top:var(--space-4)">Awaiting CNIC validation and consent confirmation.</p></div>
+    </div>
+    <div class="marquee" style="margin-top:var(--space-8);padding:var(--space-4) 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md)">
+      <div class="marquee-track"><span>One record · CNIC-anchored · Consent-governed · Immutable audit · Patient-owned</span><span>One record · CNIC-anchored · Consent-governed · Immutable audit · Patient-owned</span></div>
+    </div>
+    <footer class="site-footer" data-od-id="footer" style="margin-top:var(--space-12)">
+      <p>Wumi Health — Design System · variant-19 · intercom-blue · generated in OpenDesign</p>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 14. PRODUCT FRAME ═══════════════════════════════════ -->
+<section data-od-id="product-frame">
+  <div class="container">
+    <p class="section-label">Product Frame</p>
+    <h2>Dashboard mock — chrome + sidebar + patient queue</h2>
+    <div style="margin-top:var(--space-6);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden" data-od-id="dashboard-mock">
+      <div class="chrome-top"><span style="font-family:var(--font-display);font-size:18px;font-weight:400">Wumi Health OS</span><div class="row-between" style="gap:var(--space-3)"><span class="badge badge-success"><span class="badge-dot"></span>Live</span><button class="btn btn-sm">Settings</button></div></div>
+      <div class="chrome-main">
+        <aside class="sidebar" data-od-id="sidebar">
+          <div class="nav-item active"><span>📋</span> Patient Queue</div>
+          <div class="nav-item"><span>🛡</span> Consent Ledger</div>
+          <div class="nav-item"><span>🔍</span> Audit Trail</div>
+          <div class="nav-item"><span>⚙</span> RLS Config</div>
+          <div class="nav-item"><span>📊</span> Reports</div>
+        </aside>
+        <div style="flex:1;padding:var(--space-6)">
+          <div class="row-between" style="margin-bottom:var(--space-4)"><h3 style="margin:0">Patient Queue</h3><button class="btn btn-sm btn-accent">+ Add</button></div>
+          <table class="patient-queue"><thead><tr><th>Name</th><th>CNIC</th><th>Status</th></tr></thead><tbody><tr><td>A. Raza</td><td class="masked-cnic">42201-XXXXXXX-1</td><td><span class="badge badge-success"><span class="badge-dot"></span>Live</span></td></tr><tr><td>S. Malik</td><td class="masked-cnic">42201-XXXXXXX-2</td><td><span class="badge badge-warn"><span class="badge-dot"></span>In flight</span></td></tr><tr><td>M. Iqbal</td><td class="masked-cnic">42201-XXXXXXX-3</td><td><span class="badge badge-success"><span class="badge-dot"></span>Live</span></td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 15. WUMI-SPECIFIC ═══════════════════════════════════ -->
+<section data-od-id="wumi-specific">
+  <div class="container">
+    <p class="section-label">Wumi-Specific</p>
+    <h2>Consent ledger + QR health-card chip</h2>
+    <div style="margin-top:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:flex-start">
+      <div class="card" style="flex:1;min-width:280px" data-od-id="consent-ledger">
+        <p class="eyebrow">Consent Ledger</p>
+        <h3 style="margin-top:var(--space-4)">Consent granted — clinician access</h3>
+        <div class="consent-entry" style="margin-top:var(--space-4);background:var(--surface-warm);border:1px solid var(--border)">
+          <div class="pulse"></div>
+          <div><p style="font-weight:500">Dr. Ali — granted access to A. Raza record</p><p class="body-sm muted">CNIC 42201-XXXXXXX-1 · Scope: Lab results · Expires: 2026-12-01</p></div>
+        </div>
+        <div class="consent-entry" style="margin-top:var(--space-3);background:var(--surface-warm);border:1px solid var(--border)">
+          <div class="pulse"></div>
+          <div><p style="font-weight:500">Dr. Fatima — granted access to M. Iqbal record</p><p class="body-sm muted">CNIC 42201-XXXXXXX-3 · Scope: Full record · Expires: 2026-11-15</p></div>
+        </div>
+      </div>
+      <div class="card" style="text-align:center" data-od-id="qr-chip">
+        <p class="eyebrow">QR Health Card</p>
+        <div style="margin-top:var(--space-4);display:flex;justify-content:center"><div class="qr-chip">CNIC<br>42201-XXXXXXX-1</div></div>
+        <p class="body-muted" style="margin-top:var(--space-3)">Scan for patient record access</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 16. DO/DON'T ═════════════════════════════════════════ -->
+<section data-od-id="rules">
+  <div class="container">
+    <p class="section-label">Rules</p>
+    <h2>Do / Don't — six pairs</h2>
+    <div style="margin-top:var(--space-6)" class="stack-4">
+      <div class="rule-pair"><div class="rule-do"><div class="rule-label">Do</div><p>Use Fin Orange (#ff5600) for primary CTAs and AI brand moments only.</p></div><div class="rule-don"><div class="rule-label">Don't</div><p>Don't use Fin Orange decoratively — it is the singular accent.</p></div></div>
+      <div class="rule-pair"><div class="rule-do"><div class="rule-label">Do</div><p>Use 4px radius on buttons — sharp geometry is the identity.</p></div><div class="rule-don"><div class="rule-label">Don't</div><p>Don't round buttons beyond 4px. No pill-shaped buttons unless .btn-pill.</p></div></div>
+      <div class="rule-pair"><div class="rule-do"><div class="rule-label">Do</div><p>Use Saans with 1.00 line-height and negative tracking on all headings.</p></div><div class="rule-don"><div class="rule-label">Don't</div><p>Don't use Inter, Roboto, Arial, or Fraunces as display typefaces.</p></div></div>
+      <div class="rule-pair"><div class="rule-do"><div class="rule-label">Do</div><p>Use warm oat (#dedbd6) borders — never cool gray.</p></div><div class="rule-don"><div class="rule-label">Don't</div><p>Don't use cool gray borders. Always warm oat tones.</p></div></div>
+      <div class="rule-pair"><div class="rule-do"><div class="rule-label">Do</div><p>Apply scale(1.1) hover and scale(0.85) active on buttons.</p></div><div class="rule-don"><div class="rule-label">Don't</div><p>Don't use opacity-only hover states on interactive elements.</p></div></div>
+      <div class="rule-pair"><div class="rule-do"><div class="rule-label">Do</div><p>Derive palette only from brand tokens. No raw hex outside :root.</p></div><div class="rule-don"><div class="rule-label">Don't</div><p>Don't invent colors or redefine token values. Every value must come from the design system.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ 17. FOOTER META ═══════════════════════════════════════ -->
+<footer class="site-footer" data-od-id="footer-meta" style="border-top:2px solid var(--fg)">
+  <div class="container row-between" style="padding:var(--space-6) 0">
+    <p class="generated-tag">variant-19 · intercom-blue · generated in OpenDesign</p>
+    <p class="generated-tag">Wumi Health ©</p>
+  </div>
+</footer>
+
+</body>
+</html>

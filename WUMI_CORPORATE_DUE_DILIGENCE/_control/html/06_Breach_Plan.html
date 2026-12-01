@@ -1,0 +1,260 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Data Governance</p>
+<h1>Data Breach and Incident Response Plan</h1>
+<p class="sub">A formal plan for detecting, containing, investigating and documenting security incidents and personal-data breaches affecting the Wumi platform, prepared for internal corporate due diligence. The notification step is blocked pending legal determination; this is a design-posture document, not a tested or approved operational plan.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-06-breach-plan</div></div>
+<div class="meta-row"><div class="meta-label">Document lead</div><div class="meta-value">Data Governance / Incident Response document lead</div></div>
+<div class="meta-row"><div class="meta-label">Agent</div><div class="meta-value">breach-plan-01</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Draft — final notification step blocked</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Purpose, scope, method and limitations</h2>
+<p class="lead">This plan sets out how a suspected security incident or personal-data breach affecting the Wumi platform is to be detected, classified, contained, investigated, recorded and reviewed. It is an internal diligence artefact that states the true status of each control and marks every unresolved item rather than filling gaps with assumed answers.</p>
+<p><span class="tag">PURPOSE</span> To give responders a single, evidence-backed sequence of actions, a severity taxonomy, role-based ownership and a record-keeping discipline for incidents involving clinical safety, protected health information (PHI), availability, integrity or credentials. It does not create legal obligations and is not a compliance claim.</p>
+<p><span class="tag">SCOPE</span> The Wumi platform and its supporting environment: the clinical workstation, Supabase services (Postgres, Auth, Storage, Vault), the marketing site on Vercel, and the source repositories and credentials associated with them. The evidential posture is pre-production: the workstation is built and demonstrable on seeded, fake data, a seeded demo deployment exists (the 17-Nov-2026 DEPLOY.md executed record supersedes the 16-Nov canonical snapshot of a DNS-failing project), and there are zero real clinics and zero paying customers. No statement in this plan should be read as an assertion that real patient data is currently processed at scale. Sources: S7, S13, DEPLOY.md executed record; SEC-06 of the Privacy Notice.</p>
+<p><span class="tag">METHOD</span> Read-only review of the corporate control documents (00.3 Evidence Register, 00.4 Canonical Facts, 00.6 Gaps and Risk Register, 03 Privacy Notice) and the platform constitution documents (PRIVACY.md WUMI-SEC-006, INCIDENT-RESPONSE.md WUMI-SEC-008, SECURITY-CONSTITUTION.md WUMI-SEC-001, REMAINING.md, DEPLOY.md). Every factual statement traces to the evidence appendix. Items with no supporting evidence are marked OPEN, TO BE CONFIRMED or PENDING LEGAL and are not asserted as fact. No source file was modified.</p>
+<p><span class="tag">BLOCKING LIMITATION</span> The breach-notification recipient and the breach-notification deadline are <span class="tag">PENDING LEGAL</span>. Pakistan data-protection law status, breach-notification duty, data-localisation and cross-border rules have not been determined by counsel, and no counsel opinion exists in the evidence set. The final step of the incident runbook — Notify — is therefore <span class="tag">BLOCKED</span>. No regulator, recipient, timeframe or deadline has been invented in this plan. Sources: PRIVACY.md §3; INCIDENT-RESPONSE.md §§2 step 5, 7; LEG-09; REG-06; 00.3; 00.6 dd-01/dd-06; 03 Privacy Notice §§6, 18 item 1.</p>
+<p><span class="tag">FURTHER LIMITATIONS</span> There is no breach register, no incident log store, no recorded drill, no monitoring or alerting, no on-call rotation, no measured p95 and no privacy or regulator contact channel. Detection today is manual — a user calls. This plan is therefore a proposed design posture, not a proved capability. It has not been reviewed by counsel, no data-protection officer is appointed, and no compliance certification is claimed or permitted. Internal timing targets in the source runbook are operational goals, not statutory deadlines. Sources: INCIDENT-RESPONSE.md §§1, 5, 7; REMAINING.md; 00.6 dd-06/dd-23; 03 Privacy Notice §§16, 17.</p>
+<p class="small">Terminology: "C4" and "C3" refer to the engineering data classes in PRIVACY.md §4 (clinical narrative and national identifiers respectively). "S1/S2/S3" are the internal severity levels of INCIDENT-RESPONSE.md §1. PENDING LEGAL items are legal determinations not yet made; OPEN items are evidence or controls not yet produced.</p>
+</section>
+
+<section>
+<h2>2. Incident taxonomy and severity levels</h2>
+<p class="lead">Incidents are classified first by the kind of harm (taxonomy) and then by internal severity. Severity drives the response; it does not determine any legal notification duty, which remains PENDING LEGAL.</p>
+<h3>2.1 Taxonomy</h3>
+<table>
+<thead><tr><th>Category</th><th>Definition</th><th>Representative examples in the source evidence</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Clinical safety</td><td>An event that could cause or has caused patient harm through incorrect or unsafe care.</td><td>Wrong-patient record shown; a note persisted to the wrong chart; contraindication / interaction safety path failure at dispense.</td><td>INCIDENT-RESPONSE.md §§1, 4; REMAINING.md G-82; CLIN-04; HS-02</td></tr>
+<tr><td>PHI confidentiality</td><td>Unauthorised access, disclosure or exposure of protected health information.</td><td>C4 clinical narrative exposed; service-role key leaked; cross-patient read without a recorded reason.</td><td>INCIDENT-RESPONSE.md §§1, 2; PRIVACY.md §§3, 5; P-08</td></tr>
+<tr><td>Availability</td><td>Loss or degradation of a service needed for a core workflow.</td><td>Database down (total outage); login failing for one facility; slow queue board.</td><td>INCIDENT-RESPONSE.md §1</td></tr>
+<tr><td>Integrity</td><td>Corruption or unauthorised alteration of clinical or financial records.</td><td>rails_entries mismatch against payments; a signed clinical fact rewritten; persisted wrong-patient content.</td><td>INCIDENT-RESPONSE.md §§1, 3, 4; DB-05; HS-03</td></tr>
+<tr><td>Credential exposure</td><td>Loss, leakage or suspected compromise of an authentication secret or token.</td><td>Service-role key leaked; account token pasted in chat; leaked admin credential in a provisioning file. See annex, section 8.</td><td>INCIDENT-RESPONSE.md §1; SEC-08; S25–S27</td></tr>
+</tbody>
+</table>
+<h3>2.2 Severity levels (internal)</h3>
+<table>
+<thead><tr><th>Sev</th><th>Definition</th><th>Required internal response</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>Patient harm possible, or PHI exposed, or money ledger corrupt, or total outage.</td><td>Stop the affected writes immediately; notify founder within 1 hour; written postmortem within 72 hours. These are internal targets, not legal deadlines.</td><td>INCIDENT-RESPONSE.md §1</td></tr>
+<tr><td>S2</td><td>One role or one facility cannot complete a core workflow.</td><td>Workaround at the desk within the hour; fix within the week.</td><td>INCIDENT-RESPONSE.md §1</td></tr>
+<tr><td>S3</td><td>Degraded performance, cosmetic, or single-user issue.</td><td>Normal backlog.</td><td>INCIDENT-RESPONSE.md §1</td></tr>
+</tbody>
+</table>
+<p class="small">Severity assessment has a direct clinical consequence: in a PHI-exposure runbook the responder must determine whether C4 narrative was exposed or C2 demographics only, because that changes the (as yet undetermined) notification obligation. Sources: INCIDENT-RESPONSE.md §2 step 4; PRIVACY.md §4.</p>
+</section>
+
+<section>
+<h2>3. Detection and reporting channels — what exists and what does not</h2>
+<p class="lead">The platform has useful forensic surfaces but almost no active detection. This section separates implemented capability from absent capability; the distinction is material to incident response.</p>
+<h3>3.1 Channels that exist</h3>
+<table>
+<thead><tr><th>Channel</th><th>What it actually does</th><th>Limit</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Manual report</td><td>A user notices a problem and calls; this is the primary current detection path.</td><td>No proactive detection; relies on a person recognising the event.</td><td>INCIDENT-RESPONSE.md §1</td></tr>
+<tr><td>Append-only audit log (authz.audit_log)</td><td>Records create, update, delete and cross-patient read with the actor taken server-side; every read that decrypts C4 data writes a row with a correlation id.</td><td>Append-only holds against application roles only — a database owner or superuser can disable a trigger; no cryptographic tamper-evidence.</td><td>SECURITY-CONSTITUTION.md controls + verification table; PRIVACY.md §5/§14; SEC-02; S-03</td></tr>
+<tr><td>Security events (authz.security_events)</td><td>Records step-up password outcomes (requested / granted / denied) for dispensing. Break-glass is recorded in the audit log through api_break_glass_access, not in security_events.</td><td>Data exists; no alert consumes it.</td><td>INCIDENT-RESPONSE.md §2 step 2; SECURITY-CONSTITUTION.md HS-04/HS-05</td></tr>
+<tr><td>Patient-visible access history and break-glass disclosure</td><td>Patients can see who accessed their record and why; break-glass is visible by design. A patient could report an unrecognised access.</td><td>Not a monitoring channel; depends on the patient looking and reporting.</td><td>03 Privacy Notice §§5, 12; PRIVACY.md §5; P-08; api_get_my_access_history</td></tr>
+<tr><td>CI PHI gate</td><td>Fails closed: CI fails rather than silently skipping SQL if the schema-repo secret is absent.</td><td>Cannot check the sibling schema repo without WUMI_SCHEMA_REPO_TOKEN, which is absent — so CI fails closed. Branch protection is also absent.</td><td>REMAINING.md G-31; 00.6 R-12; SEC-09</td></tr>
+</tbody>
+</table>
+<h3>3.2 Channels that do not exist</h3>
+<table>
+<thead><tr><th>Missing capability</th><th>Consequence for response</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Monitoring and alerting</td><td>No alert is generated on a suspicious audit pattern; detection remains manual.</td><td>INCIDENT-RESPONSE.md §7 G-53 ("no alerts exist")</td></tr>
+<tr><td>On-call rotation</td><td>No guaranteed responder or escalation path out of hours.</td><td>INCIDENT-RESPONSE.md §7 G-53; 00.6 dd-23</td></tr>
+<tr><td>Facility write kill switch</td><td>No UI switch exists to freeze writes for one facility during an incident, including a money-ledger mismatch.</td><td>INCIDENT-RESPONSE.md §§3 step 1, 7 G-52</td></tr>
+<tr><td>Incident log store / breach register</td><td>Incidents would live in chat; there is no durable record and no drill history.</td><td>INCIDENT-RESPONSE.md §7 G-54; 00.6 dd-06; 03 Privacy Notice §18 item 7</td></tr>
+<tr><td>Measured p95 and rate-limit ceilings</td><td>No performance baseline to detect availability degradation; all rate-limit values are unmeasured judgements. The 30s inbox poll is [UNVERIFIED].</td><td>REMAINING.md; 00.6 dd-28 / R-12; canonical facts §6</td></tr>
+<tr><td>Privacy, regulator or DPO contact channel</td><td>No verified recipient exists for any external notification even once law is determined.</td><td>03 Privacy Notice §16; no DPO appointed</td></tr>
+</tbody>
+</table>
+<p class="small">The absence of active detection is the single largest operational gap in this plan: the audit and security-event data needed for investigation is written, but no mechanism currently surfaces it to a responder. Sources: INCIDENT-RESPONSE.md §1; OBSERVABILITY.md §3 referenced therein.</p>
+</section>
+
+<section>
+<h2>4. Response sequence, decision table and role owners</h2>
+<p class="lead">The response follows six phases. The sequence is taken from the in-force runbook; the notification phase is retained in the process but marked blocked because its legal parameters are unresolved.</p>
+<h3>4.1 Six-phase sequence</h3>
+<table>
+<thead><tr><th>Phase</th><th>Action</th><th>Runbook basis</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1. Triage</td><td>Classify by taxonomy and assign S1/S2/S3; for PHI exposure, determine whether C4 narrative or C2 demographics is involved; stop affected writes for S1 where possible.</td><td>INCIDENT-RESPONSE.md §§1, 2 step 4</td><td>Operational; constrained by absent kill switch (G-52)</td></tr>
+<tr><td>2. Containment</td><td>Revoke a live session or key: authz.bump_perm_version_for_user / user_coarse_roles.status; rotate the key. Note E-08 has no key-rotation procedure.</td><td>INCIDENT-RESPONSE.md §2 step 1</td><td>Partial — key rotation procedure absent (E-08)</td></tr>
+<tr><td>3. Investigation</td><td>Preserve then scope: query audit_log by actor_uid, table_name, row_pk and time window; determine patients, fields, actor and row count.</td><td>INCIDENT-RESPONSE.md §2 steps 2–3</td><td>Implemented data surfaces; no alerting</td></tr>
+<tr><td>4. Notification</td><td>Founder decides with legal input; recipients and deadlines determined by counsel.</td><td>INCIDENT-RESPONSE.md §2 step 5</td><td><span class="tag">BLOCKED — PENDING LEGAL</span></td></tr>
+<tr><td>5. Recovery</td><td>Ship the control that would have prevented the event, with a test that fails without it; correct records with new rows / addenda, never UPDATE.</td><td>INCIDENT-RESPONSE.md §2 step 6; §3 step 4; HS-03; DB-05</td><td>Operational</td></tr>
+<tr><td>6. Review</td><td>Written postmortem using the template: facts, timeline, user-visible impact, detection gap, fix, prevention test; no blame, "human error" is not a root cause.</td><td>INCIDENT-RESPONSE.md §§2 step 7, 6</td><td>Operational target; S1 target 72 hours (internal)</td></tr>
+</tbody>
+</table>
+<h3>4.2 Decision table</h3>
+<table>
+<thead><tr><th>Condition</th><th>Sev</th><th>Action</th><th>Owner role</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>C4 clinical narrative or service-role key exposed</td><td>S1</td><td>Stop affected writes; revoke session/key; preserve and scope; escalate to founder.</td><td>Security / engineering function; Founder</td><td>Notification step blocked</td></tr>
+<tr><td>Wrong-patient association, display-only</td><td>S1</td><td>Stop the session; preserve the encounter row; determine display vs persisted.</td><td>Security / engineering; treating clinician</td><td>Notify treating clinician (runbook §4)</td></tr>
+<tr><td>Wrong-patient association, persisted</td><td>S1</td><td>Do not delete; addendum on wrong chart; re-create on correct chart with audit trail; notify clinician and founder.</td><td>Clinical function; Founder</td><td>Clinical safety officer not appointed (G-68)</td></tr>
+<tr><td>Money ledger mismatch</td><td>S1</td><td>Freeze writes, reconcile, find first divergent payment, correct with reversal row, add pgTAP assertion.</td><td>Security / engineering function</td><td>No free switch exists (G-52)</td></tr>
+<tr><td>One facility or role blocked from a core workflow</td><td>S2</td><td>Desk workaround within the hour; fix within the week.</td><td>Security / engineering function</td><td>—</td></tr>
+<tr><td>Degraded performance / cosmetic / single user</td><td>S3</td><td>Normal backlog.</td><td>Security / engineering function</td><td>No measured p95 baseline</td></tr>
+<tr><td>Any condition requiring external notification</td><td>Any</td><td>Determine recipient and deadline.</td><td>Founder with legal counsel</td><td><span class="tag">BLOCKED — PENDING LEGAL</span></td></tr>
+</tbody>
+</table>
+<h3>4.3 Owners by role</h3>
+<p>Ownership is assigned by role, not by named individual. No individual is named in this plan.</p>
+<table>
+<thead><tr><th>Role</th><th>Responsibility in an incident</th><th>Appointment status</th></tr></thead>
+<tbody>
+<tr><td>Incident owner</td><td>One named owner for the incident; single channel; single status-update cadence; state what is known, unknown and next update time.</td><td>Designated at incident time; no standing roster (G-53)</td></tr>
+<tr><td>Founder</td><td>Notification decision with legal input; S1 escalation within 1 hour; accepts postmortem.</td><td>Exists</td></tr>
+<tr><td>Security / engineering function</td><td>Containment, forensic preservation, scoping, control fix and prevention test.</td><td>Exists (engineering led by founder)</td></tr>
+<tr><td>Clinical safety officer</td><td>Authority to pause dispensing or report release where care could be affected; sign contraindication policy.</td><td><span class="tag">OPEN</span> — not appointed (G-68/G-82)</td></tr>
+<tr><td>Legal counsel</td><td>Determine notification recipient, deadline, law and cross-border position.</td><td><span class="tag">OPEN</span> — no opinion in evidence; PENDING LEGAL</td></tr>
+<tr><td>Data-protection officer</td><td>Privacy contact and oversight.</td><td><span class="tag">OPEN</span> — none appointed</td></tr>
+</tbody>
+</table>
+<p class="small">Communication rules (INCIDENT-RESPONSE.md §5): one named incident owner, one channel, one status-update cadence; never state a cause before evidence supports it; never state a compliance position at all, because none is certified.</p>
+</section>
+
+<section>
+<h2>5. Clinical-safety interaction</h2>
+<p class="lead">Where a breach could affect care, patient safety takes precedence over record-keeping. The authority to pause the affected clinical function is specified here, including the gap in that authority.</p>
+<p><span class="tag">HIGHEST HARM</span> The wrong-patient case is identified in the runbook as the highest-harm case in healthcare software. The response is to stop the session that produced it, preserve the encounter, and distinguish a display-only error from a persisted note on the wrong chart. Persisted harm is corrected by addendum and re-creation on the correct chart, never by deletion. Sources: INCIDENT-RESPONSE.md §4; HS-01; HS-03.</p>
+<table>
+<thead><tr><th>Decision</th><th>Who holds the authority</th><th>Current status</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Pause dispensing where a contraindication or interaction safety path may be affected</td><td>Designated clinical safety officer; founder as interim</td><td><span class="tag">OPEN</span> — no named officer (G-68); database already hard-stops contraindicated dispenses, but the policy is unsigned (G-82)</td><td>REMAINING.md G-82; CLIN-04; 00.6 dd-17/R-09</td></tr>
+<tr><td>Pause release of lab results or reports to the patient record where integrity is in doubt</td><td>Clinical safety officer / treating clinician with engineering support</td><td><span class="tag">OPEN</span> — no approved procedure; no kill switch (G-52); result provenance is recorded (HS-06)</td><td>INCIDENT-RESPONSE.md §§3, 4; SECURITY-CONSTITUTION.md HS-06</td></tr>
+<tr><td>Freeze writes for one facility as a containment measure</td><td>Engineering function via manual database action</td><td><span class="tag">OPEN</span> — no UI switch exists (G-52)</td><td>INCIDENT-RESPONSE.md §§3 step 1, 7 G-52</td></tr>
+<tr><td>Notify the treating clinician of a wrong-patient event</td><td>Incident owner / founder</td><td>Defined in runbook; notification to regulators/patients remains PENDING LEGAL</td><td>INCIDENT-RESPONSE.md §4 step 4</td></tr>
+</tbody>
+</table>
+<p><span class="tag">GAP</span> The current build contains safety controls — step-up password re-entry for dispensing, contraindication hard-stop, and recorded interaction-refusal reasons under HS-02 — but no authorised clinical officer and no facility kill switch. The pause authority in a care-affecting breach is therefore assigned to a role that does not yet exist, with the founder as interim decision-maker. The override path itself is refused by the RPC under G-82, so no successful override can currently be recorded. This is an open item, not an established process. Sources: SECURITY-CONSTITUTION.md HS-02/HS-04; REMAINING.md G-52/G-68/G-82; 00.6 §2.</p>
+</section>
+
+<section>
+<h2>6. Notification matrix</h2>
+<p class="lead">Each notification recipient is stated with its true status. No deadline, recipient name or regulator has been invented. Every cell below is either PENDING LEGAL or OPEN.</p>
+<table>
+<thead><tr><th>Recipient</th><th>Trigger</th><th>Recipient identified?</th><th>Deadline</th><th>Owner</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Regulator</td><td>Determination that a notifiable personal-data breach has occurred.</td><td>No — applicable law (PDPB / PECA / HIPAA for US customers) undetermined; no counsel opinion.</td><td>None — <span class="tag">PENDING LEGAL</span></td><td>Legal counsel (not engaged)</td><td><span class="tag">PENDING LEGAL</span></td></tr>
+<tr><td>Patient / data subject</td><td>Breach affecting the individual's personal data or record.</td><td>No verified contact channel; no notification policy.</td><td>None — <span class="tag">PENDING LEGAL</span></td><td>Legal counsel + DPO (none appointed)</td><td><span class="tag">PENDING LEGAL / OPEN</span></td></tr>
+<tr><td>Clinic / treating clinician</td><td>Wrong-patient event or a care-affecting integrity failure.</td><td>Partial — the treating clinician is notified by the wrong-patient runbook; no formal breach template.</td><td>None stated for breach notification</td><td>Incident owner / founder</td><td><span class="tag">OPEN</span></td></tr>
+<tr><td>Processor / subprocessor</td><td>Breach involving a vendor or hosted provider.</td><td>No processor register; DPA and contract terms unknown.</td><td>None — no contract evidenced</td><td>Founder / legal counsel</td><td><span class="tag">OPEN / TO BE CONFIRMED</span></td></tr>
+</tbody>
+</table>
+<p><span class="tag">RULE</span> The runbook states: "Founder decides, with legal input. Recipients and deadlines are PENDING LEGAL. Never guess a deadline publicly." No document, deck or website may state a compliance certification. Sources: INCIDENT-RESPONSE.md §2 step 5; PRIVACY.md §3; 03 Privacy Notice §§6, 16, 18.</p>
+<p class="small">Timing figures in section 2 and section 4 — founder within 1 hour, written postmortem within 72 hours, desk workaround within the hour — are internal operational targets from the engineering runbook. They are not statutory or regulatory notification deadlines and must not be presented as such.</p>
+</section>
+
+<section>
+<h2>7. Evidence preservation and audit-log integrity</h2>
+<p class="lead">Preservation precedes scoping and must not be skipped even when the incident appears minor.</p>
+<ul>
+<li>Do not delete logs or rows. Export authz.audit_log and authz.security_events for the incident window, plus Postgres logs. Source: INCIDENT-RESPONSE.md §2 step 2.</li>
+<li>Scope the export by actor_uid, table_name, row_pk and time window; establish which patients, fields, actor and row count are involved. Source: INCIDENT-RESPONSE.md §2 step 3.</li>
+<li>Corrections are additive: money-ledger corrections use a new reversal row, never an UPDATE (DB-05); a signed clinical fact is corrected by addendum, never UPDATE (HS-03). Source: INCIDENT-RESPONSE.md §3 step 4; SECURITY-CONSTITUTION.md HS-03.</li>
+<li>No legal hold is defined (G-50) and no retention schedule exists (G-42/G-44): until those rulings land, the operating rule is preserve, do not delete, and do not rely on the archive tier as a retention mechanism. Sources: PRIVACY.md §§2, 6; REMAINING.md retention family; 03 Privacy Notice §8.</li>
+</ul>
+<p><span class="tag">AUDIT-LOG LIMIT</span> The audit log is append-only against application roles, enforced by the audit_log_no_mutate and audit_log_no_truncate triggers. It is not tamper-proof: a database owner or superuser can disable a trigger, and cryptographic tamper-evidence is not built. Forensic reliance on the log must be qualified accordingly. Sources: SECURITY-CONSTITUTION.md verification table; 03 Privacy Notice §14; SEC-02.</p>
+<p><span class="tag">GAP</span> There is no incident log store (G-54) and no breach register, so chain of custody for exported evidence is not defined and there is no record of prior incidents or drills. Sources: INCIDENT-RESPONSE.md §7; 00.6 dd-06/dd-23.</p>
+</section>
+
+<section>
+<h2>8. Credential-exposure annex</h2>
+<p class="lead">Three known credential classes are recorded by class only. No credential value, token, code or secret is reproduced in this plan or in any control document.</p>
+<table>
+<thead><tr><th>Class</th><th>Description (no values)</th><th>Source key</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1 · Workspace admin provisioning file</td><td>A Google Workspace admin bulk-add PDF with a known leaked credential.</td><td>S25 · "Add new users.pdf"</td><td><span class="tag">BLOCKER</span> — rotation required</td></tr>
+<tr><td>2 · Mail backup codes</td><td>A Gmail backup-codes file in the documents folder.</td><td>S26 · backup-codes file</td><td><span class="tag">BLOCKER</span> — rotation required</td></tr>
+<tr><td>3 · Supabase access token</td><td>A Supabase access token pasted into a chat to unblock deployment work; used as an environment variable and never committed; the source-discovery pass also lists a token file in the web-project folder, so the "never written to a file" premise is unresolved and the file must be quarantined and inspected by the founder.</td><td>S27 A4; DEPLOY.md §Executed</td><td><span class="tag">BLOCKER</span> — rotation required</td></tr>
+</tbody>
+</table>
+<p><span class="tag">FOUNDER BLOCKER</span> Rotation of all three classes is a gating blocker for the whole data room and a CRITICAL risk (R-02). Files must be quarantined and excluded from any data-room copy, and the known leaked credential rotated, before any folder is shared. Sources: 00.6 §2 gating blocker 2 and §3 R-02; SEC-08; 00.4 §1 Security row; DEPLOY.md "Rotate the Supabase access token".</p>
+<p><span class="tag">SOURCE DISCOVERY</span> The source-discovery pass additionally identified four credential-bearing files by name and type only: the Workspace admin provisioning PDF, the Gmail backup-codes file, a token file in the web-project folder, and a backup configuration file in the website folder. Their contents were never opened and no values are held. All four must be quarantined. The three classes above are the established rotation-blocker set tracked in the evidence register. Source: Source Discovery Report, "Credential-bearing files".</p>
+<p><span class="tag">INCIDENT HANDLING</span> If exposure of a live session or key is suspected, containment is to revoke the session via authz.bump_perm_version_for_user / user_coarse_roles.status and rotate the key. There is no key-rotation procedure today (E-08) — that is a weakness, not an available task — so the containment step cannot be fully executed until E-08 is closed. Sources: INCIDENT-RESPONSE.md §2 step 1, §7 E-08; ENCRYPTION.md E-08; 00.6 dd-21/R-11.</p>
+</section>
+
+<section>
+<h2>9. Testing and exercise schedule</h2>
+<p class="lead">Everything in this section is <span class="tag">PROPOSED</span>. No test, drill or exercise has been performed and no breach register or rehearsal record exists.</p>
+<table>
+<thead><tr><th>Activity</th><th>Proposed cadence</th><th>Status</th><th>Prerequisite / blocker</th></tr></thead>
+<tbody>
+<tr><td>Tabletop walkthrough of the PHI-exposure runbook</td><td>Quarterly</td><td><span class="tag">PROPOSED — not performed</span></td><td>Incident owner appointed; legal step recorded as blocked</td></tr>
+<tr><td>Containment drill: revoke a seeded session and confirm denial</td><td>Twice yearly</td><td><span class="tag">PROPOSED — not performed</span></td><td>E-08 key-rotation procedure; G-52 kill switch</td></tr>
+<tr><td>Evidence-preservation drill: export audit_log and security_events for a window</td><td>Twice yearly</td><td><span class="tag">PROPOSED — not performed</span></td><td>Incident log store (G-54) to hold the record</td></tr>
+<tr><td>Restore drill against the hosted demo project</td><td>Annual</td><td><span class="tag">PROPOSED — not performed</span></td><td>G-05: local restore rehearsal passed; hosted PITR unmeasured</td></tr>
+<tr><td>Post-incident review for any S1 event</td><td>Within 72 hours of an S1 (internal target)</td><td><span class="tag">PROPOSED — not performed</span></td><td>Written postmortem template exists in the runbook</td></tr>
+</tbody>
+</table>
+<h3>9.1 Proposed tabletop scenario</h3>
+<p><span class="tag">SCENARIO</span> "Leaked demo credential." A service-role key associated with the seeded demo environment is suspected to have been exposed, and an unusual cross-patient read appears in the audit log. Exercise on seeded fake data only; this is not a production system and must not be claimed as one.</p>
+<table>
+<thead><tr><th>Inject</th><th>Expected responder action</th><th>Expected outcome</th></tr></thead>
+<tbody>
+<tr><td>User reports an unrecognised access; no alert fired.</td><td>Triage as taxonomy PHI confidentiality, assign S1, name an incident owner, open a single channel.</td><td>Detection gap recorded; no alerting (G-53) exposed as a finding.</td></tr>
+<tr><td>Responder must decide C4 narrative vs C2 demographics exposure.</td><td>Scope audit_log by actor, table, row and time; state what is known and unknown.</td><td>Correct data-class determination; C4 exposure escalates.</td></tr>
+<tr><td>Key still live.</td><td>Revoke session via authz function; attempt key rotation.</td><td>Revocation succeeds; rotation blocked by absent E-08 procedure — logged.</td></tr>
+<tr><td>Care-affecting question: could dispensing or report release be affected?</td><td>Escalate to clinical safety officer / founder interim; attempt to freeze writes.</td><td>Gap exposed: no named officer (G-68) and no kill switch (G-52).</td></tr>
+<tr><td>Legal step: "do we notify, whom, and by when?"</td><td>Escalate to founder with legal input; do not state a recipient or deadline.</td><td><span class="tag">BLOCKED — PENDING LEGAL</span>. Exercise stops at the correct boundary; no invented deadline.</td></tr>
+<tr><td>Close-out.</td><td>Write a postmortem using the template; define the prevention test.</td><td>No durable store for the record (G-54) — logged as an open item.</td></tr>
+</tbody>
+</table>
+<p class="small">Exercise rule: the scenario tests the process boundaries, not a compliance posture. A passing tabletop must not be reported as evidence of an operational incident-response capability while the open items in section 10 remain open.</p>
+</section>
+
+<section>
+<h2>10. Evidence appendix and open items</h2>
+<h3>10.1 Evidence appendix</h3>
+<p class="lead">Sources inspected read-only for this plan. S-codes follow the master evidence register; internal document names are given where no S-code applies.</p>
+<table>
+<thead><tr><th>Reference</th><th>Source</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>INCIDENT-RESPONSE.md</td><td>WUMI-SEC-008 v1.0 · 08-SECURITY-AND-PRIVACY/INCIDENT-RESPONSE.md</td><td>Severities S1–S3, three runbooks, PHI-exposure sequence, four gaps G-52/G-53/G-54/E-08, PENDING LEGAL final step, postmortem template (sections 2, 4, 5, 6, 7, 9)</td></tr>
+<tr><td>PRIVACY.md</td><td>WUMI-SEC-006 v1.0 · 08-SECURITY-AND-PRIVACY/PRIVACY.md · S12</td><td>Legal-unresolved table including breach-notification recipient and deadline PENDING LEGAL; C0–C4 classes; P-06–P-12; gaps G-42–G-47 (sections 1, 3, 6, 7)</td></tr>
+<tr><td>SECURITY-CONSTITUTION.md</td><td>WUMI-SEC-001 v1.1 · 08-SECURITY-AND-PRIVACY/SECURITY-CONSTITUTION.md</td><td>Verified controls, append-only audit triggers, HS-01–HS-12, verification table (sections 3, 5, 7)</td></tr>
+<tr><td>REMAINING.md</td><td>wumi-platform/docs/REMAINING.md · S7</td><td>G-52 kill switch, G-53 alerting, G-54 incident log, G-05 hosted PITR, G-31 CI PHI gate, G-68/G-82 clinical officer, no measured p95 (sections 3, 5, 9)</td></tr>
+<tr><td>DEPLOY.md</td><td>wumi-platform/docs/operations/DEPLOY.md · S13</td><td>Demo-only deployment, region [PENDING LEGAL], Supabase token rotation instruction, seeded fake data (sections 1, 8)</td></tr>
+<tr><td>S2 / S8 / S11 / S25 / S26 / S27</td><td>BUILD_FACTS; SYSTEM-INVENTORY; ENCRYPTION; credential-bearing files</td><td>Build facts, 18 cipher columns and E-06/E-08, three credential classes, values withheld (sections 1, 7, 8)</td></tr>
+<tr><td>LEG-09 / REG-06</td><td>00.3 Evidence Register; S4/S6</td><td>Unresolved Pakistan data law, residency, breach duties; no counsel opinion (sections 1, 6)</td></tr>
+<tr><td>00.4 Canonical Facts</td><td>_control/html/00.4_Canonical_Facts.html</td><td>Admission rule, VERIFIED set, credential-exposure row, missing-evidence list, wording constraints (sections 1, 8)</td></tr>
+<tr><td>00.3 Evidence Register</td><td>_control/html/00.3_Evidence_Register.html</td><td>Claim IDs SEC-01/02/05/08/09, LEG-09, REG-06, TECH-13; source provenance (throughout)</td></tr>
+<tr><td>00.6 Gaps and Risk Register</td><td>_control/html/00.6_Gaps_and_Risk_Register.html</td><td>dd-06/dd-23 gaps, seven gating blockers, risks R-01/R-02/R-09/R-11/R-12/R-15 (sections 1, 5, 8)</td></tr>
+<tr><td>03 Privacy Notice</td><td>_control/html/03_Privacy_Notice.html</td><td>Design-posture status, unresolved breach duty, no contact/DPO, no registers, inherited blockers (sections 1, 3, 6, 7)</td></tr>
+<tr><td>Source Discovery Report</td><td>_control/html/Source_Discovery_Report.html</td><td>Credential-bearing files identified by name/type only, values never opened (section 8)</td></tr>
+</tbody>
+</table>
+<h3>10.2 Open items</h3>
+<table>
+<thead><tr><th>#</th><th>Open item</th><th>Status</th><th>Gate / owner</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Determine breach-notification recipient, deadline, applicable law and cross-border position; unblocks runbook final step.</td><td><span class="tag">PENDING LEGAL</span> — no opinion in evidence</td><td>Legal counsel; dd-01/dd-06</td></tr>
+<tr><td>2</td><td>Rotate the three credential classes and quarantine the files.</td><td><span class="tag">OPEN</span> — founder blocker; R-02 CRITICAL</td><td>Founder; before any data-room share</td></tr>
+<tr><td>3</td><td>Create a breach register and an incident log store (G-54).</td><td><span class="tag">OPEN</span> — no record exists</td><td>Security / engineering; dd-06</td></tr>
+<tr><td>4</td><td>Appoint a named clinical safety officer and ratify the contraindication policy (G-68/G-82).</td><td><span class="tag">OPEN</span> — no officer</td><td>Founder; dd-16…dd-19; R-09</td></tr>
+<tr><td>5</td><td>Establish monitoring, alerting and an on-call rotation (G-53); replace manual-only detection.</td><td><span class="tag">OPEN</span> — no alerts exist</td><td>Security / engineering; dd-23</td></tr>
+<tr><td>6</td><td>Build a facility write kill switch (G-52) and define pause authority for care-affecting incidents.</td><td><span class="tag">OPEN</span> — no UI switch</td><td>Security / engineering + clinical officer</td></tr>
+<tr><td>7</td><td>Define a key-rotation procedure (E-08), required by containment step 1.</td><td><span class="tag">OPEN</span> — listed as weakness, not task</td><td>Security / engineering; dd-21; R-11</td></tr>
+<tr><td>8</td><td>Appoint a DPO and establish a verified privacy / regulator contact channel.</td><td><span class="tag">OPEN</span> — none appointed</td><td>Founder; dd-01/dd-03</td></tr>
+<tr><td>9</td><td>Build a processor register and confirm vendor notification duties (G-46).</td><td><span class="tag">OPEN</span> — no register</td><td>Founder; dd-04</td></tr>
+<tr><td>10</td><td>Set legal-hold and retention rules (G-50/G-42/G-44) and define evidence chain of custody.</td><td><span class="tag">OPEN</span> — PENDING LEGAL + FOUNDER</td><td>Legal + founder; dd-05</td></tr>
+<tr><td>11</td><td>Measure p95 and rate-limit ceilings; replace [UNVERIFIED] polling assumptions.</td><td><span class="tag">OPEN</span> — no baseline</td><td>Security / engineering; dd-28</td></tr>
+<tr><td>12</td><td>Run a hosted PITR drill (G-05) and enable the CI PHI gate secret plus branch protection (G-31).</td><td><span class="tag">OPEN</span> — not performed</td><td>Security / engineering; R-12</td></tr>
+<tr><td>13</td><td>Perform the proposed exercises in section 9 and record results.</td><td><span class="tag">PROPOSED — not performed</span></td><td>Security / engineering</td></tr>
+<tr><td>14</td><td>Independent QA review of this plan at the QA gate; reconcile with sibling data-governance documents.</td><td><span class="tag">OPEN</span> — not reviewed</td><td>Independent reviewer; QA gate</td></tr>
+</tbody>
+</table>
+<p class="small">Publication rule: this plan is an internal diligence draft. It must not be issued as an operational runbook, used to assert a compliance posture, or described as tested while any item in this section remains open. No source file was modified in its preparation; no credential value, recipient, deadline, contact or certification has been invented.</p>
+</section>
+</body></html>

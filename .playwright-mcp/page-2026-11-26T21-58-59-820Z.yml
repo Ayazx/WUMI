@@ -1,0 +1,57 @@
+- generic [active] [ref=f4e1]:
+  - main [ref=f4e2]:
+    - navigation "Main" [ref=f4e3]:
+      - generic [ref=f4e4]: Wumi
+      - link "Overview" [ref=f4e5] [cursor=pointer]:
+        - /url: /
+      - link "Queue" [ref=f4e6] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f4e7] [cursor=pointer]:
+        - /url: /schedule
+      - link "Billing" [ref=f4e8] [cursor=pointer]:
+        - /url: /billing
+      - link "Rails" [ref=f4e9] [cursor=pointer]:
+        - /url: /rails
+      - link "Merge" [ref=f4e10] [cursor=pointer]:
+        - /url: /merge
+      - link "Operations" [ref=f4e11] [cursor=pointer]:
+        - /url: /operations
+      - link "Sessions" [ref=f4e12] [cursor=pointer]:
+        - /url: /sessions
+      - link "Offline queue" [ref=f4e13] [cursor=pointer]:
+        - /url: /outbox
+      - button "Sign out" [ref=f4e15]
+    - paragraph [ref=f4e16]: "Facility: Wumi Dev Clinic"
+    - generic [ref=f4e17]:
+      - heading "Schedule" [level=1] [ref=f4e18]
+      - paragraph [ref=f4e19]: Wumi Dev Clinic · Asia/Karachi · 14 open slots
+      - generic [ref=f4e20]:
+        - generic [ref=f4e21]:
+          - text: Patient CNIC or card
+          - textbox "Patient CNIC or card" [ref=f4e22]:
+            - /placeholder: CNIC 35201-1222333-4 or card token
+            - text: "9990000111333"
+        - generic [ref=f4e23]:
+          - text: Date
+          - textbox "Date" [ref=f4e24]: 2026-11-27
+        - button "Find" [ref=f4e25]
+      - paragraph [ref=f4e26]: Your role cannot open patient records. Ask a clinician or an administrator to look this up. (not_authorized)
+      - paragraph [ref=f4e27]: No record found for that identifier.
+      - generic [ref=f4e28]:
+        - heading "Open slots · 14" [level=2] [ref=f4e29]
+        - generic [ref=f4e30]:
+          - generic [ref=f4e31]: 09:00–09:30
+          - generic [ref=f4e32]: 09:30–10:00
+          - generic [ref=f4e33]: 10:00–10:30
+          - generic [ref=f4e34]: 10:30–11:00
+          - generic [ref=f4e35]: 11:00–11:30
+          - generic [ref=f4e36]: 11:30–12:00
+          - generic [ref=f4e37]: 12:00–12:30
+          - generic [ref=f4e38]: 12:30–13:00
+          - generic [ref=f4e39]: 17:00–17:30
+          - generic [ref=f4e40]: 17:30–18:00
+          - generic [ref=f4e41]: 18:00–18:30
+          - generic [ref=f4e42]: 18:30–19:00
+          - generic [ref=f4e43]: 19:00–19:30
+          - generic [ref=f4e44]: 19:30–20:00
+  - alert [ref=f4e45]

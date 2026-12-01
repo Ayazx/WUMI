@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wumi — Variant A · Midnight Precision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#080a0b; --carbon:#0d1012; --obsidian:#111518; --graphite:#1b1f22;
+  --hairline:rgba(255,255,255,.08); --hairline-strong:rgba(255,255,255,.14);
+  --ash:#6b7277; --fog:#8a9297; --mist:#c9d1d4; --bone:#e6e8ea; --paper:#ffffff;
+  --acid:#c7ff2e; --tide:#00cec9; --pulse:#27a644; --coral:#eb5757;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --r-btn:6px; --r-card:12px; --r-pill:9999px; --r-mid:16px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--void);color:var(--mist);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--acid);color:#080a0b}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+header.stylebar{position:sticky;top:0;z-index:50;background:rgba(8,10,11,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--hairline)}
+.stylebar .in{display:flex;align-items:center;justify-content:space-between;height:56px}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--paper);letter-spacing:-.02em;font-size:15px}
+.wordmark .glyph{width:18px;height:18px;border-radius:4px;background:var(--acid);box-shadow:0 0 0 1px rgba(199,255,46,.35)}
+.tag{font-family:var(--mono);font-size:11px;color:var(--fog);letter-spacing:.04em;text-transform:uppercase}
+section{padding:56px 0}
+h1,h2,h3{color:var(--paper);font-weight:600;letter-spacing:-.022em}
+h1.display{font-size:64px;line-height:1;letter-spacing:-.022em;font-weight:600;margin-bottom:20px}
+h2{font-size:40px;line-height:1.05;letter-spacing:-.022em}
+h2.spec{font-size:28px;margin-bottom:24px;font-weight:600}
+.lead{font-size:18px;color:var(--ash);max-width:640px;line-height:1.6}
+.muted{color:var(--ash)}
+.mono{font-family:var(--mono);font-size:12px}
+.ruler{border-top:1px solid var(--hairline);margin:8px 0 40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+/* swatches */
+.swatch{border:1px solid var(--hairline);border-radius:var(--r-card);overflow:hidden;background:var(--carbon)}
+.swt{height:72px;position:relative}
+.swatch .meta{padding:12px 14px}
+.swatch .name{font-size:13px;color:var(--bone);font-weight:500}
+.swatch .hex{font-family:var(--mono);font-size:11px;color:var(--ash);margin-top:2px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-weight:500;font-size:14px;border-radius:var(--r-btn);padding:10px 16px;cursor:pointer;border:1px solid transparent;transition:transform .15s var(--ease), background .15s var(--ease), opacity .15s var(--ease);letter-spacing:-.011em}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--acid);color:#080a0b}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-ghost{background:transparent;color:var(--mist);border:1px solid var(--graphite)}
+.btn-ghost:hover{border-color:var(--hairline-strong)}
+.btn-pill{background:var(--paper);color:#080a0b;border-radius:var(--r-pill);padding:8px 16px;font-weight:500}
+.btn-mono{background:rgba(255,255,255,.04);color:var(--mist);border-radius:var(--r-pill);padding:4px 12px;font-size:12px}
+/* card */
+.card{background:var(--carbon);border-radius:var(--r-card);box-shadow:inset 0 0 0 1px var(--graphite);padding:24px}
+.card.flat{background:rgba(255,255,255,.02);box-shadow:none;padding:12px;border-radius:var(--r-btn)}
+/* input */
+.input{width:100%;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-btn);padding:12px 14px;color:var(--mist);font-family:var(--font);font-size:14px;outline:none}
+.input:focus{border-color:var(--mist)}
+label.lbl{display:block;font-size:12px;color:var(--fog);margin-bottom:6px}
+/* badge */
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);color:var(--fog);border-radius:4px;padding:2px 8px;font-size:12px}
+.badge .dot{width:6px;height:6px;border-radius:50%}
+/* product frame (mock) */
+.frame{border:1px solid var(--graphite);border-radius:var(--r-card);background:var(--carbon);overflow:hidden;position:relative}
+.chrome{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--hairline)}
+.chrome .d{width:10px;height:10px;border-radius:50%;background:var(--graphite)}
+.mockbody{display:grid;grid-template-columns:180px 1fr;min-height:300px}
+.mockaside{border-right:1px solid var(--hairline);padding:12px}
+.mockaside .row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ash);padding:7px 10px;border-radius:6px}
+.mockaside .row.active{background:rgba(199,255,46,.08);color:var(--mist)}
+.mockmain{padding:20px}
+.mocktable{width:100%;border-collapse:collapse;font-size:13px}
+.mocktable th{text-align:left;font-family:var(--mono);font-size:11px;color:var(--fog);font-weight:400;padding:8px 0;border-bottom:1px solid var(--hairline)}
+.mocktable td{padding:10px 0;border-bottom:1px solid var(--hairline);color:var(--mist)}
+/* do/dont */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.dd .col{border-radius:var(--r-card);padding:24px}
+.do{background:rgba(39,166,68,.07);box-shadow:inset 0 0 0 1px rgba(39,166,68,.25)}
+.dont{background:rgba(235,87,87,.06);box-shadow:inset 0 0 0 1px rgba(235,87,87,.22)}
+.dd h4{margin-bottom:14px;font-size:15px;color:var(--paper);font-weight:600}
+.dd li{list-style:none;font-size:14px;color:var(--mist);padding:6px 0 6px 18px;position:relative}
+.dd li:before{position:absolute;left:0;top:6px;font-family:var(--mono);font-size:12px}
+.do li:before{content:'✓';color:var(--pulse)}
+.dont li:before{content:'✕';color:var(--coral)}
+/* motion demo */
+.motion{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-top:20px}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(199,255,46,.4)}50%{box-shadow:0 0 0 6px rgba(199,255,46,0)}}
+.heart{width:6px;height:6px;border-radius:50%;background:var(--acid);animation:pulseDot 2.4s var(--ease) infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.mq{overflow:hidden;white-space:nowrap;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:14px 0;margin-top:40px}
+.mq .track{display:inline-flex;gap:48px;animation:marquee 22s linear infinite;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ash)}
+.mq .track span:nth-child(even){color:var(--acid)}
+.radii-show{display:flex;gap:20px;align-items:center;margin-top:16px}
+.radii-show div{width:72px;height:48px;border:1px solid var(--graphite);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--fog)}
+.spec-note{font-family:var(--mono);font-size:11px;color:var(--fog);margin-top:6px}
+@media(max-width:820px){.grid2,.grid3,.grid4,.dd{grid-template-columns:1fr}.mockbody{grid-template-columns:1fr}h1.display{font-size:44px}h2{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header class="stylebar">
+  <div class="wrap in">
+    <div class="wordmark"><span class="glyph"></span> wumi · design system</div>
+    <span class="tag">Variant A — Midnight Precision</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <span class="tag">voication 1 · dark-instrument</span>
+    <h1 class="display" style="margin-top:12px">Darkness is the<br>substrate. Signal moves.</h1>
+    <p class="lead" style="margin-top:20px">Near-black ink surfaces, one electric acid-lime for the single action per view, hairline borders instead of shadows, and product UI as the only texture. Inter, weight-capped at 600, tight-tracked display type.</p>
+    <div style="display:flex;gap:12px;margin-top:32px;align-items:center">
+      <button class="btn btn-primary">Request a demo →</button>
+      <button class="btn btn-ghost">See what's live</button>
+      <span class="badge"><span class="dot" style="background:var(--pulse)"></span>Live</span>
+      <span class="badge"><span class="dot" style="background:var(--tide)"></span>In flight</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="spec">Color — one chromatic signal</h2>
+    <div class="grid4">
+      <div class="swatch"><div class="swt" style="background:#080a0b"></div><div class="meta"><div class="name">Void</div><div class="hex">#080a0b · canvas</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#0d1012"></div><div class="meta"><div class="name">Carbon</div><div class="hex">#0d1012 · card</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#111518"></div><div class="meta"><div class="name">Obsidian</div><div class="hex">#111518 · elevated</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#1b1f22"></div><div class="meta"><div class="name">Graphite</div><div class="hex">#1b1f22 · border</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#6b7277"></div><div class="meta"><div class="name">Ash</div><div class="hex">#6b7277 · muted text</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#c9d1d4"></div><div class="meta"><div class="name">Mist</div><div class="hex">#c9d1d4 · body text</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#ffffff"></div><div class="meta"><div class="name">Paper</div><div class="hex">#ffffff · heading</div></div></div>
+      <div class="swatch" style="box-shadow:0 0 0 1px rgba(199,255,46,.5)"><div class="swt" style="background:#c7ff2e"></div><div class="meta"><div class="name">Acid</div><div class="hex">#c7ff2e · sole action</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#00cec9"></div><div class="meta"><div class="name">Tide</div><div class="hex">#00cec9 · data only</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#27a644"></div><div class="meta"><div class="name">Pulse</div><div class="hex">#27a644 · success tag</div></div></div>
+      <div class="swatch"><div class="swt" style="background:#eb5757"></div><div class="meta"><div class="name">Coral</div><div class="hex">#eb5757 · alert tag</div></div></div>
+    </div>
+    <p class="spec-note" style="margin-top:16px">Acid is rationed: one filled element per view. Tide is never decorative. Body copy stays in the grey scale.</p>
+  </section>
+
+  <section>
+    <h2 class="spec">Typography — tight, weight-capped</h2>
+    <div class="ruler"></div>
+    <div style="margin-bottom:24px"><span class="tag">Inter · display 64/600/-0.022em</span><div style="font-size:64px;font-weight:600;letter-spacing:-.022em;color:var(--paper);line-height:1;margin-top:8px">Records follow the patient</div></div>
+    <div style="margin-bottom:24px"><span class="tag">heading 48/600</span><div style="font-size:48px;font-weight:600;letter-spacing:-.022em;color:var(--paper);margin-top:8px">One loop, start to finish</div></div>
+    <div style="margin-bottom:24px"><span class="tag">body 16/400 · 1.5</span><div style="font-size:16px;color:var(--mist);margin-top:8px;max-width:560px">Wumi is health records infrastructure for Pakistan — consent-governed, CNIC-anchored, enforced in the database itself.</div></div>
+    <div><span class="tag">JetBrains Mono · metadata 12/400</span><div class="mono" style="color:var(--ash);margin-top:8px">6 of 13 phases closed · RLS on every table · immutable audit · 26 tables</div></div>
+    <p class="spec-note" style="margin-top:16px">No weight above 600. Emphasis comes from size + tracking, never bold stack.</p>
+  </section>
+
+  <section>
+    <h2 class="spec">Shape — three radii only</h2>
+    <div class="radii-show">
+      <div style="border-radius:6px">btn · 6</div>
+      <div style="border-radius:12px;width:96px">card · 12</div>
+      <div style="border-radius:9999px;width:96px">pill · 9999</div>
+      <div style="border-radius:4px">badge · 4</div>
+    </div>
+    <p class="spec-note" style="margin-top:16px">Hairline borders (0.5–1px) replace drop shadows. Elevation = surface step + border.</p>
+  </section>
+
+  <section>
+    <h2 class="spec">Product frame — the only texture</h2>
+    <div class="frame" style="margin-top:24px">
+      <div class="chrome"><span class="d"></span><span class="d"></span><span class="d"></span><span class="mono" style="color:var(--ash);margin-left:8px">wumi.health / clinic</span><span class="badge" style="margin-left:auto"><span class="dot" style="background:var(--acid)"></span>consent enforced</span></div>
+      <div class="mockbody">
+        <div class="mockaside">
+          <div class="row active">● Patient queue</div>
+          <div class="row">Encounters</div>
+          <div class="row">Lab inbox</div>
+          <div class="row">Pharmacy</div>
+          <div class="row">Consent ledger</div>
+        </div>
+        <div class="mockmain">
+          <table class="mocktable">
+            <tr><th>Patient</th><th>Reason</th><th>Status</th></tr>
+            <tr><td>A. Raza · 42201-•••••-1</td><td>Follow-up · hypertension</td><td><span class="badge"><span class="dot" style="background:var(--pulse)"></span>Checked in</span></td></tr>
+            <tr><td>S. Malik · 35202-•••••-4</td><td>Lab results review</td><td><span class="badge"><span class="dot" style="background:var(--tide)"></span>Results ready</span></td></tr>
+            <tr><td>M. Iqbal · 61101-•••••-9</td><td>New patient</td><td><span class="badge">Waiting</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note" style="margin-top:16px">The hero is a real screenshot of the product, framed by a hairline — no illustration, no stock.</p>
+  </section>
+
+  <section>
+    <h2 class="spec">Interaction</h2>
+    <div class="grid2" style="margin-top:24px">
+      <div class="card"><h3 style="font-size:18px;margin-bottom:8px">Primary action</h3><p class="muted" style="font-size:14px">Single acid-filled button per view. Press scale .98. Focus ring = 2px paper outline offset 3px.</p><button class="btn btn-primary" style="margin-top:16px">Request a demo</button></div>
+      <div class="card"><h3 style="font-size:18px;margin-bottom:8px">Form</h3><label class="lbl">Email</label><input class="input" placeholder="you@clinic.pk" style="margin-bottom:12px"><button class="btn btn-pill">Sign up</button></div>
+    </div>
+    <div class="motion">
+      <div style="display:flex;align-items:center;gap:8px"><span class="heart"></span><span class="mono" style="color:var(--ash)">status pulse · 2.4s</span></div>
+      <button class="btn btn-ghost">hover → border brightens</button>
+      <span class="mono" style="color:var(--ash)">hover nudge 4px · 180ms</span>
+    </div>
+  </section>
+
+  <div class="mq"><div class="track">
+    <span>One record</span><span>CNIC-anchored</span><span>Consent-governed</span><span>Clinic OS</span><span>Labs on rails</span><span>Pharmacy in flight</span><span>Immutable audit</span><span>Patient-owned</span>
+    <span>One record</span><span>CNIC-anchored</span><span>Consent-governed</span><span>Clinic OS</span><span>Labs on rails</span><span>Pharmacy in flight</span><span>Immutable audit</span><span>Patient-owned</span>
+  </div></div>
+
+  <section>
+    <h2 class="spec">The rules</h2>
+    <div class="dd">
+      <div class="col do"><h4>Do</h4>
+        <li>Inter, cv01/ss03 alternates, weights ≤ 600</li>
+        <li>one #c7ff2e action per view — never decoration</li>
+        <li>hairline borders, not shadows</li>
+        <li>three radii: 6 / 12 / pill</li>
+        <li>product screenshots as the imagery</li>
+      </div>
+      <div class="col dont"><h4>Don't</h4>
+        <li>bold stacks (700+) or serif display</li>
+        <li>chromatic body text</li>
+        <li>gradients on buttons / cards / text</li>
+        <li>corners above 12px on cards</li>
+        <li>acid as a fill for anything but the CTA</li>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

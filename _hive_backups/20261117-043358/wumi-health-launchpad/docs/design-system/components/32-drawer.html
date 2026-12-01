@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 32 Drawer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 540px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+.open-btn { min-height: 46px; display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: var(--radius-1); padding: 12px 18px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; background: var(--ink); color: var(--paper); box-shadow: 0 1px 2px rgba(10,10,10,.25); transition: transform .14s var(--ease), background-color .2s; }
+.open-btn:active { transform: scale(.98); }
+.open-btn:hover { background: color-mix(in oklch, var(--ink), var(--emerald) 22%); }
+
+/* ── drawer ───────────────────────────────────────
+   right-side record panel: slides from ink scrim,
+   paper sheet, drag-to-dismiss handle, focus trap,
+   scroll lock, Esc. */
+.scrim { position: fixed; inset: 0; z-index: 40; background: color-mix(in oklab, var(--ink), transparent 88%); backdrop-filter: blur(10px) saturate(.85); -webkit-backdrop-filter: blur(10px) saturate(.85); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50;
+  width: min(430px, 94vw); display: grid; grid-template-rows: auto 1fr;
+  background: var(--paper); box-shadow: -24px 0 60px rgba(10,10,10,.18);
+  transform: translateX(100%); transition: transform .42s var(--ease);
+  border-radius: 0;
+}
+.scrim.open .drawer { transform: none; }
+.drawer-head { padding: 20px 24px 16px; border-bottom: 1px solid var(--hairline); display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; position: relative; }
+.grab { position: absolute; left: 50%; top: 7px; transform: translateX(-50%); width: 42px; height: 4px; border-radius: 4px; background: var(--hairline); cursor: grab; }
+.grab:hover { background: rgba(10,10,10,.3); }
+.drawer-head .eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--emerald); margin: 0 0 6px; }
+.drawer-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.02; }
+.drawer-head h2 em { font-style: italic; }
+.x { border: 0; background: var(--card); cursor: pointer; width: 40px; height: 40px; border-radius: var(--radius-1); display: grid; place-items: center; box-shadow: var(--shadow-tight); transition: transform .14s var(--ease); }
+.x:active { transform: scale(.98); }
+.x:focus-visible { outline: none; box-shadow: var(--shadow-tight), 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%); }
+.x svg { width: 15px; height: 15px; stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; }
+.drawer-body { overflow-y: auto; padding: 22px 24px 40px; display: grid; gap: 8px; align-content: start; }
+.kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--hairline-soft); font-size: 14px; }
+.kv .k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); align-self: baseline; }
+.kv .v b { font-weight: 700; }
+.kv .v .mask { font-family: var(--font-mono); color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--emerald); color: var(--paper); font-weight: 600; }
+.drawer-sec { margin-top: 18px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.drawer-note { margin-top: 20px; padding: 16px; border-radius: var(--radius-2); background: var(--editorial); box-shadow: inset 0 0 0 1px var(--hairline-soft); font-size: 14px; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .drawer, .scrim { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 32 · drawer</p>
+    <h1>The record, <em>drawn from the edge</em>.</h1>
+    <p class="lead">A right-side record panel: slides over an ink scrim, grab-handle to drag-dismiss, Esc closes, focus stays trapped inside. On narrow screens it IS the surface.</p>
+  </header>
+
+  <button class="open-btn" id="openDrawer">Open A. Raza — record drawer</button>
+</main>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <aside class="drawer" id="drawer" aria-label="Patient record drawer">
+    <div class="drawer-head">
+      <span class="grab" id="grab" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">patient record · consent-scoped</p>
+        <h2 id="dTitle">A. Raza <em>— encounter</em></h2>
+      </div>
+      <button class="x" id="closeDrawer" aria-label="Close drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="drawer-body">
+      <div class="kv"><span class="k">Masked CNIC</span><span class="v"><span class="mask">42201-******7-1</span></span></div>
+      <div class="kv"><span class="k">Consent state</span><span class="v"><b>Scoped grant — Dr. A. Awan</b><br><span style="color: var(--muted)">encounter + chemistry panel, expires end of episode</span></span></div>
+      <div class="kv"><span class="k">Ledger</span><span class="v"><b>2 grants · 1 denial on file</b></span></div>
+      <div class="kv"><span class="k">Status</span><span class="v"><span class="badge"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--leaf)"></span>Live</span></span></div>
+
+      <p class="drawer-sec">encounter note</p>
+      <div class="kv" style="grid-template-columns: 1fr; border-bottom: 0;">
+        <span class="v" style="font-size: 15px; line-height: 1.6;">Follow-up in two weeks. PHI encrypted at rest — the note enters the record under the active grant and is hash-chained into the 26 audit tables.</span>
+      </div>
+
+      <div class="drawer-note">Full CNIC and contact channels stay behind the hold-to-reveal gate — this drawer never prints them.</div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const scrim = document.getElementById('scrim');
+  const drawer = document.getElementById('drawer');
+  const grab = document.getElementById('grab');
+  const openBtn = document.getElementById('openDrawer');
+  const closeBtn = document.getElementById('closeDrawer');
+  let lastFocus = null, startY = 0, dragging = false, dragDX = 0;
+
+  const open = () => {
+    lastFocus = document.activeElement;
+    scrim.classList.add('open'); scrim.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+  const close = () => {
+    scrim.classList.remove('open'); scrim.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    drawer.style.transform = '';
+    if (lastFocus) lastFocus.focus();
+  };
+
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  scrim.addEventListener('pointerdown', (e) => { if (e.target === scrim) close(); });
+
+  // drag-to-dismiss from the grab handle
+  grab.addEventListener('pointerdown', (e) => {
+    dragging = true; startY = e.clientX; dragDX = 0;
+    grab.setPointerCapture(e.pointerId);
+    drawer.style.transition = 'none';
+  });
+  grab.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dragDX = Math.max(0, e.clientX - startY);
+    drawer.style.transform = `translateX(${dragDX}px)`;
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    drawer.style.transition = '';
+    if (dragDX > drawer.offsetWidth * 0.3) close();
+    else drawer.style.transform = '';
+  };
+  ['pointerup', 'pointercancel'].forEach(ev => grab.addEventListener(ev, endDrag));
+
+  // esc + focus trap
+  document.addEventListener('keydown', (e) => {
+    if (!scrim.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [closeBtn, ...drawer.querySelectorAll('button, [href]')];
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

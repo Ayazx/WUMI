@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 01 ConsentLedgerTimeline — scroll-linked</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-soft: 0 18px 50px rgba(10,10,10,.08), 0 1px 0 rgba(255,255,255,.9) inset;
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "The Seasons", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+
+/* scroll progress rail — page-level signature */
+.scroll-rail { position: fixed; left: 0; top: 0; bottom: 0; width: 3px; background: var(--hairline-soft); z-index: 50; }
+.scroll-rail i { position: absolute; inset: 0; background: linear-gradient(180deg, var(--leaf), var(--emerald)); transform-origin: top; transform: scaleY(var(--sp, 0)); }
+
+.wrap { width: min(880px, calc(100% - 48px)); margin: 0 auto; }
+.spacer { height: 90vh; display: grid; place-items: center; }
+.spacer .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.masthead { padding: 96px 0 64px; display: grid; gap: 14px; }
+.masthead .mono { font-family: var(--font-mono); font-size: 12px; color: var(--emerald); letter-spacing: .04em; text-transform: uppercase; }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 6vw, 62px); line-height: .98; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 19px; line-height: 1.5; margin: 0; }
+
+/* ── ledger ── */
+.ledger-zone { padding: 32px 0 120px; }
+.ledger { position: relative; padding-left: 44px; }
+/* thread grows with scroll: JS sets --thread (0..1) measured from ledger top to viewport bottom */
+.ledger::before {
+  content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 2.5px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--leaf), color-mix(in oklch, var(--leaf), var(--emerald) 45%));
+  transform-origin: top; transform: scaleY(var(--thread, 0));
+  will-change: transform;
+}
+.entry { position: relative; padding-bottom: 40px; }
+.entry:last-child { padding-bottom: 0; }
+.entry::before {
+  content: ""; position: absolute; left: -38px; top: 8px; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--card); box-shadow: inset 0 0 0 1.5px var(--hairline);
+  opacity: 0; transform: scale(.4);
+  transition: opacity .35s var(--ease), transform .45s var(--ease), box-shadow .3s var(--ease);
+}
+.entry.lit::before { opacity: 1; transform: scale(1); background: var(--leaf); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px rgba(10,10,10,.12); }
+.entry.entry-denied.lit::before { background: var(--ink); }
+.entry-card {
+  background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-tight);
+  padding: 20px 24px; display: grid; grid-template-columns: 1fr auto; gap: 4px 18px;
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease);
+}
+.entry.lit .entry-card { opacity: 1; transform: translateY(0); }
+.entry-when { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.entry-what { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 3vw, 25px); line-height: 1.12; font-weight: 400; }
+.entry-who { color: var(--muted); font-size: 14px; align-self: end; }
+.entry-status { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 5px 12px; border-radius: var(--radius-pill); background: var(--card); box-shadow: inset 0 0 0 1px var(--hairline); font-size: 13px; font-weight: 700; align-self: center; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
+.status-granted { color: var(--emerald); }
+.status-denied { color: var(--ink); }
+.status-denied .dot { background: var(--ink); }
+.entry-note { grid-column: 1 / -1; color: var(--muted); font-size: 14px; border-top: 1px solid var(--hairline-soft); padding-top: 12px; margin-top: 10px; }
+
+/* denial stamp: presses once when entry lights */
+.stamp {
+  position: absolute; right: 22px; top: 50%; width: 82px; height: 82px; margin-top: -41px;
+  display: grid; place-items: center; border-radius: 50%; border: 2.5px solid var(--ink); color: var(--ink);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; text-align: center; line-height: 1.5; pointer-events: none;
+  transform: rotate(-11deg) scale(2.6); opacity: 0;
+  mask-image: radial-gradient(circle at 30% 36%, transparent 1.5px, black 3px);
+}
+.entry.lit .stamp { animation: stamp-press .55s var(--ease) .15s forwards; }
+.entry-denied .entry-card { box-shadow: var(--shadow-tight), inset 0 0 0 1.5px var(--ink); }
+@keyframes stamp-press { 0% { opacity: 0; transform: rotate(-11deg) scale(2.6); } 55% { opacity: 1; transform: rotate(-11deg) scale(.98); } 100% { opacity: .9; transform: rotate(-11deg) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-card, .entry::before { transition-duration: 1ms; }
+  .entry.lit .stamp { animation: none; opacity: .9; transform: rotate(-11deg); }
+  .ledger::before, .scroll-rail i { transition: none; }
+  .stamp { transition: opacity .35s var(--ease); opacity: 0; }
+  .entry.lit .stamp { opacity: .9; }
+}
+@media (max-width: 640px) {
+  .entry-card { grid-template-columns: 1fr; }
+  .entry-status { justify-self: start; }
+  .stamp { width: 66px; height: 66px; margin-top: -33px; right: 14px; font-size: 9px; }
+}
+</style>
+</head>
+<body>
+<div class="scroll-rail" aria-hidden="true"><i></i></div>
+
+<div class="wrap">
+  <div class="spacer"><span class="mono">scroll — the ledger threads as you go</span></div>
+
+  <header class="masthead">
+    <p class="mono">component 01 · consent-ledger-timeline · scroll-linked</p>
+    <h1>The consent ledger, <em>threaded</em> to your scroll.</h1>
+    <p class="lead">The thread grows as the page moves. Entries surface when they cross the fold; the denial stamp presses the moment it lands. Every entry is timestamped, actor-scoped, immutable — and denial always wins.</p>
+  </header>
+
+  <section class="ledger-zone">
+    <div class="ledger" id="ledger" aria-label="Consent ledger entries">
+      <article class="entry">
+        <div class="entry-card">
+          <span class="entry-when">2026-09-08 · 11:42 PKT · immutable</span>
+          <h3 class="entry-what">Consent granted — clinician access</h3>
+          <span class="entry-who">Dr. A. Awan · Internal Medicine</span>
+          <span class="entry-status status-granted"><span class="dot"></span>Live</span>
+          <p class="entry-note">Scope: encounter record + lab panel. Expiry: end of episode. Recorded before first access.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-card">
+          <span class="entry-when">2026-09-08 · 10:18 PKT · immutable</span>
+          <h3 class="entry-what">Lab result published to record</h3>
+          <span class="entry-who">Aga Khan Labs · Chemistry panel</span>
+          <span class="entry-status status-granted"><span class="dot"></span>Live</span>
+          <p class="entry-note">Result routed through consent scope. PHI encrypted at rest. Entry hash chained.</p>
+        </div>
+      </article>
+
+      <article class="entry entry-denied">
+        <span class="stamp" aria-hidden="true">denial<br>wins</span>
+        <div class="entry-card">
+          <span class="entry-when">2026-09-07 · 19:03 PKT · immutable</span>
+          <h3 class="entry-what">Access denied — third-party request</h3>
+          <span class="entry-who">Unverified requester · Patient queue</span>
+          <span class="entry-status status-denied"><span class="dot"></span>Denied</span>
+          <p class="entry-note">No consent on file for this scope. Denial recorded permanently; patient notified.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-card">
+          <span class="entry-when">2026-09-07 · 14:55 PKT · immutable</span>
+          <h3 class="entry-what">Consent revoked — pharmacy rail</h3>
+          <span class="entry-who">A. Raza · Patient-owned</span>
+          <span class="entry-status status-granted"><span class="dot"></span>Live</span>
+          <p class="entry-note">Revocation effective immediately across all downstream rails. Audit tables updated: 26.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-card">
+          <span class="entry-when">2026-09-06 · 09:12 PKT · immutable</span>
+          <h3 class="entry-what">Record anchored — CNIC identity match</h3>
+          <span class="entry-who">Wumi Identity · 42201-******7-1</span>
+          <span class="entry-status status-granted"><span class="dot"></span>Live</span>
+          <p class="entry-note">CNIC-anchored match confirmed. QR health card issued. 40 tables under row-level security.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="spacer" style="height: 60vh;"><span class="mono">end of ledger</span></div>
+</div>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ledger = document.getElementById('ledger');
+  const entries = [...ledger.querySelectorAll('.entry')];
+  const rail = document.querySelector('.scroll-rail i');
+  let ticking = false;
+
+  // entries light when their node crosses 82% of viewport — and un-light on scroll back up
+  const io = new IntersectionObserver((rows) => {
+    for (const r of rows) r.target.classList.toggle('lit', r.isIntersecting);
+  }, { rootMargin: '0px 0px -18% 0px', threshold: 0.15 });
+  entries.forEach(e => io.observe(e));
+
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const vh = innerHeight;
+      // page progress
+      const max = document.documentElement.scrollHeight - vh;
+      rail.style.setProperty('--sp', String(max > 0 ? scrollY / max : 0));
+      // thread progress: 0 when ledger top hits 88% vh, 1 when ledger bottom hits 55% vh
+      const r = ledger.getBoundingClientRect();
+      const start = vh * 0.88, end = vh * 0.55;
+      const t = Math.min(1, Math.max(0, (start - r.top) / ((start - end) + r.height * 0.92)));
+      ledger.style.setProperty('--thread', t.toFixed(3));
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+  if (reduced) { ledger.style.setProperty('--thread', '1'); rail.style.setProperty('--sp', '1'); }
+})();
+</script>
+</body>
+</html>

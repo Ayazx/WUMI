@@ -1,0 +1,197 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Clinical Safety</p>
+<h1>Clinical Intended Use and Product Boundaries</h1>
+<p class="sub">A proposed statement of what the Wumi platform is for and where its boundaries sit, prepared for clinical and regulatory review. It is not an intended-use determination, not a clinical validation, and not evidence of any approval.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Document type</div><div class="meta-value">Proposed intended-use statement · not a determination</div></div>
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-16-intended-use</div></div>
+<div class="meta-row"><div class="meta-label">Prepared for</div><div class="meta-value">Founders, nominated clinical reviewer, qualified regulatory counsel</div></div>
+<div class="meta-row"><div class="meta-label">Prepared by</div><div class="meta-value">DD-HIVE document session dd-16 · AI-assisted research; not clinical or legal review</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Proposed — clinical review pending</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Cover note, purpose, scope, method and limitations</h2>
+<p class="lead">This document proposes a boundary for the Wumi platform as a system that supports clinical workflow and record-keeping. It describes what the product is designed to do, the users it is designed for, and the clinical functions it is expressly not intended to perform. It is a starting position for a real clinical and regulatory review, not the outcome of one.</p>
+<p><span class="tag">HEADLINE</span> No formal intended-use determination exists. The Gaps and Risk Register records session dd-16 as: "No intended-use determination; AI / SaMD boundaries only in design docs." The Legal and Regulatory Counsel Memorandum records, for both Pakistan DRAP and the interaction checker generally, that there is no Wumi intended-use determination and no classification ruling. Nothing in this document closes that gap.</p>
+<p><span class="tag">NO CLINICAL VALIDATION</span> No clinical validation study, clinical outcomes study, usability study or screen-reader session has been performed. The controlling register records zero real clinics, zero paying customers, zero usability sessions and zero screen-reader sessions; all demonstrated processing runs on seeded, fake data. No statement here asserts clinical efficacy, safety in use, or accuracy of any clinical output.</p>
+<p><span class="tag">NO CLINICAL OFFICER</span> No named clinical safety officer has been appointed. The clinical constitution states plainly that there is no clinical safety officer, no incident review board and no periodic hazard review; gap G-68 is open and G-82 (contraindication override policy) cannot be signed without a named officer. No clinician has reviewed or approved this document, and it must not be read as physician approval or endorsement.</p>
+<h3>Purpose</h3>
+<p>To give a future clinical reviewer and regulatory counsel a concrete, testable statement of intended purpose and product boundaries; to separate record-keeping and workflow support from clinical decision-making; and to state precisely which design constraints would have to be met before any device-classification question can be answered.</p>
+<h3>Scope</h3>
+<p>The entity is WUMI HEALTH (PRIVATE) LIMITED, a Pakistan private company limited by shares incorporated 28 July 2025. Scope covers the two applications described in the company brief — the patient and staff mobile application and the hospital workstation — together with the shared database, the consent and audit machinery, and the six functional modules addressed in section 5. The intended setting is pilot clinics in Pakistan. There is no real deployment: no pilot clinic is live, no patient care is delivered through the product, and the workstation and mobile application operate on seeded data on a local and access-restricted hosted demonstration (17-Nov-2026 DEPLOY.md executed record and the company brief; the 16-Nov canonical snapshot records the workstation as not deployed — conflict recorded in section 8.3).</p>
+<h3>Method</h3>
+<p>Read-only review of the controlling due-diligence registers (00.3 Evidence Register, 00.4 Canonical Facts, 00.6 Gaps and Risk Register), the Legal and Regulatory Counsel Memorandum (dd-01), the DPIA Template (dd-08), the healthcare and AI constitution in wumi-platform/docs/constitution/, REMAINING.md, DEMO.md, and the advisor-facing WUMI Company Brief PDF (17 November 2026). Every factual assertion is traceable to the appendix in section 8. No source file was modified.</p>
+<h3>Limitations</h3>
+<p>Legal and regulatory determinations are absent: no counsel opinion, device classification, licence register or regulatory submission is in evidence. Legal status is described in the source materials as UNVERIFIED or PENDING LEGAL and is carried forward unchanged here. Build and product facts are time-stamped and conflict across dated measurement sets; where two sources disagree, both are named rather than reconciled. Governance appointments are absent. No signature, approval or acceptance is recorded anywhere in this document.</p>
+<p class="small">This is internal diligence material. It is not for external publication, regulatory submission, clinical use, or use as a compliance artifact. Source keys and evidence IDs resolve to the master evidence register; see section 8.</p>
+</section>
+
+<section>
+<h2>2. Proposed intended purpose statement</h2>
+<p class="lead">Proposed statement, for review: Wumi is a clinic operating system and patient-held record that helps authorised staff create and keep a structured clinical record, manage the day's work around a visit, place and receive laboratory orders and results, write and dispense prescriptions, and record payment — so that the record of care stays in one place and the patient controls who may read it.</p>
+<p>In plain language, the product is for:</p>
+<ul>
+<li>Recording what happened in a consultation: a clinician authors the note, findings and observations, signs it, and later corrections are added without overwriting the original.</li>
+<li>Managing clinical workflow: finding a patient, booking and arriving an appointment, maintaining the day's queue, placing a laboratory order, and routing a prescription to a pharmacy.</li>
+<li>Orders and results: routing an order to the laboratory, entering measured values, computing whether a value falls outside a supplied reference range, signing the report, and returning the result to the chart.</li>
+<li>E-prescribing and dispensing support: writing a prescription, claiming it at the pharmacy, checking it against recorded medicines, recording what was handed over, and writing the dispense back to the patient's record.</li>
+<li>Billing and record carriage: raising an invoice against the visit, taking payment, producing a receipt, and assembling a structured record the patient can carry.</li>
+</ul>
+<p>Each of these is described as workflow and record support. The product stores and displays clinical information created by people; it does not originate clinical judgement. A diagnosis recorded in the chart is a clinician's entry, not a product output. The proposed statement is deliberately written so that the product could remain workflow support under the regimes considered in section 7; whether it does so is a question for qualified counsel, not a conclusion of this document.</p>
+<p class="small">Basis: 00.4 §1 clinical/product rows; Evidence Register CLIN-01; HEALTHCARE-DOMAIN-MODEL.md §2 (entity invariants); DEMO.md steps 4–9; WUMI Company Brief, "How the product is put together" and "Where we stand".</p>
+</section>
+
+<section>
+<h2>3. Users and intended settings</h2>
+<p class="lead">The intended users are the people who touch a visit in a pilot clinic and the patient whose record it is. Roles below are the named roles described in the controlling sources; the human job title is given first.</p>
+<table>
+<thead><tr><th>Intended user</th><th>Role in the intended workflow</th><th>Current status and boundary</th></tr></thead>
+<tbody>
+<tr><td>Patient</td><td>Holds the consent-governed, CNIC-anchored record; grants, narrows and withdraws access; views their own timeline and vault; carries the record by card or export.</td><td>Mobile application and card substrate exist on seeded data. No real patient account in a clinical setting; registration is a mobile function, not a workstation function.</td></tr>
+<tr><td>Receptionist / front desk</td><td>Finds a patient by identifier or card, books an appointment, marks arrival, manages the day's queue.</td><td>Workstation desks exist on seeded data. Lookup is currently clinician-gated (G-83): a front-desk administrator is refused at Reception in the demo; a nurse performs that step. Do not claim a receptionist lookup capability today.</td></tr>
+<tr><td>Clinician (doctor or nurse)</td><td>Opens the chart, documents the encounter, places orders, prescribes, reads returned results, signs and closes the visit.</td><td>Workstation and mobile paths exist on seeded data. Signing closes the chart to that clinician because access came from the open treatment relationship (G-84 under review). No clinician has reviewed this document.</td></tr>
+<tr><td>Laboratory technician</td><td>Claims an order belonging to the facility, enters measured values, signs and releases the report.</td><td>Workstation result-entry path exists on seeded data; the demo uses lab.tech. The sign-and-release action requires password re-entry. Lab administrative sign-in is not available in the seed.</td></tr>
+<tr><td>Pharmacist</td><td>Claims a prescription, acknowledges interaction findings with a coded reason, records the dispense after password re-entry.</td><td>Workstation dispense path and database hard stop exist on seeded data. Pre-claim drug-name masking is designed but not effective (CLIN-03); the contraindication override policy is unsigned (G-82).</td></tr>
+<tr><td>Administrator (clinic, hospital or super administrator)</td><td>Facility and user administration, worklists, oversight counts, billing and receipt actions; super-admin reach is measured and not narrowed.</td><td>Counts and worklists are role-gated. G-41 (super-admin reach) and G-85 (deny-override) are signed decisions that do not exist. Do not claim a final privilege model.</td></tr>
+</tbody>
+</table>
+<p><span class="tag">SETTING</span> Intended setting: pilot outpatient clinics in Pakistan, using the national identity anchor where available and a temporary, explicitly unverified identifier otherwise. Pakistan is the first and only planned cell; the second market is modelled and unfunded. No clinic pilot, no real deployment, no cross-border patient flow and no humanitarian deployment exists or is claimed.</p>
+<p class="small">Sources: DPIA Template §2.2 and §2.8 (nine named roles; §2.8 records an unresolved nine-versus-seven role-shell count conflict); DEMO.md "Before the demo" and steps 1–9; HEALTHCARE-DOMAIN-MODEL.md §2; HEALTHCARE/PATIENT-IDENTITY.md ID-02/ID-05/ID-06; 00.4 §1 "zero real clinics"; 00.6 dd-16; WUMI Company Brief "The long-term vision" and "Where we stand".</p>
+</section>
+
+<section>
+<h2>4. Explicit exclusions from intended use</h2>
+<p class="lead">The following are outside the intended purpose. They are exclusions, not technical guarantees: a general-purpose record system can always be misused. Each exclusion is a boundary that a clinical reviewer and counsel are asked to confirm.</p>
+<ul>
+<li><span class="tag">NO DIAGNOSIS</span> The product does not diagnose, infer, suggest or confirm a diagnosis. Diagnoses in the chart are entries made by a clinician. The AI constitution forbids generated text from inventing findings or diagnoses, and terminology rules forbid AI from writing a code into a signed record without clinician confirmation.</li>
+<li><span class="tag">NO TREATMENT RECOMMENDATION</span> The product does not recommend a medicine, dose, regimen or care pathway. Interaction findings are displayed as recorded drug-pair facts and refusal states; they are not advice about what to prescribe instead.</li>
+<li><span class="tag">NO PATIENT-SPECIFIC RISK SCORING</span> The product does not produce a patient risk score, prognosis, deterioration index or prioritisation score. The database-computed lab flag is a comparison of a measured value against a supplied reference range, not a clinical risk model.</li>
+<li><span class="tag">NO OUTBREAK DETECTION</span> The product does not detect, monitor or report disease clusters, and does not notify any authority. Aggregate population insight is explicitly described in the company brief as an insight layer, not an outbreak detection service, and depends on de-identification and a formal partnership that do not exist.</li>
+<li><span class="tag">NO EMERGENCY TRIAGE</span> The product does not triage, prioritise or route emergency care. Break-glass access is an audited record-access mechanism with a written reason and patient visibility, not a clinical emergency pathway; its governing procedure is unapproved (dd-19).</li>
+<li><span class="tag">NO AUTONOMOUS CLINICAL ACTION</span> No function acts on a patient without a named human. Signing, releasing a report, dispensing and overriding a safety finding are human acts with authentication and an audit trail. An identifier verification outcome may change only a verification state, never a clinical field.</li>
+<li><span class="tag">NO AI-GENERATED CONTENT IN THE RECORD</span> No model output enters a clinical record today; AI implementation is absent. The governing rule is that AI drafts and a named clinician signs. Until the gateway, evaluation set and named clinical reviewer exist, no AI task may ship.</li>
+</ul>
+<p class="small">Sources: AI-CONSTITUTION.md one law and "Clinical safety rules for generated text", §§60–67; HEALTHCARE-DOMAIN-MODEL.md HC-08/HC-10; TERMINOLOGY-STANDARDS.md TM-03; DPIA Template §3 "Research / analytics / AI secondary use"; 01 Counsel Memorandum §10.3; WUMI Company Brief "The potential we see", "The system of intelligence", "What we need from the advisor".</p>
+</section>
+
+<section>
+<h2>5. Functional boundaries by module</h2>
+<p class="lead">For each module the table states what the product does, what it does not do, and the honest status of the boundary. "Does not" is a scope statement, not a claim that the code enforces the boundary in every case; where enforcement is partial, the cell says so.</p>
+<table>
+<thead><tr><th>Module</th><th>Does</th><th>Does not</th><th>Boundary status</th></tr></thead>
+<tbody>
+<tr><td>Encounter documentation</td><td>Stores a draft consultation with structured findings and observations; a clinician signs it; corrections are appended as addenda; the care thread shows a permission-filtered history.</td><td>Does not generate the note, infer findings, assess severity, recommend treatment, or rewrite a signed fact. Does not create a diagnosis on the patient's behalf.</td><td>Shipped on seeded data. Signed-note closure under review (G-84). Workstation provenance writing is incomplete (G-25); hazard H-06 "unsigned note treated as signed" has a partial control.</td></tr>
+<tr><td>Laboratory orders and results</td><td>Routes an order to the facility's lab inbox; technician claims, enters values and signs with password re-entry; the database computes an abnormal flag on write against a reference range; results are provisional until signed and then publish to the record.</td><td>Does not interpret a result for the patient, draw a diagnostic conclusion, act on a flag, or supply clinically authoritative reference ranges.</td><td>Shipped on seeded data. Ranges are labelled "LAB-CONFIRMABLE PREFILL, NON-AUTHORITATIVE" (DF-48); a lab must confirm before clinical use. Analyte-to-panel check closed (G-67); no external FHIR conformance.</td></tr>
+<tr><td>E-prescribing (e-Rx)</td><td>Writes a prescription during the encounter, routes it to a pharmacy inbox, tracks claim and dispense or refusal, and records the dispense in the longitudinal record.</td><td>Does not select a medicine or dose, recommend therapy, auto-write an AI-suggested medication, or prescribe without a clinician.</td><td>Shipped on seeded data. Units are explicit and matched; step-up authentication required at dispense. Pre-claim drug-name masking is not effective (CLIN-03).</td></tr>
+<tr><td>Interaction checking</td><td>Checks a proposed medicine against recorded medicines using a maintained drug-pair table; contraindicated combination is a database hard stop; a major finding requires a coded reason per finding; moderate findings display without blocking; failure to run blocks dispensing (fail closed).</td><td>Does not recommend an alternative, override a contraindication silently, or make a treatment decision. Does not yet show a consistent clinician-facing explanation of why a combination is dangerous.</td><td>Hard stop described on seeded data (CLIN-02 class P / result PART; CLIN-04 class M / result PART); the pharmacy checker is in flight. Contraindication policy unsigned (G-82); override picker does not distinguish severity; reviewable basis is the open classification issue in section 7.</td></tr>
+<tr><td>Billing</td><td>Opens an invoice against the arrived visit, adds lines from a service catalogue, freezes lines on issue, records payments with retry protection, renders a receipt, and refuses to void an invoice that has taken money.</td><td>Does not discharge money outward, settle with labs or pharmacies, run insurance claims or inventory, or influence clinical decisions.</td><td>Shipped on seeded data. The rails ledger measures entitlement only; payout and settlement are not built. The receipt has never been verified on paper (G-04).</td></tr>
+<tr><td>Record export</td><td>Designed to assemble demographics, identifiers, visits, results, orders, prescriptions, invoices and consents into one structured file, permission-gated and audited as a read.</td><td>Does not provide a FHIR interchange export, de-identify data, export beyond the patient's consent, or act as a universal clinical interchange format.</td><td>G-43 CLOSED 15-Nov-2026: a consent-gated JSON export works on seeded data. Older "no export path" rows are superseded. FHIR structural validation only; no external conformance.</td></tr>
+</tbody>
+</table>
+<p class="small">Out of scope for this table but relevant to workflow: scheduling, queue management, consent administration, audit, session control and facility administration. Sources: 00.4 §1 and §6 MISSING set and REMAINING.md "Claims this product may not make yet" for no validation; 00.3 CLIN-01–CLIN-07 and TECH-09/TECH-12; 00.4 §1; DEMO.md steps 4–9 and "What to say, and what not to say"; HEALTHCARE-DOMAIN-MODEL.md HC-01–HC-07; HEALTHCARE-DATA-INTEGRITY DI-06; CLINICAL-SAFETY.md §3; FHIR-R4-STANDARDS.md §2/§4/§5; 01 Counsel Memorandum §5.1; WUMI Company Brief sections on lab, pharmacy, interaction, billing and export.</p>
+</section>
+
+<section>
+<h2>6. Human oversight and the AI rule</h2>
+<p class="lead">The governing rule is one sentence: <span class="tag">AI drafts. A named clinician signs.</span> No model output becomes a clinical fact without an identified human approval, and the record must show which parts were drafted, by which model and from which inputs.</p>
+<p>The designed state machine is draft → edited → approved → signed, with only signed content treated as clinical fact. Draft text must be visibly distinct from signed text; a discarded draft leaves an audit row. Provenance is planned to carry the model, prompt version and approving actor, and extracted medications and doses are suggestions attached to the draft, never written directly into a prescription.</p>
+<p><span class="tag">IMPLEMENTATION ABSENT</span> The AI constitution states "design in force · implementation: absent". There is no gateway, no provider with signed health-data terms, no evaluation dataset, no named clinical reviewer and no model output in the clinical record today. AI Phases 10–12 (encounter drafts, record summaries, interaction-checker support) are planned only. Any implication that an ambient scribe, research assistant or AI-generated clinical content is live is contradicted by the controlling sources and must not be made.</p>
+<p>Human oversight of the non-AI functions is also required. A safety check may be bypassed only with a recorded actor, time and non-empty reason; a refusal must name the hazard in clinical language; a safety-critical check may not depend on a client-side control; and a change to a safety check needs a recorded clinician reviewer's sign-off. In practice, signing a visit, releasing a lab report and dispensing a prescription each require an authenticated human act; break-glass record access requires a written reason, is rate-limited, audited and visible to the patient, but its governing procedure is not approved.</p>
+<p class="small">Sources: AI-CONSTITUTION.md one law, "Draft-until-signed state machine", "Clinical safety rules for generated text", "Evaluation"; 00.4 §1 "AI / clinical status"; 00.3 CLIN-05; CLINICAL-SAFETY.md CS-01–CS-06, H-08, §4; CLINICAL-DATA-INTEGRITY.md DI-03/DI-04; HEALTHCARE-DOMAIN-MODEL.md HC-08; DPIA Template §5.3; DEMO.md steps 5–9; 01 Counsel Memorandum §10.3.</p>
+</section>
+
+<section>
+<h2>7. Device-classification interface</h2>
+<p class="lead">This section does not classify the product. It records the tests a regulator would apply, where the current described design sits against each, and the design constraints and claims bar that follow. All legal propositions here are issue-spotting from the dd-01 Counsel Memorandum and require qualified counsel to answer.</p>
+<h3>7.1 FDA clinical decision support — four statutory criteria</h3>
+<p>FDA's final CDS guidance dated 29 January 2026 interprets the non-device CDS exclusion in FD&amp;C Act s 520(o)(1)(E), added by the 21st Century Cures Act. All four criteria must be met; failing any one means the function is a device. The criteria are statutory; the guidance is nonbinding. FDA has written no separate LLM rule — the same four criteria apply.</p>
+<table>
+<thead><tr><th>Criterion</th><th>Test</th><th>Position of the current described design</th></tr></thead>
+<tbody>
+<tr><td>1 · Inputs</td><td>Not intended to acquire, process or analyse a medical image, an in-vitro-diagnostic signal, or a pattern or signal from a signal-acquisition system.</td><td>Likely satisfied while inputs are medication orders, recorded medicines and an interaction table. Must be re-tested if waveforms or device feeds are added.</td></tr>
+<tr><td>2 · Medical information</td><td>Intended to display, analyse or print medical information about a patient, or medical information such as guidelines.</td><td>Likely satisfied for the medication list and drug-pair table. No guideline-retrieval function is in the intended use.</td></tr>
+<tr><td>3 · Supports an HCP</td><td>Intended to support or provide recommendations to a health care professional; patient- or caregiver-directed software fails.</td><td>Risk area: a dispense-blocking hard stop at the pharmacy desk can read as a directive rather than decision support. The 2026 guidance narrows one point — a single specific recommendation still fails criterion 3, but FDA intends enforcement discretion where only one option is clinically appropriate; that is discretion, not a statutory exclusion.</td></tr>
+<tr><td>4 · Reviewable basis</td><td>Enables the health care professional to independently review the basis for the recommendation, so that the professional is not intended to rely primarily on it; intended use, inputs, method, validation and patient-specific knowns and unknowns should be disclosed without overload.</td><td>Highest risk. "Fail closed without visible basis" is the opposite of criterion 4, and a time-critical dispensing step independently fails it. The company brief acknowledges that the explanation of why a combination is dangerous still needs to be shown consistently for independent review. Enforcement discretion does not cure a failure of criterion 4.</td></tr>
+</tbody>
+</table>
+<h3>7.2 EU MDR Rule 11</h3>
+<p>Regulation (EU) 2017/745, Annex VIII, Rule 11, in force since 26 May 2021: software intended to provide information used to take decisions for diagnostic or therapeutic purposes is Class IIa as a minimum, escalating to IIb or III where the decision could cause death or irreversible deterioration, or serious deterioration with surgical intervention. MDCG 2019-11 assists interpretation but is guidance, not law. A contraindication hard stop at dispense is plausibly information used for a therapeutic decision; the class depends on intended use and severity of harm. Wumi's class is undetermined, and no notified-body analysis exists.</p>
+<h3>7.3 Pakistan DRAP</h3>
+<p>The Medical Devices Rules 2017, notified 16 January 2018 and updated to April 2022 under the DRAP Act 2012, govern registration, establishment licensing, import and classification of devices, including software where it falls within the definition. The regulatory position on software as a medical device is described as lacking clarity. There is no Wumi intended-use determination and no classification ruling; counsel question Q10 asks for one before any Pakistan clinical claim about the checker.</p>
+<h3>7.4 Design constraints and claims bar</h3>
+<p>Design constraints that follow from the analysis above, each currently unmet or only partly met:</p>
+<ul>
+<li>The clinician or pharmacist must be able to review the basis of any safety finding before acting: show the drug pair, the source table, the patient-specific inputs, and what is known and unknown. Doing so is both a safety control and the central non-device design constraint.</li>
+<li>Present findings as information for a professional to consider, not as a directive; reserve a hard stop to the narrow case where the recorded data make the combination contraindicated, and label the finding in clinical language.</li>
+<li>Make the fail-closed behaviour explicit: if the check cannot run, the dispense does not happen, and the user is told that the check did not run.</li>
+<li>Separate severity handling in the interface from what the database accepts, and close G-82 with a named clinical safety officer before any override policy is claimed.</li>
+<li>Keep patient-specific numerical flags tied to a labelled, confirmable, non-authoritative reference range; never present the flag as a diagnosis or a risk score.</li>
+</ul>
+<p>What must not be claimed:</p>
+<ul>
+<li>That the product diagnoses, predicts, recommends treatment, triages, detects outbreaks or performs any autonomous clinical action.</li>
+<li>That any clinical efficacy, accuracy, safety outcome or measured clinical benefit has been demonstrated.</li>
+<li>That any physician, clinician, clinical safety officer, regulator, notified body or qualified counsel has reviewed, approved or cleared the product or this statement.</li>
+<li>That the product is a cleared or approved medical device, that it is regulatory-compliant, or that a device classification has been determined.</li>
+<li>That AI output is live in the record, that an ambient scribe or research assistant ships, or that a named clinical reviewer exists.</li>
+<li>That the product is FHIR compatible or conformant, that data is de-identified or anonymised, or that real clinics or patients are deployed.</li>
+</ul>
+<p class="small">Sources: 01 Counsel Memorandum §7.1–§7.4, §9 Q10/Q21/Q22, §10.2 primary sources; 00.6 dd-16 and R-09; 00.3 CLIN-02/CLIN-04/CLIN-05/CLIN-07; DEMO.md "What to say, and what not to say"; WUMI Company Brief "The interaction check", "Known constraints and work in progress", "What we need from the advisor".</p>
+</section>
+
+<section>
+<h2>8. Evidence appendix, sign-off and open items</h2>
+<h3>8.1 Sources inspected</h3>
+<table>
+<thead><tr><th>Reference</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.4 Canonical Facts</td><td>Admission rule; clinical loop shipped on seeded data; zero real clinics, payers, usability or screen-reader sessions; AI implementation absent; FHIR structural validation only; MISSING set includes named clinical safety officer (§§1, 4, 6).</td></tr>
+<tr><td>00.4 MISSING set / REMAINING.md claims bar, and 00.3 Evidence Register</td><td>CLIN-01–CLIN-07 (clinical loop, checker in flight, masking not working, hard stop and unsigned policy, AI absent, FHIR limit); TECH-09/TECH-11/TECH-12; SEC-01/SEC-06; GTM-10; cross-source conflicts 9 and 20.</td></tr>
+<tr><td>00.6 Gaps and Risk Register</td><td>dd-16 "No intended-use determination"; dd-17–dd-19 clinical gaps; gating blocker "no named clinical safety officer"; risk R-09 (§§1, 2, 3).</td></tr>
+<tr><td>01 Legal and Regulatory Counsel Memorandum</td><td>§2 clinical facts and limitations; §3.8 DRAP; §5.1 export gap; §7.1–§7.4 device classification; §9 Q10/Q16/Q21/Q22; §10.3 missing clinical determinations.</td></tr>
+<tr><td>08 DPIA Template</td><td>§2.1 purposes; §2.2 roles; §2.5 recipients and masking; §3 safety purpose and open proportionality; §5.3 blocked mitigations; §6/§7 unsigned consultation and approval record.</td></tr>
+<tr><td>HEALTHCARE-DOMAIN-MODEL.md · WUMI-HC-001</td><td>Entities and invariants HC-01–HC-10; lifecycle rules for orders, prescriptions and overrides; §4 absent tables; no AI-generated signed content.</td></tr>
+<tr><td>CLINICAL-SAFETY.md · WUMI-HC-006</td><td>Hazard log H-01–H-10; safety rules CS-01–CS-06; safety cases; §4 "clinical governance (absent)"; §5 acceptance not met.</td></tr>
+<tr><td>CLINICAL-DATA-INTEGRITY.md · WUMI-HC-005</td><td>Seven integrity guarantees; provenance DI-02–DI-04; derived-value rule DI-06; known weaknesses.</td></tr>
+<tr><td>FHIR-R4-STANDARDS.md · WUMI-HC-003</td><td>FHIR-shaped is not conformant; no FHIR interface; §4 export to be built; §5 blocked items including consent-aware export.</td></tr>
+<tr><td>PATIENT-IDENTITY.md · WUMI-HC-002</td><td>ID-02 reception lookup gating; ID-05/ID-06 unverified identity; ID-08–ID-10 verification affects no clinical field; §6 consent as part of identity.</td></tr>
+<tr><td>AI-CONSTITUTION.md · WUMI-AI-001</td><td>"Design in force · implementation: absent"; the one law; draft-until-signed state machine; generated-text safety rules; evaluation precondition.</td></tr>
+<tr><td>docs/DEMO.md</td><td>Nine asserted steps; database-computed abnormal flag; non-authoritative prefill ranges (DF-48); per-finding acknowledgement; G-82/G-77/G-04 disclosures; "what not to say".</td></tr>
+<tr><td>docs/REMAINING.md</td><td>G-82 and G-68 dependency; G-41/G-85; AI walls G-69–G-74; "Claims this product may not make yet".</td></tr>
+<tr><td>WUMI_Company_Brief.pdf · 17 Nov 2026</td><td>Intended purpose in plain language; module descriptions; record export description; "Known constraints"; advisor asks on clinical safety classification.</td></tr>
+<tr><td>Project memory</td><td>/Users/mac/Founder-OS/WUMI/MEMORY.md; SESSION_STATE.md; LOGS.md — durable product and governance posture (read-only).</td></tr>
+</tbody>
+</table>
+<h3>8.2 Sign-off blocks — intentionally unsigned</h3>
+<table>
+<thead><tr><th>Role</th><th>Required decision</th><th>Name / signature</th><th>Date</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Named clinical safety officer</td><td>Confirm the intended purpose, the exclusions in section 4 and the module boundaries in section 5; sign the contraindication and break-glass policies.</td><td>[TO BE COMPLETED — no officer appointed]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Qualified regulatory counsel</td><td>Answer device-classification questions Q10, Q21 and Q22; confirm or correct section 7; determine what may be claimed.</td><td>[TO BE COMPLETED — no opinion]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Independent QA reviewer</td><td>Verify every statement against cited sources and reconcile the export and deployment conflicts recorded in section 8.3.</td><td>[TO BE COMPLETED — no signature]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Accountable executive (founder)</td><td>Accept or reject the proposed statement after clinical and counsel review; confirm it is not used as a compliance artifact.</td><td>[TO BE COMPLETED — no signature]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+</tbody>
+</table>
+<p class="small">No person has signed this document. Its status remains "Proposed — clinical review pending". A signature block must not be filled on the strength of this document alone.</p>
+<h3>8.3 Open items</h3>
+<ul>
+<li>Appoint a named clinical safety officer (G-68); sign the contraindication policy (G-82) and the Break-Glass Procedure (dd-19).</li>
+<li>Produce a formal intended-use determination and a device-classification ruling; obtain written answers to counsel Q10, Q21 and Q22.</li>
+<li>Implement a reviewable basis for every safety finding so the clinician can independently inspect it (FDA criterion 4); close the severity-mismatch between interface and database.</li>
+<li>Make pre-claim drug-name masking effective, or remove the claim; reconcile CLIN-03 with the company brief's "intended design" wording.</li>
+<li>Export position adopted: G-43 CLOSED 15-Nov-2026 for JSON; older "no export path" rows in the DPIA and earlier counsel text are superseded.</li>
+<li>Resolve the deployment conflict: the 16-Nov canonical snapshot says the workstation is not deployed; the DPIA records a 17-Nov hosted seeded-demo deployment. Both agree there is no production clinical service.</li>
+<li>Confirm reference-range provenance and lab sign-off before any range is used clinically; the supplied ranges are non-authoritative prefills.</li>
+<li>Perform clinical validation, usability and accessibility testing before any efficacy, usability or safety-in-use claim; none exists.</li>
+<li>Do not enable AI Phases 10–12 until the gateway, evaluation set, PHI-permitted provider and named clinical reviewer exist.</li>
+<li>Clear the inherited data-room blockers — September 2025 audit restatement and rotation of three exposed credential classes — before this document is shared as part of a data room.</li>
+</ul>
+<p class="small">Completion rule: this document becomes an intended-use statement only when a named clinical safety officer and qualified counsel have reviewed it, the open items above are closed with dated evidence, and the sign-off blocks in section 8.2 are completed. Until then it remains a proposal.</p>
+</section>
+</body></html>

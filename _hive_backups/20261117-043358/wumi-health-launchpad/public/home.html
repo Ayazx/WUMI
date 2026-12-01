@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi Health — The patient decides who sees what</title>
+<meta name="description" content="Wumi is a clinic operating system built on a patient-held, CNIC-anchored record. Every read is a consent event. Denial always wins.">
+<link rel="canonical" href="https://wumihealth.com/">
+<meta name="theme-color" content="#0b0d0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wumi Health">
+<meta property="og:url" content="https://wumihealth.com/">
+<meta property="og:title" content="Wumi Health — The patient decides who sees what">
+<meta property="og:description" content="Clinic OS on a patient-held, CNIC-anchored record. Every read is a consent event. Denial always wins.">
+<meta property="og:image" content="https://wumihealth.com/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="64x64">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- theme boot: external file so a strict CSP (no inline scripts) can still avoid the light-flash -->
+<script src="assets/theme.js"></script>
+<link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* ============================================================
+   WUMI HEALTH — THE LIVING LEDGER
+   Token contract (verbatim from master prompt §4)
+   ============================================================ */
+:root {
+  /* Guilloche — slanted security threads, theme-tinted */
+  --guilloche: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,.075) 6px 7px);
+  /* Ink scale */
+  --s0:#0b0d0e; --s1:#121517; --s2:#181c1f; --s3:#1f2429; --s4:#292f35;
+  --line:        rgba(255,255,255,.10);
+  --line-strong: rgba(255,255,255,.16);
+  --line-soft:   rgba(255,255,255,.07);
+  --fg:#f4f8f5; --fg-2:#d2e0d9; --muted:#93a8a0; --meta:#84988f;
+
+  /* Instruments */
+  --acid:#c7ff2e; --acid-on:#0a0c05; --acid-hover:#d6ff5c; --acid-active:#a8e01f;
+  --acid-soft: rgba(199,255,46,.12);
+  --tide:#00cec9; --tide-soft: rgba(0,206,201,.12);
+  --deny:#e5484d; --deny-ink:#ff6b70; --deny-soft: rgba(229,72,77,.12);
+
+  /* Scrims — theme-aware overlay washes */
+  --scrim-nav: rgba(11,13,14,.72);
+  --scrim-menu: rgba(11,13,14,.9);
+  --scrim-lb: rgba(11,13,14,.95);
+  --scrim-pal: rgba(11,13,14,.6);
+
+  /* Type */
+  --font-display:"Geist","Inter",system-ui,sans-serif;
+  --font-ui:"Geist","Inter","SF Pro Display",system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  /* Space + shape */
+  --container:1200px; --gutter:24px;
+  --section-y:120px;
+  --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:14px; --r-btn:10px; --r-pill:9999px;
+
+  /* Motion */
+  --ease-out-expo:cubic-bezier(0.22,1,0.36,1);
+  --ease-standard:cubic-bezier(0.2,0,0,1);
+  --t-press:120ms; --t-ui:180ms; --t-reveal:320ms; --t-scene:600ms; --t-section:700ms;
+}
+
+/* ============================================================
+   LIGHT THEME — ink on paper. Acid stays a fill (with dark text);
+   state colors darken for contrast; QR tiles stay hard black-on-white.
+   ============================================================ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --guilloche: repeating-linear-gradient(135deg, transparent 0 6px, rgba(13,20,16,.07) 6px 7px);
+  --s0:#f1f4ef; --s1:#ffffff; --s2:#e7eee7; --s3:#d9e2d8; --s4:#c9d4c8;
+  --line:rgba(13,20,16,.12); --line-strong:rgba(13,20,16,.22); --line-soft:rgba(13,20,16,.08);
+  --fg:#0d120f; --fg-2:#222b25; --muted:#3f4a42; --meta:#4e5a51;
+  --acid-soft:rgba(96,138,0,.20);
+  --tide:#006b66; --tide-soft:rgba(0,107,102,.12);
+  --deny:#b8121a; --deny-ink:#b8121a; --deny-soft:rgba(184,18,26,.08);
+  --scrim-nav:rgba(241,244,239,.8); --scrim-menu:rgba(241,244,239,.92);
+  --scrim-lb:rgba(241,244,239,.95); --scrim-pal:rgba(241,244,239,.6);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  margin: 0;
+  background: var(--s0);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* CSS atmosphere fallback (active when WebGL unavailable / reduced motion) */
+body.no-webgl {
+  background: radial-gradient(120% 90% at 50% 10%, #102224 0%, #0b0d0e 60%);
+}
+[data-theme="light"] body.no-webgl {
+  background: radial-gradient(120% 90% at 50% 10%, #d9e9dd 0%, #f1f4ef 60%);
+}
+
+::selection { background: var(--acid-soft); color: var(--fg); }
+:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--s0), 0 0 0 4px var(--tide); border-radius: var(--r-sm); }
+
+img, svg, canvas { display: block; max-width: 100%; }
+button { font-family: inherit; }
+a { color: inherit; }
+
+/* Type scale */
+.d1 { font-family: var(--font-display); font-weight: 550; font-size: clamp(40px,7.4vw,80px); line-height: 1.02; letter-spacing: -0.031em; margin: 0; }
+.d2 { font-family: var(--font-display); font-weight: 550; font-size: clamp(28px,4.6vw,52px); line-height: 1.01; letter-spacing: -0.027em; margin: 0; }
+.d3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px,2.6vw,30px); line-height: 1.08; letter-spacing: -0.022em; margin: 0; }
+.lead { font-family: var(--font-ui); font-size: clamp(16px,1.35vw,18px); line-height: 1.62; color: var(--fg-2); max-width: 62ch; margin: 0; }
+.body-copy { font-size: 15px; line-height: 1.62; color: var(--muted); max-width: 52ch; margin: 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
+.mono-label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); }
+.lrow .lt, .crow2 .ct, .pull-quote cite { font-variant-numeric: tabular-nums; }
+
+.container { width: min(var(--container), calc(100% - calc(var(--gutter) * 2))); margin: 0 auto; }
+.section { padding: var(--section-y) 0; position: relative; }
+
+/* ============================================================
+   REVEAL PRIMITIVES — mask wipes, not fade-ups
+   ============================================================ */
+.rv-line { display: block; overflow: hidden; }
+.rv-line > span { display: block; transform: translateY(105%); transition: transform .6s var(--ease-out-expo); }
+.rv-w { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.rv-w > span { display: inline-block; transform: translateY(105%); filter: blur(4px); transition: transform .6s var(--ease-out-expo), filter .6s var(--ease-out-expo); }
+.wipe { clip-path: inset(0 100% 0 0); transition: clip-path .6s var(--ease-out-expo); }
+.rise { opacity: 0; transform: translateY(2px); transition: opacity .32s var(--ease-out-expo), transform .32s var(--ease-out-expo); }
+
+.in .rv-line > span, .in .rv-w > span, .rv-line.in > span, .rv-w.in > span { transform: translateY(0); filter: blur(0); }
+.in .wipe, .wipe.in { clip-path: inset(0 0 0 0); }
+.in .rise, .rise.in { opacity: 1; transform: none; }
+
+/* JS-off / reduced-motion: everything visible by default */
+.no-js .rv-line > span, .no-js .rv-w > span, .reduced .rv-line > span, .reduced .rv-w > span { transform: none; filter: none; }
+.no-js .wipe, .reduced .wipe { clip-path: inset(0 0 0 0); }
+.no-js .rise, .reduced .rise { opacity: 1; transform: none; }
+
+/* ============================================================
+   GLOBAL CHROME
+   ============================================================ */
+
+/* Ledger spine */
+#spine { position: fixed; top: 0; bottom: 0; width: 1px; background: var(--line-soft); z-index: 30; display: none; }
+#spine i { position: absolute; inset: 0; background: var(--tide); transform-origin: top; transform: scaleY(0); }
+@media (min-width: 1200px) { #spine { display: block; } }
+
+/* Skip link */
+.skip { position: fixed; top: -60px; left: 16px; z-index: 200; background: var(--s2); color: var(--fg); padding: 10px 16px; border-radius: var(--r-md); font-size: 13px; text-decoration: none; transition: top .18s var(--ease-out-expo); border: 1px solid var(--line-strong); }
+.skip:focus { top: 12px; }
+
+/* Nav */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  transition: transform .18s var(--ease-standard), background-color .18s, border-color .18s, backdrop-filter .18s;
+  border-bottom: 1px solid transparent;
+}
+#nav.scrolled { background: var(--scrim-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: 0 0 auto; }
+.brand-mark { width: 20px; height: 20px; display: block; flex: 0 0 auto; }
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.brand-name-img { height:30px; width: auto; display: block; }
+/* one-color brand: white ink on dark, black ink on light */
+.brand-mark img, .brand-name-img { filter: brightness(0) invert(1); }
+[data-theme="light"] .brand-mark img, [data-theme="light"] .brand-name-img { filter: brightness(0); }
+
+.nav-links { position: relative; display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  position: relative; z-index: 1; text-decoration: none; font-size: 13.5px; font-weight: 500; color: var(--muted);
+  padding: 8px 13px; transition: color .18s var(--ease-standard);
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 13px; right: 13px; bottom: 4px; height: 1px;
+  background: var(--fg); transform: scaleX(0); transform-origin: left;
+  transition: transform .18s var(--ease-out-expo);
+}
+.nav-links a:hover { color: var(--fg); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--fg); }
+/* tide dot glides between active links */
+#navDot {
+  position: absolute; bottom: 2px; left: 0; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--tide); opacity: 0;
+  transition: transform .3s var(--ease-out-expo), opacity .3s;
+}
+#navDot.on { opacity: 1; }
+
+.nav-right { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+/* Buttons */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  border: 0; cursor: pointer; text-decoration: none; white-space: nowrap;
+  font-family: var(--font-ui); font-weight: 500; border-radius: var(--r-md);
+  transition: transform var(--t-press) var(--ease-standard), background-color var(--t-ui) var(--ease-standard), box-shadow var(--t-ui) var(--ease-standard), color var(--t-ui), border-color var(--t-ui);
+  -webkit-tap-highlight-color: transparent; user-select: none; overflow: hidden;
+}
+.btn:active { transform: scale(.98); }
+
+.btn-acid {
+  background: var(--acid); color: var(--acid-on); height: 34px; padding: 0 18px; font-size: 13.5px;
+  box-shadow: 0 0 0 0 rgba(199,255,46,0);
+}
+.btn-acid:hover { background: var(--acid-hover); box-shadow: 0 0 24px 0 rgba(199,255,46,.28), 0 0 60px 0 rgba(199,255,46,.1); }
+.btn-acid:active { background: var(--acid-active); }
+.btn-acid.big { height: 52px; padding: 0 28px; font-size: 15px; border-radius: var(--r-btn); }
+
+.btn-ghost {
+  background: transparent; color: var(--fg-2); height: 34px; padding: 0 18px; font-size: 13.5px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--tide), 0 0 18px -4px rgba(0,206,201,.35); color: var(--fg); }
+.btn-ghost.big { height: 52px; padding: 0 28px; font-size: 15px; border-radius: var(--r-btn); }
+
+/* Hamburger */
+#menuBtn { display: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--s1); cursor: pointer; position: relative; }
+#menuBtn span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--fg); transition: transform .3s var(--ease-out-expo), top .3s var(--ease-out-expo); }
+#menuBtn span:nth-child(1) { top: 15px; }
+#menuBtn span:nth-child(2) { top: 24px; }
+#menuBtn.open span:nth-child(1) { top: 19.5px; transform: rotate(45deg); }
+#menuBtn.open span:nth-child(2) { top: 19.5px; transform: rotate(-45deg); }
+
+/* Mobile menu overlay */
+#mobileMenu { position: fixed; inset: 0; z-index: 90; background: var(--scrim-menu); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease-out-expo); }
+#mobileMenu.open { opacity: 1; pointer-events: auto; }
+#mobileMenu nav { display: grid; gap: 8px; text-align: center; }
+#mobileMenu a { font-family: var(--font-display); font-size: 34px; font-weight: 500; color: var(--fg-2); text-decoration: none; padding: 8px 20px; opacity: 0; transform: translateY(12px); transition: opacity .4s var(--ease-out-expo), transform .4s var(--ease-out-expo), color .2s; }
+#mobileMenu.open a { opacity: 1; transform: none; }
+#mobileMenu a:hover { color: var(--fg); }
+
+/* ============================================================
+   BOOT MOMENT
+   ============================================================ */
+#boot { position: fixed; inset: 0; z-index: 300; background: var(--s0); display: grid; place-items: center; clip-path: inset(0 0 0 0); }
+#boot.done { clip-path: inset(0 0 100% 0); transition: clip-path .4s var(--ease-out-expo); }
+body.no-js #boot { display: none; }
+#boot.gone { display: none; }
+.boot-inner { display: grid; gap: 14px; justify-items: center; }
+.boot-word { font-family: var(--font-display); font-weight: 600; font-size: 28px; overflow: hidden; }
+.boot-word span { display: block; transform: translateY(105%); transition: transform .5s var(--ease-out-expo) .05s; }
+#boot.play .boot-word span { transform: none; }
+.boot-line { font-family: var(--font-mono); font-size: 12px; color: var(--meta); min-height: 16px; }
+.boot-line .cursor { display: inline-block; width: 7px; height: 13px; background: var(--tide); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.boot-rule { width: 180px; height: 1px; background: var(--tide); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out-expo) .3s; }
+#boot.play .boot-rule { transform: scaleX(1); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero { position: relative; padding-top: 96px; overflow: clip; }
+#auroraHero { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero-inner { position: relative; z-index: 1; text-align: center; display: grid; justify-items: center; gap: 26px; padding-bottom: 40px; }
+.hero-h1 .sub-line { color: var(--fg-2); }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.hero-meta { font-family: var(--font-mono); font-size: 12px; color: var(--meta); letter-spacing: .04em; }
+.hero-meta .sep { margin: 0 10px; opacity: .5; }
+
+/* status pill — exactly two labels: Live / In flight */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; padding: 3px 10px; border-radius: var(--r-pill); }
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; }
+.pill.live { background: var(--tide-soft); color: var(--tide); }
+.pill.live .dot { background: var(--tide); animation: pulse-dot 1.8s ease-in-out infinite; }
+.pill.flight { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); border: 1px dashed transparent; background: linear-gradient(var(--s1), var(--s1)) padding-box, repeating-linear-gradient(90deg, var(--meta) 0 4px, transparent 4px 7px) border-box; }
+.pill.flight .dot { box-shadow: inset 0 0 0 1.5px var(--meta); }
+@keyframes pulse-dot { 50% { transform: scale(.72); opacity: .6; } }
+
+/* Product window */
+.window {
+  position: relative; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-xl);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 32px 80px -40px rgba(0,0,0,.8);
+  overflow: clip; text-align: left;
+  transform-style: preserve-3d;
+}
+.window-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  height: 52px; padding: 0 18px; border-bottom: 1px solid var(--line);
+  background-color: var(--s2);
+  background-image: var(--guilloche, none); background-size: 300px;
+  position: relative;
+}
+.window-bar .wb-title { font-family: var(--font-mono); font-size: 12px; color: var(--fg-2); letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+.window-bar .wb-right { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+
+.window-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 380px; }
+.pane { padding: 20px; min-width: 0; }
+#heroWindow .pane { min-height: 380px; }
+.pane + .pane { border-left: 1px solid var(--line); }
+.pane-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.pane-head h3 { margin: 0; font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: var(--fg-2); }
+.deny-all { background: transparent; border: 0; cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 5px 10px; border-radius: var(--r-sm); transition: color .15s, background-color .15s; }
+.deny-all:hover { color: var(--deny); background: var(--deny-soft); }
+
+/* scope rows */
+.scope-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 11px 2px; border-bottom: 1px solid var(--line-soft); }
+.scope-row:last-child { border-bottom: 0; }
+.scope-row .sname { font-size: 13.5px; font-weight: 500; color: var(--fg-2); }
+.scope-row .ssub { font-size: 11.5px; color: var(--meta); margin-top: 1px; }
+
+/* segmented Allow/Deny — machined detent */
+.seg { position: relative; display: inline-flex; height: 30px; padding: 2px; border-radius: var(--r-sm); background: var(--s0); box-shadow: inset 0 0 0 1px var(--line); }
+.seg-thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; width: 0; border-radius: 5px; background: var(--s3); box-shadow: 0 1px 2px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08); transition: transform .24s var(--ease-out-expo), width .24s var(--ease-out-expo), background-color .24s; }
+.seg.grant .seg-thumb { background: var(--tide); }
+.seg.deny .seg-thumb { background: var(--deny); }
+.seg button { position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--meta); padding: 0 12px; border-radius: 5px; transition: color .2s; }
+.seg button[aria-pressed="true"] { color: var(--fg); }
+.seg.grant button[aria-pressed="true"], .seg.deny button[aria-pressed="true"] { color: var(--s0); }
+
+/* ledger pane */
+.ledger-rows { font-family: var(--font-mono); font-size: 11.5px; position: relative; }
+.ledger-rows::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(transparent, var(--s1)); pointer-events: none; }
+.lrow { display: grid; grid-template-columns: 52px minmax(0,1fr) auto; gap: 10px; align-items: baseline; padding: 8px 2px; border-bottom: 1px solid var(--line-soft); overflow: hidden; }
+.lrow .lt { color: var(--meta); }
+.lrow .lx { color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lrow .lb { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: var(--r-sm); white-space: nowrap; min-width: max-content; }
+.lrow .lb.g { color: var(--tide); background: var(--tide-soft); }
+.lrow .lb.d { color: var(--deny-ink); background: var(--deny-soft); }
+.lrow.new { animation: row-in .3s var(--ease-out-expo); }
+@keyframes row-in { from { clip-path: inset(0 100% 0 0); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+
+.window-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 18px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; color: var(--meta); flex-wrap: wrap; }
+.window-foot .wf-status { color: var(--fg-2); }
+.window-foot .wf-status.denied { color: var(--deny); }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer; transition: color .15s, border-color .15s, transform var(--t-press); }
+.icon-btn:hover { color: var(--fg); border-color: var(--line-strong); }
+.icon-btn:active { transform: scale(.94); }
+.icon-btn svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#themeToggle { border: 0; background: transparent; }
+#themeToggle .t-ic { display: none; width: 15px; height: 15px; }
+#themeToggle .t-sun { display: block; }
+[data-theme="light"] #themeToggle .t-sun { display: none; }
+[data-theme="light"] #themeToggle .t-moon { display: block; }
+
+/* gate seam overlay canvas */
+.seam-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+/* ============================================================
+   VERB MARQUEE
+   ============================================================ */
+#marquee { background: transparent; height: 56px; display: flex; align-items: center; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; position: relative; z-index: 2; }
+#marquee.dragging { cursor: grabbing; }
+.mq-glide { display: flex; width: max-content; will-change: transform; }
+.mq-run { display: inline-flex; align-items: center; white-space: nowrap; font-family: var(--font-mono); font-size: 14px; color: var(--muted); letter-spacing: .06em; }
+.mq-run .v { padding: 0 4px; }
+.mq-run .td { width: 4px; height: 4px; border-radius: 50%; background: var(--tide); opacity:.75; margin: 0 18px; flex: 0 0 auto; }
+
+/* ============================================================
+   PROBLEM — editorial rows
+   ============================================================ */
+.prow { display: grid; grid-template-columns: 64px 1fr 1.05fr; gap: 28px; padding: 34px 0; border-bottom: 1px solid var(--line); align-items: start; position: relative; }
+.prow:first-of-type { border-top: 1px solid var(--line); }
+.prow .pidx { font-family: var(--font-mono); font-size: 13px; color: var(--meta); padding-top: 5px; position: relative; height: 22px; }
+.prow .pidx .n, .prow .pidx .e { position: absolute; left: 0; top: 5px; transition: opacity .24s var(--ease-out-expo), transform .24s var(--ease-out-expo); }
+.prow .pidx .e { opacity: 0; transform: translateY(4px); color: var(--deny-ink); background: var(--deny-soft); padding: 1px 6px; border-radius: 4px; font-size: 10px; letter-spacing: .1em; }
+.prow:hover .pidx .n { opacity: 0; transform: translateY(-4px); }
+.prow:hover .pidx .e { opacity: 1; transform: none; }
+.prow .ptitle { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px,2.4vw,27px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; position: relative; display: inline-block; }
+.prow .ptitle::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: var(--tide); transform: scaleX(0); transform-origin: left; transition: transform .24s var(--ease-out-expo); }
+.prow:hover .ptitle::after { transform: scaleX(1); }
+.prow .pbody { color: var(--muted); font-size: 15px; line-height: 1.62; margin: 0; }
+.prow .pfail { font-family: var(--font-mono); font-size: 11px; color: var(--deny); margin-top: 10px; opacity: 0; transform: translateY(3px); transition: opacity .24s var(--ease-out-expo), transform .24s var(--ease-out-expo); }
+.prow:hover .pfail { opacity: 1; transform: none; }
+
+/* ============================================================
+   PLATFORM — pinned scene
+   ============================================================ */
+#platformStage { position: relative; }
+.platform-pin { min-height: 100vh; display: grid; align-items: center; padding: 80px 0; }
+.platform-grid { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 40px; align-items: center; }
+.beat-head { grid-column: 1 / -1; text-align: center; min-height: 120px; display: grid; align-content: center; gap: 12px; justify-items: center; position: relative; }
+.beat { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; opacity: 0; transition: opacity .4s var(--ease-standard); pointer-events: none; }
+.beat.on { opacity: 1; pointer-events: auto; }
+.rails-col { width: 100%; max-width: 420px; margin: 0 auto; }
+.rails-col svg { width: 100%; height: auto; }
+.rail-path { stroke: var(--line-strong); stroke-width: 1.5; fill: none; }
+.rail-flow { stroke: var(--tide); stroke-width: 1.5; fill: none; stroke-dasharray: 3 7; opacity: 0; }
+.rail-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; fill: var(--muted); }
+.rail-pill { font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.gate-panel { position: relative; background: var(--s1); border: 1px solid var(--line-strong); border-radius: var(--r-xl); padding: 34px 26px; text-align: center; transition: border-color .3s, box-shadow .3s; }
+.gate-panel.flash { border-color: var(--tide); box-shadow: 0 0 0 1px var(--tide-soft), 0 0 40px -8px rgba(0,206,201,.3); }
+.gate-glyph { width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; }
+.gate-glyph svg { width: 20px; height: 20px; stroke: var(--fg-2); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.gate-panel h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 20px; font-weight: 500; }
+.gate-panel p { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--meta); letter-spacing: .06em; }
+.record-panel { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 26px 24px; }
+.record-panel .rp-head { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--meta); margin-bottom: 16px; }
+.rline { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; overflow: hidden; }
+.rline:last-child { border-bottom: 0; }
+.rline .rk { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); padding-top: 2px; }
+.rline .rv { color: var(--fg-2); }
+
+/* ============================================================
+   PRODUCT WINDOW — three surfaces
+   ============================================================ */
+.product-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: start; }
+.product-copy { position: sticky; top: 110px; display: grid; gap: 18px; align-content: start; }
+.surface-pane { display: none; }
+.surface-pane.on { display: grid; gap: 18px; animation: surf-in .26s var(--ease-out-expo); }
+@keyframes surf-in { from { opacity: 0; transform: translateX(24px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.spec-list { border-top: 1px solid var(--line); }
+.spec { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; }
+.spec .sk { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); padding-top: 2px; }
+.spec .sv { color: var(--fg-2); }
+
+/* window bar tabs = surface switcher */
+.wb-tabs { display: flex; gap: 2px; background: var(--s0); border-radius: var(--r-sm); padding: 2px; position: relative; box-shadow: inset 0 0 0 1px var(--line); }
+.wb-tab { position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--meta); padding: 5px 13px; border-radius: 5px; transition: color .2s; }
+.wb-tab[aria-selected="true"] { color: var(--fg); }
+.wb-thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; width: 0; border-radius: 5px; background: var(--s3); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); transition: transform .3s var(--ease-out-expo), width .3s var(--ease-out-expo); }
+
+/* encounter surface */
+.enc-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.enc-patient { font-size: 13px; color: var(--fg-2); font-weight: 500; min-width: 0; }
+.enc-patient .mono { color: var(--meta); font-size: 11px; }
+.inner-tabs { position: relative; display: flex; gap: 2px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
+.inner-tab { border: 0; background: transparent; cursor: pointer; font-size: 12.5px; font-weight: 500; color: var(--meta); padding: 8px 12px 12px; transition: color .2s; position: relative; }
+.inner-tab[aria-selected="true"] { color: var(--fg); }
+.inner-thumb { position: absolute; bottom: -1px; left: 0; height: 2px; width: 0; background: var(--tide); transition: transform .3s var(--ease-out-expo), width .3s var(--ease-out-expo); }
+.enc-body { padding: 18px 20px; min-height: 340px; }
+.vitals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.vital { background: var(--s2); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 12px; }
+.vital .vk { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--meta); }
+.vital .vv { font-family: var(--font-mono); font-size: 19px; font-weight: 500; color: var(--fg); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.vital .vu { font-size: 10px; color: var(--meta); font-family: var(--font-mono); }
+.note-box { background: var(--s2); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 14px 16px; font-size: 13px; color: var(--fg-2); line-height: 1.6; }
+.note-box b { color: var(--fg); }
+.order-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto auto; gap: 12px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
+.order-row:last-child { border-bottom: 0; }
+.order-row .on { color: var(--fg-2); font-weight: 500; }
+.order-row .om { font-family: var(--font-mono); font-size: 10.5px; color: var(--meta); }
+.enc-foot { padding: 11px 20px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 10.5px; color: var(--meta); letter-spacing: .04em; }
+
+/* chain surface */
+.chain-rows { padding: 8px 20px; }
+.crow2 { position: relative; display: grid; gap: 4px; padding: 13px 0 13px 22px; border-bottom: 1px solid var(--line-soft); }
+.crow2:last-child { border-bottom: 0; }
+.crow2::before { content: ""; position: absolute; left: 5px; top: 20px; width: 7px; height: 7px; border-radius: 50%; background: var(--s3); border: 1px solid var(--line-strong); }
+.crow2::after { content: ""; position: absolute; left: 8.5px; top: 30px; bottom: -2px; width: 1px; background: var(--line); }
+.crow2:last-child::after { display: none; }
+.crow2 .ct { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-2); }
+.crow2 .ct .cid { color: var(--meta); }
+.crow2 .ch { font-family: var(--font-mono); font-size: 10px; color: var(--meta); display: flex; gap: 14px; flex-wrap: wrap; }
+.crow2 .ch .hv { color: var(--fg-2); cursor: help; position: relative; border-bottom: 1px dotted var(--meta); }
+.scanline { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--tide); opacity: 0; pointer-events: none; z-index: 3; box-shadow: 0 0 12px rgba(0,206,201,.5); }
+
+/* tooltip */
+.tip { position: relative; }
+.tip .bubble {
+  position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%) translateY(4px);
+  width: max-content; max-width: 240px; padding: 8px 11px;
+  background: var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-2); letter-spacing: .03em;
+  opacity: 0; visibility: hidden; pointer-events: none; z-index: 20;
+  transition: opacity .12s var(--ease-standard), transform .12s var(--ease-standard), visibility .12s;
+  white-space: nowrap;
+}
+.tip:hover .bubble, .tip:focus-visible .bubble { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+/* card surface */
+.card-stage { display: grid; place-items: center; perspective: 1200px; padding: 30px 20px 40px; }
+.health-card {
+  position: relative; width: min(380px, 100%); cursor: pointer;
+  background: var(--s2); border: 1px solid var(--line-strong); border-radius: var(--r-xl);
+  padding: 24px; transform-style: preserve-3d;
+  transition: transform .6s var(--ease-out-expo), box-shadow .3s;
+  box-shadow: 0 24px 50px -20px rgba(0,0,0,.8);
+}
+.health-card.flipped { transform: rotateY(180deg) !important; }
+.hc-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.hc-back { position: absolute; inset: 0; transform: rotateY(180deg); display: grid; place-items: center; gap: 12px; padding: 24px; border-radius: inherit; background-color: var(--s2); background-image: var(--guilloche, none); background-size: 340px; }
+.hc-back .mono { color: var(--meta); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; }
+.hc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; transform: translateZ(16px); }
+.hc-brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: 13px; }
+.hc-brand .brand-mark { width: 20px; height: 20px; }
+.hc-label { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--meta); }
+.hc-body { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.hc-qr { position: relative; width: 108px; height: 108px; padding: 8px; border-radius: var(--r-md); background: #fff; border: 1px solid rgba(16,19,18,.14); transform: translateZ(24px); cursor: zoom-in; }
+.hc-qr svg { width: 100%; height: 100%; }
+.hc-meta { display: grid; gap: 9px; transform: translateZ(8px); min-width: 0; }
+.hc-mono-lg { width: 40px; height: 40px; border-radius: var(--r-btn); background: var(--s3); border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--tide); margin-bottom: 2px; }
+.hc-name { font-family: var(--font-display); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; }
+.hc-row { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: baseline; font-size: 11.5px; }
+.hc-row dt { font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
+.hc-row dd { margin: 0; font-family: var(--font-mono); color: var(--fg-2); }
+.hc-row dd.cnic-hl { color: var(--tide); }
+.hc-foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
+
+/* QR lightbox */
+#qrLightbox { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; background: var(--scrim-lb); opacity: 0; pointer-events: none; transition: opacity .24s var(--ease-standard); }
+#qrLightbox.open { opacity: 1; pointer-events: auto; }
+#qrLightbox .lb-stage { position: relative; display: grid; justify-items: center; gap: 18px; transform: scale(.97); transition: transform .24s var(--ease-out-expo); }
+#qrLightbox.open .lb-stage { transform: none; }
+#qrLightbox .lb-qr { width: min(300px, 70vw); padding: 18px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-lg); position: relative; overflow: hidden; }
+#qrLightbox .lb-qr .scanline { animation: none; }
+#qrLightbox.open .lb-qr .scanline { animation: qr-scan 1.1s var(--ease-out-expo) .2s 1; }
+@keyframes qr-scan { 0% { top: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: calc(100% - 2px); opacity: 0; } }
+#qrLightbox .lb-cap { font-family: var(--font-mono); font-size: 11px; color: var(--meta); letter-spacing: .06em; }
+#qrLightbox .lb-close { position: absolute; top: -52px; right: 0; }
+
+/* ============================================================
+   CONSENT PLAYGROUND
+   ============================================================ */
+#playground { background: var(--s1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pg-grid { display: grid; grid-template-columns: 1fr 840px; gap: 60px; align-items: start; }
+.pg-copy { display: grid; gap: 20px; align-content: start; position: sticky; top: 110px; }
+.pg-copy h2 .deny-period { transition: color .3s; }
+.pg-copy h2 .deny-period.flash { color: var(--deny); }
+.pg-board { position: relative; background: var(--s0); border: 1px solid var(--line); border-radius: var(--r-xl); overflow: clip; }
+.pg-cols { display: grid; grid-template-columns: 1fr 1fr; }
+.pg-scopes { padding: 18px 20px; border-right: 1px solid var(--line); }
+.pg-chain { padding: 18px 20px; }
+.pg-chain .pane-head h3 { font-size: 12px; }
+.pg-older { font-family: var(--font-mono); font-size: 10px; color: var(--meta); padding-top: 10px; letter-spacing: .05em; }
+
+/* rail switch — editorial consent toggle */
+.rswitch-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line-soft); }
+.rswitch-row:last-child { border-bottom: 0; }
+.rswitch { position: relative; width: 46px; height: 26px; flex: 0 0 auto; }
+.rswitch input { position: absolute; inset: -9px; opacity: 0; cursor: pointer; margin: 0; z-index: 2; }
+.rswitch .track { position: absolute; inset: 0; border-radius: var(--r-pill); background: var(--s3); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color .24s var(--ease-out-expo), box-shadow .24s; }
+.rswitch .track::after { content: ""; position: absolute; right: 8px; top: 50%; width: 6px; height: 6px; transform: translateY(-50%) scale(1); border: 1.5px solid var(--deny); border-radius: 50%; transition: transform .24s var(--ease-out-expo), opacity .2s; }
+.rswitch input:checked + .track { background: var(--tide); box-shadow: inset 0 0 0 1px rgba(0,206,201,.4); }
+.rswitch input:checked + .track::after { transform: translateY(-50%) scale(0); opacity: 0; }
+.rswitch .knob { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.5); transition: transform .24s var(--ease-out-expo), width .18s var(--ease-out-expo); pointer-events: none; z-index: 1; }
+.rswitch input:active ~ .knob { width: 24px; }
+.rswitch input:checked ~ .knob { transform: translateX(20px); background: var(--s0); }
+.rswitch input:checked:active ~ .knob { transform: translateX(16px); }
+.rswitch input:focus-visible + .track { box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 2px var(--s0), 0 0 0 4px var(--tide); }
+.rswitch .knob svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rswitch .knob path { stroke: var(--tide); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .3s var(--ease-out-expo) .08s; }
+.rswitch input:checked ~ .knob path { stroke-dashoffset: 0; }
+
+/* ============================================================
+   THESIS
+   ============================================================ */
+#thesis .container { max-width: 720px; }
+.roller { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; }
+.roller .r-out, .roller .r-in { display: inline-block; }
+.roller .r-in { position: absolute; left: 0; top: 0; }
+.tenet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-xl); overflow: hidden; margin-top: 56px; }
+.tenet { position: relative; background: var(--s0); padding: 28px 26px; overflow: hidden; }
+.tenet .tidx { font-family: var(--font-mono); font-size: 11px; color: var(--tide); letter-spacing: .1em; }
+.tenet h3 { margin: 12px 0 8px; font-family: var(--font-display); font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+.tenet p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+/* border trail on hover */
+.border-trail { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+.border-trail::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--bt-angle, 0deg), transparent 0%, var(--tide) 12%, transparent 24%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .3s;
+}
+.tenet:hover .border-trail::before { opacity: 1; animation: bt-spin 2.2s linear infinite; }
+@keyframes bt-spin { to { --bt-angle: 360deg; } }
+@property --bt-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+.pull-quote { margin-top: 64px; padding-left: 26px; border-left: 1px solid var(--line-strong); }
+.pull-quote blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(24px,3vw,32px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.pull-quote cite { display: block; margin-top: 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; color: var(--meta); font-style: normal; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+#faq .container { max-width: 720px; }
+.acc { margin-top: 44px; display: grid; gap: 10px; }
+.acc-item { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-xl); overflow: hidden; transition: border-color .2s; }
+.acc-item.open { border-color: var(--line-strong); }
+.acc-q { width: 100%; border: 0; background: transparent; cursor: pointer; font: inherit; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 18px; align-items: center; padding: 20px 22px; text-align: left; color: var(--fg); transition: color .2s; }
+.acc-q h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 19px; letter-spacing: -0.01em; line-height: 1.2; }
+.acc-q .pm { position: relative; width: 18px; height: 18px; flex: 0 0 auto; }
+.acc-q .pm::before, .acc-q .pm::after { content: ""; position: absolute; background: var(--fg-2); border-radius: 2px; transition: transform .48s cubic-bezier(.77,0,.175,1); }
+.acc-q .pm::before { left: 1px; right: 1px; top: 8px; height: 1.5px; }
+.acc-q .pm::after { top: 1px; bottom: 1px; left: 8px; width: 1.5px; }
+.acc-item.open .acc-q .pm::after { transform: scaleY(0); }
+.acc-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .34s cubic-bezier(.77,0,.175,1); }
+.acc-item.open .acc-a { grid-template-rows: 1fr; }
+.acc-a > div { overflow: hidden; }
+.acc-a p { margin: 0; padding: 0 22px 22px; color: var(--fg-2); font-size: 16px; line-height: 1.6; max-width: 60ch; opacity: 0; transition: opacity .24s var(--ease-standard) .05s; }
+.acc-item.open .acc-a p { opacity: 1; }
+
+/* ============================================================
+   CLOSING + FOOTER
+   ============================================================ */
+#closing { position: relative; overflow: clip; }
+#auroraClose { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.closing-inner { position: relative; z-index: 1; text-align: center; display: grid; justify-items: center; gap: 24px; }
+.hello-row { font-family: var(--font-mono); font-size: 13px; color: var(--muted); cursor: pointer; background: transparent; border: 0; padding: 6px 4px; letter-spacing: .04em; transition: color .2s; }
+.hello-row:hover { color: var(--fg); }
+.hello-row .ext { display: inline-block; max-width: 200px; overflow: hidden; white-space: nowrap; vertical-align: bottom; transition: max-width .3s var(--ease-out-expo); }
+.hello-row:hover .ext, .hello-row:focus-visible .ext { max-width: 200px; }
+
+.request-form { display: grid; gap: 14px; width: min(420px, 100%); margin-top: 8px; text-align: left; }
+.ffield { position: relative; }
+.ffield input {
+  width: 100%; height: 52px; background: transparent; border: 0; border-bottom: 1px solid var(--line-strong);
+  color: var(--fg); font: inherit; font-size: 15px; padding: 18px 2px 6px; outline: none; border-radius: 0;
+  transition: border-color .2s, box-shadow .2s;
+}
+.ffield label {
+  position: absolute; left: 2px; top: 16px; font-size: 15px; color: var(--meta); pointer-events: none;
+  transition: transform .18s var(--ease-out-expo), font-size .18s var(--ease-out-expo), color .18s;
+  transform-origin: left top;
+}
+.ffield input:focus, .ffield input:not(:placeholder-shown) { border-bottom-color: var(--tide); }
+.ffield input:focus + label, .ffield input:not(:placeholder-shown) + label { transform: translateY(-14px); font-size: 10.5px; font-family: var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tide); }
+.ffield.invalid input { border-bottom-color: var(--deny); box-shadow: 0 1px 0 var(--deny); animation: shake .24s var(--ease-standard) 1; }
+.ffield.invalid label { color: var(--deny); }
+@keyframes shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+footer { border-top: 1px solid var(--line); padding: 40px 0 48px; position: relative; z-index: 1; }
+.foot-grid { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.foot-links a, .foot-links button { font-size: 13px; color: var(--muted); text-decoration: none; position: relative; background: transparent; border: 0; cursor: pointer; font: inherit; padding: 0; transition: color .18s; }
+.foot-links a::after, .foot-links button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .18s var(--ease-out-expo); }
+.foot-links a:hover, .foot-links button:hover { color: var(--fg); }
+.foot-links a:hover::after, .foot-links button:hover::after { transform: scaleX(1); }
+.foot-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--meta); }
+
+/* ============================================================
+   COMMAND PALETTE
+   ============================================================ */
+#palette { position: fixed; inset: 0; z-index: 160; display: grid; justify-items: center; align-content: start; padding: 14vh 22px 22px; background: var(--scrim-pal); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease-standard); }
+#palette.open { opacity: 1; pointer-events: auto; }
+.pal-sheet { width: min(560px, 100%); background: var(--s1); border: 1px solid var(--line-strong); border-radius: var(--r-xl); box-shadow: 0 40px 90px -20px rgba(0,0,0,.8); overflow: clip; transform: scale(.96); transition: transform .2s var(--ease-out-expo); }
+#palette.open .pal-sheet { transform: none; }
+.pal-input { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.pal-input svg { width: 16px; height: 16px; stroke: var(--meta); stroke-width: 1.9; fill: none; stroke-linecap: round; flex: 0 0 auto; }
+.pal-input input { flex: 1; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--fg); outline: none; min-width: 0; }
+.pal-input input::placeholder { color: var(--meta); }
+.pal-hint { font-family: var(--font-mono); font-size: 10px; color: var(--meta); letter-spacing: .04em; padding: 3px 7px; border-radius: var(--r-sm); border: 1px solid var(--line); }
+.pal-body { max-height: 320px; overflow-y: auto; padding: 8px; }
+.pal-sec { padding: 10px 12px 5px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--meta); }
+.pal-item { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; cursor: pointer; font: inherit; text-align: left; padding: 10px 12px; border-radius: var(--r-md); color: var(--fg-2); transition: background-color .12s; }
+#palette.open .pal-item { transition: background-color .12s, opacity .3s var(--ease-out-expo), transform .3s var(--ease-out-expo); }
+.pal-item b { font-weight: 500; font-size: 14px; }
+.pal-item .meta { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--meta); white-space: nowrap; }
+.pal-item:hover, .pal-item.sel { background: var(--s3); color: var(--fg); }
+.pal-item .glyph { width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--s2); border: 1px solid var(--line); flex: 0 0 auto; }
+.pal-item .glyph svg { width: 13px; height: 13px; stroke: var(--fg-2); stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pal-empty { padding: 30px 20px; text-align: center; color: var(--meta); font-size: 13.5px; font-family: var(--font-mono); }
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+#toasts { position: fixed; right: 20px; bottom: 20px; z-index: 180; display: grid; gap: 10px; justify-items: end; }
+.toast {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 11px;
+  background: var(--s2); border: 1px solid var(--line-strong); color: var(--fg-2);
+  border-radius: var(--r-md); padding: 12px 16px; min-width: 260px; max-width: min(380px, calc(100vw - 40px));
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em;
+  transform: translateY(8px); opacity: 0;
+  transition: transform .18s var(--ease-out-expo), opacity .18s var(--ease-out-expo);
+}
+.toast.in { transform: none; opacity: 1; }
+.toast.out { transform: translateY(8px); opacity: 0; transition-duration: .24s; }
+.toast::before { content: ""; position: absolute; top: 0; left: 0; height: 1px; width: 100%; background: var(--tide); transform: scaleX(0); transform-origin: left; }
+.toast.in::before { animation: thread .8s var(--ease-out-expo) .1s forwards; }
+.toast.deny::before { background: var(--deny); }
+@keyframes thread { to { transform: scaleX(1); } }
+.toast .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--tide); flex: 0 0 auto; }
+.toast.deny .tdot { background: var(--deny); }
+
+/* ============================================================
+   AUDIENCE SPLIT — what each side gets
+   ============================================================ */
+.aud-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:34px; }
+@media (max-width:767px){ .aud-grid { grid-template-columns:1fr; } }
+.aud-card { background:var(--s1); border:1px solid var(--line); border-radius:var(--r-lg); padding:26px 26px 22px; }
+.aud-card > .mono-label { margin-bottom:16px; }
+.aud-card ul { list-style:none; margin:0; padding:0; display:grid; gap:13px; }
+.aud-card li { display:grid; grid-template-columns:14px 1fr; gap:10px; align-items:baseline; }
+.aud-card li::before { content:"—"; color:var(--tide); font-family:var(--font-mono); font-size:12px; }
+.aud-card li b { display:block; font-weight:500; font-size:14.5px; color:var(--fg); }
+.aud-card li span { display:block; font-size:12.5px; color:var(--muted); line-height:1.55; margin-top:2px; }
+.next-strip { margin-top:26px; text-align:center; font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--meta); }
+.next-strip b { color:var(--fg-2); font-weight:500; }
+
+/* ============================================================
+   MODULES BENTO — hover-feature-cards grammar
+   ============================================================ */
+.hfc { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:34px; }
+@media (max-width:767px){ .hfc { grid-template-columns:1fr; } }
+.hfc-card { border:1px solid var(--line); border-radius:var(--r-lg); background:var(--s1); overflow:hidden; transition:border-color .25s, transform .3s var(--ease-out-expo); }
+.hfc-card:hover { border-color:var(--line-strong); transform:translateY(-2px); }
+.hfc-card .top { padding:16px 16px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.hfc-card .top b { font-weight:500; font-size:14.5px; }
+.hfc-card .desc { display:grid; grid-template-rows:0fr; transition:grid-template-rows .35s var(--ease-out-expo); }
+.hfc-card .desc > div { overflow:hidden; }
+.hfc-card .desc p { margin:0; padding:0 16px; color:var(--muted); font-size:12.5px; opacity:0; transform:translateY(-6px); transition:opacity .3s .06s, transform .35s var(--ease-out-expo) .06s; }
+.hfc-card:hover .desc, .hfc-card:focus-within .desc { grid-template-rows:1fr; }
+.hfc-card:hover .desc p, .hfc-card:focus-within .desc p { opacity:1; transform:none; padding-bottom:14px; }
+@media (max-width:1023px){ .hfc-card .desc { grid-template-rows:1fr; } .hfc-card .desc p { opacity:1; transform:none; padding-bottom:14px; } }
+/* try-refusing gradient-underline link */
+.gub { display:inline-flex; flex-direction:column; align-items:center; border:0; background:transparent; padding:8px 4px 10px; color:var(--fg); position:relative; overflow:hidden; cursor:pointer; font:inherit; font-size:15px; font-weight:500; text-decoration:none; }
+.gub .t { position:relative; z-index:1; transition:transform .5s var(--ease-out-expo); display:inline-block; }
+.gub .u { position:absolute; bottom:6px; left:0; height:1px; width:0; background:linear-gradient(90deg, transparent 0%, rgba(0,206,201,.35) 30%, var(--tide) 50%, rgba(0,206,201,.35) 70%, transparent 100%); transition:width .5s var(--ease-out-expo); }
+.gub:hover .t, .gub:focus-visible .t { transform:scale(1.06); }
+.gub:hover .u, .gub:focus-visible .u { width:100%; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1199px) {
+  #spine { display: none; }
+}
+@media (max-width: 1023px) {
+  :root { --section-y: 80px; }
+  .platform-grid { grid-template-columns: 1fr; gap: 28px; }
+  .platform-pin { min-height: 0; padding: 0; }
+  .beat-head { min-height: 0; }
+  .beat { position: static; opacity: 1; pointer-events: auto; margin-bottom: 40px; }
+  .product-grid { grid-template-columns: 1fr; }
+  .product-copy { position: static; }
+  .pg-grid { grid-template-columns: 1fr; }
+  .pg-copy { position: static; }
+  .window { max-width: 100%; }
+}
+@media (max-width: 767px) {
+  :root { --section-y: 56px; }
+  .nav-links, #blockCounter, .kbd-chip { display: none; }
+  #menuBtn { display: block; }
+  .window-body { grid-template-columns: 1fr; }
+  .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
+  .prow { grid-template-columns: 40px 1fr; }
+  .prow .pbody { grid-column: 2; }
+  .tenet-grid { grid-template-columns: 1fr; }
+  .pg-cols { grid-template-columns: 1fr; }
+  .pg-scopes { border-right: 0; border-bottom: 1px solid var(--line); }
+  .vitals { grid-template-columns: repeat(2, 1fr); }
+  .hc-body { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .hc-row { grid-template-columns: 1fr; text-align: left; }
+  .health-card { transform: none !important; }
+  .hero-ctas .btn { min-height: 44px; }
+}
+@media (max-width: 479px) {
+  .hero-ctas { flex-direction: column; width: 100%; }
+  .hero-ctas .btn { width: 100%; }
+  .lrow .lx { white-space: normal; }
+  .order-row { grid-template-columns: minmax(0,1fr) auto; }
+  .order-row .on { grid-column: 1; }
+  .order-row .pill { grid-column: 2; grid-row: 1; }
+  .order-row .om { grid-column: 1 / -1; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  #boot { display: none; }
+  .mq-glide { transform: none !important; }
+  .pill.live .dot { animation: none; }
+}
+
+/* cursor wash — site-wide pointer glow (one ambient per page) */
+.cursor-wash { position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(560px circle at var(--wx,50vw) var(--wy,30vh), rgba(0,206,201,.07), transparent 70%); }
+:root[data-theme="light"] .cursor-wash { background:radial-gradient(560px circle at var(--wx,50vw) var(--wy,30vh), rgba(0,107,102,.05), transparent 70%); }
+@media (hover:none) { .cursor-wash { display:none; } }
+</style>
+</head>
+<body class="no-js">
+<div class="cursor-wash" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- BOOT -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-word"><span>Wumi Health</span></div>
+    <div class="boot-line"><span id="bootType"></span><span class="cursor"></span></div>
+    <div class="boot-rule"></div>
+  </div>
+</div>
+
+<!-- LEDGER SPINE -->
+<div id="spine" aria-hidden="true"><i></i></div>
+
+<!-- NAV -->
+<header id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#hero" data-scroll>
+      <img class="brand-name-img" src="assets/logo-header.png" alt="Wumi Health">
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <span id="navDot" aria-hidden="true"></span>
+      <a href="/">Product</a>
+      <a href="/security">Security</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false" style="width:34px; height:34px;">
+        <svg class="t-ic t-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="t-ic t-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      </button>
+      <a class="btn btn-ghost magnetic" href="https://wumi-workstation-ig9er146o-mcorpltc.vercel.app" target="_blank" rel="noopener noreferrer">Clinic sign-in</a>
+      <a class="btn btn-ghost magnetic" id="navCta" href="/request-demo">Request access</a>
+      <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="/" style="transition-delay:.05s">Product</a>
+    <a href="/security" style="transition-delay:.11s">Security</a>
+    <a href="/about" style="transition-delay:.17s">About</a>
+    <a href="/contact" style="transition-delay:.23s">Contact</a>
+    <a href="https://wumi-workstation-ig9er146o-mcorpltc.vercel.app" target="_blank" rel="noopener noreferrer" style="transition-delay:.29s">Clinic sign-in ↗</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- BLOCK 03 · HERO -->
+<section id="hero" aria-label="Introduction">
+  <canvas id="auroraHero" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <h1 class="d1 hero-h1" id="heroH1">
+      <span class="rv-line"><span>The patient decides who sees what.</span></span>
+      <span class="rv-line sub-line"><span>Denial always wins.</span></span>
+    </h1>
+    <p class="lead rise" data-rise>Wumi is a clinic operating system built on a patient-held, CNIC-anchored record. Every read is a consent event. Every event is written to a ledger no one can edit.</p>
+    <div class="hero-ctas rise" data-rise>
+      <a class="btn btn-acid big magnetic" id="heroPrimaryCta" href="/request-demo">Request access</a>
+      <a class="btn btn-ghost big" href="/security#posture">See what's live</a>
+    </div>
+    <p class="hero-meta rise" data-rise>Clinic OS · Live <span class="sep">—</span> Pharmacy checker · In flight</p>
+
+    <!-- PRODUCT WINDOW -->
+    <div class="window" id="heroWindow" style="max-width:1040px; width:100%; margin-top:34px;">
+      <canvas class="seam-canvas" id="seamHero" aria-hidden="true"></canvas>
+      <div class="window-bar">
+        <span class="wb-title">Consent Ledger / PT-42201-******7-1</span>
+        <div class="wb-right">
+          <span class="pill live"><span class="dot"></span>Live</span>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="pane">
+          <div class="pane-head">
+            <h3>Access scopes</h3>
+            <button class="deny-all" id="denyAllHero">Deny all</button>
+          </div>
+          <div id="scopesHero"></div>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <h3>Audit ledger</h3>
+            <span class="mono" style="color:var(--meta); font-size:10px;">append-only</span>
+          </div>
+          <div class="ledger-rows" id="ledgerHero" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="window-foot">
+        <span class="wf-status" id="heroStatus">4 scopes granted · ledger appended</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 04 · VERB MARQUEE -->
+<section id="marquee" aria-label="Ledger verbs">
+  <div class="mq-glide" id="mqGlide"></div>
+</section>
+
+<!-- BLOCK 05 · PROBLEM -->
+<section id="problem" class="section" aria-label="The problem">
+  <div class="container">
+    <h2 class="d2" style="max-width:720px; margin:0 0 56px;" data-masklines>The record was never yours.</h2>
+    <div id="problemRows">
+      <div class="prow wipe-row">
+        <div class="pidx"><span class="n">01</span><span class="e">ERR</span></div>
+        <div>
+          <h3 class="ptitle">Paper dies in folders.</h3>
+          <p class="pfail">fail mode: file not found</p>
+        </div>
+        <p class="pbody">Records live in physical files. When the patient moves clinic, the history stays behind — or disappears in transit. There is no version of the truth to reconcile against.</p>
+      </div>
+      <div class="prow wipe-row">
+        <div class="pidx"><span class="n">02</span><span class="e">ERR</span></div>
+        <div>
+          <h3 class="ptitle">Consent is a checkbox.</h3>
+          <p class="pfail">fail mode: consent ≠ blanket</p>
+        </div>
+        <p class="pbody">One signature at registration, treated as blanket, permanent permission. Nothing ties a specific read to a specific agreement at a specific time.</p>
+      </div>
+      <div class="prow wipe-row">
+        <div class="pidx"><span class="n">03</span><span class="e">ERR</span></div>
+        <div>
+          <h3 class="ptitle">Denial doesn't exist.</h3>
+          <p class="pfail">fail mode: refusal unlogged</p>
+        </div>
+        <p class="pbody">Legacy systems grant access at onboarding and never revisit it. There is no way for a patient to refuse one scope — and no record that they did.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 06 · PLATFORM — pinned scene -->
+<section id="platform" aria-label="Platform">
+  <div id="platformStage">
+    <div class="platform-pin" id="platformPin">
+      <div class="container">
+        <div class="platform-grid">
+          <div class="beat-head">
+            <div class="beat on" data-beat="0">
+              <h2 class="d2">Three rails, one loop.</h2>
+              <p class="lead" style="max-width:52ch;">Clinic OS writes the encounter. Labs and pharmacy publish to the record.</p>
+            </div>
+            <div class="beat" data-beat="1">
+              <h2 class="d2">No grant, no read.</h2>
+              <p class="lead" style="max-width:52ch;">Everything that crosses a boundary passes through the consent gate. The gate defaults to closed.</p>
+            </div>
+            <div class="beat" data-beat="2">
+              <h2 class="d2">The record assembles.</h2>
+              <p class="lead" style="max-width:52ch;">Patient-held. CNIC-anchored. Every event written to an append-only ledger.</p>
+            </div>
+          </div>
+
+          <div class="rails-col">
+            <svg viewBox="0 0 300 340" role="img" aria-label="Three rails — Clinic OS, Labs, Pharmacy — converging into the consent gate">
+              <path class="rail-path" id="rail1" d="M20 40 C 140 40, 160 120, 280 160" />
+              <path class="rail-path" id="rail2" d="M20 170 L 280 170" />
+              <path class="rail-path" id="rail3" d="M20 300 C 140 300, 160 220, 280 180" />
+              <path class="rail-flow" id="flow1" d="M20 40 C 140 40, 160 120, 280 160" />
+              <path class="rail-flow" id="flow2" d="M20 170 L 280 170" />
+              <path class="rail-flow" id="flow3" d="M20 300 C 140 300, 160 220, 280 180" />
+              <g class="rail-tag" id="tag1" opacity="0">
+                <circle cx="20" cy="40" r="5" fill="var(--s3)" stroke="var(--line-strong)"/>
+                <text class="rail-label" x="34" y="18">Clinic OS</text>
+                <text class="rail-pill" x="34" y="32" fill="var(--tide)">● Live</text>
+              </g>
+              <g class="rail-tag" id="tag2" opacity="0">
+                <circle cx="20" cy="170" r="5" fill="var(--s3)" stroke="var(--line-strong)"/>
+                <text class="rail-label" x="34" y="148">Labs</text>
+                <text class="rail-pill" x="34" y="162" fill="var(--tide)">● Live</text>
+              </g>
+              <g class="rail-tag" id="tag3" opacity="0">
+                <circle cx="20" cy="300" r="5" fill="var(--s3)" stroke="var(--line-strong)"/>
+                <text class="rail-label" x="34" y="278">Pharmacy</text>
+                <text class="rail-pill" x="34" y="292" fill="var(--muted)">◌ In flight</text>
+              </g>
+              <circle id="pulse1" r="3.5" fill="var(--tide)" opacity="0"/>
+              <circle id="pulse2" r="3.5" fill="var(--tide)" opacity="0"/>
+              <circle id="pulse3" r="3.5" fill="var(--tide)" opacity="0"/>
+            </svg>
+          </div>
+
+          <div class="gate-panel" id="gatePanel">
+            <canvas class="seam-canvas" id="seamGate" aria-hidden="true"></canvas>
+            <div class="gate-glyph"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3>Consent gate</h3>
+            <p>fail-closed · defaults to deny</p>
+          </div>
+
+          <div class="record-panel" id="recordPanel">
+            <div class="rp-head">Patient record</div>
+            <div class="rline" data-rl><span class="rk">Holder</span><span class="rv">patient</span></div>
+            <div class="rline" data-rl><span class="rk">Identity</span><span class="rv">CNIC-anchored</span></div>
+            <div class="rline" data-rl><span class="rk">Scopes</span><span class="rv">declared by the patient</span></div>
+            <div class="rline" data-rl><span class="rk">Audit</span><span class="rv">append-only</span></div>
+            <div class="rline" data-rl><span class="rk">PHI</span><span class="rv">encrypted at rest</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="For clinics and patients">
+  <div class="container">
+    <h2 class="d2" data-masklines><span class="rv-line"><span>For your clinic. For your patients.</span></span></h2>
+    <p class="lead rise" data-rise style="margin-top:14px;">One system, two sides of the desk — each gets what it actually needs.</p>
+    <div class="aud-grid">
+      <div class="aud-card rise" data-rise>
+        <span class="mono-label">For the clinic</span>
+        <ul>
+          <li><div><b>EHR-grade clinical core</b><span>Encounters, e-prescriptions and orders on one patient record — one screen.</span></div></li>
+          <li><div><b>Labs on rails</b><span>Results publish straight to the record the moment they're signed. No re-keying, no phone calls.</span></div></li>
+          <li><div><b>Access that can't leak</b><span>Staff see only what the patient granted — audited on every entry.</span></div></li>
+          <li><div><b>Fewer moving parts</b><span>One record per patient. No duplicate files, no lost history to chase.</span></div></li>
+        </ul>
+      </div>
+      <div class="aud-card rise" data-rise>
+        <span class="mono-label">For the patient</span>
+        <ul>
+          <li><div><b>Own your record</b><span>It follows you to any clinic, for life. Leaving a provider never means leaving your history.</span></div></li>
+          <li><div><b>One source of truth</b><span>Every visit, test and prescription in a single timeline.</span></div></li>
+          <li><div><b>You decide who sees what</b><span>Grant per scope, revoke any time — denial always wins.</span></div></li>
+          <li><div><b>Your history in your pocket</b><span>A QR health card anchored to your CNIC.</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="next-strip rise" data-rise>Next on the rails: <b>scheduling · billing &amp; coding · revenue-cycle tooling · AI-assisted workflows · messaging · analytics · patient app</b></p>
+  </div>
+</section>
+
+<!-- BLOCK 07 · PRODUCT WINDOW -->
+<section id="product" class="section" aria-label="Product">
+  <div class="container product-grid">
+    <div class="product-copy">
+      <h2 class="d2" data-masklines>Real software, not promises.</h2>
+      <div class="surface-pane on" data-surf="0">
+        <h3 class="d3">The visit, on one surface.</h3>
+        <p class="body-copy">Patient header, vitals, visit notes and orders in one working screen. Free-text PHI is encrypted at rest.</p>
+        <div class="spec-list">
+          <div class="spec"><span class="sk">Identity</span><span class="sv">CNIC-anchored patient record</span></div>
+          <div class="spec"><span class="sk">At rest</span><span class="sv">free-text PHI encrypted</span></div>
+          <div class="spec"><span class="sk">Orders</span><span class="sv">lab and pharmacy rails attached</span></div>
+        </div>
+      </div>
+      <div class="surface-pane" data-surf="1">
+        <h3 class="d3">Every read leaves a mark.</h3>
+        <p class="body-copy">The ledger is append-only and hash-linked: each entry commits to the one before it. A removed or altered record breaks the chain on inspection.</p>
+        <div class="spec-list">
+          <div class="spec"><span class="sk">Structure</span><span class="sv">append-only, hash-linked</span></div>
+          <div class="spec"><span class="sk">Coverage</span><span class="sv">every read, every write</span></div>
+          <div class="spec"><span class="sk">Break-glass</span><span class="sv">logged and reviewed</span></div>
+        </div>
+      </div>
+      <div class="surface-pane" data-surf="2">
+        <h3 class="d3">One card. Whole history.</h3>
+        <p class="body-copy">The record is keyed to the national identity number, not to a clinic's local ID. The health card carries a scannable QR and a masked CNIC — enough to route a record, not enough to expose it.</p>
+        <div class="spec-list">
+          <div class="spec"><span class="sk">Anchor</span><span class="sv">CNIC</span></div>
+          <div class="spec"><span class="sk">Card</span><span class="sv">scannable QR</span></div>
+          <div class="spec"><span class="sk">Display</span><span class="sv">42201-******7-1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="window" id="productWindow" style="min-height:560px;">
+      <div class="window-bar">
+        <div class="wb-tabs" role="tablist" aria-label="Product surfaces" id="surfaceTabs">
+          <span class="wb-thumb" aria-hidden="true"></span>
+          <button class="wb-tab" role="tab" id="surfTab0" aria-controls="surfView0" aria-selected="true" data-surface="0">Encounter</button>
+          <button class="wb-tab" role="tab" id="surfTab1" aria-controls="surfView1" aria-selected="false" data-surface="1">Chain</button>
+          <button class="wb-tab" role="tab" id="surfTab2" aria-controls="surfView2" aria-selected="false" data-surface="2">Card</button>
+        </div>
+        <div class="wb-right">
+          <span class="pill live" id="surfacePill"><span class="dot"></span>Live</span>
+        </div>
+      </div>
+
+      <!-- SURFACE A — ENCOUNTER -->
+      <div class="surface-view" id="surfView0" role="tabpanel" aria-labelledby="surfTab0" data-view="0">
+        <div class="enc-head">
+          <span class="enc-patient">Ayesha S. <span class="mono">· CNIC 42201-******7-1 · 41 · F · MRN WU-88214</span></span>
+        </div>
+        <div class="inner-tabs" role="tablist" aria-label="Encounter sections" id="innerTabs">
+          <button class="inner-tab" role="tab" id="encTab0" aria-controls="encPane0" aria-selected="true" data-itab="0">Encounter</button>
+          <button class="inner-tab" role="tab" id="encTab1" aria-controls="encPane1" aria-selected="false" data-itab="1">Orders</button>
+          <button class="inner-tab" role="tab" id="encTab2" aria-controls="encPane2" aria-selected="false" data-itab="2">Notes</button>
+          <button class="inner-tab" role="tab" id="encTab3" aria-controls="encPane3" aria-selected="false" data-itab="3">History</button>
+          <span class="inner-thumb" aria-hidden="true"></span>
+        </div>
+        <div class="enc-body">
+          <div class="itab-pane" id="encPane0" role="tabpanel" aria-labelledby="encTab0" data-ipane="0">
+            <div class="vitals">
+              <div class="vital"><span class="vk">BP</span><div class="vv"><span data-count="118">118</span>/<span data-count="76">76</span></div><span class="vu">mmHg</span></div>
+              <div class="vital"><span class="vk">HR</span><div class="vv"><span data-count="82">82</span></div><span class="vu">bpm</span></div>
+              <div class="vital"><span class="vk">Temp</span><div class="vv"><span data-count="37.1" data-dec="1">37.1</span></div><span class="vu">°C</span></div>
+              <div class="vital"><span class="vk">SpO₂</span><div class="vv"><span data-count="98">98</span></div><span class="vu">%</span></div>
+            </div>
+            <div class="note-box">
+              <b>Subjective:</b> intermittent chest discomfort on exertion, 3 days. <b>Objective:</b> vitals stable, no acute distress. <b>Plan:</b> baseline labs, review in 48h.
+            </div>
+          </div>
+          <div class="itab-pane" id="encPane1" role="tabpanel" aria-labelledby="encTab1" data-ipane="1" hidden>
+            <div class="order-row"><span class="on">Complete blood count</span><span class="om">Lab</span><span class="om">City General</span><span class="pill live"><span class="dot"></span>Live</span></div>
+            <div class="order-row"><span class="on">Lipid profile</span><span class="om">Lab</span><span class="om">City General</span><span class="pill live"><span class="dot"></span>Live</span></div>
+            <div class="order-row"><span class="on">Amoxicillin 500 mg</span><span class="om">Pharmacy</span><span class="om">interaction check</span><span class="pill flight"><span class="dot"></span>In flight</span></div>
+            <div class="order-row"><span class="on">ECG, resting</span><span class="om">Diagnostics</span><span class="om">In-house</span><span class="pill live"><span class="dot"></span>Live</span></div>
+            <div class="order-row"><span class="on">HbA1c</span><span class="om">Lab</span><span class="om">City General</span><span class="pill live"><span class="dot"></span>Live</span></div>
+          </div>
+          <div class="itab-pane" id="encPane2" role="tabpanel" aria-labelledby="encTab2" data-ipane="2" hidden>
+            <div class="note-box" style="margin-bottom:12px;"><b>14:02</b> — Vitals reviewed. Baseline labs ordered. Patient counseled on exertion limits pending results.</div>
+            <div class="note-box"><b>13:47</b> — Presented with intermittent chest discomfort on exertion, 3 days. No acute distress. History reviewed from patient-held record.</div>
+          </div>
+          <div class="itab-pane" id="encPane3" role="tabpanel" aria-labelledby="encTab3" data-ipane="3" hidden>
+            <div class="order-row"><span class="on">Annual physical</span><span class="om">2026-02-11</span><span class="om">City General</span><span class="pill live"><span class="dot"></span>Live</span></div>
+            <div class="order-row"><span class="on">Lipid panel</span><span class="om">2025-11-03</span><span class="om">City General</span><span class="pill live"><span class="dot"></span>Live</span></div>
+            <div class="order-row"><span class="on">Blood pressure check</span><span class="om">2025-08-19</span><span class="om">Community clinic</span><span class="pill live"><span class="dot"></span>Live</span></div>
+            <div class="order-row"><span class="on">Record anchored</span><span class="om">2025-05-30</span><span class="om">CNIC match</span><span class="pill live"><span class="dot"></span>Live</span></div>
+          </div>
+        </div>
+        <div class="enc-foot">saved · 14:02:19 · phi encrypted at rest</div>
+      </div>
+
+      <!-- SURFACE B — CHAIN -->
+      <div class="surface-view" id="surfView1" role="tabpanel" aria-labelledby="surfTab1" data-view="1" hidden>
+        <div class="chain-rows" id="chainRows" style="position:relative;">
+          <div class="scanline" id="chainScan"></div>
+        </div>
+        <div class="window-foot">
+          <span class="wf-status" id="chainStatus">5 entries · append-only</span>
+          <span style="display:flex; align-items:center; gap:10px;">
+            <button class="btn btn-ghost" id="verifyChain" style="height:30px; font-size:12px;">Verify chain</button>
+            <button class="icon-btn" id="copyChain" aria-label="Copy block hash"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+          </span>
+        </div>
+      </div>
+
+      <!-- SURFACE C — CARD -->
+      <div class="surface-view" id="surfView2" role="tabpanel" aria-labelledby="surfTab2" data-view="2" hidden>
+        <div class="card-stage" id="cardStage">
+          <article class="health-card" id="healthCard" aria-label="Patient health card — Ayesha Siddiqui. Activate to flip." tabindex="0" role="button">
+            <div class="hc-face">
+              <div class="hc-head">
+                <span class="hc-brand"><span class="brand-mark"><img src="assets/logo-mark.png" alt=""></span>Wumi Health</span>
+                <span class="hc-label">Health Card</span>
+              </div>
+              <div class="hc-body">
+                <div class="hc-qr" id="hcQr" role="button" tabindex="0" aria-label="Enlarge QR code"></div>
+                <div class="hc-meta">
+                  <span class="hc-mono-lg">AS</span>
+                  <span class="hc-name">Ayesha Siddiqui</span>
+                  <dl style="margin:0; display:grid; gap:7px;">
+                    <div class="hc-row"><dt>MRN</dt><dd>WU-88214 · holder: patient</dd></div>
+                    <div class="hc-row"><dt>CNIC</dt><dd class="cnic-hl">42201-******7-1</dd></div>
+                    <div class="hc-row"><dt>DOB</dt><dd>1985-03-14</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <div class="hc-foot"><span>scan to route</span><span>NADRA-anchored</span></div>
+            </div>
+            <div class="hc-back hc-face" aria-hidden="true">
+              <div class="hc-qr" id="hcQrBack" style="width:160px; height:160px; transform:none; cursor:default;"></div>
+              <span class="mono">verify at any clinic</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 08 · CONSENT PLAYGROUND -->
+
+<section class="section" aria-label="Try refusing" style="padding-top:0; text-align:center;">
+  <div class="container">
+    <a class="gub" href="/security" style="font-size:15px;"><span class="t">Try refusing — the consent playground lives on Security</span><span class="u"></span></a>
+  </div>
+</section>
+
+<!-- BLOCK 09 · THESIS -->
+<section id="thesis" class="section" aria-label="Thesis">
+  <div class="container">
+    <h2 class="d2" id="thesisH2" data-masklines>
+      <span class="rv-line"><span>A medical record should belong to</span></span>
+      <span class="rv-line"><span class="roller" id="phraseRoller"><span class="r-in" style="color:var(--tide);">the person it describes</span><span class="r-out" style="visibility:hidden;">the person it describes</span></span></span>
+    </h2>
+    <div class="tenet-grid">
+      <div class="tenet">
+        <span class="border-trail" aria-hidden="true"></span>
+        <span class="tidx">01</span>
+        <h3>Patient-held</h3>
+        <p>The record travels with the patient, not the clinic. Leaving a provider does not mean leaving your history behind.</p>
+      </div>
+      <div class="tenet">
+        <span class="border-trail" aria-hidden="true"></span>
+        <span class="tidx">02</span>
+        <h3>Consent-governed</h3>
+        <p>Access is granted scope by scope and revocable at any time. Denial is a first-class state, not an exception path.</p>
+      </div>
+      <div class="tenet">
+        <span class="border-trail" aria-hidden="true"></span>
+        <span class="tidx">03</span>
+        <h3>Rails, not features</h3>
+        <p>Identity, consent, audit, labs, pharmacy — the infrastructure. Clinics build their practice on top.</p>
+      </div>
+      <div class="tenet">
+        <span class="border-trail" aria-hidden="true"></span>
+        <span class="tidx">04</span>
+        <h3>Anchored to the CNIC</h3>
+        <p>Keyed to the one identity every patient already holds. One record, every clinic, no re-registration.</p>
+      </div>
+    </div>
+    <div class="pull-quote">
+      <blockquote>Denial always wins.</blockquote>
+      <cite>— the one rule the whole system is built to keep.</cite>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="What's live today" style="padding-bottom:0;">
+  <div class="container">
+    <h2 class="d2" data-masklines><span class="rv-line"><span>What's live today.</span></span></h2>
+    <p class="body-copy rise" data-rise style="margin-top:14px;">Six of thirteen phases closed. Scheduling, billing, messaging, analytics come next — not claimed until they ship.</p>
+    <div class="hfc">
+      <div class="hfc-card"><div class="top"><b>Identity &amp; Authorization</b><span class="pill live"><span class="dot"></span>Live</span></div><div class="desc"><div><p>CNIC-anchored identity with a scannable QR health card. Row-level security on every table.</p></div></div></div>
+      <div class="hfc-card"><div class="top"><b>FHIR-aligned Clinical Core</b><span class="pill live"><span class="dot"></span>Live</span></div><div class="desc"><div><p>Encounters, e-prescriptions and test orders land on the patient-owned record with an audit trail.</p></div></div></div>
+      <div class="hfc-card"><div class="top"><b>Patient Longitudinal Record</b><span class="pill live"><span class="dot"></span>Live</span></div><div class="desc"><div><p>One record across every clinic — it survives the folder, the city, the decade.</p></div></div></div>
+      <div class="hfc-card"><div class="top"><b>Clinician Workflow</b><span class="pill live"><span class="dot"></span>Live</span></div><div class="desc"><div><p>The visit on one surface: vitals, notes, orders — free-text PHI encrypted at rest.</p></div></div></div>
+      <div class="hfc-card"><div class="top"><b>Labs Vertical</b><span class="pill live"><span class="dot"></span>Live</span></div><div class="desc"><div><p>Results publish straight to the record and notify the patient.</p></div></div></div>
+      <div class="hfc-card"><div class="top"><b>Pharmacy Rail</b><span class="pill flight"><span class="dot"></span>In flight</span></div><div class="desc"><div><p>Fail-closed drug-interaction checker on the same consent gate.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 11 · FAQ -->
+<section id="faq" class="section" aria-label="Questions">
+  <div class="container">
+    <h2 class="d2" data-masklines>What clinics ask.</h2>
+    <div class="acc" id="faqAcc">
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false" aria-controls="fa1" id="fq1"><h3>What do we need to run Wumi?</h3><span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>A modern browser and an onboarding session. The Clinic OS runs in it; labs and pharmacy rails connect as you adopt them.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false" aria-controls="fa2" id="fq2"><h3>Who owns the record?</h3><span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a" id="fa2" role="region" aria-labelledby="fq2"><div><p>The patient holds it. Your clinic writes encounters to it under scopes the patient has granted. The record outlives any single clinic's relationship with the patient.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false" aria-controls="fa3" id="fq3"><h3>What happens when a patient denies a scope?</h3><span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a" id="fa3" role="region" aria-labelledby="fq3"><div><p>The read fails closed. No fallback, no override, no silent default-open. The refusal is written to the ledger like every other event. Break-glass exists for emergencies — logged and reviewed.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false" aria-controls="fa4" id="fq4"><h3>What about the files we already have?</h3><span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a" id="fa4" role="region" aria-labelledby="fq4"><div><p>Onboarding works through your existing paper and records with you directly — clinic by clinic, shelf by shelf. Ask us about yours.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false" aria-controls="fa5" id="fq5"><h3>How do labs and pharmacy connect?</h3><span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a" id="fa5" role="region" aria-labelledby="fq5"><div><p>Labs publish results straight to the record — that's live. The pharmacy drug-interaction checker is in flight. Both run on the same consent gate.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false" aria-controls="fa6" id="fq6"><h3>What does it cost?</h3><span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a" id="fa6" role="region" aria-labelledby="fq6"><div><p>Pricing is set with each clinic as it comes on. Talk to us — hello@wumihealth.com.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 12 · CLOSING + FOOTER -->
+<section id="closing" class="section" aria-label="Request access" style="padding-bottom:0;">
+  <canvas id="auroraClose" aria-hidden="true"></canvas>
+  <div class="container closing-inner" style="padding-bottom:72px;">
+    <h2 class="d2" data-masklines>Run one clinic on Wumi.</h2>
+    <p class="lead" style="text-align:center;">If a consent check cannot complete, access is denied. That is the whole product. Denial always wins.</p>
+    <a class="btn btn-acid big magnetic" href="/request-demo">Request access</a>
+    <button class="hello-row" id="helloRow" aria-label="Copy email address">hello@<span class="ext">wumihealth.com</span></button>
+  </div>
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <a class="brand" href="#hero" data-scroll>
+          <img class="brand-name-img" src="assets/logo-header.png" alt="Wumi Health">
+        </a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="/">Product</a>
+          <a href="/security">Security</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/request-demo">Request access</a>
+        </nav>
+        <div class="foot-right">
+          <span>© 2026 Wumi Health</span>
+          <span class="pill live"><span class="dot"></span>Clinic OS · Live</span>
+          <span class="pill flight"><span class="dot"></span>Pharmacy checker · In flight</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<!-- COMMAND PALETTE -->
+<div id="palette" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
+  <div class="pal-sheet">
+    <div class="pal-input">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="palInput" type="text" placeholder="Jump to a section, or run an action…" autocomplete="off" spellcheck="false">
+      <span class="pal-hint">esc</span>
+    </div>
+    <div class="pal-body" id="palBody"></div>
+  </div>
+</div>
+
+<!-- QR LIGHTBOX -->
+<div id="qrLightbox" role="dialog" aria-modal="true" aria-label="QR code viewer" aria-hidden="true">
+  <div class="lb-stage">
+    <button class="icon-btn lb-close" id="lbClose" aria-label="Close viewer" style="width:36px; height:36px;"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lb-qr"><div class="scanline"></div><div id="lbQr"></div></div>
+    <p class="lb-cap">route: wumi.health/r/4f2a…</p>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/ScrollToPlugin.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="assets/wumi.js" defer></script>
+<script>
+/* cursor wash — lerp-tracked, whole page, reduced-motion + touch off */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches) return;
+  const wash = document.querySelector('.cursor-wash');
+  if (!wash) return;
+  let wx = innerWidth / 2, wy = innerHeight * 0.3, tx = wx, ty = wy, raf = 0;
+  const tick = () => {
+    wx += (tx - wx) * 0.12; wy += (ty - wy) * 0.12;
+    wash.style.setProperty('--wx', wx.toFixed(1) + 'px');
+    wash.style.setProperty('--wy', wy.toFixed(1) + 'px');
+    if (Math.abs(tx - wx) > 0.5 || Math.abs(ty - wy) > 0.5) raf = requestAnimationFrame(tick); else raf = 0;
+  };
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+})();
+</script>
+</body>
+</html>

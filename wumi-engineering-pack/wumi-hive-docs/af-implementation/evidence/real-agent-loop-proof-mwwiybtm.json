@@ -1,0 +1,57 @@
+{
+  "run": "mwwiybtm",
+  "trace": [
+    {
+      "cycle": 1,
+      "selected": "CAND-AGENT-LOOP-mwwiybtm-1",
+      "reports": 1
+    },
+    {
+      "cycle": 2,
+      "selected": "CAND-AGENT-LOOP-mwwiybtm-2",
+      "reports": 0,
+      "wakes": "consumed"
+    },
+    {
+      "cycle": 3,
+      "selected": "CAND-AGENT-LOOP-mwwiybtm-3",
+      "reports": 0,
+      "wakes": "consumed"
+    },
+    {
+      "cycle": 4,
+      "selected": null,
+      "reports": 0,
+      "wakes": "consumed"
+    }
+  ],
+  "specialist_tool_calls": 1,
+  "chief_reports_persisted": 1,
+  "new_report_rows": 1,
+  "wake_prompts_accepted": 69,
+  "founder_turn": null,
+  "trace_rows": [
+    {
+      "role": "specialist",
+      "subtask_id": "s1",
+      "named_tool": "execute",
+      "tool_input": {
+        "code": "return await tools[\"wumi-hive\"].hive_exec_status({})"
+      },
+      "tool_result": "[{\"type\":\"text\",\"text\":\"Unknown tool 'wumi-hive.hive_exec_status'. Did you mean tools.supabase.list_branches?\\nUse search to find available tools.\"}]",
+      "final_text": "",
+      "finish": "tool-calls"
+    },
+    {
+      "role": "chief",
+      "instruction_id": "37812c26-cbf0-4d9b-94d7-83d9fc56875f",
+      "named_tool": "hive_chief_report",
+      "tool_result": "[{\"type\":\"text\",\"text\":\"{\\\"report_id\\\":\\\"6b01f206-090e-4f84-b5c1-80eb139f3505\\\",\\\"status\\\":\\\"REPORTED\\\"}\"}]",
+      "final_text": "",
+      "finish": "tool-calls",
+      "report_id": "6b01f206-090e-4f84-b5c1-80eb139f3505"
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_executor": false
+}

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a demo — Wumi Health</title>
+<meta name="description" content="20 minutes. Your clinic's day, walked through Wumi.">
+<link rel="canonical" href="https://wumihealth.com/request-demo">
+<meta name="theme-color" content="#0b0d0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request a demo — Wumi Health">
+<meta property="og:description" content="20 minutes. Your clinic's day, walked through Wumi.">
+<meta property="og:image" content="https://wumihealth.com/og-request-demo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="64x64">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="assets/theme.js"></script>
+<link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root {
+  --guilloche: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,.075) 6px 7px);
+  --s0:#0b0d0e; --s1:#121517; --s2:#181c1f; --s3:#1f2429; --s4:#292f35;
+  --line: rgba(255,255,255,.10); --line-strong: rgba(255,255,255,.16); --line-soft: rgba(255,255,255,.07);
+  --fg:#f4f8f5; --fg-2:#d2e0d9; --muted:#93a8a0; --meta:#84988f;
+  --acid:#c7ff2e; --acid-on:#0a0c05; --acid-hover:#d6ff5c; --acid-active:#a8e01f; --acid-soft: rgba(199,255,46,.12);
+  --tide:#00cec9; --tide-soft: rgba(0,206,201,.12);
+  --deny:#e5484d; --deny-ink:#ff6b70; --deny-soft: rgba(229,72,77,.12);
+  --scrim-nav: rgba(11,13,14,.72);
+  --font-display:"Geist","Inter",system-ui,sans-serif;
+  --font-ui:"Geist","Inter",system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --container:1200px; --gutter:24px; --section-y:120px;
+  --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:14px; --r-btn:10px; --r-pill:9999px;
+  --ease-out-expo: cubic-bezier(0.22,1,0.36,1); --ease-standard: cubic-bezier(0.2,0,0,1);
+  --t-press:120ms; --t-ui:180ms;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --guilloche: repeating-linear-gradient(135deg, transparent 0 6px, rgba(13,20,16,.07) 6px 7px);
+  --s0:#f1f4ef; --s1:#ffffff; --s2:#e7eee7; --s3:#d9e2d8; --s4:#c9d4c8;
+  --line:rgba(13,20,16,.12); --line-strong:rgba(13,20,16,.22); --line-soft:rgba(13,20,16,.08);
+  --fg:#0d120f; --fg-2:#222b25; --muted:#3f4a42; --meta:#4e5a51;
+  --acid-soft:rgba(96,138,0,.20);
+  --tide:#006b66; --tide-soft:rgba(0,107,102,.12);
+  --deny:#b8121a; --deny-ink:#b8121a; --deny-soft:rgba(184,18,26,.08);
+  --scrim-nav:rgba(241,244,239,.8);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--s0); color:var(--fg); font-family:var(--font-ui); font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img, svg { display:block; max-width:100%; } a { color:inherit; } button { font-family:inherit; }
+:focus-visible { outline:none; box-shadow:0 0 0 2px var(--s0), 0 0 0 4px var(--tide); border-radius:var(--r-sm); }
+.d1 { font-family:var(--font-display); font-weight:550; font-size:clamp(40px,6.6vw,72px); line-height:1.02; letter-spacing:-.031em; margin:0; }
+.d2 { font-family:var(--font-display); font-weight:550; font-size:clamp(26px,3.6vw,40px); line-height:1.04; letter-spacing:-.027em; margin:0; }
+.lead { font-size:clamp(16px,1.35vw,18px); line-height:1.62; color:var(--fg-2); max-width:62ch; margin:0; }
+.body-copy { font-size:15px; line-height:1.62; color:var(--muted); max-width:52ch; margin:0; }
+.mono-label { font-family:var(--font-mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--meta); display:flex; align-items:center; gap:10px; }
+.mono-label::before { content:""; width:22px; height:1px; background:var(--tide); flex:0 0 auto; }
+.container { width:min(var(--container), calc(100% - var(--gutter)*2)); margin:0 auto; }
+.container--narrow { width:min(720px, calc(100% - var(--gutter)*2)); }
+.section { padding:var(--section-y) 0; position:relative; }
+.rv-line { display:block; overflow:hidden; } .rv-line > span { display:block; transform:translateY(105%); transition:transform .6s var(--ease-out-expo); }
+.rise { opacity:0; transform:translateY(2px); transition:opacity .32s var(--ease-out-expo), transform .32s var(--ease-out-expo); }
+.in .rv-line > span, .rv-line.in > span { transform:none; } .in .rise, .rise.in { opacity:1; transform:none; }
+.no-js .rv-line > span, .reduced .rv-line > span, .no-js .rise, .reduced .rise { transform:none; opacity:1; }
+.skip { position:fixed; top:-60px; left:16px; z-index:200; background:var(--s2); color:var(--fg); padding:10px 16px; border-radius:var(--r-md); font-size:13px; text-decoration:none; }
+.skip:focus { top:12px; }
+#nav { position:fixed; top:0; left:0; right:0; z-index:100; border-bottom:1px solid transparent; transition:background-color .18s, border-color .18s, backdrop-filter .18s; }
+#nav.scrolled { background:var(--scrim-nav); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--line); }
+.nav-inner { display:flex; align-items:center; justify-content:space-between; height:64px; gap:20px; }
+.brand { display:flex; align-items:center; text-decoration:none; }
+.brand img { height:30px; width:auto; filter:brightness(0) invert(1); }
+:root[data-theme="light"] .brand img { filter:brightness(0); }
+.nav-links { display:flex; align-items:center; gap:4px; }
+.nav-links a { text-decoration:none; font-size:13.5px; font-weight:500; color:var(--muted); padding:10px 13px; transition:color .18s; }
+.nav-links a:hover { color:var(--fg); } .nav-links a[aria-current="page"] { color:var(--fg); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.btn { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:9px; border:0; cursor:pointer; text-decoration:none; white-space:nowrap; font-weight:500; border-radius:var(--r-md); transition:transform var(--t-press) var(--ease-standard), background-color var(--t-ui), box-shadow var(--t-ui), color var(--t-ui); }
+.btn:active { transform:scale(.98); }
+.btn-acid { background:var(--acid); color:var(--acid-on); height:40px; padding:0 20px; font-size:13.5px; }
+.btn-acid:hover { background:var(--acid-hover); }
+.btn-ghost { background:transparent; color:var(--fg-2); height:40px; padding:0 20px; font-size:13.5px; box-shadow:inset 0 0 0 1px var(--line-strong); }
+.btn-ghost:hover { box-shadow:inset 0 0 0 1px var(--tide); color:var(--fg); }
+.btn.big { height:52px; padding:0 28px; font-size:15px; border-radius:var(--r-btn); }
+footer { border-top:1px solid var(--line); padding:40px 0 48px; position:relative; z-index:1; }
+.foot-grid { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+.foot-links { display:flex; gap:22px; flex-wrap:wrap; }
+.foot-links a { font-size:13px; color:var(--muted); text-decoration:none; transition:color .18s; }
+.foot-links a:hover { color:var(--fg); }
+.foot-right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--meta); font-family:var(--font-mono); }
+/* window */
+.window { position:relative; background:var(--s1); border:1px solid var(--line); border-radius:var(--r-xl); box-shadow:inset 0 1px 0 rgba(255,255,255,.04); overflow:clip; }
+.window-bar { display:flex; align-items:center; justify-content:space-between; gap:14px; height:46px; padding:0 12px 0 16px; border-bottom:1px solid var(--line); background-color:var(--s2); background-image:var(--guilloche); background-size:300px; }
+.window-foot { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:11px 16px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:11px; color:var(--meta); flex-wrap:wrap; }
+/* expanding-icon-tabs */
+.eit { display:flex; align-items:center; gap:2px; padding:3px; border-radius:9px; background:var(--s0); box-shadow:inset 0 0 0 1px var(--line); }
+.eit button { display:inline-flex; align-items:center; height:28px; padding:0 8px; gap:0; border-radius:7px; border:0; background:transparent; color:var(--muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; overflow:hidden; transition:gap .45s var(--ease-out-expo), padding .45s var(--ease-out-expo), background-color .25s, color .25s; }
+.eit button svg { width:13px; height:13px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.eit button span { max-width:0; opacity:0; white-space:nowrap; overflow:hidden; transition:max-width .45s var(--ease-out-expo), opacity .3s; }
+.eit button[aria-selected="true"] { background:var(--s3); color:var(--fg); gap:7px; padding:0 11px; }
+.eit button[aria-selected="true"] span { max-width:120px; opacity:1; }
+/* encounter pane */
+.enc-head { padding:13px 18px; border-bottom:1px solid var(--line); font-size:13px; color:var(--fg-2); font-weight:500; }
+.enc-head .mono { font-family:var(--font-mono); font-size:11px; color:var(--meta); }
+.vitals { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+.vital { background:var(--s2); border:1px solid var(--line-soft); border-radius:var(--r-md); padding:12px; }
+.vital .vk { font-family:var(--font-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--meta); }
+.vital .vv { font-family:var(--font-mono); font-size:19px; font-weight:500; color:var(--fg); margin-top:4px; font-variant-numeric:tabular-nums; }
+.vital .vu { font-size:10px; color:var(--meta); font-family:var(--font-mono); }
+.note-box { background:var(--s2); border:1px solid var(--line-soft); border-radius:var(--r-md); padding:14px 16px; font-size:13px; color:var(--fg-2); line-height:1.6; }
+.note-box b { color:var(--fg); }
+.order-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:12px; align-items:center; padding:10px 2px; border-bottom:1px solid var(--line-soft); font-size:13px; }
+.order-row:last-child { border-bottom:0; }
+.order-row .on { color:var(--fg-2); font-weight:500; }
+.order-row .om { font-family:var(--font-mono); font-size:10.5px; color:var(--meta); }
+.trow { display:grid; grid-template-columns:96px 1fr; gap:12px; padding:11px 2px; border-bottom:1px solid var(--line-soft); font-size:13px; }
+.trow:last-child { border-bottom:0; }
+.trow .td { font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--meta); padding-top:2px; }
+.trow .tv { color:var(--fg-2); }
+.lrow { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:12px; align-items:center; padding:12px 2px; border-bottom:1px solid var(--line-soft); font-size:13px; }
+.lrow:last-child { border-bottom:0; }
+.lrow .on { color:var(--fg-2); font-weight:500; }
+.lrow .om { font-family:var(--font-mono); font-size:10.5px; color:var(--meta); }
+.lrow .pub { border:0; background:transparent; color:var(--tide); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; cursor:default; }
+.pill { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; padding:3px 10px; border-radius:var(--r-pill); }
+.pill.live { background:var(--tide-soft); color:var(--tide); } .pill.live .dot { width:6px; height:6px; border-radius:50%; background:var(--tide); animation:pulse-dot 1.8s ease-in-out infinite; }
+@keyframes pulse-dot { 50% { transform:scale(.72); opacity:.6; } }
+.pill.if { color:var(--muted); border:1px dashed var(--line-strong); }
+/* you won't see */
+.wont { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:18px; }
+.wont .up { font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--meta); border:1px dashed var(--line-strong); border-radius:var(--r-pill); padding:6px 14px; }
+/* form */
+.fci { display:block; }
+.fci .lb { display:block; margin-bottom:7px; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--meta); }
+.fci input { width:100%; height:52px; border-radius:var(--r-md); border:1px solid var(--line-strong); background:var(--s1); color:var(--fg); padding:0 14px; font:inherit; font-size:14px; outline:none; transition:border-color .2s, box-shadow .2s; }
+.fci input::placeholder { color:var(--meta); }
+.fci input:focus { border-color:var(--tide); box-shadow:0 0 0 3px var(--tide-soft); }
+.fci.invalid input { border-color:var(--deny); box-shadow:0 0 0 3px var(--deny-soft); }
+.form-wrap { width:min(420px,100%); margin:0 auto; display:grid; gap:14px; }
+.mono-note { font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; color:var(--meta); text-align:center; line-height:1.7; }
+
+/* text-effect — statement heading */
+.te .w { display:inline-block; overflow:hidden; vertical-align:bottom; }
+.te .w > i { display:inline-block; font-style:inherit; transform:translateY(110%); opacity:0; filter:blur(4px); transition:transform .55s var(--ease-out-expo), opacity .45s, filter .55s var(--ease-out-expo); }
+.te.in .w > i { transform:none; opacity:1; filter:blur(0); }
+
+@media (max-width:1023px){ :root { --section-y:80px; } .vitals { grid-template-columns:1fr 1fr; } }
+@media (max-width:767px){ :root { --section-y:56px; } .nav-links { display:none; } .order-row { grid-template-columns:minmax(0,1fr) auto; } .order-row .om { grid-column:1 / -1; } }
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after { animation-duration:1ms !important; transition-duration:1ms !important; } .pill.live .dot { animation:none; } }
+
+/* cursor wash — site-wide pointer glow (one ambient per page) */
+.cursor-wash { position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(560px circle at var(--wx,50vw) var(--wy,30vh), rgba(0,206,201,.07), transparent 70%); }
+:root[data-theme="light"] .cursor-wash { background:radial-gradient(560px circle at var(--wx,50vw) var(--wy,30vh), rgba(0,107,102,.05), transparent 70%); }
+@media (hover:none) { .cursor-wash { display:none; } }
+
+#themeToggle { box-shadow:none !important; border-radius:var(--r-sm); color:var(--muted); transition:color .18s; }
+#themeToggle:hover { box-shadow:none !important; color:var(--fg); }
+#themeToggle .t-sun { display:block; } #themeToggle .t-moon { display:none; }
+:root[data-theme="light"] #themeToggle .t-sun { display:none; }
+:root[data-theme="light"] #themeToggle .t-moon { display:block; }
+</style>
+</head>
+<body class="no-js">
+<div class="cursor-wash" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img src="assets/logo-header.png" alt="Wumi Health"></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/">Product</a>
+      <a href="/security">Security</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button id="themeToggle" aria-label="Switch to light theme" aria-pressed="false" style="width:40px;height:40px;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;color:var(--muted);">
+        <svg class="t-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="t-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      </button>
+      <a class="btn btn-acid" href="/request-demo" aria-current="page">Request access</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section" aria-label="Request a demo" style="padding-bottom:48px;">
+  <div class="container--narrow" style="margin:0 auto; display:grid; gap:20px; padding-top:110px;">
+    <h1 class="d1 te" data-te><span style="color:var(--fg);">20 minutes.</span> <span style="color:var(--fg-2);">Your clinic's day, walked through Wumi.</span></h1>
+    <p class="lead rise" data-rise>No deck. No discovery call. The product runs on a real record — you watch a clinic day happen and decide.</p>
+  </div>
+</section>
+
+<section class="section" aria-label="What you'll see" style="padding-top:0;">
+  <div class="container">
+    <div class="window rise" data-rise style="max-width:1040px; margin:0 auto;">
+      <div class="window-bar">
+        <div class="eit" id="rdTabs" role="tablist" aria-label="Demo surfaces">
+          <button role="tab" aria-selected="true" data-pane="0"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Encounter</span></button>
+          <button role="tab" aria-selected="false" data-pane="1"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg><span>Timeline</span></button>
+          <button role="tab" aria-selected="false" data-pane="2"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Lab inbox</span></button>
+        </div>
+        <span class="pill live"><span class="dot"></span>Live</span>
+      </div>
+
+      <div class="rd-pane" data-pane="0">
+        <div class="enc-head">Ayesha S. <span class="mono">· CNIC 42201-******7-1 · 41 · F · MRN WU-88214</span></div>
+        <div style="padding:16px 18px;">
+          <div class="vitals">
+            <div class="vital"><span class="vk">BP</span><div class="vv">118/76</div><span class="vu">mmHg</span></div>
+            <div class="vital"><span class="vk">HR</span><div class="vv">82</div><span class="vu">bpm</span></div>
+            <div class="vital"><span class="vk">Temp</span><div class="vv">37.1</div><span class="vu">°C</span></div>
+            <div class="vital"><span class="vk">SpO₂</span><div class="vv">98</div><span class="vu">%</span></div>
+          </div>
+          <div class="note-box"><b>Subjective:</b> intermittent chest discomfort on exertion, 3 days. <b>Objective:</b> vitals stable, no acute distress. <b>Plan:</b> baseline labs, review in 48h.</div>
+        </div>
+        <div class="window-foot"><span>saved · 14:02:19 · phi encrypted at rest</span><span>encounter · live</span></div>
+      </div>
+
+      <div class="rd-pane" data-pane="1" hidden>
+        <div style="padding:12px 18px 16px;">
+          <div class="trow"><span class="td">2026-02-11</span><span class="tv">Annual physical — City General</span></div>
+          <div class="trow"><span class="td">2025-11-03</span><span class="tv">Lipid panel — City General</span></div>
+          <div class="trow"><span class="td">2025-08-19</span><span class="tv">Blood pressure check — Community clinic</span></div>
+          <div class="trow"><span class="td">2025-05-30</span><span class="tv">Record anchored — CNIC match</span></div>
+        </div>
+        <div class="window-foot"><span>longitudinal record · follows the patient</span><span>4 entries</span></div>
+      </div>
+
+      <div class="rd-pane" data-pane="2" hidden>
+        <div style="padding:10px 18px;">
+          <div class="lrow"><span class="on">CBC — Ayesha S.</span><span class="om">received 13:58</span><span class="pub">Publish to record</span></div>
+          <div class="lrow"><span class="on">Lipid profile — Ayesha S.</span><span class="om">received 13:59</span><span class="pub">Publish to record</span></div>
+          <div class="lrow"><span class="on">HbA1c — Ayesha S.</span><span class="om">published 13:31</span><span class="pill live" style="padding:2px 8px;"><span class="dot"></span>patient notified</span></div>
+        </div>
+        <div class="window-foot"><span>results publish straight to the record</span><span>3 results · 1 published</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="Scope" style="padding-top:0; text-align:center;">
+  <div class="container--narrow" style="margin:0 auto;">
+    <p class="mono-label rise" data-rise style="justify-content:center;">You won't see</p>
+    <div class="wont rise" data-rise>
+      <span class="up">Billing</span><span class="up">Messaging</span><span class="up">Analytics</span>
+    </div>
+    <p class="body-copy rise" data-rise style="margin:14px auto 0; text-align:center;">Those are next — not claimed until they ship.</p>
+  </div>
+</section>
+
+<section class="section" aria-label="Request form" style="padding-top:0;">
+  <div class="form-wrap rise" data-rise>
+    <form id="demoForm" novalidate>
+      <label class="fci" style="margin-bottom:14px;"><span class="lb">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Full name"></label>
+      <label class="fci" style="margin-bottom:14px;"><span class="lb">Clinic</span><input type="text" name="clinic" autocomplete="organization" placeholder="Clinic, lab, or pharmacy"></label>
+      <label class="fci" style="margin-bottom:18px;"><span class="lb">Email</span><input type="email" name="email" autocomplete="email" placeholder="you@clinic.pk"></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; height:0; width:0; opacity:0;">
+      <button type="submit" class="btn btn-acid big" id="submitBtn" style="width:100%;"><span id="submitTxt">Request a demo</span></button>
+    </form>
+    <p class="mono-note">pricing is set per clinic at onboarding — no list prices<br>we onboard from your existing paper records, shelf by shelf<br>replies come from hello@wumihealth.com</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <a class="brand" href="/"><img src="assets/logo-header.png" alt="Wumi Health"></a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Product</a><a href="/security">Security</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/request-demo" aria-current="page">Request access</a>
+      </nav>
+      <div class="foot-right"><span>© <span id="yr">2026</span> Wumi Health</span><span>Pre-seed build · 6 of 13 phases closed · Built in Pakistan</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/ScrollToPlugin.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script>
+'use strict';
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.remove('no-js');
+if (REDUCED) document.body.classList.add('reduced');
+
+/* theme toggle */
+(function () {
+  const btn = document.getElementById('themeToggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const apply = (light) => {
+    light ? document.documentElement.setAttribute('data-theme', 'light') : document.documentElement.removeAttribute('data-theme');
+    btn.setAttribute('aria-pressed', String(light));
+    if (meta) meta.setAttribute('content', light ? '#f1f4ef' : '#0b0d0e');
+  };
+  apply(document.documentElement.getAttribute('data-theme') === 'light');
+  btn.addEventListener('click', () => {
+    const light = document.documentElement.getAttribute('data-theme') !== 'light';
+    apply(light);
+    try { localStorage.setItem('wumi-theme', light ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+
+/* nav scrim */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* reveals + safety net */
+(function () {
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), REDUCED ? 0 : Math.min(i, 4) * 90); io.unobserve(e.target);
+      if (e.target.hasAttribute('data-te')) e.target.querySelectorAll('.w > i').forEach((w, j) => { w.style.transitionDelay = (j * 45) + 'ms'; }); } });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
+  document.querySelectorAll('[data-masklines], [data-rise], [data-te]').forEach(el => io.observe(el));
+  addEventListener('load', () => setTimeout(() => {
+    document.querySelectorAll('.rv-line, .rise').forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  }, 1200));
+})();
+
+/* scroll fallback — reveal failures are impossible, not just rare */
+(function () {
+  let raf = 0;
+  const check = () => {
+    raf = 0;
+    document.querySelectorAll('.rv-line:not(.in), .rise:not(.in), .wipe:not(.in), [data-masklines]:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight - 24 && r.bottom > 0) el.classList.add('in');
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  check();
+})();
+
+
+/* expanding-icon-tabs */
+(function () {
+  const tabs = [...document.querySelectorAll('#rdTabs button')];
+  const panes = [...document.querySelectorAll('.rd-pane')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    panes.forEach(p => { p.hidden = +p.dataset.pane !== +t.dataset.pane; });
+  }));
+  tabs.forEach(t => t.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const i = tabs.indexOf(t), n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+    tabs[n].click(); tabs[n].focus();
+  }));
+})();
+
+/* form: validate → processing → mailto compose */
+(function () {
+  const form = document.getElementById('demoForm');
+  const btn = document.getElementById('submitBtn'), txt = document.getElementById('submitTxt');
+  const hp = form.querySelector('input[name="website"]');
+  const mark = (input, bad) => input.closest('.fci').classList.toggle('invalid', bad);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (hp && hp.value) return;
+    if (btn.dataset.state === 'processing') return;
+    let ok = true;
+    const name = form.name, clinic = form.clinic, email = form.email;
+    [name, clinic, email].forEach(f => mark(f, false));
+    if (!name.value.trim()) { mark(name, true); ok = false; }
+    if (!clinic.value.trim()) { mark(clinic, true); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { mark(email, true); ok = false; }
+    if (!ok) return;
+    btn.dataset.state = 'processing'; txt.textContent = 'Sealing request…'; btn.style.opacity = '.85';
+    setTimeout(() => {
+      btn.dataset.state = 'done'; txt.textContent = 'Request sealed';
+      const subject = encodeURIComponent('Request access — Wumi Health');
+      const body = encodeURIComponent(`Name: ${name.value.trim()}\nClinic: ${clinic.value.trim()}\nEmail: ${email.value.trim()}`);
+      location.href = `mailto:hello@wumihealth.com?subject=${subject}&body=${body}`;
+      setTimeout(() => { btn.dataset.state = 'idle'; txt.textContent = 'Request a demo'; btn.style.opacity = ''; }, 1200);
+    }, 900);
+  });
+  form.querySelectorAll('input[type="text"], input[type="email"]').forEach(i => i.addEventListener('input', () => mark(i, false)));
+})();
+
+
+  /* text-effect: word-split preserving inline markup */
+  document.querySelectorAll('[data-te]').forEach(el => {
+    const build = (src, dst) => {
+      src.childNodes.forEach(ch => {
+        if (ch.nodeType === 3) {
+          ch.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) dst.appendChild(document.createTextNode(' '));
+            else { const w = document.createElement('span'); w.className = 'w'; const i = document.createElement('i'); i.textContent = part; w.appendChild(i); dst.appendChild(w); }
+          });
+        } else if (ch.nodeType === 1) { const c = ch.cloneNode(false); dst.appendChild(c); build(ch, c); }
+      });
+    };
+    const tmp = document.createElement('span'); build(el, tmp); el.innerHTML = ''; while (tmp.firstChild) el.appendChild(tmp.firstChild);
+  });
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+<script>
+/* cursor wash — lerp-tracked, whole page, reduced-motion + touch off */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches) return;
+  const wash = document.querySelector('.cursor-wash');
+  if (!wash) return;
+  let wx = innerWidth / 2, wy = innerHeight * 0.3, tx = wx, ty = wy, raf = 0;
+  const tick = () => {
+    wx += (tx - wx) * 0.12; wy += (ty - wy) * 0.12;
+    wash.style.setProperty('--wx', wx.toFixed(1) + 'px');
+    wash.style.setProperty('--wy', wy.toFixed(1) + 'px');
+    if (Math.abs(tx - wx) > 0.5 || Math.abs(ty - wy) > 0.5) raf = requestAnimationFrame(tick); else raf = 0;
+  };
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+})();
+</script>
+</body>
+</html>

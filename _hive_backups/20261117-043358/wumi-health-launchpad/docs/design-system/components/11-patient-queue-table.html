@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 11 PatientQueueTable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(920px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── queue table ──
+   hover: row raises a hairline rail on the left + slides open the row's actions.
+   sticky head stays while the queue scrolls. */
+.queue { border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-tight); overflow: clip; max-height: 430px; display: grid; grid-template-rows: auto 1fr; }
+.queue-scroll { overflow-y: auto; border-radius: inherit; }
+/* grid-based queue: columns are deterministic — th sits exactly over td, always */
+.qgrid { display: grid; grid-template-columns: 31% 17% 12% 11% 8% auto; width: 100%; }
+.qhead, .qrow { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; }
+.qhead {
+  position: sticky; top: 0; z-index: 2;
+  background: color-mix(in oklab, var(--card) 86%, var(--paper) 14%);
+  backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  padding: 15px 20px; border-bottom: 1px solid var(--hairline);
+}
+.qhead span { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.qrow { position: relative; padding: 17px 20px; border-bottom: 1px solid var(--hairline-soft); transition: background-color .18s var(--ease); }
+.qrow:hover { background: color-mix(in oklch, var(--editorial), transparent 60%); }
+.qrow:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--leaf), transparent 55%); }
+.qrow:last-child { border-bottom: 0; }
+/* the rail: left hairline bar that draws in on hover */
+.qrow::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2.5px; border-radius: 3px;
+  background: var(--emerald); transform: scaleY(0); transform-origin: center;
+  transition: transform .22s var(--ease);
+}
+.qrow:hover::before { transform: scaleY(1); }
+.qrow > * { min-width: 0; font-variant-numeric: tabular-nums; }
+
+
+.pcell { display: flex; align-items: center; gap: 12px; }
+.face { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; background: var(--editorial); font-family: var(--font-mono); font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--hairline-soft); }
+.pname { font-weight: 700; font-size: 15px; }
+.pmeta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.cnic { font-family: var(--font-mono); font-size: 13.5px; color: var(--muted); letter-spacing: .04em; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--hairline); color: var(--ink); }
+.badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
+.badge.inflight .dot { background: color-mix(in oklch, var(--emerald), var(--paper) 55%); }
+
+/* actions: slide in on row hover, keyboard reachable */
+.row-actions { display: flex; gap: 8px; }
+.row-actions button {
+  border: 0; cursor: pointer; border-radius: var(--radius-1); padding: 7px 11px;
+  background: var(--card); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  opacity: 0; transform: translateX(10px);
+  transition: opacity .22s var(--ease), transform .28s var(--ease), box-shadow .16s var(--ease), background-color .16s;
+}
+.row-actions button:last-child { transition-delay: .04s; }
+tr:hover .row-actions button, tr:focus-within .row-actions button { opacity: 1; transform: none; }
+.row-actions button:hover { background: var(--editorial); box-shadow: inset 0 0 0 1px rgba(10,10,10,.2); }
+.row-actions button.deny:hover { background: var(--ink); color: var(--paper); }
+
+.queue-foot { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-top: 1px solid var(--hairline); font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) { .qrow, .qrow::before, .row-actions button { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 11 · patient queue table</p>
+    <h1>The worklist, <em>rail-guided</em>.</h1>
+    <p class="lead">Hover a row: an emerald rail draws down the left edge and the row's actions slide in. Header stays pinned while the queue scrolls. Masked CNICs everywhere — full digits never land on overview screens.</p>
+  </header>
+
+  <section class="queue" aria-label="Patient queue">
+    <div class="queue-scroll">
+      <div class="qgrid" role="table" aria-label="Patient queue">
+        <div class="qhead" role="row"><span role="columnheader">Patient</span><span role="columnheader">Masked CNIC</span><span role="columnheader">Consent</span><span role="columnheader">Rail</span><span role="columnheader">Wait</span><span role="columnheader"></span></div>
+        <div class="qrow" role="row" tabindex="0">
+          <div class="pcell" role="cell"><span class="face">AR</span><div><div class="pname">A. Raza</div><div class="pmeta">encounter · follow-up</div></div></div>
+          <span class="cnic" role="cell">42201-******7-1</span>
+          <span role="cell"><span class="badge"><span class="dot"></span>Live</span></span>
+          <span role="cell">Clinic OS</span>
+          <span class="cnic" role="cell">04m</span>
+          <div class="row-actions" role="cell"><button>Open</button><button class="deny">Deny</button></div>
+        </div>
+        <div class="qrow" role="row" tabindex="0">
+          <div class="pcell" role="cell"><span class="face">SM</span><div><div class="pname">S. Malik</div><div class="pmeta">lab panel · return</div></div></div>
+          <span class="cnic" role="cell">35202-******4-3</span>
+          <span role="cell"><span class="badge inflight"><span class="dot"></span>In flight</span></span>
+          <span role="cell">Labs</span>
+          <span class="cnic" role="cell">11m</span>
+          <div class="row-actions" role="cell"><button>Open</button><button class="deny">Deny</button></div>
+        </div>
+        <div class="qrow" role="row" tabindex="0">
+          <div class="pcell" role="cell"><span class="face">MI</span><div><div class="pname">M. Iqbal</div><div class="pmeta">pharmacy · interaction check</div></div></div>
+          <span class="cnic" role="cell">61101-******2-5</span>
+          <span role="cell"><span class="badge inflight"><span class="dot"></span>In flight</span></span>
+          <span role="cell">Pharmacy</span>
+          <span class="cnic" role="cell">17m</span>
+          <div class="row-actions" role="cell"><button>Open</button><button class="deny">Deny</button></div>
+        </div>
+        <div class="qrow" role="row" tabindex="0">
+          <div class="pcell" role="cell"><span class="face">HK</span><div><div class="pname">H. Khan</div><div class="pmeta">encounter · new</div></div></div>
+          <span class="cnic" role="cell">42301-******9-2</span>
+          <span role="cell"><span class="badge"><span class="dot"></span>Live</span></span>
+          <span role="cell">Clinic OS</span>
+          <span class="cnic" role="cell">23m</span>
+          <div class="row-actions" role="cell"><button>Open</button><button class="deny">Deny</button></div>
+        </div>
+        <div class="qrow" role="row" tabindex="0">
+          <div class="pcell" role="cell"><span class="face">FB</span><div><div class="pname">F. Baloch</div><div class="pmeta">record anchor · CNIC match</div></div></div>
+          <span class="cnic" role="cell">71201-******3-8</span>
+          <span role="cell"><span class="badge"><span class="dot"></span>Live</span></span>
+          <span role="cell">Identity</span>
+          <span class="cnic" role="cell">28m</span>
+          <div class="row-actions" role="cell"><button>Open</button><button class="deny">Deny</button></div>
+        </div>
+        <div class="qrow" role="row" tabindex="0">
+          <div class="pcell" role="cell"><span class="face">NA</span><div><div class="pname">N. Ahmed</div><div class="pmeta">consent · revocation</div></div></div>
+          <span class="cnic" role="cell">33100-******6-4</span>
+          <span role="cell"><span class="badge"><span class="dot"></span>Live</span></span>
+          <span role="cell">Ledger</span>
+          <span class="cnic" role="cell">31m</span>
+          <div class="row-actions" role="cell"><button>Open</button><button class="deny">Deny</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="queue-foot"><span>6 in queue</span><span>40 RLS tables · 26 audit tables</span></div>
+  </section>
+</main>
+</body>
+</html>

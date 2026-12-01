@@ -1,0 +1,175 @@
+{
+  "run": "mwx6lrop",
+  "clone": "postgresql://postgres:postgres@127.0.0.1:64330/wumi_hive_af_recovery3_20261126",
+  "fatal": null,
+  "trace": [
+    {
+      "boundary": "specialist",
+      "tag": "s1-8ffe6f6c",
+      "turn_id": "msg_2169438eb0018Jcb64rxgjnXSY",
+      "tools": [
+        "write",
+        "shell"
+      ],
+      "passed": true,
+      "digest": "b7b1ac672a35140a752f9891d157accda89d121d97c366851ec1d8edeb65e394",
+      "evd_id": "EVD-RSTAG-mwx6lrop-s1-8ffe6f6c"
+    },
+    {
+      "boundary": "specialist_reuse",
+      "tag": "s1-8ffe6f6c",
+      "reused": true,
+      "digest": "b7b1ac672a35140a752f9891d157accda89d121d97c366851ec1d8edeb65e394",
+      "evd_id": "EVD-RSTAG-mwx6lrop-s1-8ffe6f6c"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-a5bce071",
+      "turn_id": "msg_2169663d5001PNGNde3OV21gJP",
+      "tools": [
+        "write",
+        "shell"
+      ],
+      "passed": true,
+      "digest": "3e2767e8204477e568580e62973e0a365bada33c8a0dbdc6cb2e712a03ca28f3",
+      "evd_id": "EVD-RSTAG-mwx6lrop-s1-a5bce071"
+    },
+    {
+      "boundary": "specialist_reuse",
+      "tag": "s1-a5bce071",
+      "reused": true,
+      "digest": "3e2767e8204477e568580e62973e0a365bada33c8a0dbdc6cb2e712a03ca28f3",
+      "evd_id": "EVD-RSTAG-mwx6lrop-s1-a5bce071"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "a5bce071-cab7-495b-a97c-f1cd65843912",
+      "report_id": "32d8fdf6-d6c3-46f4-964e-8b8432fb05b7",
+      "turn_id": "msg_2169874f50014z4VNaWuRl37s2",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-ec7975ba",
+      "turn_id": "msg_21698dd11001vVbksomW9s0Hko",
+      "tools": [
+        "write",
+        "shell"
+      ],
+      "passed": true,
+      "digest": "247d081a0c051bf18451cb92bbb06d6296738e4d85eda0033681603bed48f081",
+      "evd_id": "EVD-RSTAG-mwx6lrop-s1-ec7975ba"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "ec7975ba-687a-4d87-9255-e69b0954b2a5",
+      "report_id": "3fc60a43-103f-4cb3-b41b-cfc9ee2c1dab",
+      "turn_id": "msg_21699051c001mG04Lh24dxT1et",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-1e25213a",
+      "turn_id": "msg_21699461d001AfIAriYQ5axKm5",
+      "tools": [
+        "write",
+        "shell"
+      ],
+      "passed": true,
+      "digest": "95052e61e18a1e7f35881f1552d6023ce16a88618ba4a9dc167b67e2b4585919",
+      "evd_id": "EVD-RSTAG-mwx6lrop-s1-1e25213a"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "1e25213a-6289-46af-92d5-c389598aa48f",
+      "report_id": "58a558b0-941c-4d80-9d67-e42258af1b8f",
+      "turn_id": "msg_2169974240017LOBjdsXLCWTNB",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "cleanup",
+      "role": "founder",
+      "session_id": "ses_de96c1616ffe0f6RgZlJhsjocg",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "chief",
+      "session_id": "ses_de96c15d9ffewSyJFWj5FRK72q",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "specialist",
+      "session_id": "ses_de96c15b7ffe2WmvuHUjCmEDSp",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "assertResults": [
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "A: report resumed once",
+      "ok": false
+    },
+    {
+      "invariant": "A: artifact not repeated",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "B: no duplicate report",
+      "ok": true
+    },
+    {
+      "invariant": "B: event → Founder decision",
+      "ok": false
+    },
+    {
+      "invariant": "C: wake failure recorded",
+      "ok": true
+    },
+    {
+      "invariant": "C: wake recovered once",
+      "ok": false
+    },
+    {
+      "invariant": "D: no duplicate proposal",
+      "ok": true
+    },
+    {
+      "invariant": "D: runtime resumed",
+      "ok": true
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_stubs": false
+}

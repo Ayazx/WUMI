@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 17 RailsDiagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(940px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 84px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── rails diagram, rebuilt ───────────────────────
+   One continuous horizontal rail drawn as an SVG line
+   with stations ON the line (not floating cards).
+   Packets (small ink squares) travel the rail.
+   The pharmacy gate is a break in the rail — a literal
+   gap with an ink gate glyph — fail-closed reads as
+   INFRASTRUCTURE, not decoration. */
+.board {
+  position: relative;
+  background: repeating-linear-gradient(180deg, rgba(10,10,10,.018) 0 1px, transparent 1px 4px), var(--card);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-tight);
+  padding: 56px 40px 40px;
+  overflow: hidden;
+}
+.board::before { /* printed inner frame, like the QR card */
+  content: ""; position: absolute; inset: 10px; border-radius: var(--radius-2);
+  box-shadow: inset 0 0 0 1px rgba(10,10,10,.13); pointer-events: none;
+}
+.board-grid { position: relative; }
+
+/* the rail: one line, three stations */
+.rail-svg { width: 100%; height: 190px; display: block; }
+.rail-track { stroke: var(--ink); stroke-width: 1.5; }
+.rail-dash { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 6; opacity: .45; animation: dashflow 1.4s linear infinite; }
+@keyframes dashflow { to { stroke-dashoffset: -8; } }
+.rail-gap-edge { stroke: var(--ink); stroke-width: 1.5; }
+
+/* packets: ink squares traveling the line */
+.pkt { fill: var(--ink); }
+.pkt-anim { animation: pkttravel 4.2s linear infinite; }
+.pkt-anim.d2 { animation-delay: 1.4s; }
+.pkt-anim.d3 { animation-delay: 2.8s; }
+@keyframes pkttravel { 0% { transform: translateX(0); opacity: 0; } 6% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(var(--travel, 300px)); opacity: 0; } }
+
+/* station groups: circle port on the line + text above/below */
+.st-name { font-family: var(--font-body); font-size: 17px; font-weight: 700; fill: var(--ink); }
+.st-sub { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; fill: var(--muted); text-transform: uppercase; }
+.st-port { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
+.st-port.live { fill: var(--leaf); stroke: var(--ink); }
+
+/* the gate: rail BREAKS — gap edges + X gate on the line */
+.gate-x { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.gate-ring { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
+.gate-label { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em; fill: var(--ink); text-transform: uppercase; font-weight: 600; }
+
+/* annotations under board */
+.board-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; }
+.note { display: grid; gap: 6px; }
+.note .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--emerald); }
+.note .t { font-size: 14px; color: var(--muted); line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .rail-dash, .pkt-anim { animation: none; } }
+@media (max-width: 700px) { .board { padding: 40px 18px 30px; } .st-name { font-size: 14px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 17 · rails diagram</p>
+    <h1>Two rails, one record, <em>one gate</em>.</h1>
+    <p class="lead">Drawn as actual infrastructure: a single line from labs into the record, out through the pharmacy gate. The rail physically breaks at the gate — fail-closed is a gap in the line, not a badge on a card.</p>
+  </header>
+
+  <section class="board" aria-label="Labs, patient record, and pharmacy rails with fail-closed gate">
+    <div class="board-grid">
+      <svg class="rail-svg" viewBox="0 0 860 190" role="img" aria-label="Rail line from labs station to record station, then through a gate to pharmacy station. Packets travel the line; the gate breaks the rail between record and pharmacy.">
+        <!-- main rail: labs -> record -->
+        <line class="rail-track" x1="90" y1="130" x2="620" y2="130"/>
+        <!-- dashed overlay for motion -->
+        <line class="rail-dash" x1="90" y1="130" x2="620" y2="130"/>
+
+        <!-- gate: the rail BREAKS between record and pharmacy -->
+        <line class="rail-gap-edge" x1="620" y1="130" x2="632" y2="130"/>
+        <line class="rail-gap-edge" x1="712" y1="130" x2="790" y2="130"/>
+        <!-- gate glyph on the gap -->
+        <circle class="gate-ring" cx="672" cy="130" r="22"/>
+        <line class="gate-x" x1="664" y1="122" x2="680" y2="138"/>
+        <line class="gate-x" x1="680" y1="122" x2="664" y2="138"/>
+        <text class="gate-label" x="672" y="170" text-anchor="middle">fail-closed</text>
+
+        <!-- packets: labs -> record (travel between the two stations) -->
+        <g class="pkt-anim" style="--travel: 460px">
+          <rect class="pkt" x="96" y="126" width="8" height="8" rx="1"/>
+        </g>
+        <g class="pkt-anim d2" style="--travel: 460px">
+          <rect class="pkt" x="96" y="126" width="8" height="8" rx="1"/>
+        </g>
+        <g class="pkt-anim d3" style="--travel: 460px">
+          <rect class="pkt" x="96" y="126" width="8" height="8" rx="1"/>
+        </g>
+
+        <!-- LABS station -->
+        <circle class="st-port" cx="90" cy="130" r="10"/>
+        <text class="st-name" x="90" y="92" text-anchor="middle">Labs</text>
+        <text class="st-sub" x="90" y="108" text-anchor="middle">in flight</text>
+        <text class="st-sub" x="90" y="162" text-anchor="middle">panels publish</text>
+
+        <!-- RECORD station -->
+        <circle class="st-port live" cx="490" cy="130" r="12"/>
+        <text class="st-name" x="490" y="92" text-anchor="middle">Patient record</text>
+        <text class="st-sub" x="490" y="108" text-anchor="middle">live</text>
+        <text class="st-sub" x="490" y="162" text-anchor="middle">one · cnic-anchored</text>
+
+        <!-- PHARMACY station -->
+        <circle class="st-port" cx="790" cy="130" r="10"/>
+        <text class="st-name" x="790" y="92" text-anchor="middle">Pharmacy</text>
+        <text class="st-sub" x="790" y="108" text-anchor="middle">in flight</text>
+        <text class="st-sub" x="790" y="162" text-anchor="middle">safe pairs only</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="board-notes">
+    <div class="note"><span class="k">Inbound</span><span class="t">Lab results ride the rail into the record — ledgered on arrival, no re-entry, no printouts.</span></div>
+    <div class="note"><span class="k">The record</span><span class="t">One CNIC-anchored, consent-governed record. Everything publishes to it, nothing bypasses it.</span></div>
+    <div class="note"><span class="k">Outbound</span><span class="t">Dispensing must pass the gate. Unsafe interactions meet the ink X — denial wins at the counter too.</span></div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+ plan 
+------
+ 1..7
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000011","role":"authenticated"}
+(1 row)
+
+              set_config              
+--------------------------------------
+ f19bd71f-6786-491c-8d71-e4463e92fcc5
+(1 row)
+
+                             is                              
+-------------------------------------------------------------
+ ok 1 - (1) control: no row yet for the within-range analyte
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ a9f87c9f-120c-492e-8e23-b2f7499f077e
+(1 row)
+
+                                        is                                        
+----------------------------------------------------------------------------------
+ not ok 2 - (2) VALID control: unit-matched value within range computes N        +
+ # Failed test 2: "(2) VALID control: unit-matched value within range computes N"+
+ #         have: NULL                                                            +
+ #         want: N
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ 80847d62-2a4f-4a2b-a2fa-09ef99fb3bf8
+(1 row)
+
+                                       is                                        
+---------------------------------------------------------------------------------
+ not ok 3 - (3) VALID control: unit-matched value above range computes H        +
+ # Failed test 3: "(3) VALID control: unit-matched value above range computes H"+
+ #         have: NULL                                                           +
+ #         want: H
+(1 row)
+
+ code_code | value_quantity | value_unit | reference_range_low | reference_range_high | reference_range_unit | interpretation 
+-----------+----------------+------------+---------------------+----------------------+----------------------+----------------
+(0 rows)
+
+                                      throws_ok                                       
+--------------------------------------------------------------------------------------
+ ok 4 - (4) UNITLESS (NULL) quantity with a numeric range is REJECTED by the database
+(1 row)
+
+                                      throws_ok                                      
+-------------------------------------------------------------------------------------
+ ok 5 - (5) BLANK (whitespace) unit with a numeric range is REJECTED by the database
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ 02ac54a6-4b07-4ffa-9c1e-02e5c83fd2e0
+(1 row)
+
+                                           is                                            
+-----------------------------------------------------------------------------------------
+ ok 6 - (6) PRESERVED D5-11: non-blank unit mismatch yields NO fabricated interpretation
+(1 row)
+
+                                 is                                  
+---------------------------------------------------------------------
+ ok 7 - (7) rejected unitless writes left NO observation rows behind
+(1 row)
+
+                finish                
+--------------------------------------
+ # Looks like you failed 2 tests of 7
+(1 row)
+

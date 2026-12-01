@@ -1,0 +1,300 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Legal and Regulatory</p>
+<h1>Legal and Regulatory Counsel Memorandum</h1>
+<p class="sub">Issue-spotting memorandum for the corporate due-diligence data room. Questions for qualified counsel across Pakistan, Saudi Arabia, the EU/EEA and the United States, with an evidence and classification appendix.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Document type</div><div class="meta-value">Counsel-issue memorandum · issue-spotting only · not a legal opinion</div></div>
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-01-legal-memorandum</div></div>
+<div class="meta-row"><div class="meta-label">Prepared for</div><div class="meta-value">Founders and designated data-room reviewers</div></div>
+<div class="meta-row"><div class="meta-label">Prepared by</div><div class="meta-value">DD-HIVE document session dd-01 (AI-assisted research; not legal counsel)</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Review status</div><div class="meta-value">Draft for independent review</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · external counsel to confirm</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Cover note, scope, methodology and limitations</h2>
+<p class="lead">This memorandum identifies legal and regulatory questions that qualified counsel must answer before Wumi Health makes any regulatory, privacy, medical-device or cross-border statement in the data room. It is a map of issues, not a conclusion on any of them.</p>
+<p><span class="tag">LIMITATION</span> No attorney-client relationship is created by this document. The author is not a lawyer and does not give legal advice. Nothing here is a legal opinion, a counsel opinion, a certification, or a compliance determination. No statement in this memorandum should be read as asserting that Wumi complies with any law. Where the source material records a control as built, this memorandum records only that the control is described as built in an internal engineering document; it does not verify its operation.</p>
+<p>Method: (i) read-only review of the three controlling registers — Canonical Facts (dd-00-canonical-facts), Evidence Register (dd-00-evidence-registry) and Gaps and Risk Register (dd-00-gap-register); (ii) read-only review of the verification corpus in vault/02_verification/, the deck specification and answer bank in vault/04_decks/, and the security/privacy constitution in wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/; (iii) direct retrieval of primary legal texts and official registers on 18 November 2026. Web retrieval of some official US government pages was blocked; where a point rests on a secondary source it is labelled as such and referred to counsel.</p>
+<p>Every legal proposition below is tagged with jurisdiction, instrument, date and status. Status vocabulary used throughout: <span class="tag">ENACTED</span> in force on the stated date; <span class="tag">DRAFT</span> proposed but not in force; <span class="tag">GUIDANCE</span> nonbinding regulatory interpretation; <span class="tag">UNCERTAIN</span> source conflict or unanswered question. A draft instrument is never described as law. An internal Wumi assertion is never described as a verified legal fact.</p>
+<ul>
+<li>Scope includes: corporate status; data protection and cybercrime in Pakistan; Saudi personal-data protection and NPHIES; EU GDPR and EHDS; US HIPAA; medical-device classification (FDA, EU MDR, DRAP); cross-border consent, research secondary use and emergency access.</li>
+<li>Scope excludes: securities law on the SAFE; tax; employment; IP chain of title (dd-13); financial restatement (dd-10); and any opinion on the merits of a regulatory position.</li>
+<li>The data room inherits two of the seven gating blockers from the control register: the September 2025 audit restatement ($0 equity versus 51/49) and rotation of three exposed credentials. This memorandum does not clear either.</li>
+</ul>
+<p class="small">Evidence IDs (LEG-nn, REG-nn, SEC-nn, CLIN-nn, TECH-nn) resolve to the Evidence Register; source keys S1–S30 resolve to the absolute paths recorded there. Section 10 reproduces the IDs relied on and lists what is unverified.</p>
+</section>
+
+<section>
+<h2>2. Company and product facts relevant to legal analysis</h2>
+<p class="lead">Only facts admitted by the Canonical Fact Register are stated here. Management-reported, planned and contradicted items are excluded or explicitly labelled.</p>
+<table>
+<thead><tr><th>Legal-relevant fact</th><th>Canonical value</th><th>Evidence ID</th><th>Legal relevance</th><th>Limitation</th></tr></thead>
+<tbody>
+<tr><td>Legal identity</td><td>WUMI HEALTH (PRIVATE) LIMITED</td><td>LEG-01</td><td>Contracting and regulatory subject; exact upper-case name controls</td><td>Primary SECP instrument</td></tr>
+<tr><td>Corporate status</td><td>Incorporated 28-Jul-2025 under Companies Act 2017, limited by shares</td><td>LEG-02</td><td>Pakistan-incorporated entity; no US entity formed (LEG-07 corroborated)</td><td>SECP certificate S17 p1</td></tr>
+<tr><td>Registration identifiers</td><td>SECP Corporate Unique ID 0302633; Registration No. H153884; CTO Islamabad</td><td>LEG-03, LEG-04, LEG-06</td><td>Verify at SECP LEAP; tax registration record</td><td>Printed 29-Jul-2025 (S18)</td></tr>
+<tr><td>Registered office</td><td>Office #B-101, Chiragh Din Arcade, Service Road East, Islamabad Expressway, Pakistan</td><td>LEG-05</td><td>Establishment analysis (GDPR Art 3(1)); service address</td><td>S18 p1</td></tr>
+<tr><td>Shareholding</td><td>10,000 shares: Musa 5,100 (51%); Ayaz Ahmed Awan 4,900 (49%)</td><td>COR-01, COR-02, COR-06, COR-07</td><td>Control of the entity that would contract with clinics</td><td>No issue date, stamp or certificate numbers; name spelling conflict ("Muhammad"/"Muhammed")</td></tr>
+<tr><td>Share capital versus audited position</td><td>Audit balance sheet as of 2-Sep-2025 shows $0 assets, $0 liabilities, $0 equity, $0 revenue</td><td>COR-06</td><td>Contradicts 51/49 cap table and $20K bootstrap; blocks data room</td><td>Accountant restatement open (COR-07)</td></tr>
+<tr><td>Technical architecture</td><td>Flutter + Supabase (Postgres, Auth, Storage) + FHIR-aligned schema + RLS</td><td>TECH-07</td><td>Processor chain, hosting region, cross-border transfer map</td><td>Repo measurement 7-Nov-2026; hosted region undecided</td></tr>
+<tr><td>Consent model</td><td>Consent denial-always-wins in RLS; per-user grants and denials; private authz resolver; scoped consents; versioned notice acceptance</td><td>SEC-01; PRIVACY.md §1</td><td>Lawful basis, GDPR Art 9(2)(a), patient autonomy, emergency-access collision</td><td>Architecture described, not legally determined</td></tr>
+<tr><td>Encryption</td><td>Free-text PHI encrypted at rest with Vault-managed keys (never described as "AES-256")</td><td>SEC-03</td><td>GDPR Art 32; HIPAA Security Rule issue-spotting</td><td>Single DEK for all PHI = open gap E-06; cipher-column count conflict (13 versus 18)</td></tr>
+<tr><td>De-identification</td><td>Does not exist; no clinical data leaves the tenant; research engine blocked</td><td>SEC-06; P-10/G-47</td><td>GDPR Art 9(2)(j)/Art 89; EHDS Chapter IV; research secondary use</td><td>Contradicts "strictly anonymized"/data-licensing copy in the second answer bank</td></tr>
+<tr><td>Clinical loop</td><td>Encounters, orders, e-prescribing, lab publish-to-record shipped on seeded data; zero real clinics, zero paying customers</td><td>CLIN-01, CLIN-06</td><td>Intended-use determination; device classification; no clinical evidence</td><td>Seeded only; no usability or screen-reader sessions</td></tr>
+<tr><td>Interaction checker</td><td>Pharmacy fail-closed interaction checker in flight (Phase 06)</td><td>CLIN-02</td><td>FDA CDS four criteria; EU MDR Rule 11; DRAP</td><td>Planned/in flight only; G-82 override policy unsigned; no named safety officer</td></tr>
+<tr><td>Regulatory posture</td><td>NPHIES certification not begun; SBP EMI license gates PK payments; NADRA Nishan approval pending; seam returns "unverified" by design</td><td>LEG-10, LEG-11, LEG-12</td><td>Market-access gates and licence register</td><td>Management-reported; no filed dates evidenced</td></tr>
+<tr><td>Deployment</td><td>Marketing site live on Vercel; workstation not deployed; prior Supabase project DNS-fails</td><td>TECH-11</td><td>Controller/processor location, hosting region, transfer map</td><td>Status as of 16-Nov-2026; hosted region "[PENDING LEGAL]"</td></tr>
+</tbody>
+</table>
+<p class="small">No statement in this section is a compliance claim. The facts are admitted for issue-spotting only; their evidentiary class is recorded in the Evidence Register.</p>
+</section>
+
+<section>
+<h2>3. Pakistan</h2>
+<p class="lead">Federal and provincial powers are split. The national baseline is the Companies Act 2017 and PECA 2016; a comprehensive data-protection statute is not in force. Sources marked secondary require confirmation from Pakistani counsel.</p>
+
+<h3>3.1 Companies Act 2017 — corporate status <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: Pakistan (federal). Instrument: Companies Act 2017 (Act XIX of 2017). Date of incorporation: 28-Jul-2025. WUMI HEALTH (PRIVATE) LIMITED is a private company limited by shares; SECP CUI 0302633 (LEG-01, LEG-02, LEG-03). Counsel question: confirm good standing, filing currency and that no other Wumi entity exists; the canonical register records that the only entity is the Pakistan private limited company and that Delaware incorporation is a future intent only (LEG-07 corroborated; LEG-08 proposed).</p>
+
+<h3>3.2 PECA 2016 as amended — de facto data framework <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: Pakistan (federal). Instrument: Prevention of Electronic Crimes Act 2016, amended by the Prevention of Electronic Crimes (Amendment) Act 2025 (DLA Piper records the amendment as passed in 2025; exact assent and commencement dates and section numbers to be confirmed by counsel). Relevant offences are unauthorised access to information systems and data, unauthorised disclosure, and interception (commonly ss 24–26 and 43; exact numbering to be confirmed). DLA Piper's Data Protection Laws of the World (last modified 17 March 2026) states Pakistan has not enacted specific data-protection legislation and that PECA 2016 currently serves a similar function through penal sanctions. PECA creates offences; it does not provide a data-protection authority, a lawful-basis regime or a breach-notification window. Status: in force; amendment status and section mapping <span class="tag">UNCERTAIN</span>.</p>
+
+<h3>3.3 Personal Data Protection Bill 2023 — draft, not law <span class="tag">DRAFT</span></h3>
+<p>Jurisdiction: Pakistan. Two distinct 2023 initiatives must not be conflated. First, the Ministry of Information Technology and Telecommunication draft Personal Data Protection Bill 2023, final draft released 19 May 2023 (ICNL draft text; JD Supra, 19 May 2023). Second, Senate Private Member's Bill No. 1182, "The Personal Data Protection Bill, 2023": notice received 3 February 2023, introduced 13 February 2023 and referred to committee. The Senate record states the bill was neither passed nor rejected by the committee and stands withdrawn from committee and disposed of under Standing Order 2.53A (senate.gov.pk, Bill Summary bid=1182, accessed 18 November 2026). Neither initiative is enacted. The canonical register classifies LEG-09 ("PDPB 2023 draft; PECA 2016 de facto; no localization in force") as UNVERIFIED, management-reported, and no counsel opinion exists.</p>
+<p>No data-protection authority has been constituted under a PDPB because no PDPB is in force. The Digital Nation Pakistan Act 2025 establishes a Pakistan Digital Authority, but that is a digital-transformation body, not a data-protection regulator; counsel must confirm whether any data-protection function has been assigned to it. Status: <span class="tag">DRAFT</span> (PDPB); <span class="tag">UNCERTAIN</span> (regulator mapping).</p>
+
+<h3>3.4 Draft localisation clause <span class="tag">DRAFT</span></h3>
+<p>Jurisdiction: Pakistan. Instrument: draft PDPB 2023 cross-border transfer provisions. ITIF, "Pakistan's Cross-Border Data Transfer Regulation" (16 May 2025), describes the draft PDPB 2023 as establishing a restrictive cross-border framework with significant localisation requirements; the US Chamber of Commerce submission on the draft calls for multiple transfer mechanisms. These are features of a draft. No localisation rule is in force. The canonical register records "no localization rule is in force" as an unverified management assertion (LEG-09, class U). Conflict to resolve: if any sector regulator (SBP, PTA, PMDC, provincial health department) has imposed a localisation or cross-border consent condition by subordinate instrument, the assertion is wrong. Status: <span class="tag">DRAFT</span> clause; in-force position <span class="tag">UNCERTAIN</span> pending counsel.</p>
+
+<h3>3.5 PMDC cross-border informed-consent rule <span class="tag">ENACTED</span> (code of professional conduct)</h3>
+<p>Jurisdiction: Pakistan (federal professional regulator). Instrument: Pakistan Medical and Dental Council Professional Ethics and Code of Conduct, under the Pakistan Medical and Dental Council Act 2022. Date: PMDC Act 2022; code undated in the source reviewed. The International Bar Association, Global Insight (3 May 2024) reports that the code contains instructions for practising medicine via web-based telemedicine sites and strictly prohibits transfer of such information to another jurisdiction without informed consent. Separately, the Sindh Telemedicine and Telehealth Act 2021 (provincial, in force) requires registration and adequate security safeguards for patient health information. The federal/provincial split means the applicable rule depends on clinic location. Exact instrument title, section number and current version to be confirmed by counsel. Status: enacted professional code reported by secondary source; section-level position <span class="tag">UNCERTAIN</span>.</p>
+
+<h3>3.6 Digital Nation Pakistan Act 2025 and draft data policy</h3>
+<p>Jurisdiction: Pakistan (federal). Instrument: Digital Nation Pakistan Act 2025, enacted 29 January 2025 (Pakistan Code text; regulations.ai record; Pakistan Digital Authority "Acts and Regulations"). It establishes the Pakistan Digital Authority, a National Digital Commission and an Oversight Committee. This is enacted law. A separate draft National Data Governance Policy, published for consultation in 2026 (Arab News Pakistan, "Pakistan proposes first national framework governing AI, government data, citizens' digital rights"), addresses government data, AI, cross-border data transfers and digital rights. That policy is a draft and applies to federal agencies by its terms; it is not a privacy statute and must not be presented as one. Status: Act <span class="tag">ENACTED</span>; policy <span class="tag">DRAFT</span>.</p>
+
+<h3>3.7 NADRA and CNIC use constraints <span class="tag">ENACTED</span> (Ordinance); approval <span class="tag">UNCERTAIN</span></h3>
+<p>Jurisdiction: Pakistan (federal). Instrument: NADRA Ordinance 2000, s 7(1)(i) (NADRA Verification Services page: identity-verification services to public and private sector). NADRA launched Nishan Pakistan, a unified verification portal for government entities and authorised private organisations, on 10 February 2026 (secondary reporting). Wumi's Nishan application is reported as submitted with no filed date (LEG-12, management-reported); a signed cover letter to CPO Rehman Qamar exists but its delivery and response are absent (LEG-13, existence verified only). Constraint: the platform seam returns "unverified" by design until approval; the product must not represent verified identity before approval. CNIC is used as a permanent medical record number under Pakistan's One Patient One ID initiative, April 2025 (REG-03, corroborated). CNIC is classified C3 in the internal data-classification scheme and stored with value cipher plus HMAC blind index (PRIVACY.md §4). Counsel to confirm: lawful basis for private-sector CNIC lookup, retention of the identifier, whether the CNIC may lawfully serve as the record key, and the terms of NADRA authorisation. Status: Ordinance in force; Wumi approval <span class="tag">UNCERTAIN</span>.</p>
+
+<h3>3.8 DRAP medical-device rules <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: Pakistan (federal). Instrument: Medical Devices Rules 2017, notified 16 January 2018, updated to April 2022 (DRAP official PDF and DRAP "The Medical Device Rules, 2017" page), made under the DRAP Act 2012. They govern registration, establishment licensing, import and classification of medical devices, including software where it falls within the definition. There is no Wumi intended-use determination (dd-16 gap) and no classification ruling. Counsel to confirm whether the interaction checker and any future AI functions are "medical devices" under these Rules and what registration or import route applies. Status: Rules in force; product classification <span class="tag">UNCERTAIN</span>.</p>
+</section>
+
+<section>
+<h2>4. Saudi Arabia</h2>
+<p class="lead">Saudi law is enacted and enforceable; the open questions are applicability, transfer mechanics and the NPHIES access gate.</p>
+
+<h3>4.1 PDPL applicability <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: Kingdom of Saudi Arabia. Instrument: Personal Data Protection Law, Royal Decree M/19 of 2021; Implementing Regulations issued 2023; transition ended and full enforcement from 14 September 2024 (SDAIA; PwC PDPL Part 3; CMS legal update, September 2024). Regulator: Saudi Data and Artificial Intelligence Authority (SDAIA) through the National Data Management Office. Health data is sensitive personal data under the PDPL. Data-subject rights, a DPIA obligation and breach notification are addressed in the implementing regulations (secondary sources report a 72-hour breach notification; exact article to be confirmed by counsel). Applicability question for Wumi: processing in the Kingdom through a clinic establishment, or offering services to individuals in the Kingdom, is likely to engage the PDPL; a direct-to-consumer diaspora model outside KSA establishment requires separate scope analysis. Status: in force; Wumi applicability <span class="tag">UNCERTAIN</span>.</p>
+
+<h3>4.2 Cross-border transfer mechanics <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: Kingdom of Saudi Arabia. Instrument: Regulation on Personal Data Transfer Outside the Kingdom, published in the Official Gazette 1 September 2024 (SDAIA English text; PwC PDPL Part 3, 2nd edition, confirms the 1 September 2024 commencement; counsel to confirm the date of any earlier version). It operationalises PDPL Article 29. Transfer routes turn on adequate protection in the destination, appropriate safeguards, and specific exceptions; SDAIA guidance addresses risk assessment and onward transfers. Because the canonical architecture uses Supabase and an as-yet-unselected hosted region, and because AI/model providers are contemplated, a transfer map and mechanism selection are prerequisites. Status: in force; Wumi transfer map MISSING.</p>
+
+<h3>4.3 NPHIES certification gate <span class="tag">UNCERTAIN</span></h3>
+<p>Jurisdiction: Kingdom of Saudi Arabia. Instrument: NPHIES (National Platform for Health Information Exchange Services) provider implementation guides and onboarding requirements (portal.nphies.sa/ig/; Nphies Academy). NPHIES is the claims and eligibility exchange; provider onboarding involves portal registration, FHIR integration, testing and go-live and is a practical condition for insurance reimbursement. The canonical register records NPHIES certification as not begun (LEG-10, management-reported) and KSA revenue as starting FY2027 on that assumption. No NPHIES application or correspondence is in evidence. Counsel must confirm: whether Wumi as a software vendor requires certification in its own name or only through certified provider customers, which instrument imposes the gate, and the dated application path. Status: platform requirements operative; legal basis and Wumi's status <span class="tag">UNCERTAIN</span>.</p>
+</section>
+
+<section>
+<h2>5. European Union and EEA</h2>
+<p class="lead">Two regimes operate: the GDPR is in force now; the EHDS is in force but its operative duties are phased. Neither is a compliance claim about Wumi.</p>
+
+<h3>5.1 GDPR — in-force articles relevant to the fact pattern <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: EU/EEA. Instrument: Regulation (EU) 2016/679 (GDPR), in force since 25 May 2018. Primary text retrieved from gdpr-info.eu on 18 November 2026.</p>
+<table>
+<thead><tr><th>Article</th><th>Rule relevant to Wumi</th><th>Issue for counsel</th></tr></thead>
+<tbody>
+<tr><td>Art 3</td><td>Art 3(1): processing in the context of an EU establishment. Art 3(2): processing of EU data subjects by a non-EU controller or processor where the activities relate to offering goods or services to them, or monitoring their behaviour in the Union.</td><td>Wumi has no EU entity (LEG-07). Determine whether a diaspora-facing patient app or EU clinic customers bring Art 3(2) into play. Patient-held records and health data are special-category data, so the Art 27(2)(a) "occasional and not large scale" carve-out is unlikely to apply automatically.</td></tr>
+<tr><td>Art 6</td><td>Lawful basis required: consent, contract, legal obligation, vital interests, public interest or legitimate interests.</td><td>Map each processing purpose (care, billing, consent ledger, security audit) to a basis. "Denial always wins" is a design rule, not an Art 6 basis. Clinical retention may engage Art 6(1)(c).</td></tr>
+<tr><td>Art 9</td><td>Health data processing prohibited unless an Art 9(2) condition applies: explicit consent (a), vital interests where the subject cannot consent (c), health care under professional secrecy (h), public health (i), research with Art 89 safeguards (j).</td><td>Determine the condition for each pathway. The emergency-access collision in 5.3 turns on (c), (h) and (i). The research thesis turns on (j) and Art 89, which Wumi's P-10/G-47 state is not met.</td></tr>
+<tr><td>Art 20</td><td>Portability where processing is based on consent or contract and is automated; structured, commonly used, machine-readable format; direct transmission where technically feasible.</td><td>Wumi's JSON export is closed under G-43 (15-Nov-2026) as a patient-held, consent-gated bundle; FHIR interchange is structural only. Art 20 applies to controller-to-controller transfer, which is not claimed.</td></tr>
+<tr><td>Art 27</td><td>A controller or processor caught by Art 3(2) must designate an EU representative in writing; exception only for occasional, non-large-scale, non-Art-9 processing unlikely to result in risk.</td><td>If Art 3(2) applies, an EU representative is likely required. No representative is evidenced in the canonical corpus.</td></tr>
+<tr><td>Art 49</td><td>Derogations for transfers absent adequacy or Art 46 safeguards: explicit informed consent, contract necessity, public interest, legal claims, vital interests, public registers, and a narrow compelling-interest route with safeguards and authority notice.</td><td>Art 49 is exceptional, not a routine hosting solution. Determine the Art 44–46 mechanism first; do not rely on Art 49 for repetitive hosting transfers.</td></tr>
+</tbody>
+</table>
+<p class="small">Also potentially relevant and not yet determined: Arts 5(1)(f), 28 (processor contracts), 32 (security), 33–34 (breach), 35 (DPIA) and 89 (research safeguards). The register records no DPIA, no processor/DPA register, no retention schedule, no breach log and no transfer map.</p>
+
+<h3>5.2 EHDS Regulation 2025/327 — in force, phased duties <span class="tag">ENACTED</span> (phase dates)</h3>
+<p>Jurisdiction: EU/EEA. Instrument: Regulation (EU) 2025/327 on the European Health Data Space, signed 11 February 2025, published in the Official Journal 5 March 2025. Primary text (EUR-Lex Art 105: entry into force on the twentieth day following publication in the Official Journal of 5 March 2025) yields 25 March 2025. The canonical register records 26 March 2025 (REG-01), a likely one-day register error. The primary-text date is used here and the canonical value is barred from external use until counsel confirms; status <span class="tag">UNCERTAIN</span>, counsel question Q18. Article 105 sets phased application.</p>
+<table>
+<thead><tr><th>Date</th><th>Phase under Article 105</th><th>Relevance to Wumi</th></tr></thead>
+<tbody>
+<tr><td>26-Mar-2027</td><td>General application; Member States designate digital-health authorities and health-data access bodies and join MyHealth@EU.</td><td>Preparing the compliance-wave thesis; not a current product obligation.</td></tr>
+<tr><td>26-Mar-2029</td><td>Priority Category 1 mandatory: patient summary, electronic prescriptions, electronic dispensations (Article 14(1)(a)–(c)); Chapter IV secondary use begins. Cross-border exchange for those categories becomes mandatory.</td><td>The canonical register records "cross-border exchange mandatory Mar-2029" (REG-01). Wumi's e-prescribing and lab publish-to-record functions sit near this boundary.</td></tr>
+<tr><td>26-Mar-2031</td><td>Priority Category 2: imaging and reports, medical test results including laboratory results, discharge reports; Chapter III applies to EHR systems put into service in the Union.</td><td>Wumi's lab-results and report data fall in this phase. Classification as an EHR system is undetermined.</td></tr>
+<tr><td>26-Mar-2035</td><td>Final transitional provisions under Article 75(5); Commission evaluation under Article 102(2).</td><td>Long-tail planning only.</td></tr>
+</tbody>
+</table>
+<p class="small">The phase table above is a secondary synthesis of Article 105 verified against the Official Journal publication; the operative text must be confirmed from EUR-Lex (eli/reg/2025/327/oj) by counsel. Secondary source: saludcomply.com/en/ehds/timeline/, accessed 18 November 2026.</p>
+
+<h3>5.3 The collision: "denial always wins" versus statutory emergency access <span class="tag">UNCERTAIN</span></h3>
+<p>Jurisdiction: EU/EEA and all Wumi deployment jurisdictions. Instruments: GDPR Arts 6(1)(d), 9(2)(c), 9(2)(h), 9(2)(i); EHDS Chapter IV from 26 March 2029; plus internal rules PRIVACY.md P-07, ACCESS-CONTROL.md AC-04/AC-07 and SECURITY-CONSTITUTION.md HS-05/S-04.</p>
+<p>Wumi's design states that per-user and patient denials override grants, that revocation takes effect on the next read, and that no clinical data leaves the tenant (SEC-01; P-07; P-10/G-47). It also implements break-glass grants with a written reason of at least 10 characters, a limit of three per actor per rolling hour, audit, and visibility to the patient (HS-05; AC-07), but G-65/G-07 authorisation and sign-off are absent (dd-19 gap). Statutory law may require access that the design refuses: vital interests where the subject cannot consent (GDPR Art 9(2)(c)), health care under professional secrecy (Art 9(2)(h)), public-health duties (Art 9(2)(i)), and EHDS-mandated secondary use from 2029. No determination has been made of which rule prevails, what notice is owed to the patient, what the minimum necessary disclosure is, or whether an absolute patient veto is lawful in an emergency or for public-health reporting. This is a question for counsel, not a defect to be silently patched in code. Status: unresolved.</p>
+</section>
+
+<section>
+<h2>6. United States</h2>
+<p class="lead">HIPAA does not apply to every health app. It attaches by status — covered entity or business associate — and the two go-to-market pathways produce different statuses.</p>
+
+<h3>6.1 HIPAA scope <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: United States (federal). Instruments: Health Insurance Portability and Accountability Act of 1996; HIPAA Rules at 45 CFR Parts 160 and 164. Definitions at 45 CFR 160.103; BAA requirement at 45 CFR 164.308(b)(1) and 164.502(e)(1); BAA content at 45 CFR 164.504(e)(2); subcontractor flow-down at 45 CFR 164.308(b)(2) and (4). A covered entity is a health plan, health care clearinghouse, or health care provider that transmits health information electronically in connection with a transaction covered by the Rules. A business associate is a person that creates, receives, maintains or transmits protected health information on behalf of a covered entity, other than in the capacity of a workforce member. Primary HHS pages were access-blocked on 18 November 2026; the definitions are confirmed via the HHS search result summary and Cornell LII (law.cornell.edu/cfr/text/45/160.103). Exact current text to be confirmed by counsel.</p>
+
+<h3>6.2 Direct-to-diaspora versus provider pathway <span class="tag">UNCERTAIN</span></h3>
+<p>Jurisdiction: United States. Direct-to-diaspora pathway: if Wumi contracts only with individual patients in the US and does not act on behalf of a covered entity, HIPAA covered-entity and business-associate status may not attach. That does not mean the data is unregulated: non-HIPAA federal and state health-privacy regimes (including the FTC Health Breach Notification Rule and state consumer-health statutes) may apply. Counsel must scope these before any US marketing claim. Provider pathway: if Wumi supplies the clinic OS to a US provider that is a covered entity and creates, receives, maintains or transmits PHI on that provider's behalf, Wumi is a business associate and a BAA is required before PHI is disclosed. The same analysis applies to any US lab or pharmacy integration. Wumi's privacy constitution records "No HIPAA determination" as an open gap and forbids any HIPAA claim until determined (PRIVACY.md §3; SECURITY-CONSTITUTION.md known gaps). Status: undetermined; no US customer or BAA is in evidence.</p>
+
+<h3>6.3 BAA requirements if the provider pathway is chosen <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: United States. A BAA must be in place before a covered entity discloses PHI to a business associate, must establish permitted uses and disclosures, require safeguards, require reporting of Unsecured PHI breaches, require return or destruction at termination, and bind subcontractors to equivalent terms (45 CFR 164.504(e)(2), 164.308(b)). Wumi's processor chain is not evidenced: there is no processor register (G-46), no DPA register, and no hosted region decision. Status: rule in force; Wumi readiness unassessed.</p>
+</section>
+
+<section>
+<h2>7. Medical-device classification</h2>
+<p class="lead">The interaction checker is the highest-risk classification question in the product. Its current described shape — fail closed without a visible basis — sits close to the statutory line in all three regimes.</p>
+
+<h3>7.1 FDA January 2026 CDS guidance <span class="tag">GUIDANCE</span></h3>
+<p>Jurisdiction: United States. Instrument: FDA, "Clinical Decision Support Software — Guidance for Industry and Food and Drug Administration Staff", final guidance dated 29 January 2026, docket FDA-2017-D-6569; the primary document states that it supersedes the guidance issued 6 January 2026. FDA guidance page content current as of 01/29/2026. The guidance interprets the statutory Non-Device CDS exclusion in FD&amp;C Act s 520(o)(1)(E), added by s 3060(a) of the 21st Century Cures Act (13 December 2016). All four criteria must be met; failing any one means the function is a device.</p>
+<table>
+<thead><tr><th>Criterion</th><th>Test (statutory wording)</th><th>Interaction-checker relevance</th></tr></thead>
+<tbody>
+<tr><td>1 — Inputs</td><td>Not intended to acquire, process or analyse a medical image, a signal from an in vitro diagnostic device, or a pattern or signal from a signal-acquisition system.</td><td>Likely satisfied if the checker uses the medication order and interaction table only; must be re-tested if waveforms or device feeds are added.</td></tr>
+<tr><td>2 — Medical information</td><td>Intended to display, analyse or print medical information about a patient or other medical information such as guidelines.</td><td>Likely satisfied for an interaction table and the patient medication list.</td></tr>
+<tr><td>3 — Supports an HCP</td><td>Intended to support or provide recommendations to a health care professional about prevention, diagnosis or treatment; patient- or caregiver-directed software fails.</td><td>Risk: a dispense-blocking hard stop at the pharmacy desk can read as a directive rather than decision support, particularly if the user is a pharmacist acting at speed.</td></tr>
+<tr><td>4 — Reviewable basis</td><td>Enables the HCP to independently review the basis for the recommendation so that it is not the intent that the HCP rely primarily on it. Intended use, inputs, method, validation and patient-specific knowns and unknowns should be disclosed without information overload. Time-critical decisions and opaque bases fail; automation bias is the stated concern.</td><td>Highest risk. "Fail closed without visible basis" is the opposite of criterion 4: the system blocks the action and shows no grounds for review. At a dispensing step the task may also be time-critical, which independently fails criterion 4.</td></tr>
+</tbody>
+</table>
+<p>The 2026 guidance makes one narrow change: a single specific recommendation still fails criterion 3, but FDA intends enforcement discretion where only one option is clinically appropriate; this is discretion, not a statutory exclusion, and can be revised. Enforcement discretion does not cure a failure of criterion 4. Status: guidance, nonbinding; the four criteria are statutory. FDA has not written a separate LLM rule; the same four criteria apply.</p>
+
+<h3>7.2 Why the described shape is risky <span class="tag">UNCERTAIN</span></h3>
+<p>Jurisdiction: United States and EU. The canonical register records the checker as in flight (CLIN-02), the database as hard-stopping dispense on contraindication (CLIN-04), pre-claim drug-name masking as not working (CLIN-03), and the override policy as requiring a named clinical safety officer who has not been appointed (G-68/G-82). Internal rule HS-02 requires an actor, timestamp and non-empty encrypted reason for any override. There is no intended-use statement (dd-16), no clinical risk file (dd-18) and no visible-basis design record. Counsel question: does the intended use make the checker a device because it directs an action rather than informing a clinician, and does the absence of a reviewable basis remove the non-device exclusion? No classification conclusion is stated here.</p>
+
+<h3>7.3 EU MDR Rule 11 <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: EU/EEA. Instrument: Regulation (EU) 2017/745 (MDR), Annex VIII, Rule 11, in force since 26 May 2021. Software intended to provide information used to take decisions for diagnostic or therapeutic purposes is Class IIa as a minimum, escalating to IIb or III where the decision could cause death or irreversible deterioration, or serious deterioration with surgical intervention. MDCG 2019-11 on qualification and classification of software (guidance, revised 2025) assists interpretation but is not law. A contraindication hard stop at dispense is plausibly information used for a therapeutic decision; the class depends on intended use and severity of harm. Status: Rule 11 in force; Wumi class undetermined.</p>
+
+<h3>7.4 Pakistan DRAP <span class="tag">ENACTED</span></h3>
+<p>Jurisdiction: Pakistan. Instrument: Medical Devices Rules 2017, notified 16 January 2018, updated to April 2022, under the DRAP Act 2012. Registration, licensing, import and classification of devices are within DRAP's mandate; the regulatory position on software as a medical device is described by the IBA (3 May 2024) as lacking clarity. Counsel must obtain a classification ruling or written view before any Pakistan clinical claim about the checker. Status: Rules in force; software classification unclear.</p>
+</section>
+
+<section>
+<h2>8. Cross-border consent, research secondary use and public-health or humanitarian constraints</h2>
+<p class="lead">Three Wumi narratives collide with the current architecture and with law: patient-held portability, consented real-world data for research, and any emergency or humanitarian access.</p>
+
+<h3>8.1 Cross-border consent</h3>
+<p>Jurisdiction: all target markets. Instruments: GDPR Arts 44–46 and 49; Saudi Data Transfer Regulation (1 September 2024); draft PDPB 2023 cross-border provisions; PMDC professional code (cross-border transfer requires informed consent, per IBA 2024). Wumi's internal rules require a written decision for cross-border storage or processing (DG-06) and state that cross-border processing is a legal decision, not an engineering default (P-05, "[PENDING FOUNDER/LEGAL]"). No transfer map, no hosted-region decision and no processor register exist. Patient consent in the product is scoped to clinical categories and providers; it has not been designed as a jurisdiction-specific transfer consent. Counsel must determine whether one consent record can serve all regimes and what separate notices or safeguards are required.</p>
+
+<h3>8.2 Research secondary use</h3>
+<p>Jurisdiction: EU/EEA and Pakistan. Instruments: GDPR Art 9(2)(j) with Art 89 safeguards; EHDS Chapter IV from 26 March 2029; draft PDPB 2023; PMDC requirements for research and international collaboration reported by secondary sources. The canonical register is unambiguous that de-identification does not exist (SEC-06; P-10) and that the research engine is blocked (G-47), while the second investor-answer-bank lineage claims "all research data is strictly anonymized" and licensing of anonymised regional datasets to pharma. That lineage is contradicted and must be quarantined. No research-ethics framework exists (dd-34; gap register). Counsel question: can any research secondary use be lawful before de-identification exists, and what ethics and governance approvals are preconditions?</p>
+
+<h3>8.3 Public-health and humanitarian constraints</h3>
+<p>Jurisdiction: all target markets. Instruments: GDPR Arts 6(1)(e), 9(2)(i) and 9(2)(c); EHDS public-health and secondary-use provisions; PECA 2016 for unauthorised disclosure; national disease-reporting duties (to be identified by counsel per jurisdiction). Wumi's break-glass design is loud rather than silent (reason required, rate-limited, audited, patient-visible), which is a sound starting point but not a legal authorisation. The gap register records that the humanitarian protocol session dd-36 has no evidence base and recommends descoping or an explicit founder mandate; no war-zone or humanitarian claim may be made from this memorandum. Counsel must define the lawful emergency and notifiable-disease pathways, the minimum necessary data, the recipient, the deadline and the patient-notice rule.</p>
+</section>
+
+<section>
+<h2>9. Counsel question register</h2>
+<p class="lead">Numbered questions for qualified counsel. Each row states why the answer matters and what decision would change if the answer came back the other way. None of these questions is answered by this memorandum.</p>
+<table>
+<thead><tr><th>No.</th><th>Question for qualified counsel</th><th>Why it matters</th><th>Answer that changes a decision</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>Confirm WUMI HEALTH (PRIVATE) LIMITED is in good standing under the Companies Act 2017 and that no second Wumi entity exists.</td><td>Determines who contracts with clinics and which entity appears in the data room.</td><td>A second entity or a lapse changes the corporate chart and every contract party.</td></tr>
+<tr><td>Q2</td><td>Reconcile the 2-Sep-2025 $0 audit with the 51/49 cap table and $20K bootstrap; confirm the restatement route and timing.</td><td>Hardest DD finding; blocks data-room opening.</td><td>A restatement that cannot be produced before sharing blocks the raise process.</td></tr>
+<tr><td>Q3</td><td>State the exact current status of both 2023 PDPB initiatives and of any successor bill as at the memorandum date.</td><td>Determines whether any PDPB-style consent design is a legal requirement or a design choice.</td><td>Enactment would change lawful-basis, breach and transfer design immediately; draft status means the current consent model is aspirational only.</td></tr>
+<tr><td>Q4</td><td>Identify whether any data-protection authority has been constituted and where complaint and breach filings go in Pakistan.</td><td>No regulator is currently identified; incident runbook step 5 is blocked.</td><td>Naming a regulator completes the breach runbook and the privacy notice.</td></tr>
+<tr><td>Q5</td><td>Confirm the exact PECA 2016 sections and the 2025 amendment commencement date relevant to health-data access and disclosure.</td><td>PECA is the de facto framework; section mapping in this memo is from secondary sources.</td><td>Correct sections change the threat model and the wording of security disclosures.</td></tr>
+<tr><td>Q6</td><td>Is there any in-force localisation or cross-border restriction for health data in Pakistan, and in which instrument?</td><td>Conflicts with the unverified assertion that no localisation rule is in force.</td><td>An in-force rule forces a Pakistan-hosted region and invalidates any offshore AI plan.</td></tr>
+<tr><td>Q7</td><td>Give the exact PMDC code title, section and date for the cross-border informed-consent prohibition, and confirm its application to a non-clinic software vendor.</td><td>The rule is reported by secondary source only and underpins every cross-border patient-data design decision.</td><td>If it binds Wumi directly, a separate jurisdiction-specific consent screen is required.</td></tr>
+<tr><td>Q8</td><td>Confirm the legal basis and terms for using CNIC as the permanent medical-record number and for private-sector NADRA/Nishan lookups.</td><td>Identity anchor is the core of the product; approval is pending and the seam returns "unverified".</td><td>A prohibition or condition changes the identity model and the Pakistan product launch.</td></tr>
+<tr><td>Q9</td><td>Confirm NADRA Nishan application status and what may lawfully be represented before approval.</td><td>Marketing and data-room copy must not imply verification.</td><td>Approval date permits a "verified" claim; absence keeps the "unverified by design" label mandatory.</td></tr>
+<tr><td>Q10</td><td>Classify the interaction checker under DRAP Medical Devices Rules 2017 and confirm registration or import obligations.</td><td>Determines whether Pakistan clinical deployment requires a device licence.</td><td>Device classification adds a registration workstream and delays Phase 06 launch.</td></tr>
+<tr><td>Q11</td><td>Confirm whether the draft National Data Governance Policy applies to private health-data processors or only to federal agencies.</td><td>A draft must not be presented as binding on Wumi.</td><td>Private-sector scope would create a new compliance workstream before launch.</td></tr>
+<tr><td>Q12</td><td>Does PDPL apply to Wumi on each proposed Saudi pathway, and what is the lawful basis for sensitive health data?</td><td>Gates any KSA revenue assumption and any patient-facing KSA product.</td><td>Applicability requires a DPO/DPIA/notice/RoPA workstream before first KSA clinic.</td></tr>
+<tr><td>Q13</td><td>Specify the Article 29 transfer mechanism for KSA-to-Pakistan or KSA-to-cloud transfers and any localisation condition.</td><td>No transfer map exists; hosted region undecided.</td><td>The answer fixes the hosted region and the AI-provider shortlist.</td></tr>
+<tr><td>Q14</td><td>State the legal basis and exact certification requirement for NPHIES access by a software vendor versus a provider.</td><td>NPHIES certification is "not begun" and drives KSA revenue from FY2027.</td><td>Vendor certification in its own name adds an application and testing gate to the plan.</td></tr>
+<tr><td>Q15</td><td>Does GDPR Art 3(2) apply to the diaspora patient pathway or to any EU clinic customer, and is an Art 27 EU representative required?</td><td>Determines whether EU compliance obligations attach at all.</td><td>A "yes" requires an EU representative, an Art 30 record and a EU-facing notice before launch.</td></tr>
+<tr><td>Q16</td><td>For each purpose, identify the Art 6 basis and the Art 9(2) condition, including emergency care and audit logging.</td><td>The current consent model is a design rule, not a lawful-basis analysis.</td><td>A missing Art 9 condition means the processing must stop or be redesigned.</td></tr>
+<tr><td>Q17</td><td>Can an absolute "denial always wins" rule coexist with GDPR Arts 9(2)(c)/(h)/(i) and EHDS Chapter IV, and what override, notice and audit are required?</td><td>This is the central product-law collision in the memorandum.</td><td>A lawful-override requirement changes the RLS rule, the break-glass design and the patient notice.</td></tr>
+<tr><td>Q18</td><td>What are the EHDS Article 105 phase dates as finally published, and does one-day entry-into-force discrepancy matter?</td><td>The canonical register and one secondary timeline differ by a day.</td><td>A corrected date shifts the compliance programme calendar and the deck's "March 2029" claim.</td></tr>
+<tr><td>Q19</td><td>Is Wumi a HIPAA covered entity or business associate on each US pathway, and are BAAs required with which parties?</td><td>No HIPAA determination exists and no HIPAA claim may be made.</td><td>A "business associate" answer requires BAAs before any US PHI flows and changes the processor contract pack.</td></tr>
+<tr><td>Q20</td><td>Which non-HIPAA US regimes apply to a direct-to-consumer diaspora health app?</td><td>HIPAA non-applicability does not mean no regulation.</td><td>FTC or state-law applicability changes the notice, breach and data-sale design.</td></tr>
+<tr><td>Q21</td><td>Under FDA's January 2026 CDS guidance, is the interaction checker non-device CDS if it hard-stops dispense without showing its basis?</td><td>Criterion 4 is the likely failure point and the current design is "fail closed without visible basis".</td><td>A device determination requires a regulatory pathway, a quality system and a named safety officer before Phase 06.</td></tr>
+<tr><td>Q22</td><td>Under EU MDR Rule 11, what class applies and is a notified body required for the checker in an EU deployment?</td><td>Class IIa or higher changes evidence, documentation and cost.</td><td>A notified-body route removes the EU deployment from the near-term plan.</td></tr>
+<tr><td>Q23</td><td>Can any research secondary use be lawful before de-identification exists, under GDPR Art 9(2)(j)/Art 89 or EHDS Chapter IV?</td><td>P-10/G-47 block research now; the answer bank claims anonymised data licensing.</td><td>A "no" answer makes the research and data-licensing thesis unpublishable and requires reframing dd-09 and dd-34.</td></tr>
+<tr><td>Q24</td><td>What are the breach-notification recipients and deadlines in each target jurisdiction, and does the internal runbook need a per-jurisdiction branch?</td><td>The runbook's final step is marked [PENDING LEGAL] and no breach log exists.</td><td>Deadlines change the containment and notification design and the S1 response target.</td></tr>
+<tr><td>Q25</td><td>What retention periods apply to clinical records, identifiers, financial records and audit in each jurisdiction?</td><td>All four retention numbers in DATA-GOVERNANCE.md §3 are drafts pending legal input.</td><td>Legal retention overrides any patient erasure workflow and determines whether P-12 is correctly shaped.</td></tr>
+<tr><td>Q26</td><td>Who are the processors and sub-processors, and which DPAs and transfer safeguards are required for each?</td><td>G-46 processor register is missing; AI and messaging providers are contemplated.</td><td>A processor that cannot be contracted under a DPA must be removed from the architecture.</td></tr>
+<tr><td>Q27</td><td>Is a patient-held record with clinician-authored content a legitimate "data portability" product under GDPR Art 20, and what export format is required?</td><td>G-43 export path is missing; the product thesis depends on portability.</td><td>A defined format requirement changes the export feature scope and the moat narrative.</td></tr>
+<tr><td>Q28</td><td>What public-health reporting and emergency-access duties attach per jurisdiction, and what is the minimum necessary disclosure?</td><td>Defines the lawful boundary of break-glass and notifiable-disease pathways.</td><td>A mandatory report to an authority changes the consent screen and the audit record.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>10. Evidence and classification appendix</h2>
+<p class="lead">Evidence IDs resolve to the Canonical Fact Register and Evidence Register. Classification codes: V VERIFIED, C CORROBORATED, M MANAGEMENT-REPORTED, P PLANNED, PR PROPOSED, U UNVERIFIED, X CONTRADICTED, MISSING no evidence located.</p>
+
+<h3>10.1 Evidence IDs relied on</h3>
+<table>
+<thead><tr><th>ID</th><th>Supports</th><th>Class</th><th>Limitation carried into this memorandum</th></tr></thead>
+<tbody>
+<tr><td>LEG-01 to LEG-06</td><td>Corporate identity, incorporation, identifiers, address, tax office</td><td>V</td><td>Primary SECP and registration instruments; exact name spelling controls</td></tr>
+<tr><td>LEG-07 / LEG-08</td><td>Only Pakistan entity exists; Delaware C Corp future intent</td><td>C / PR</td><td>Future structure must be labelled as intent</td></tr>
+<tr><td>COR-01 / COR-02 / COR-06 / COR-07</td><td>Shareholding 51/49; $0 audit; restatement; cap locked</td><td>C / V / V / M</td><td>Primary audit contradicts cap table; COR-06 class V, conflict X</td></tr>
+<tr><td>LEG-09</td><td>PDPB 2023 draft; PECA de facto; no localisation in force</td><td>U</td><td>No counsel opinion; the core issue this memo escalates</td></tr>
+<tr><td>LEG-10</td><td>NPHIES certification not begun</td><td>M</td><td>No application or correspondence evidenced</td></tr>
+<tr><td>LEG-11</td><td>SBP EMI licence gates PK payments</td><td>M</td><td>No licence application evidence</td></tr>
+<tr><td>LEG-12 / LEG-13</td><td>NADRA Nishan application reported submitted; signed cover letter exists</td><td>M / V</td><td>No filed date; delivery and response absent</td></tr>
+<tr><td>REG-01</td><td>EHDS entry into force 25-Mar-2025 derived from primary Art 105; exchange mandatory Mar-2029</td><td>V</td><td>Canonical 26-Mar is likely a one-day register error; barred from external use pending counsel (Q18)</td></tr>
+<tr><td>REG-03</td><td>One Patient One ID, Apr-2025; CNIC becomes medical record number</td><td>C</td><td>Official/press citation; legal basis for private use not determined</td></tr>
+<tr><td>REG-06</td><td>PK health-data residency and breach duties unresolved</td><td>U</td><td>Explicit dd-01/03/07 blocker</td></tr>
+<tr><td>SEC-01</td><td>Consent denial-always-wins enforced in RLS</td><td>V</td><td>Architecture verified; lawfulness of absolute denial not determined</td></tr>
+<tr><td>SEC-03 / SEC-04</td><td>Vault-managed key encryption; cipher columns 13 versus 18</td><td>V / X</td><td>Time-series conflict; never state "AES-256"</td></tr>
+<tr><td>SEC-05</td><td>Single DEK for all PHI (E-06)</td><td>V</td><td>Open cryptographic gap to disclose, not conceal</td></tr>
+<tr><td>SEC-06</td><td>No de-identification; no clinical data leaves tenant; research blocked</td><td>V</td><td>Class V; contradicts answer-bank anonymisation and licensing claims (conflict X)</td></tr>
+<tr><td>SEC-08</td><td>Exposed credentials in source folder</td><td>V</td><td>Critical; rotate before any data-room share</td></tr>
+<tr><td>CLIN-01 / CLIN-06</td><td>Clinical loop shipped on seeded data; zero real clinics or payers</td><td>V</td><td>No clinical evidence for device or efficacy claims</td></tr>
+<tr><td>CLIN-02</td><td>Pharmacy fail-closed interaction checker in flight</td><td>P</td><td>Planned/in flight only; classification undetermined</td></tr>
+<tr><td>CLIN-03 / CLIN-04</td><td>Drug masking not working; DB hard-stops dispense; policy needs named officer</td><td>V / M</td><td>G-68/G-82 open; no signed contraindication policy</td></tr>
+<tr><td>TECH-07 / TECH-11</td><td>Flutter/Supabase/FHIR/RLS; workstation not deployed; region undecided</td><td>V</td><td>Transfer map and processor chain unavailable</td></tr>
+<tr><td>GTM-10</td><td>No named advisors; founder fields blank</td><td>MISSING</td><td>Use as UNVERIFIED; relevant to governance evidence only</td></tr>
+</tbody>
+</table>
+
+<h3>10.2 Primary and official sources retrieved (18 November 2026)</h3>
+<table>
+<thead><tr><th>Instrument / source</th><th>Date</th><th>Status</th><th>URL</th></tr></thead>
+<tbody>
+<tr><td>Senate of Pakistan, Bill Summary, The Personal Data Protection Bill 2023 (Bill No. 1182)</td><td>Introduced 13 Feb 2023; record accessed 18 Nov 2026</td><td>Disposed / withdrawn; not law</td><td>senate.gov.pk/en/billsummary.php?bid=1182</td></tr>
+<tr><td>MoITT draft Personal Data Protection Bill 2023 (ICNL text)</td><td>Final draft 19 May 2023</td><td>Draft</td><td>icnl.org/wp-content/uploads/Personal-Data-Protection-Bill-2023.pdf</td></tr>
+<tr><td>DLA Piper, Data Protection Laws of the World — Pakistan</td><td>Last modified 17 Mar 2026</td><td>Secondary current-state summary</td><td>dlapiperdataprotection.com/index.html?t=law&amp;c=PK</td></tr>
+<tr><td>Digital Nation Pakistan Act 2025 (Pakistan Code text)</td><td>Enacted 29 Jan 2025</td><td>Enacted</td><td>pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5praQ==-sg-jjjjjjjjjjjjj</td></tr>
+<tr><td>NADRA Verification Services (Ordinance s 7(1)(i))</td><td>Ordinance 2000</td><td>Enacted</td><td>nadra.gov.pk/verification</td></tr>
+<tr><td>DRAP, Medical Devices Rules 2017 (official PDF)</td><td>Notified 16 Jan 2018; updated Apr 2022</td><td>Enacted</td><td>dra.gov.pk/wp-content/uploads/2022/10/Medical-Devices-Rules-2017-updated-upto-april-2022-2.pdf</td></tr>
+<tr><td>IBA Global Insight, legal and regulatory dynamics in Pakistan digital health</td><td>3 May 2024</td><td>Secondary; PMDC cross-border consent reported</td><td>ibanet.org/legal-and-regulatory-dynamrics-in-Pakistans-digital-health-industry</td></tr>
+<tr><td>ITIF, Pakistan's Cross-Border Data Transfer Regulation</td><td>16 May 2025</td><td>Secondary; describes draft PDPB localisation</td><td>itif.org/publications/2025/05/16/pakistan-cross-border-data-transfer-regulation/</td></tr>
+<tr><td>Saudi PDPL transfer guidance (PwC, PDPL Part 3, 2nd ed.)</td><td>Data Transfer Regulation in force 1 Sep 2024</td><td>Enacted / secondary analysis</td><td>pwc.com/m1/en/media-centre/2024/documents/PDPL-Part-3-EN-2nd-Edition.pdf</td></tr>
+<tr><td>SDAIA, Regulation on Personal Data Transfer Outside the Kingdom (English)</td><td>1 Sep 2024</td><td>Enacted</td><td>sdaia.gov.sa/en/Research/Documents/RegulationonPersonalData.pdf</td></tr>
+<tr><td>GDPR Arts 3, 6, 9, 20, 27, 49 (consolidated text)</td><td>In force 25 May 2018</td><td>Enacted</td><td>gdpr-info.eu/art-3-gdpr/ and corresponding article pages</td></tr>
+<tr><td>Regulation (EU) 2025/327 (EHDS), Official Journal</td><td>Signed 11 Feb 2025; published 5 Mar 2025</td><td>Enacted; phased application</td><td>eur-lex.europa.eu/eli/reg/2025/327/oj</td></tr>
+<tr><td>EHDS Article 105 phase timeline (secondary synthesis)</td><td>Accessed 18 Nov 2026</td><td>Secondary; confirm against OJ text</td><td>saludcomply.com/en/ehds/timeline/</td></tr>
+<tr><td>FDA, Clinical Decision Support Software guidance page and final guidance</td><td>Issued 6 Jan 2026; re-issued 29 Jan 2026</td><td>Guidance, nonbinding</td><td>fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software</td></tr>
+<tr><td>FD&amp;C Act s 520(o)(1)(E) and 21st Century Cures Act s 3060</td><td>13 Dec 2016</td><td>Enacted statute</td><td>21 U.S.C. 360j(o)</td></tr>
+<tr><td>Regulation (EU) 2017/745 (MDR), Annex VIII Rule 11; MDCG 2019-11</td><td>MDR in force 26 May 2021</td><td>Enacted rule / guidance</td><td>eur-lex.europa.eu (2017/745); health.ec.europa.eu MDCG 2019-11</td></tr>
+<tr><td>HHS covered entities and business associates; 45 CFR 160.103 (Cornell LII mirror)</td><td>Current as accessed 18 Nov 2026</td><td>Enacted regulation</td><td>hhs.gov/hipaa/for-professionals/covered-entities/index.html; law.cornell.edu/cfr/text/45/160.103</td></tr>
+<tr><td>NPHIES provider implementation guide and Academy</td><td>Accessed 18 Nov 2026</td><td>Platform requirements</td><td>portal.nphies.sa/ig/; v-academy.nphies.sa/en</td></tr>
+</tbody>
+</table>
+
+<h3>10.3 Unverified, missing and conflicting items</h3>
+<ul>
+<li>Counsel opinions on PDPB, PECA, data residency, breach-notification duties and NPHIES: no opinion located. All are MISSING-class.</li>
+<li>NADRA approval and filed application date: no document located. NPHIES application and correspondence: no document located. Licence register: no document located.</li>
+<li>Processor and DPA register, retention schedule, breach log, cross-border transfer map, DPIA and de-identification method: all MISSING (dd-03 to dd-09 gaps).</li>
+<li>Hosted production region undecided; prior Supabase project DNS-fails; no hosted PITR drill. Transfer analysis cannot be completed until the region is fixed.</li>
+<li>Intended-use determination, clinical risk file, named clinical safety officer and signed contraindication policy: absent (dd-16 to dd-19 gaps).</li>
+<li>Research-ethics framework, advisory board and humanitarian protocol: no source material at all (dd-34 to dd-36 gaps).</li>
+<li>Conflicts requiring resolution: EHDS entry-into-force 25 versus 26 March 2025; PHI cipher columns 13 versus 18; "strictly anonymized" research data versus P-10 no de-identification; PDPB status assertion unverified; "Muhammad" versus "Muhammed" Musa spelling; $0 audit versus 51/49 cap table.</li>
+<li>The second investor-answer-bank lineage ($95M FY30 ARR, 2.2B SAM, 2.5% rails take, anonymisation claims, legacy $222M) is quarantined and must not be used to support any statement in this memorandum.</li>
+</ul>
+<p class="small">Closing instruction: this memorandum is a question set. No item becomes a compliance statement, a counsel opinion, or a data-room assertion until qualified counsel answers it in writing and the canonical register is updated with a dated citation.</p>
+</section>
+</body></html>

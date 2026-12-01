@@ -1,0 +1,49 @@
+- generic [active] [ref=f2e1]:
+  - main [ref=f2e2]:
+    - navigation [ref=f2e3]:
+      - generic [ref=f2e4]: Wumi
+      - link "Overview" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f2e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f2e7] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f2e8] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f2e9] [cursor=pointer]:
+        - /url: /worklist
+      - button "Sign out" [ref=f2e11]
+    - heading "Schedule" [level=1] [ref=f2e12]
+    - paragraph [ref=f2e13]: Wumi Dev Clinic · Asia/Karachi · 14 open slots
+    - generic [ref=f2e14]:
+      - generic [ref=f2e15]:
+        - text: Patient CNIC or card
+        - textbox "Patient CNIC or card" [ref=f2e16]:
+          - /placeholder: CNIC 35201-1222333-4 or card token
+          - text: 35201-1222333-4
+      - generic [ref=f2e17]:
+        - text: Date
+        - textbox "Date" [ref=f2e18]: 2026-11-09
+      - button "Find" [ref=f2e19]
+    - generic [ref=f2e20]:
+      - paragraph [ref=f2e21]: Dev Patient
+      - paragraph [ref=f2e22]: WMH-SH36G8PD · male · born 1990-04-12
+      - paragraph [ref=f2e23]: Pick an open slot below to book this patient.
+    - generic [ref=f2e24]:
+      - heading "Open slots · 14" [level=2] [ref=f2e25]
+      - generic [ref=f2e26]:
+        - button "09:00–09:30" [ref=f2e28]
+        - button "09:30–10:00" [ref=f2e30]
+        - button "10:00–10:30" [ref=f2e32]
+        - button "10:30–11:00" [ref=f2e34]
+        - button "11:00–11:30" [ref=f2e36]
+        - button "11:30–12:00" [ref=f2e38]
+        - button "12:00–12:30" [ref=f2e40]
+        - button "12:30–13:00" [ref=f2e42]
+        - button "17:00–17:30" [ref=f2e44]
+        - button "17:30–18:00" [ref=f2e46]
+        - button "18:00–18:30" [ref=f2e48]
+        - button "18:30–19:00" [ref=f2e50]
+        - button "19:00–19:30" [ref=f2e52]
+        - button "19:30–20:00" [ref=f2e54]
+  - alert [ref=f2e55]

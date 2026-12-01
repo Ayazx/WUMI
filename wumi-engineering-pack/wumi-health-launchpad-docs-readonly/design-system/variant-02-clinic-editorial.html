@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wumi Health - Variant 02 Clinic Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    :root {--paper: #f7f7f1;--editorial: #f1f8dd;--card: #ffffff;--ink: #0a0a0a;--muted: #525a54;--emerald: #1a7b4d;--leaf: #25c77a;--acid-start: #c7ff2e;--acid-end: #a7e302;--hairline: rgba(10, 10, 10, .12);--hairline-soft: rgba(10, 10, 10, .08);--shadow-soft: 0 18px 50px rgba(10, 10, 10, .08), 0 1px 0 rgba(255, 255, 255, .9) inset;--shadow-tight: 0 10px 28px rgba(10, 10, 10, .07), 0 0 0 1px rgba(10, 10, 10, .08);--focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);--font-display: "The Seasons", "Cormorant Garamond", Georgia, serif;--font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;--radius-card: 18px;--radius-button: 10px;--radius-pill: 999px;--max: 1180px;--section-y: 104px;--gutter: 24px;--ease: cubic-bezier(.2, 0, 0, 1);}* {box-sizing: border-box;}html {background: var(--paper);}body {margin: 0;min-width: 320px;background:linear-gradient(90deg, var(--hairline-soft) 1px, transparent 1px) 50% 0 / min(92px, 20vw) 100%,var(--paper);color: var(--ink);font-family: var(--font-body);font-size: 16px;line-height: 1.55;text-rendering: geometricPrecision;}a {color: var(--emerald);text-decoration-thickness: 1px;text-underline-offset: 4px;}a:hover {color: color-mix(in oklch, var(--emerald), var(--ink) 18%);}button,input,select,textarea {font: inherit;}button,a,input,select,textarea {transition: box-shadow 160ms var(--ease), transform 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);}:focus-visible {outline: none;box-shadow: var(--focus);}.wrap {width: min(var(--max), calc(100% - var(--gutter) * 2));margin: 0 auto;}.section {padding: var(--section-y) 0;}.section + .section {border-top: 1px solid var(--hairline);}.section-header {display: grid;grid-template-columns: minmax(0, 1fr) minmax(240px, 390px);gap: 36px;align-items: end;margin-bottom: 36px;}.eyebrow,.mono,.meta-line {font-family: var(--font-mono);font-size: 12px;letter-spacing: .04em;text-transform: uppercase;}.eyebrow {color: var(--emerald);margin: 0 0 14px;}h1,h2,h3,.display {font-family: var(--font-display);font-weight: 400;letter-spacing: 0;color: var(--ink);}h1 {margin: 0;max-width: 900px;font-size: 76px;line-height: .94;}h2 {margin: 0;font-size: 54px;line-height: 1;}h3 {margin: 0;font-size: 30px;line-height: 1.08;}em {font-family: var(--font-display);font-style: italic;font-weight: 400;}p {margin: 0;}.lead {max-width: 680px;color: var(--muted);font-size: 20px;line-height: 1.5;}.muted {color: var(--muted);}.small {font-size: 14px;line-height: 1.45;}.hairline-row {display: grid;grid-template-columns: 220px minmax(0, 1fr);gap: 28px;padding: 22px 0;border-top: 1px solid var(--hairline);}.hairline-row:last-child {border-bottom: 1px solid var(--hairline);}.card {background: var(--card);border-radius: var(--radius-card);box-shadow: var(--shadow-soft);}.card-hover {transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);}.card-hover:hover {transform: translateY(-2px);box-shadow: 0 24px 58px rgba(10, 10, 10, .1), 0 1px 0 rgba(255, 255, 255, .9) inset;}.btn {min-height: 44px;display: inline-flex;align-items: center;justify-content: center;gap: 9px;border: 0;border-radius: var(--radius-button);padding: 11px 16px;color: var(--ink);background: transparent;text-decoration: none;cursor: pointer;white-space: nowrap;}.btn:hover {transform: translateY(-1px);}.btn-primary {background: var(--ink);color: var(--paper);box-shadow: 0 1px 0 rgba(255, 255, 255, .16) inset, 0 10px 22px rgba(10, 10, 10, .1);}.btn-primary:hover {background: color-mix(in oklch, var(--ink), var(--emerald) 18%);color: var(--paper);}.btn-secondary {background: var(--card);color: var(--ink);box-shadow: var(--shadow-tight);}.btn-secondary:hover {background: color-mix(in oklch, var(--card), var(--paper) 38%);color: var(--ink);}.btn-ghost {box-shadow: inset 0 0 0 1px var(--hairline);}.btn-ghost:hover {background: color-mix(in oklch, var(--card), var(--paper) 35%);}.btn-pill {min-height: 38px;border-radius: var(--radius-pill);padding: 8px 14px;color: var(--emerald);box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--emerald), transparent 68%);}.btn-small {min-height: 34px;padding: 7px 10px;border-radius: 8px;font-size: 13px;}.btn-icon {width: 44px;padding: 0;border-radius: 12px;background: var(--card);box-shadow: var(--shadow-tight);}.btn[disabled],.btn-disabled {cursor: not-allowed;color: color-mix(in oklch, var(--muted), var(--paper) 38%);background: color-mix(in oklch, var(--paper), var(--card) 50%);box-shadow: inset 0 0 0 1px var(--hairline-soft);transform: none;}.masthead {padding: 26px 0 72px;}.topbar {display: flex;align-items: center;justify-content: space-between;gap: 18px;padding: 14px 0 54px;}.wordmark {display: inline-flex;align-items: center;gap: 10px;color: var(--ink);font-weight: 700;text-decoration: none;}.mark {width: 30px;height: 30px;display: grid;place-items: center;border-radius: 50%;color: var(--ink);background: var(--leaf);font-family: var(--font-mono);font-size: 13px;font-weight: 600;}.masthead-grid {display: grid;grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);gap: 52px;align-items: end;}.masthead-copy {display: grid;gap: 26px;}.masthead-card {padding: 28px;display: grid;gap: 22px;}.cta-row,.button-row,.chip-row {display: flex;flex-wrap: wrap;gap: 12px;align-items: center;}.principle-grid {display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 18px;}.principle-card {min-height: 230px;padding: 24px;display: grid;align-content: space-between;gap: 28px;}.number {font-family: var(--font-mono);font-size: 12px;color: var(--emerald);}.palette-grid {display: grid;grid-template-columns: repeat(5, minmax(0, 1fr));gap: 12px;}.swatch {min-height: 168px;padding: 14px;display: grid;align-content: space-between;background: var(--card);border-radius: 16px;box-shadow: var(--shadow-tight);}.swatch-fill {height: 74px;border-radius: 12px;box-shadow: inset 0 0 0 1px var(--hairline-soft);}.swatch strong {display: block;margin-top: 14px;color: var(--ink);}.swatch code {display: block;margin-top: 4px;color: var(--muted);font-family: var(--font-mono);font-size: 12px;}.type-stack {display: grid;gap: 0;border-top: 1px solid var(--hairline);}.type-row {display: grid;grid-template-columns: 170px minmax(0, 1fr) 180px;gap: 24px;align-items: baseline;padding: 23px 0;border-bottom: 1px solid var(--hairline);}.specimen-display {font-family: var(--font-display);font-weight: 400;line-height: .98;}.specimen-body {font-family: var(--font-body);font-weight: 400;line-height: 1.48;}.specimen-mono {font-family: var(--font-mono);line-height: 1.35;}.size-76 { font-size: 76px; }.size-54 { font-size: 54px; }.size-36 { font-size: 36px; }.size-24 { font-size: 24px; }.size-20 { font-size: 20px; }.size-16 { font-size: 16px; }.size-14 { font-size: 14px; }.size-12 { font-size: 12px; }.foundation-grid {display: grid;grid-template-columns: 1.2fr .8fr .9fr;gap: 18px;}.panel {padding: 24px;}.spacing-ladder {display: grid;gap: 12px;margin-top: 22px;}.ladder-row {display: grid;grid-template-columns: 70px minmax(0, 1fr) 58px;gap: 12px;align-items: center;font-family: var(--font-mono);font-size: 12px;color: var(--muted);}.ladder-bar {height: 10px;border-radius: 999px;background: var(--ink);}.radius-chip {display: inline-flex;align-items: center;min-height: 42px;padding: 9px 13px;background: var(--card);box-shadow: inset 0 0 0 1px var(--hairline);color: var(--ink);font-size: 14px;}.elevation-sample {height: 112px;display: grid;place-items: center;background: var(--card);color: var(--muted);border-radius: var(--radius-card);}.component-shelf {display: grid;gap: 16px;}.shelf-row {padding: 20px;display: grid;gap: 14px;background: var(--card);border-radius: var(--radius-card);box-shadow: var(--shadow-tight);}.form-grid {display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 16px;}.field {display: grid;gap: 8px;}.field label,.control-title {color: var(--ink);font-size: 13px;font-weight: 700;}.field input,.field select,.field textarea {width: 100%;min-height: 46px;border: 0;border-radius: 12px;padding: 12px 13px;background: var(--card);color: var(--ink);box-shadow: inset 0 0 0 1px var(--hairline);}.field textarea {min-height: 116px;resize: vertical;}.field input::placeholder,.field textarea::placeholder {color: color-mix(in oklch, var(--muted), var(--paper) 18%);}.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,.is-focused {box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--emerald), var(--ink) 10%), var(--focus);}.control-stack {display: grid;gap: 12px;align-content: start;}.checkline {min-height: 44px;display: flex;align-items: center;gap: 10px;color: var(--ink);}.checkline input {width: 20px;height: 20px;accent-color: var(--emerald);}.toggle {position: relative;width: 56px;height: 32px;display: inline-flex;flex: 0 0 auto;}.toggle input {position: absolute;opacity: 0;inset: 0;}.toggle-track {width: 100%;height: 100%;border-radius: var(--radius-pill);background: color-mix(in oklch, var(--muted), var(--paper) 64%);box-shadow: inset 0 0 0 1px var(--hairline);transition: background-color 160ms var(--ease);}.toggle-thumb {position: absolute;left: 4px;top: 4px;width: 24px;height: 24px;border-radius: 50%;background: var(--card);box-shadow: 0 3px 10px rgba(10, 10, 10, .15);transition: transform 180ms var(--ease);}.toggle input:checked + .toggle-track {background: var(--leaf);}.toggle input:checked ~ .toggle-thumb {transform: translateX(24px);}.badge {min-height: 28px;display: inline-flex;align-items: center;gap: 7px;padding: 5px 10px;border-radius: var(--radius-pill);background: var(--card);color: var(--ink);box-shadow: inset 0 0 0 1px var(--hairline);font-size: 13px;font-weight: 700;}.badge-dot {width: 8px;height: 8px;border-radius: 50%;background: var(--leaf);}.badge-live {color: var(--emerald);}.badge-inflight .badge-dot {background: var(--emerald);}.badge-alert .badge-dot {background: var(--ink);}.progress {height: 12px;overflow: hidden;border-radius: var(--radius-pill);background: color-mix(in oklch, var(--paper), var(--muted) 12%);box-shadow: inset 0 0 0 1px var(--hairline-soft);}.progress span {display: block;width: calc(6 / 13 * 100%);height: 100%;border-radius: inherit;background: var(--leaf);}.spinner {width: 34px;height: 34px;border-radius: 50%;border: 3px solid var(--hairline);border-top-color: var(--ink);animation: spin 850ms linear infinite;}.pulse-dot {width: 12px;height: 12px;border-radius: 50%;background: var(--leaf);box-shadow: 0 0 0 0 color-mix(in oklch, var(--leaf), transparent 20%);animation: pulse 1.6s var(--ease) infinite;}.skeleton {height: 18px;overflow: hidden;border-radius: var(--radius-pill);background: linear-gradient(90deg, var(--card), color-mix(in oklch, var(--paper), var(--muted) 10%), var(--card));background-size: 200% 100%;animation: shimmer 1.3s linear infinite;box-shadow: inset 0 0 0 1px var(--hairline-soft);}@keyframes spin {to { transform: rotate(360deg); }}@keyframes pulse {70% { box-shadow: 0 0 0 12px color-mix(in oklch, var(--leaf), transparent 100%); }100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--leaf), transparent 100%); }}@keyframes shimmer {to { background-position: -200% 0; }}.data-grid {display: grid;grid-template-columns: .75fr 1.25fr;gap: 18px;}.stat-card {padding: 28px;display: grid;align-content: space-between;min-height: 300px;}.mono-stat {font-family: var(--font-mono);font-size: 74px;line-height: .9;letter-spacing: -.02em;}.table-wrap {overflow-x: auto;border-radius: var(--radius-card);background: var(--card);box-shadow: var(--shadow-tight);}table {width: 100%;min-width: 560px;border-collapse: collapse;color: var(--ink);}th,td {padding: 16px;text-align: left;border-bottom: 1px solid var(--hairline-soft);white-space: nowrap;}th {color: var(--muted);font-family: var(--font-mono);font-size: 11px;font-weight: 500;text-transform: uppercase;letter-spacing: .05em;}tr:last-child td {border-bottom: 0;}.patient-cell {display: flex;align-items: center;gap: 10px;}.avatar {width: 34px;height: 34px;display: grid;place-items: center;flex: 0 0 auto;border-radius: 50%;background: var(--editorial);color: var(--ink);font-family: var(--font-mono);font-size: 12px;box-shadow: inset 0 0 0 1px var(--hairline-soft);}.nav-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 18px;}.pill-nav,.tabs,.breadcrumbs,.pagination {display: flex;flex-wrap: wrap;gap: 8px;align-items: center;}.pill-nav {padding: 8px;border-radius: var(--radius-pill);background: var(--card);box-shadow: var(--shadow-tight);}.nav-link,.tab,.page {min-height: 38px;display: inline-flex;align-items: center;justify-content: center;border-radius: var(--radius-pill);padding: 8px 12px;color: var(--ink);text-decoration: none;}.nav-link[aria-current="page"],.tab[aria-selected="true"],.page[aria-current="page"] {background: var(--ink);color: var(--paper);}.breadcrumbs span {color: var(--muted);}.feedback-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 18px;}.alert-banner {display: flex;align-items: flex-start;gap: 14px;padding: 16px;border-radius: var(--radius-card);background: var(--editorial);box-shadow: inset 0 0 0 1px var(--hairline-soft);}.toast {width: min(100%, 430px);padding: 15px 16px;display: flex;gap: 12px;align-items: center;background: var(--ink);color: var(--paper);border-radius: 14px;box-shadow: 0 18px 48px rgba(10, 10, 10, .16);}.modal-stage {position: relative;min-height: 300px;overflow: hidden;border-radius: var(--radius-card);background: color-mix(in oklch, var(--ink), transparent 88%);box-shadow: inset 0 0 0 1px var(--hairline);}.modal {position: absolute;inset: 28px;padding: 24px;display: grid;align-content: space-between;gap: 18px;background: var(--card);border-radius: var(--radius-card);box-shadow: var(--shadow-soft);}.empty-state {min-height: 260px;padding: 24px;display: grid;place-items: center;text-align: center;background: var(--card);border-radius: var(--radius-card);box-shadow: var(--shadow-tight);}.empty-state-inner {max-width: 320px;display: grid;justify-items: center;gap: 13px;}.empty-icon {width: 54px;height: 54px;display: grid;place-items: center;border-radius: 50%;background: var(--editorial);box-shadow: inset 0 0 0 1px var(--hairline-soft);}.tooltip-demo {position: relative;width: max-content;max-width: 100%;}.tooltip {position: absolute;left: 0;top: calc(100% + 10px);width: 250px;padding: 10px 12px;border-radius: 10px;background: var(--ink);color: var(--paper);font-size: 13px;box-shadow: 0 12px 32px rgba(10, 10, 10, .14);}.marketing-hero {padding: 36px;display: grid;grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);gap: 36px;align-items: center;}.hero-panel {padding: 22px;display: grid;gap: 14px;border-radius: 16px;background: var(--paper);box-shadow: inset 0 0 0 1px var(--hairline);}.hero-panel-row {display: grid;grid-template-columns: 1fr auto;gap: 12px;align-items: center;padding: 14px 0;border-top: 1px solid var(--hairline-soft);}.hero-panel-row:first-child {border-top: 0;}.editorial-band {background: var(--editorial);border-radius: var(--radius-card);padding: 28px;box-shadow: inset 0 0 0 1px var(--hairline-soft);}.bento {display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 14px;}.module-card {min-height: 180px;padding: 20px;display: grid;align-content: space-between;gap: 20px;background: var(--card);border-radius: var(--radius-card);box-shadow: var(--shadow-tight);}.stats-acid {padding: 30px;display: grid;grid-template-columns: repeat(4, minmax(0, 1fr));gap: 22px;border-radius: var(--radius-card);background: linear-gradient(135deg, var(--acid-start), var(--acid-end));color: var(--ink);box-shadow: inset 0 0 0 1px var(--hairline);}.acid-stat strong {display: block;margin-bottom: 6px;font-family: var(--font-mono);font-size: 30px;line-height: 1;}.marquee {overflow: hidden;padding: 16px 0;border-top: 1px solid var(--hairline);border-bottom: 1px solid var(--hairline);white-space: nowrap;}.marquee-track {display: inline-flex;gap: 28px;min-width: 200%;font-family: var(--font-display);font-size: 30px;animation: marquee 22s linear infinite;}@keyframes marquee {to { transform: translateX(-50%); }}.marketing-footer {display: grid;grid-template-columns: 1fr auto;gap: 20px;padding: 24px 0 0;border-top: 1px solid var(--hairline);}.product-frame {overflow: hidden;background: var(--card);border-radius: 22px;box-shadow: var(--shadow-soft);}.frame-chrome {display: flex;align-items: center;justify-content: space-between;gap: 16px;padding: 14px 18px;border-bottom: 1px solid var(--hairline-soft);}.window-dots {display: flex;gap: 6px;}.window-dots span {width: 10px;height: 10px;border-radius: 50%;background: color-mix(in oklch, var(--muted), var(--paper) 42%);}.dashboard {display: grid;grid-template-columns: 240px minmax(0, 1fr);min-height: 520px;}.sidebar {padding: 18px;background: var(--paper);border-right: 1px solid var(--hairline-soft);}.side-list {display: grid;gap: 6px;margin-top: 20px;}.side-item {min-height: 42px;display: flex;align-items: center;gap: 10px;padding: 10px 12px;border-radius: 12px;color: var(--ink);text-decoration: none;}.side-item.active {background: var(--ink);color: var(--paper);}.dashboard-main {padding: 24px;display: grid;gap: 18px;align-content: start;}.metrics-row {display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 12px;}.mini-metric {padding: 18px;border-radius: 14px;background: var(--paper);box-shadow: inset 0 0 0 1px var(--hairline-soft);}.wumi-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 18px;}.ledger-entry,.qr-chip {padding: 24px;display: grid;gap: 18px;background: var(--card);border-radius: var(--radius-card);box-shadow: var(--shadow-soft);}.ledger-head {display: flex;align-items: center;gap: 14px;}.shield,.qr-mark {width: 54px;height: 54px;display: grid;place-items: center;border-radius: 16px;background: var(--editorial);box-shadow: inset 0 0 0 1px var(--hairline-soft);}.qr-layout {display: flex;gap: 18px;align-items: center;}.qr-grid {width: 92px;height: 92px;display: grid;grid-template-columns: repeat(7, 1fr);gap: 4px;padding: 8px;border-radius: 14px;background: var(--paper);box-shadow: inset 0 0 0 1px var(--hairline);}.qr-grid span {border-radius: 2px;background: var(--ink);}.qr-grid span:nth-child(2n),.qr-grid span:nth-child(7n),.qr-grid span:nth-child(11),.qr-grid span:nth-child(24),.qr-grid span:nth-child(31),.qr-grid span:nth-child(44) {background: transparent;box-shadow: inset 0 0 0 1px var(--hairline-soft);}.rules-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 18px;}.rule-list {margin: 20px 0 0;padding: 0;list-style: none;display: grid;gap: 0;border-top: 1px solid var(--hairline);}.rule-list li {display: grid;grid-template-columns: 34px minmax(0, 1fr);gap: 12px;padding: 15px 0;border-bottom: 1px solid var(--hairline);}.rule-list b {font-family: var(--font-mono);color: var(--emerald);font-size: 12px;}.footer-meta {padding: 40px 0;border-top: 1px solid var(--hairline);color: var(--muted);}svg {width: 18px;height: 18px;stroke: currentColor;stroke-width: 1.8;stroke-linecap: round;stroke-linejoin: round;fill: none;}@media (max-width: 1024px) {:root {--section-y: 82px;}h1 {font-size: 58px;}h2 {font-size: 44px;}.masthead-grid,.section-header,.marketing-hero,.data-grid,.feedback-grid,.wumi-grid {grid-template-columns: 1fr;}.palette-grid,.bento {grid-template-columns: repeat(2, minmax(0, 1fr));}.foundation-grid,.form-grid {grid-template-columns: 1fr 1fr;}}@media (max-width: 720px) {:root {--section-y: 64px;--gutter: 16px;}body {background: var(--paper);}h1 {font-size: 42px;line-height: 1;}h2 {font-size: 34px;}h3 {font-size: 26px;}.topbar,.marketing-footer {align-items: flex-start;flex-direction: column;}.topbar {padding-bottom: 34px;}.marketing-footer {grid-template-columns: 1fr;}.principle-grid,.palette-grid,.foundation-grid,.form-grid,.nav-grid,.bento,.stats-acid,.dashboard,.metrics-row,.rules-grid {grid-template-columns: 1fr;}.hairline-row,.type-row {grid-template-columns: 1fr;gap: 10px;}.size-76 { font-size: 42px; }.size-54 { font-size: 36px; }.size-36 { font-size: 30px; }.marketing-hero,.masthead-card,.panel,.modal {padding: 20px;}.sidebar {border-right: 0;border-bottom: 1px solid var(--hairline-soft);}.modal-stage {min-height: 360px;}.modal {inset: 16px;}.tooltip {width: min(250px, calc(100vw - 64px));}}@media (prefers-reduced-motion: reduce) {*,*::before,*::after {animation-duration: 1ms !important;animation-iteration-count: 1 !important;transition-duration: 1ms !important;}}
+  </style>
+</head>
+<body>
+  <header class="masthead" data-od-id="masthead">
+    <div class="wrap">
+      <div class="topbar" data-od-id="masthead-topbar">
+        <a class="wordmark" href="#" data-od-id="wumi-wordmark">
+          <span class="mark">WH</span>
+          <span>Wumi Health</span>
+        </a>
+        <div class="meta-line">variant-02 · clinic-editorial</div>
+      </div>
+
+      <div class="masthead-grid">
+        <div class="masthead-copy">
+          <p class="eyebrow" data-od-id="variant-label">Variant 02 / Clinic Editorial</p>
+          <h1 data-od-id="masthead-title">Pakistan-first health records with <em>consent</em> at the center.</h1>
+          <p class="lead" data-od-id="masthead-tagline">A paper-warm design system for clinic OS workflows, CNIC-anchored patient identity, consent-governed records, and labs/pharmacy rails.</p>
+          <div class="cta-row" data-od-id="masthead-ctas">
+            <a class="btn btn-primary" href="#components" data-od-id="primary-cta">Review components</a>
+            <a class="btn btn-secondary" href="#product-frame" data-od-id="secondary-cta">Open product frame</a>
+          </div>
+        </div>
+        <aside class="masthead-card card card-hover" data-od-id="masthead-system-card">
+          <div>
+            <p class="eyebrow">System voice</p>
+            <h3>Infrastructure, not hype.</h3>
+          </div>
+          <p class="muted">The frame stays quiet: warm canvas, hard white cards, emerald links, hairline rows, and one acid stats band reserved for verified platform facts.</p>
+          <div class="chip-row">
+            <span class="badge badge-live" data-od-id="masthead-badge-live"><span class="badge-dot"></span>Live</span>
+            <span class="badge badge-inflight" data-od-id="masthead-badge-inflight"><span class="badge-dot"></span>In flight</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" data-od-id="principles">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">01 / Principles</p>
+            <h2 data-od-id="principles-title">Clinic editorial rules for a consent-led platform.</h2>
+          </div>
+          <p class="lead">The system borrows Cal.com restraint, then warms it for Pakistani clinic workflows and records infrastructure.</p>
+        </div>
+        <div class="principle-grid" data-od-id="principles-cards">
+          <article class="principle-card card card-hover" data-od-id="principle-card-consent">
+            <span class="number">01</span>
+            <div>
+              <h3>Consent before access</h3>
+              <p class="muted">Clinical data is framed through consent state, ledger evidence, and controlled handoff language.</p>
+            </div>
+          </article>
+          <article class="principle-card card card-hover" data-od-id="principle-card-records">
+            <span class="number">02</span>
+            <div>
+              <h3>Records stay legible</h3>
+              <p class="muted">Dense clinic work uses rows, clear labels, masked CNICs, and calm tables instead of ornamental panels.</p>
+            </div>
+          </article>
+          <article class="principle-card card card-hover" data-od-id="principle-card-paper">
+            <span class="number">03</span>
+            <div>
+              <h3>Paper with precision</h3>
+              <p class="muted">Warm paper and serif emphasis soften the product while hairlines and mono facts keep it operational.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="color-palette">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">02 / Color</p>
+            <h2 data-od-id="color-title">Warm paper, hard white, sparse emerald.</h2>
+          </div>
+          <p class="lead">Acid appears once on the page for verified platform stats. Normal interface emphasis uses emerald links and leaf fills.</p>
+        </div>
+        <div class="palette-grid" data-od-id="palette-swatches">
+          <article class="swatch" data-od-id="swatch-paper"><div class="swatch-fill" style="background: var(--paper);"></div><div><strong>Canvas paper</strong><code>#f7f7f1</code><p class="small muted">Primary background</p></div></article>
+          <article class="swatch" data-od-id="swatch-editorial"><div class="swatch-fill" style="background: var(--editorial);"></div><div><strong>Editorial band</strong><code>#f1f8dd</code><p class="small muted">Sparse highlight rows</p></div></article>
+          <article class="swatch" data-od-id="swatch-card"><div class="swatch-fill" style="background: var(--card);"></div><div><strong>Hard white</strong><code>#ffffff</code><p class="small muted">Cards and controls</p></div></article>
+          <article class="swatch" data-od-id="swatch-ink"><div class="swatch-fill" style="background: var(--ink);"></div><div><strong>Ink</strong><code>#0a0a0a</code><p class="small muted">Primary text</p></div></article>
+          <article class="swatch" data-od-id="swatch-muted"><div class="swatch-fill" style="background: var(--muted);"></div><div><strong>Muted text</strong><code>#525a54</code><p class="small muted">Secondary copy</p></div></article>
+          <article class="swatch" data-od-id="swatch-emerald"><div class="swatch-fill" style="background: var(--emerald);"></div><div><strong>Deep emerald</strong><code>#1a7b4d</code><p class="small muted">Accent links</p></div></article>
+          <article class="swatch" data-od-id="swatch-leaf"><div class="swatch-fill" style="background: var(--leaf);"></div><div><strong>Leaf fill</strong><code>#25c77a</code><p class="small muted">Dots and progress</p></div></article>
+          <article class="swatch" data-od-id="swatch-hairline"><div class="swatch-fill" style="background: var(--hairline);"></div><div><strong>Hairline</strong><code>rgba(10,10,10,.12)</code><p class="small muted">Rows and rings</p></div></article>
+          <article class="swatch" data-od-id="swatch-acid-start"><div class="swatch-fill" style="background: var(--acid-start);"></div><div><strong>Acid start</strong><code>#c7ff2e</code><p class="small muted">Stats band only</p></div></article>
+          <article class="swatch" data-od-id="swatch-acid-end"><div class="swatch-fill" style="background: var(--acid-end);"></div><div><strong>Acid end</strong><code>#a7e302</code><p class="small muted">Stats band only</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="type-scale">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">03 / Type scale</p>
+            <h2 data-od-id="type-title">Display speaks softly; mono proves the facts.</h2>
+          </div>
+          <p class="lead">The Seasons is reserved for 400-weight display and italic emphasis. Satoshi carries body and UI. JetBrains Mono carries records, counts, and metadata.</p>
+        </div>
+        <div class="type-stack" data-od-id="type-specimens">
+          <div class="type-row" data-od-id="type-display-76"><span class="mono">Display / 76</span><span class="specimen-display size-76">Consent ledger</span><span class="muted">Serif 400</span></div>
+          <div class="type-row" data-od-id="type-display-54"><span class="mono">Heading / 54</span><span class="specimen-display size-54">Clinic OS modules</span><span class="muted">Serif 400</span></div>
+          <div class="type-row" data-od-id="type-display-36"><span class="mono">Subhead / 36</span><span class="specimen-display size-36">CNIC-anchored identity</span><span class="muted">Serif 400</span></div>
+          <div class="type-row" data-od-id="type-body-24"><span class="mono">Lead / 24</span><span class="specimen-body size-24">Patient records stay readable across clinic, lab, and pharmacy workflows.</span><span class="muted">Satoshi 400</span></div>
+          <div class="type-row" data-od-id="type-body-20"><span class="mono">Body large / 20</span><span class="specimen-body size-20">PHI encrypted at rest with consent-led access.</span><span class="muted">Satoshi 400</span></div>
+          <div class="type-row" data-od-id="type-body-16"><span class="mono">Body / 16</span><span class="specimen-body size-16">Rows use hairlines, labels stay direct, and actions stay close to the patient record.</span><span class="muted">Satoshi 400</span></div>
+          <div class="type-row" data-od-id="type-meta-14"><span class="mono">Meta / 14</span><span class="specimen-mono size-14">40 RLS tables · 26 audit tables</span><span class="muted">JetBrains Mono</span></div>
+          <div class="type-row" data-od-id="type-caption-12"><span class="mono">Caption / 12</span><span class="specimen-mono size-12">variant-02 · generated in OpenDesign</span><span class="muted">JetBrains Mono</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="spacing-radius-elevation">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">04 / Spacing, radius, elevation</p>
+            <h2 data-od-id="spacing-title">Generous sections, measured edges.</h2>
+          </div>
+          <p class="lead">Sections breathe at 104px on desktop. Cards use 18px radii; buttons use 10px; pills stay fully rounded.</p>
+        </div>
+        <div class="foundation-grid">
+          <article class="panel card" data-od-id="spacing-ladder">
+            <h3>Spacing ladder</h3>
+            <div class="spacing-ladder">
+              <div class="ladder-row"><span>8px</span><span class="ladder-bar" style="width: 8px;"></span><span>micro</span></div>
+              <div class="ladder-row"><span>16px</span><span class="ladder-bar" style="width: 16px;"></span><span>field</span></div>
+              <div class="ladder-row"><span>24px</span><span class="ladder-bar" style="width: 24px;"></span><span>panel</span></div>
+              <div class="ladder-row"><span>36px</span><span class="ladder-bar" style="width: 36px;"></span><span>group</span></div>
+              <div class="ladder-row"><span>64px</span><span class="ladder-bar" style="width: 64px;"></span><span>mobile</span></div>
+              <div class="ladder-row"><span>104px</span><span class="ladder-bar" style="width: 104px;"></span><span>section</span></div>
+            </div>
+          </article>
+          <article class="panel card" data-od-id="radius-chips">
+            <h3>Radius chips</h3>
+            <div class="chip-row" style="margin-top: 22px;">
+              <span class="radius-chip" style="border-radius: 10px;">Buttons 10px</span>
+              <span class="radius-chip" style="border-radius: 18px;">Cards 18px</span>
+              <span class="radius-chip" style="border-radius: 999px;">Pills</span>
+            </div>
+          </article>
+          <article class="panel card" data-od-id="elevation-samples">
+            <h3>Elevation</h3>
+            <div class="component-shelf" style="margin-top: 22px;">
+              <div class="elevation-sample" style="box-shadow: inset 0 0 0 1px var(--hairline-soft);">Hairline ring</div>
+              <div class="elevation-sample" style="box-shadow: var(--shadow-soft);">Soft white card</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="components" data-od-id="buttons">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">05 / Buttons</p>
+            <h2 data-od-id="buttons-title">Every action rendered.</h2>
+          </div>
+          <p class="lead">Primary uses ink, secondary uses white card elevation, ghost keeps a hairline, and emerald is reserved for link-like emphasis.</p>
+        </div>
+        <div class="component-shelf" data-od-id="button-renderings">
+          <div class="shelf-row">
+            <div class="button-row">
+              <button class="btn btn-primary" data-od-id="button-primary">Grant access</button>
+              <button class="btn btn-secondary" data-od-id="button-secondary">View ledger</button>
+              <button class="btn btn-ghost" data-od-id="button-ghost">Export record</button>
+              <button class="btn btn-pill" data-od-id="button-pill">CNIC verified</button>
+              <button class="btn btn-secondary btn-small" data-od-id="button-small">Small action</button>
+              <button class="btn btn-icon" aria-label="Search queue" data-od-id="button-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+              </button>
+              <button class="btn" disabled data-od-id="button-disabled">Disabled</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="inputs">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">06 / Inputs</p>
+            <h2 data-od-id="inputs-title">Clinic forms with visible focus.</h2>
+          </div>
+          <p class="lead">Inputs are hard white, 12px radius, and show emerald focus without lowering text contrast.</p>
+        </div>
+        <div class="form-grid" data-od-id="input-renderings">
+          <label class="field" data-od-id="input-text"><span>Patient name</span><input type="text" value="A. Raza"></label>
+          <label class="field" data-od-id="input-email"><span>Clinic email</span><input type="email" value="records@wumi.health"></label>
+          <label class="field" data-od-id="input-select"><span>Care rail</span><select><option>Clinic OS</option><option>Labs</option><option>Pharmacy</option></select></label>
+          <label class="field" data-od-id="input-search"><span>Search</span><input type="search" placeholder="Search patient queue"></label>
+          <label class="field" data-od-id="input-cnic"><span>CNIC</span><input class="is-focused" type="text" value="42201-1234567-1" inputmode="numeric"></label>
+          <label class="field" data-od-id="input-textarea"><span>Clinical note</span><textarea>Consent reviewed before clinician access.</textarea></label>
+          <div class="control-stack shelf-row" data-od-id="input-checks">
+            <span class="control-title">Checks</span>
+            <label class="checkline"><input type="checkbox" checked> Consent recorded</label>
+            <label class="checkline"><input type="radio" name="rail" checked> Clinic queue</label>
+            <label class="checkline"><input type="radio" name="rail"> Lab inbox</label>
+          </div>
+          <div class="control-stack shelf-row" data-od-id="input-toggle">
+            <span class="control-title">Toggle</span>
+            <label class="checkline">
+              <span class="toggle">
+                <input type="checkbox" checked aria-label="Consent access enabled">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </span>
+              Clinician access
+            </label>
+            <p class="small muted">Focus rings are paired with ink text and white fields.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="status">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">07 / Status</p>
+            <h2 data-od-id="status-title">Status is concise and observable.</h2>
+          </div>
+          <p class="lead">Badges, progress, loading, pulse, and skeleton states use only the restrained system palette.</p>
+        </div>
+        <div class="component-shelf" data-od-id="status-renderings">
+          <div class="shelf-row">
+            <div class="chip-row">
+              <span class="badge badge-live" data-od-id="badge-live"><span class="badge-dot"></span>Live</span>
+              <span class="badge badge-inflight" data-od-id="badge-inflight"><span class="badge-dot"></span>In flight</span>
+              <span class="badge badge-alert" data-od-id="badge-alert"><span class="badge-dot"></span>Alert</span>
+            </div>
+          </div>
+          <div class="shelf-row" data-od-id="progress-example">
+            <div class="hairline-row" style="grid-template-columns: 160px 1fr;">
+              <span class="mono">6 of 13 phases</span>
+              <div class="progress" aria-label="6 of 13 phases closed"><span></span></div>
+            </div>
+          </div>
+          <div class="shelf-row" data-od-id="loading-states">
+            <div class="button-row">
+              <span class="spinner" aria-label="Loading"></span>
+              <span class="pulse-dot" aria-label="Live pulse"></span>
+              <span class="skeleton" style="width: min(360px, 100%);" aria-label="Skeleton loading bar"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="data">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">08 / Data</p>
+            <h2 data-od-id="data-title">Facts in mono, patients in rows.</h2>
+          </div>
+          <p class="lead">The data language avoids invented metrics. It uses the supplied infrastructure facts and masked patient identifiers.</p>
+        </div>
+        <div class="data-grid" data-od-id="data-renderings">
+          <article class="stat-card card" data-od-id="stat-block-748">
+            <div>
+              <span class="mono">Security assertions</span>
+              <div class="mono-stat">748</div>
+            </div>
+            <p class="muted">PHI encrypted at rest. 40 RLS tables. 26 audit tables.</p>
+          </article>
+          <div class="table-wrap" data-od-id="patient-queue-table">
+            <table>
+              <thead>
+                <tr><th>Patient</th><th>Masked CNIC</th><th>Access</th><th>Rail</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="patient-cell"><span class="avatar">AR</span>A. Raza</span></td><td>42201-******7-1</td><td><span class="badge badge-live"><span class="badge-dot"></span>Live</span></td><td>Clinic OS</td></tr>
+                <tr><td><span class="patient-cell"><span class="avatar">SM</span>S. Malik</span></td><td>35202-******4-3</td><td><span class="badge badge-inflight"><span class="badge-dot"></span>In flight</span></td><td>Labs</td></tr>
+                <tr><td><span class="patient-cell"><span class="avatar">MI</span>M. Iqbal</span></td><td>61101-******2-5</td><td><span class="badge badge-inflight"><span class="badge-dot"></span>In flight</span></td><td>Pharmacy</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="navigation">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">09 / Navigation</p>
+            <h2 data-od-id="nav-title">Pills for product surfaces, rows for wayfinding.</h2>
+          </div>
+          <p class="lead">Navigation uses tactile rounded controls, but page hierarchy stays editorial and calm.</p>
+        </div>
+        <div class="nav-grid">
+          <article class="shelf-row" data-od-id="pill-navbar-mock">
+            <span class="control-title">Pill navbar</span>
+            <nav class="pill-nav" aria-label="Product sections">
+              <a class="nav-link" aria-current="page" href="#">Patients</a>
+              <a class="nav-link" href="#">Encounters</a>
+              <a class="nav-link" href="#">Labs</a>
+              <a class="nav-link" href="#">Consent</a>
+            </nav>
+          </article>
+          <article class="shelf-row" data-od-id="tabs-mock">
+            <span class="control-title">Tabs</span>
+            <div class="tabs" role="tablist">
+              <button class="tab" aria-selected="true" role="tab">Record</button>
+              <button class="tab" aria-selected="false" role="tab">Ledger</button>
+              <button class="tab" aria-selected="false" role="tab">Rails</button>
+            </div>
+          </article>
+          <article class="shelf-row" data-od-id="breadcrumbs-mock">
+            <span class="control-title">Breadcrumbs</span>
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="#">Clinic OS</a><span>/</span><a href="#">Patient queue</a><span>/</span><span>A. Raza</span>
+            </nav>
+          </article>
+          <article class="shelf-row" data-od-id="pagination-mock">
+            <span class="control-title">Pagination</span>
+            <nav class="pagination" aria-label="Pagination">
+              <a class="page" href="#">Prev</a>
+              <a class="page" aria-current="page" href="#">1</a>
+              <a class="page" href="#">2</a>
+              <a class="page" href="#">3</a>
+              <a class="page" href="#">Next</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="feedback">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">10 / Feedback</p>
+            <h2 data-od-id="feedback-title">Feedback states are quiet but unmistakable.</h2>
+          </div>
+          <p class="lead">Alert banners, toasts, modal frames, empty states, and tooltips stay high contrast and close to the task.</p>
+        </div>
+        <div class="feedback-grid" data-od-id="feedback-renderings">
+          <article class="alert-banner" data-od-id="alert-banner">
+            <span class="pulse-dot"></span>
+            <div><strong>Consent review required</strong><p class="small muted">Verify clinician access before opening the patient record.</p></div>
+          </article>
+          <article class="toast" data-od-id="toast">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            <span>Consent ledger entry saved.</span>
+          </article>
+          <article class="modal-stage" data-od-id="modal">
+            <div class="modal">
+              <div>
+                <p class="eyebrow">Modal</p>
+                <h3>Grant clinician access?</h3>
+                <p class="muted">Access is recorded in the consent ledger before the record opens.</p>
+              </div>
+              <div class="button-row">
+                <button class="btn btn-primary">Grant access</button>
+                <button class="btn btn-ghost">Cancel</button>
+              </div>
+            </div>
+          </article>
+          <article class="empty-state" data-od-id="empty-state">
+            <div class="empty-state-inner">
+              <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"></path></svg></span>
+              <h3>No ledger entries</h3>
+              <p class="muted">Consent activity will appear here once access is granted.</p>
+            </div>
+          </article>
+          <article class="shelf-row" data-od-id="tooltip">
+            <span class="control-title">Tooltip</span>
+            <div class="tooltip-demo">
+              <button class="btn btn-secondary">Why masked?</button>
+              <span class="tooltip">Full CNIC should not appear on overview screens.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="marketing">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">11 / Marketing system</p>
+            <h2 data-od-id="marketing-title">A launch page kit for healthcare infrastructure.</h2>
+          </div>
+          <p class="lead">The page components stay factual: no logos, no testimonials, no unsupported adoption claims.</p>
+        </div>
+        <div class="component-shelf">
+          <article class="marketing-hero card" data-od-id="marketing-hero-panel">
+            <div>
+              <p class="eyebrow">Hero panel</p>
+              <h2>Clinic records, <em>consent-governed</em> from the first click.</h2>
+              <p class="lead">Wumi Health connects clinic OS workflows with CNIC-anchored records and labs/pharmacy rails for Pakistan-first infrastructure.</p>
+            </div>
+            <div class="hero-panel" data-od-id="hero-product-panel">
+              <div class="hero-panel-row"><span>Identity</span><span class="badge badge-live"><span class="badge-dot"></span>Live</span></div>
+              <div class="hero-panel-row"><span>Consent ledger</span><span class="badge badge-live"><span class="badge-dot"></span>Live</span></div>
+              <div class="hero-panel-row"><span>Labs/pharmacy rails</span><span class="badge badge-inflight"><span class="badge-dot"></span>In flight</span></div>
+            </div>
+          </article>
+
+          <article class="editorial-band" data-od-id="marketing-editorial-row">
+            <div class="hairline-row">
+              <span class="mono">Editorial row</span>
+              <div><h3>Records are patient-owned, access is clinician-scoped, and every grant belongs in the audit trail.</h3></div>
+            </div>
+          </article>
+
+          <div class="bento" data-od-id="module-bento">
+            <article class="module-card" data-od-id="module-identity"><span class="badge badge-live"><span class="badge-dot"></span>Live</span><div><h3>Identity</h3><p class="muted">CNIC-anchored patient matching for clinic records.</p></div></article>
+            <article class="module-card" data-od-id="module-clinical-core"><span class="badge badge-live"><span class="badge-dot"></span>Live</span><div><h3>Clinical Core</h3><p class="muted">Encounter workflows structured for clinic OS use.</p></div></article>
+            <article class="module-card" data-od-id="module-patient-record"><span class="badge badge-live"><span class="badge-dot"></span>Live</span><div><h3>Patient Record</h3><p class="muted">Consent-governed record surface with PHI encrypted at rest.</p></div></article>
+            <article class="module-card" data-od-id="module-clinician-workflow"><span class="badge badge-inflight"><span class="badge-dot"></span>In flight</span><div><h3>Clinician Workflow</h3><p class="muted">Queue, encounter, and handoff patterns.</p></div></article>
+            <article class="module-card" data-od-id="module-labs"><span class="badge badge-inflight"><span class="badge-dot"></span>In flight</span><div><h3>Labs</h3><p class="muted">Lab inbox rail for ordered and returned results.</p></div></article>
+            <article class="module-card" data-od-id="module-pharmacy"><span class="badge badge-inflight"><span class="badge-dot"></span>In flight</span><div><h3>Pharmacy</h3><p class="muted">Pharmacy rail for medication handoff.</p></div></article>
+          </div>
+
+          <div class="stats-acid" data-od-id="stats-band">
+            <div class="acid-stat" data-od-id="stat-phases"><strong>6 / 13</strong><span>phases closed</span></div>
+            <div class="acid-stat" data-od-id="stat-assertions"><strong>748</strong><span>security assertions</span></div>
+            <div class="acid-stat" data-od-id="stat-rls"><strong>40</strong><span>RLS tables</span></div>
+            <div class="acid-stat" data-od-id="stat-audit"><strong>26</strong><span>audit tables</span></div>
+          </div>
+
+          <div class="marquee" data-od-id="marquee">
+            <div class="marquee-track">
+              <span>One record · CNIC-anchored · Consent-governed · Immutable audit · Patient-owned</span>
+              <span>One record · CNIC-anchored · Consent-governed · Immutable audit · Patient-owned</span>
+            </div>
+          </div>
+
+          <footer class="marketing-footer" data-od-id="marketing-footer">
+            <strong>Wumi Health</strong>
+            <span class="muted">Clinic OS · Patient records · Labs/pharmacy rails</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="product-frame" data-od-id="product-frame">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">12 / Product frame</p>
+            <h2 data-od-id="product-frame-title">Dashboard mock for the clinic OS.</h2>
+          </div>
+          <p class="lead">A complete frame with chrome, sidebar navigation, queue metrics, and the three required patient rows.</p>
+        </div>
+        <div class="product-frame" data-od-id="dashboard-mock">
+          <div class="frame-chrome" data-od-id="dashboard-chrome">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="mono">wumi.health / clinic-os</span>
+          </div>
+          <div class="dashboard">
+            <aside class="sidebar" data-od-id="dashboard-sidebar">
+              <strong>Wumi Clinic</strong>
+              <nav class="side-list" aria-label="Dashboard sidebar">
+                <a class="side-item active" href="#" data-od-id="sidebar-patient-queue">Patient queue</a>
+                <a class="side-item" href="#" data-od-id="sidebar-encounters">Encounters</a>
+                <a class="side-item" href="#" data-od-id="sidebar-lab-inbox">Lab inbox</a>
+                <a class="side-item" href="#" data-od-id="sidebar-pharmacy">Pharmacy</a>
+                <a class="side-item" href="#" data-od-id="sidebar-consent-ledger">Consent ledger</a>
+              </nav>
+            </aside>
+            <section class="dashboard-main" data-od-id="dashboard-main">
+              <div>
+                <p class="eyebrow">Patient queue</p>
+                <h3>Consent-scoped clinic worklist</h3>
+              </div>
+              <div class="metrics-row" data-od-id="dashboard-metrics">
+                <div class="mini-metric"><span class="mono">Security assertions</span><h3>748</h3></div>
+                <div class="mini-metric"><span class="mono">RLS tables</span><h3>40</h3></div>
+                <div class="mini-metric"><span class="mono">Audit tables</span><h3>26</h3></div>
+              </div>
+              <div class="table-wrap" data-od-id="dashboard-queue-table">
+                <table>
+                  <thead><tr><th>Patient</th><th>Masked CNIC</th><th>Consent</th><th>Rail</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="patient-cell"><span class="avatar">AR</span>A. Raza</span></td><td>42201-******7-1</td><td><span class="badge badge-live"><span class="badge-dot"></span>Live</span></td><td>Clinic OS</td></tr>
+                    <tr><td><span class="patient-cell"><span class="avatar">SM</span>S. Malik</span></td><td>35202-******4-3</td><td><span class="badge badge-inflight"><span class="badge-dot"></span>In flight</span></td><td>Labs</td></tr>
+                    <tr><td><span class="patient-cell"><span class="avatar">MI</span>M. Iqbal</span></td><td>61101-******2-5</td><td><span class="badge badge-inflight"><span class="badge-dot"></span>In flight</span></td><td>Pharmacy</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="wumi-specific">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">13 / Wumi-specific</p>
+            <h2 data-od-id="wumi-specific-title">Consent ledger and QR health-card patterns.</h2>
+          </div>
+          <p class="lead">These are product-specific primitives for patient-owned records and clinic access.</p>
+        </div>
+        <div class="wumi-grid">
+          <article class="ledger-entry" data-od-id="consent-ledger-entry">
+            <div class="ledger-head">
+              <span class="shield">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3.1 8.2-7 10-3.9-1.8-7-5-7-10V6l7-3Z"></path><path d="m9.5 12 1.7 1.7 3.6-4"></path></svg>
+              </span>
+              <div>
+                <span class="mono">Consent ledger</span>
+                <h3>Consent granted — clinician access</h3>
+              </div>
+            </div>
+            <div class="hairline-row" style="grid-template-columns: 140px 1fr;">
+              <span class="mono">Timestamp</span>
+              <span>2026-09-02 14:35 PKT</span>
+            </div>
+          </article>
+          <article class="qr-chip" data-od-id="qr-health-card-chip">
+            <span class="mono">QR health-card chip</span>
+            <div class="qr-layout">
+              <div class="qr-grid" aria-label="QR chip pattern">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <h3>Patient-owned record</h3>
+                <p class="muted">Use as a compact access affordance beside consent state and masked CNIC.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-od-id="rules">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">14 / Rules</p>
+            <h2 data-od-id="rules-title">Do and don't for the Clinic Editorial variant.</h2>
+          </div>
+          <p class="lead">The rules protect factual integrity, privacy posture, and the paper-system aesthetic.</p>
+        </div>
+        <div class="rules-grid">
+          <article class="panel card" data-od-id="do-rules">
+            <h3>Do</h3>
+            <ol class="rule-list">
+              <li><b>01</b><span>Lead with consent before clinical data.</span></li>
+              <li><b>02</b><span>Mask CNIC values on overview screens.</span></li>
+              <li><b>03</b><span>State PHI encrypted at rest where security posture is shown.</span></li>
+              <li><b>04</b><span>Use immutable audit language for ledger evidence.</span></li>
+              <li><b>05</b><span>Reserve emerald for links, progress, and access cues.</span></li>
+              <li><b>06</b><span>Prefer editorial hairline rows over dense card farms.</span></li>
+            </ol>
+          </article>
+          <article class="panel card" data-od-id="dont-rules">
+            <h3>Don&apos;t</h3>
+            <ol class="rule-list">
+              <li><b>01</b><span>Don&apos;t expose full CNIC values in dashboard summaries.</span></li>
+              <li><b>02</b><span>Don&apos;t invent security counts beyond verified facts.</span></li>
+              <li><b>03</b><span>Don&apos;t use logos or testimonials without source material.</span></li>
+              <li><b>04</b><span>Don&apos;t use color to imply unverified clinical status.</span></li>
+              <li><b>05</b><span>Don&apos;t crop consent metadata out of ledger rows.</span></li>
+              <li><b>06</b><span>Don&apos;t fake-bold The Seasons; keep 400 and italic only.</span></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-meta" data-od-id="footer-meta">
+    <div class="wrap">
+      <span class="mono">variant-02 · clinic-editorial · generated in OpenDesign</span>
+    </div>
+  </footer>
+</body>
+</html>

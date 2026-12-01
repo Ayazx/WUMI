@@ -1,0 +1,197 @@
+- generic [ref=f5e2]:
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - link "Skip to content" [ref=f5e3] [cursor=pointer]:
+    - /url: "#main"
+  - main [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - generic [ref=f5e6]:
+        - link "Wumi Health — home":
+          - /url: /
+          - img "Wumi Health"
+        - generic [ref=f5e7]:
+          - button "Switch to dark theme" [ref=f5e8] [cursor=pointer]
+          - button "Open menu" [ref=f5e9] [cursor=pointer]
+      - generic [ref=f5e11]:
+        - heading [level=1] [ref=f5e12]:
+          - generic "An engineer and a physician, building the record that" [ref=f5e13]:
+            - generic [ref=f5e14]: An
+            - generic [ref=f5e15]: engineer
+            - generic [ref=f5e16]: and
+            - generic [ref=f5e17]: a
+            - generic [ref=f5e18]: physician,
+            - generic [ref=f5e19]: building
+            - generic [ref=f5e20]: the
+            - generic [ref=f5e21]: record
+            - generic [ref=f5e22]: that
+          - text: follows the patient.
+        - paragraph [ref=f5e24]: We know each other because we grew up together. We built Wumi because the system we grew up around still loses people’s histories.
+      - generic [ref=f5e27]:
+        - generic [ref=f5e29]:
+          - heading "Paper doesn’t travel" [level=2] [ref=f5e30]:
+            - generic [ref=f5e31]: Paper
+            - generic [ref=f5e32]: doesn’t
+            - generic [ref=f5e33]: travel
+          - paragraph [ref=f5e35]: Pakistan has world-class clinicians and world-class engineers. Between them sits a paper folder — and it breaks the chain every single time.
+        - generic [ref=f5e36]:
+          - generic [ref=f5e38]:
+            - generic [ref=f5e39]: "01"
+            - generic [ref=f5e40]:
+              - heading "Records travel in shopping bags" [level=3] [ref=f5e41]
+              - paragraph [ref=f5e42]: Patients carry their own history — loose papers, folded reports, plastic folders. Lose the bag, lose the record.
+          - generic [ref=f5e44]:
+            - generic [ref=f5e45]: "02"
+            - generic [ref=f5e46]:
+              - heading "Every visit starts from zero" [level=3] [ref=f5e47]
+              - paragraph [ref=f5e48]: New clinic, new form, same questions. Allergies, past surgeries, last prescription — retold from memory or not at all.
+          - generic [ref=f5e50]:
+            - generic [ref=f5e51]: "03"
+            - generic [ref=f5e52]:
+              - heading "Lab results never reach the record" [level=3] [ref=f5e53]
+              - paragraph [ref=f5e54]: A report gets printed, handed over, filed at home. The treating clinician may never see it — and the next one certainly won’t.
+      - generic [ref=f5e56]:
+        - heading "Two people, one shared record" [level=2] [ref=f5e57]:
+          - generic [ref=f5e58]: Two
+          - generic [ref=f5e59]: people,
+          - generic [ref=f5e60]: one
+          - generic [ref=f5e61]: shared
+          - generic [ref=f5e62]: record
+        - generic [ref=f5e64]:
+          - generic [ref=f5e65]:
+            - paragraph [ref=f5e66]: Friends
+            - paragraph [ref=f5e67]: 15 years — since 3rd grade
+          - generic [ref=f5e68]:
+            - paragraph [ref=f5e69]: School
+            - paragraph [ref=f5e70]: Together through A Levels
+          - generic [ref=f5e71]:
+            - paragraph [ref=f5e72]: Bootstrap
+            - paragraph [ref=f5e73]: $20K of their own — $10K each
+        - generic [ref=f5e74]:
+          - article [ref=f5e76]:
+            - generic [ref=f5e77]:
+              - generic [ref=f5e78]: MM
+              - generic [ref=f5e80]:
+                - heading "Muhammed Musa" [level=3] [ref=f5e81]
+                - paragraph [ref=f5e82]: Founder & CEO
+            - generic [ref=f5e83]:
+              - generic [ref=f5e84]:
+                - term [ref=f5e85]: Education
+                - definition [ref=f5e86]: Ph.D. in Computer Science
+              - generic [ref=f5e87]:
+                - term [ref=f5e88]: Day to day
+                - definition [ref=f5e89]: Leads all of Wumi’s engineering
+              - generic [ref=f5e90]:
+                - term [ref=f5e91]: Stake
+                - definition [ref=f5e92]: 51%
+            - paragraph [ref=f5e93]: Built the platform foundation-first — identity, authorization, consent and audit landed before features did.
+          - article [ref=f5e95]:
+            - generic [ref=f5e96]:
+              - generic [ref=f5e97]: AA
+              - generic [ref=f5e99]:
+                - heading "Ayaz Ahmed Awan, MD" [level=3] [ref=f5e100]
+                - paragraph [ref=f5e101]: Co-founder
+            - generic [ref=f5e102]:
+              - generic [ref=f5e103]:
+                - term [ref=f5e104]: Clinical
+                - definition [ref=f5e105]: Practicing physician, 12+ publications — Annals of Medicine & Surgery, Cureus, JPMA
+              - generic [ref=f5e106]:
+                - term [ref=f5e107]: Operator
+                - definition [ref=f5e108]: Founded MCORP, a profitable construction firm
+              - generic [ref=f5e109]:
+                - term [ref=f5e110]: Stake
+                - definition [ref=f5e111]: 49%
+            - paragraph [ref=f5e112]: Every clinical workflow passes through practicing-clinician judgment before it ships.
+      - generic [ref=f5e116]:
+        - heading "Security landed before features" [level=2] [ref=f5e117]:
+          - generic [ref=f5e118]: Security
+          - generic [ref=f5e119]: landed
+          - generic [ref=f5e120]: before
+          - generic [ref=f5e121]: features
+        - paragraph [ref=f5e122]: We built the parts you can’t see first. Consent is enforced in the database, not an app setting. The patient grants access; denial always wins; every read is audited.
+        - generic [ref=f5e123]:
+          - generic [ref=f5e124]:
+            - generic [ref=f5e129]:
+              - generic [ref=f5e130]: "7"
+              - generic [ref=f5e132]: "4"
+              - generic [ref=f5e134]: "8"
+            - paragraph [ref=f5e136]: database security assertions
+          - generic [ref=f5e137]:
+            - generic [ref=f5e142]:
+              - generic [ref=f5e143]: "2"
+              - generic [ref=f5e145]: "6"
+            - paragraph [ref=f5e147]: tables with immutable audit
+          - generic [ref=f5e148]:
+            - generic [ref=f5e153]:
+              - generic [ref=f5e154]: "4"
+              - generic [ref=f5e156]: "0"
+            - paragraph [ref=f5e158]: tables under row-level security
+          - generic [ref=f5e159]:
+            - generic [ref=f5e160]:
+              - generic [ref=f5e161]: "6"
+              - text: /13
+            - paragraph [ref=f5e167]: build phases closed — honest roadmap for the rest
+        - paragraph [ref=f5e168]: PHI is encrypted at rest. 7 of 13 phases open — we’ll tell you when the rest land.
+      - generic [ref=f5e170]:
+        - heading "Pakistan first. MENA next. Patients always" [level=2] [ref=f5e171]:
+          - generic [ref=f5e172]: Pakistan
+          - generic [ref=f5e173]: first.
+          - generic [ref=f5e174]: MENA
+          - generic [ref=f5e175]: next.
+          - generic [ref=f5e176]: Patients
+          - generic [ref=f5e177]: always
+        - generic [ref=f5e179]:
+          - link [ref=f5e181] [cursor=pointer]:
+            - /url: /request-demo
+            - button "Request a demo" [ref=f5e182]
+          - link "Or join the waitlist" [ref=f5e183] [cursor=pointer]:
+            - /url: /join-waitlist
+      - generic [ref=f5e186]:
+        - generic [ref=f5e188]:
+          - generic [ref=f5e189]:
+            - heading "Bring your clinic onto the record" [level=2] [ref=f5e190]
+            - paragraph [ref=f5e191]: Join the waitlist for early access — the first cohort of clinics goes live once the pharmacy vertical closes.
+          - generic [ref=f5e192]:
+            - link "Join the Waitlist" [ref=f5e193] [cursor=pointer]:
+              - /url: /join-waitlist
+            - link "Talk to the Team" [ref=f5e194] [cursor=pointer]:
+              - /url: /contact
+        - generic [ref=f5e197]:
+          - generic [ref=f5e198]:
+            - generic [ref=f5e199]:
+              - link "Wumi Health home":
+                - /url: /
+                - img "Wumi Health"
+              - paragraph [ref=f5e200]: One consent-governed health record for every Pakistani patient — with labs and pharmacies on the same rails.
+              - paragraph [ref=f5e201]: Pre-seed build · 6/13 phases closed · Pakistan-first
+            - navigation "Product" [ref=f5e202]:
+              - heading "Product" [level=3] [ref=f5e203]
+              - list [ref=f5e204]:
+                - listitem [ref=f5e205]:
+                  - link "Home" [ref=f5e206] [cursor=pointer]:
+                    - /url: /
+                - listitem [ref=f5e207]:
+                  - link "Field Notes" [ref=f5e208] [cursor=pointer]:
+                    - /url: /blog
+                - listitem [ref=f5e209]:
+                  - link "Join the Waitlist" [ref=f5e210] [cursor=pointer]:
+                    - /url: /join-waitlist
+                - listitem [ref=f5e211]:
+                  - link "Request a Demo" [ref=f5e212] [cursor=pointer]:
+                    - /url: /request-demo
+            - navigation "Company" [ref=f5e213]:
+              - heading "Company" [level=3] [ref=f5e214]
+              - list [ref=f5e215]:
+                - listitem [ref=f5e216]:
+                  - link "About" [ref=f5e217] [cursor=pointer]:
+                    - /url: /about
+                - listitem [ref=f5e218]:
+                  - link "Contact" [ref=f5e219] [cursor=pointer]:
+                    - /url: /contact
+          - generic [ref=f5e220]:
+            - generic [ref=f5e221]:
+              - link "Wumi Health on X" [ref=f5e222] [cursor=pointer]:
+                - /url: https://x.com/WumiHealth
+                - text: "@WumiHealth"
+              - paragraph [ref=f5e225]: Made in Pakistan
+            - paragraph [ref=f5e226]: © 2026 Wumi Health. All rights reserved.

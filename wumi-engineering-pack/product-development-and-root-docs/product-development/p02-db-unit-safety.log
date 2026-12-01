@@ -1,0 +1,74 @@
+ plan 
+------
+ 1..7
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000011","role":"authenticated"}
+(1 row)
+
+              set_config              
+--------------------------------------
+ c8c263a9-b57c-41eb-ba2b-46cd4656615e
+(1 row)
+
+                             is                              
+-------------------------------------------------------------
+ ok 1 - (1) control: no row yet for the within-range analyte
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ b64b3060-c0a9-40c2-bc38-afab44e86303
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ c11598ff-2c08-419e-a2e3-27bfa0921272
+(1 row)
+
+                                  is                                  
+----------------------------------------------------------------------
+ ok 2 - (2) VALID control: unit-matched value within range computes N
+(1 row)
+
+                                 is                                  
+---------------------------------------------------------------------
+ ok 3 - (3) VALID control: unit-matched value above range computes H
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000011","role":"authenticated"}
+(1 row)
+
+                                      throws_ok                                       
+--------------------------------------------------------------------------------------
+ ok 4 - (4) UNITLESS (NULL) quantity with a numeric range is REJECTED by the database
+(1 row)
+
+                                      throws_ok                                      
+-------------------------------------------------------------------------------------
+ ok 5 - (5) BLANK (whitespace) unit with a numeric range is REJECTED by the database
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ b158107c-d269-4e1a-9dff-793a29927770
+(1 row)
+
+                                           is                                            
+-----------------------------------------------------------------------------------------
+ ok 6 - (6) PRESERVED D5-11: non-blank unit mismatch yields NO fabricated interpretation
+(1 row)
+
+                                 is                                  
+---------------------------------------------------------------------
+ ok 7 - (7) rejected unitless writes left NO observation rows behind
+(1 row)
+
+ finish 
+--------
+(0 rows)
+

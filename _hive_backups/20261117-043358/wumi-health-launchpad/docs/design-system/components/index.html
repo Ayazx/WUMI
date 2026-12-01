@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · Premium Components — Clinic Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(.2,0,0,1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 88px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 6vw, 64px); line-height: .98; }
+h1 em { font-style: italic; }
+.lead { max-width: 620px; color: var(--muted); font-size: 19px; line-height: 1.5; margin: 0; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tile {
+  display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center;
+  padding: 20px 22px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow-tight);
+  text-decoration: none; color: var(--ink);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.tile:hover { transform: translateY(-3px); box-shadow: 0 22px 52px rgba(10,10,10,.1), 0 0 0 1px rgba(10,10,10,.08); }
+.tile .num { font-family: var(--font-mono); font-size: 13px; color: var(--emerald); }
+.tile b { display: block; font-size: 15.5px; }
+.tile span { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
+.foot { margin-top: 56px; border-top: 1px solid var(--hairline); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.foot .mono { color: var(--muted); }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">clinic editorial · premium component library</p>
+    <h1>Fifty-two components, <em>one grammar</em>.</h1>
+    <p class="lead">Hand-built for the Clinic Editorial system: paper canvas, ink primary, emerald access cues, mono facts. Scroll-choreographed where motion matters, flat hairlines everywhere — no glow, no gradient wash, no slop. Waves 2–6 add forms, overlays, feedback, data, and dual-theme; wave 7 completes foundations, layout, and the remaining product surfaces.</p>
+  </header>
+
+  <nav class="grid" aria-label="Component index">
+    <a class="tile" href="01-consent-ledger-timeline.html"><span class="num">01</span><div><b>ConsentLedgerTimeline</b><span>scroll-threaded ledger · denial stamp</span></div></a>
+    <a class="tile" href="02-cnic-mask-input.html"><span class="num">02</span><div><b>CnicMaskInput</b><span>live format · hold-to-reveal · verify check</span></div></a>
+    <a class="tile" href="03-qr-health-card.html"><span class="num">03</span><div><b>QrHealthCard</b><span>deterministic QR · tilt · scan sweep</span></div></a>
+    <a class="tile" href="04-button-set.html"><span class="num">04</span><div><b>ButtonSet</b><span>7 types · press physics · segmented</span></div></a>
+    <a class="tile" href="05-loading-set.html"><span class="num">05</span><div><b>LoadingSet</b><span>pulse · ring · buffer · hatch progress · skeleton</span></div></a>
+    <a class="tile" href="06-dropdown-menu.html"><span class="num">06</span><div><b>DropdownMenu</b><span>keyboard · typeahead · anchored spring</span></div></a>
+    <a class="tile" href="07-avatar-frames.html"><span class="num">07</span><div><b>AvatarFrame</b><span>status dots · verify chip · consent ring arc</span></div></a>
+    <a class="tile" href="08-carousel.html"><span class="num">08</span><div><b>Carousel</b><span>drag inertia · snap · peek · dots</span></div></a>
+    <a class="tile" href="09-stat-counter-acid-band.html"><span class="num">09</span><div><b>StatCounter + AcidBand</b><span>scroll-triggered count-up · one acid moment</span></div></a>
+    <a class="tile" href="10-pill-navbar.html"><span class="num">10</span><div><b>PillNavbar</b><span>sliding ink thumb · sticky blur variant</span></div></a>
+    <a class="tile" href="11-patient-queue-table.html"><span class="num">11</span><div><b>PatientQueueTable</b><span>hover rails · slide-in actions · sticky head</span></div></a>
+    <a class="tile" href="12-grant-modal-ledger-toast.html"><span class="num">12</span><div><b>GrantModal + LedgerToast</b><span>focus trap · check draw · ledger thread</span></div></a>
+    <a class="tile" href="13-consent-toggle.html"><span class="num">13</span><div><b>ConsentToggle</b><span>denial mark · knob check · ledger ticker</span></div></a>
+    <a class="tile" href="14-editorial-marquee.html"><span class="num">14</span><div><b>EditorialMarquee</b><span>drag + fling · hover-ease · seamless wrap</span></div></a>
+    <a class="tile" href="15-security-proof-strip.html"><span class="num">15</span><div><b>SecurityProofStrip</b><span>ledger rows · count-up · verified stamps</span></div></a>
+    <a class="tile" href="16-phase-roadmap.html"><span class="num">16</span><div><b>PhaseRoadmap</b><span>13-phase rail · scroll-drawn baseline</span></div></a>
+    <a class="tile" href="17-rails-diagram.html"><span class="num">17</span><div><b>RailsDiagram</b><span>labs→record→pharmacy · fail-closed gate</span></div></a>
+    <a class="tile" href="18-consent-scope-picker.html"><span class="num">18</span><div><b>ConsentScopePicker</b><span>grant matrix · denial row always wins</span></div></a>
+    <a class="tile" href="19-audit-chain-viewer.html"><span class="num">19</span><div><b>AuditChainViewer</b><span>hash-chained mono rows · append-only locks</span></div></a>
+    <a class="tile" href="20-command-palette.html"><span class="num">20</span><div><b>CommandPalette</b><span>⌘K · arrows/enter/esc · inline filter</span></div></a>
+    <a class="tile" href="21-tooltip.html"><span class="num">21</span><div><b>Tooltip</b><span>dotted trigger · paper card · print shadow</span></div></a>
+    <a class="tile" href="22-tabs.html"><span class="num">22</span><div><b>Tabs</b><span>serif labels · ink underline thumb · keyboard</span></div></a>
+    <a class="tile" href="23-accordion.html"><span class="num">23</span><div><b>Accordion</b><span>plus rotates to minus · grid-row ease</span></div></a>
+    <a class="tile" href="24-empty-states.html"><span class="num">24</span><div><b>EmptyStates</b><span>ink-outline illustrations · one action</span></div></a>
+    <a class="tile" href="25-badge-set.html"><span class="num">25</span><div><b>BadgeSet</b><span>two labels only · Live solid · flight dashed</span></div></a>
+    <a class="tile" href="26-copy-field.html"><span class="num">26</span><div><b>CopyField</b><span>label-swap confirm · no toast spam</span></div></a>
+    <a class="tile" href="27-stepper.html"><span class="num">27</span><div><b>Stepper</b><span>hairline rail · serif numerals · emerald ticks</span></div></a>
+    <a class="tile" href="28-breadcrumbs.html"><span class="num">28</span><div><b>Breadcrumbs</b><span>mono slashes · underline draw · ink variant</span></div></a>
+    <a class="tile" href="29-input-set.html"><span class="num">29</span><div><b>InputSet + FormField</b><span>label · control · helper · aria-invalid ring</span></div></a>
+    <a class="tile" href="30-otp-input.html"><span class="num">30</span><div><b>OtpInput</b><span>6 mono cells · per-cell ridge · paste fill</span></div></a>
+    <a class="tile" href="31-file-upload.html"><span class="num">31</span><div><b>FileUpload</b><span>dashed dropzone · scan rows · encrypted ledger</span></div></a>
+    <a class="tile" href="32-drawer.html"><span class="num">32</span><div><b>Drawer</b><span>right sheet · drag-dismiss · focus trap</span></div></a>
+    <a class="tile" href="33-popover.html"><span class="num">33</span><div><b>Popover</b><span>anchored context · outside-click · esc</span></div></a>
+    <a class="tile" href="34-alert-banners.html"><span class="num">34</span><div><b>AlertBannerSet</b><span>ridge tone · paper body · dismissible</span></div></a>
+    <a class="tile" href="35-notification-center.html"><span class="num">35</span><div><b>NotificationCenter</b><span>append-only feed · unread ridge · mark-all tick</span></div></a>
+    <a class="tile" href="36-description-list.html"><span class="num">36</span><div><b>DescriptionList</b><span>mono keys · ruled rows · mask chips · verified ticks</span></div></a>
+    <a class="tile" href="37-pagination.html"><span class="num">37</span><div><b>Pagination</b><span>ink thumb · ellipsis collapse · ledger paging</span></div></a>
+    <a class="tile" href="38-table-sort.html"><span class="num">38</span><div><b>TableSort</b><span>aria-sort cycle · ink underline · mono arrows</span></div></a>
+    <a class="tile" href="39-link-set.html"><span class="num">39</span><div><b>LinkSet</b><span>emerald draw · ext arrow · quiet hairline</span></div></a>
+    <a class="tile" href="40-dual-theme-tokens.html"><span class="num">40</span><div><b>DualThemeTokens</b><span>lagoon ink ↔ clinic paper · one var set</span></div></a>
+    <a class="tile" href="41-foundations-reference.html"><span class="num">41</span><div><b>FoundationsReference</b><span>type · spacing · radius · elevation · motion · z</span></div></a>
+    <a class="tile" href="42-layout-primitives.html"><span class="num">42</span><div><b>LayoutPrimitives</b><span>stack · inline · grid · split · aspect · scroll</span></div></a>
+    <a class="tile" href="43-split-button.html"><span class="num">43</span><div><b>SplitButton</b><span>primary act · seam menu · arrow nav</span></div></a>
+    <a class="tile" href="44-password-input.html"><span class="num">44</span><div><b>PasswordInput</b><span>reveal · strength meter · mono mask</span></div></a>
+    <a class="tile" href="45-combobox.html"><span class="num">45</span><div><b>Combobox</b><span>multi-select chips · filter · backspace-edit</span></div></a>
+    <a class="tile" href="46-slider.html"><span class="num">46</span><div><b>Slider</b><span>native range · hairline meter · range pair</span></div></a>
+    <a class="tile" href="47-date-picker.html"><span class="num">47</span><div><b>DatePicker</b><span>monday grid · today ring · keyboard roam</span></div></a>
+    <a class="tile" href="48-sidebar.html"><span class="num">48</span><div><b>Sidebar</b><span>left rail · bottom-nav re-parent · safe-area</span></div></a>
+    <a class="tile" href="49-context-menu.html"><span class="num">49</span><div><b>ContextMenu</b><span>pointer anchor · viewport flip · Shift+F10</span></div></a>
+    <a class="tile" href="50-lightbox.html"><span class="num">50</span><div><b>Lightbox</b><span>scanned reports · arrow roam · focus trap</span></div></a>
+    <a class="tile" href="51-filter-chips.html"><span class="num">51</span><div><b>FilterChips</b><span>facet counts · ink active · predicate line</span></div></a>
+    <a class="tile" href="52-content-frames.html"><span class="num">52</span><div><b>ContentFrames</b><span>pull-quote · figure + caption · stat callout</span></div></a>
+  </nav>
+
+  <div class="foot">
+    <span class="mono">wumi health · clinic editorial</span>
+    <span class="mono">facts: 748 assertions · 40 RLS · 26 audit · 6/13 phases · 52 components</span>
+  </div>
+</main>
+</body>
+</html>

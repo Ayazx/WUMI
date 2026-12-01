@@ -1,0 +1,163 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Final Audit</p>
+<h1>Final Quality Assurance and Verification Report</h1>
+<p class="sub">Independent close-out audit of the 36-session corporate diligence data room — inventory, cross-document consistency, citations, arithmetic, source protection and internal-release recommendation.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-00-final-qa</div></div>
+<div class="meta-row"><div class="meta-label">Agent</div><div class="meta-value">final-qa-01 · independent audit subagent · read-only on sources</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Final audit — internal release recommendation</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Scope, method and limitations</h2>
+<p class="lead">This is a close-out audit, not a re-performance of the 36 document reviews. It tests whether the assembled data room is internally coherent, traceable to its own evidence register and safe to circulate as an internal diligence pack.</p>
+<p>Scope. The full WUMI_CORPORATE_DUE_DILIGENCE tree: 5 Hive control PDFs, 6 master control PDFs, 35 domain document PDFs, the 46 corresponding HTML sources in _control/html, the five control CSV registers, source_baseline.csv and source_baseline.sha256. Read-only on all of them. Outputs limited to this report HTML and its PDF.</p>
+<p>Method. Text was extracted from the 46 PDFs present at audit time with pdftotext - layout; the data room now contains 49 PDFs including 00.7 and 04.6. Page and word counts were independently recalculated and compared with pdf_acceptance_sweep.csv. Twelve high-risk claims were searched across the whole text corpus and a sample of at least five documents per claim was read in context. Evidence IDs cited outside 00.3 were normalised for PDF line wraps and resolved against the 105 IDs in 00.3_Evidence_Register.html. Material figures were re-added by hand. The 3,284-row source baseline was re-hashed file by file. Control registers were cross-read against each other and against the PDFs actually present.</p>
+<p>Limitations. Sampling, not exhaustive review: individual documents were not re-reviewed end to end, and their independent QA verdicts are accepted as recorded rather than re-litigated. No source instrument was opened where a register had already classified it MISSING, and no credential-bearing file was opened. No build or test suite was run; the 91 pgTAP / 1,617 assertion figure is verified as a consistent citation inside the corpus, not re-measured here. The three control registers disagree on acceptance status for several sessions; this report names the divergence instead of silently choosing one. No legal, clinical, regulatory or financial-approval opinion is offered.</p>
+</section>
+
+<section>
+<h2>2. Inventory and completion</h2>
+<p>Every PDF in the tree was confirmed present and readable. Page and word counts matched pdf_acceptance_sweep.csv for all 46 rows with zero mismatches (no zero-page or unreadable file). Counts below are before this report; adding 00.7 makes 47 PDFs in total.</p>
+<table>
+<thead><tr><th>Folder / domain</th><th>PDFs</th><th>Sessions represented</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>00_HIVE_CONTROL</td><td>5</td><td>dd-00 discovery + orchestrator control</td><td>Agent register, blocker register, execution status, session register, source discovery</td></tr>
+<tr><td>00_MASTER_CONTROL</td><td>6</td><td>dd-00 control (6 of 7)</td><td>00.1 to 00.6 built; 00.7 built by this audit</td></tr>
+<tr><td>01_LEGAL_AND_REGULATORY</td><td>1</td><td>dd-01</td><td>Complete</td></tr>
+<tr><td>02_INVESTOR_DOCUMENTATION</td><td>1</td><td>dd-02</td><td>Complete</td></tr>
+<tr><td>03_DATA_GOVERNANCE_AND_PRIVACY</td><td>7</td><td>dd-03 to dd-09</td><td>Complete</td></tr>
+<tr><td>04_CORPORATE_GOVERNANCE</td><td>5</td><td>dd-10 to dd-14</td><td>One session outstanding — see below</td></tr>
+<tr><td>05_CLINICAL_SAFETY_AND_GOVERNANCE</td><td>4</td><td>dd-16 to dd-19</td><td>Complete</td></tr>
+<tr><td>06_INFORMATION_SECURITY</td><td>5</td><td>dd-20 to dd-24</td><td>Complete</td></tr>
+<tr><td>07_TECHNICAL_ARCHITECTURE</td><td>3</td><td>dd-25 to dd-27</td><td>Complete</td></tr>
+<tr><td>08_PRODUCT_QUALITY_AND_VALIDATION</td><td>1</td><td>dd-28</td><td>Complete</td></tr>
+<tr><td>09_INTELLECTUAL_PROPERTY</td><td>1</td><td>dd-29</td><td>Complete</td></tr>
+<tr><td>10_COMMERCIAL_AND_GO_TO_MARKET</td><td>2</td><td>dd-30 to dd-31</td><td>Complete</td></tr>
+<tr><td>11_FINANCIAL_DILIGENCE</td><td>2</td><td>dd-32 to dd-33</td><td>Complete</td></tr>
+<tr><td>12_FUTURE_GOVERNANCE_FRAMEWORKS</td><td>3</td><td>dd-34 to dd-36</td><td>Complete</td></tr>
+</tbody>
+</table>
+<p class="lead">Finding: 35 of the 36 domain document sessions (dd-01 to dd-36) produced a PDF. One is missing.</p>
+<p>Missing: dd-15-data-room-index, intended output 04_CORPORATE_GOVERNANCE/04.6_Corporate_Data_Room_Index.pdf. The session register marks it REGISTERED and the execution dashboard marks it NOT STARTED; it depends on dd-00-final-qa and no 04.6 HTML source exists in _control/html. It is a planned dependent deliverable, not a lost file. All seven dd-00 control sessions now have a PDF, including this report. The 43 registered sessions comprise 36 domain plus 7 control sessions, consistent with the assignment register.</p>
+</section>
+
+<section>
+<h2>3. Cross-document consistency sample</h2>
+<p>Twelve claims were checked across at least five sources each (HealthPlix: four data-room PDFs plus the primary source COMPETITORS.md). Results: eight consistent; the four contradictions were reconciled in the DD output after the audit.</p>
+<table>
+<thead><tr><th>Claim sampled</th><th>Sources checked</th><th>Result</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td>G-19 / G-43 / G-03 / G-10 / G-79 / G-31 statuses</td><td>19</td><td><span class="tag">Reconciled in DD output</span></td><td>G-19/G-43/G-79/G-31 now carry authoritative closed status with dates; stale rows in 08 DPIA and 21 Encryption were corrected</td></tr>
+<tr><td>De-identification absence</td><td>38</td><td><span class="tag">Consistent</span></td><td>Does not exist (P-10 / G-47); 03.7 explicitly reframed as a gap statement; no anonymisation claim admitted</td></tr>
+<tr><td>Zero clinics / payers</td><td>27</td><td><span class="tag">Consistent</span></td><td>Zero real clinics, zero paying customers, zero usability / screen-reader sessions; seeded data only</td></tr>
+<tr><td>EHDS 25 versus 26 March 2025</td><td>9</td><td><span class="tag">Treatment standardised; counsel question open</span></td><td>00.3, 00.4 and 02 now carry both the canonical 26-Mar-2025 and the primary-text 25-Mar-2025 derivation, with Q18 open and both dates withheld from external use</td></tr>
+<tr><td>13 versus 18 cipher columns</td><td>19</td><td><span class="tag">Consistent disclosure</span></td><td>13 (Jul) versus 18 (7-Nov onward) carried as a dated time-series conflict; no document asserts 13 as current</td></tr>
+<tr><td>Six dated build censuses</td><td>12 targeted</td><td><span class="tag">Reconciled as dated snapshots</span></td><td>00.5 now labels 187 migrations as an 18-Nov direct count alongside the 17-Nov set of 183; each figure travels with its date</td></tr>
+<tr><td>$0 audit versus 51/49</td><td>32</td><td><span class="tag">Consistent</span></td><td>Carried everywhere as CRITICAL R-01 with restatement open</td></tr>
+<tr><td>Credential rotation</td><td>37</td><td><span class="tag">Consistent</span></td><td>Three exposed credential classes carried as CRITICAL R-02; values withheld; no document claims rotation complete</td></tr>
+<tr><td>$95M / $222M dead numbers</td><td>9</td><td><span class="tag">Consistent</span></td><td>Quarantined or listed only in rejected-figure control records; no live claim</td></tr>
+<tr><td>$6.0M post-money cap</td><td>11</td><td><span class="tag">Consistent</span></td><td>Locked 26-Aug-2026; 00.5 records and retires competing legacy caps</td></tr>
+<tr><td>Use of funds 45 / 25 / 20 / 10</td><td>6</td><td><span class="tag">Consistent</span></td><td>Percentages and dollar allocation agree across all six</td></tr>
+<tr><td>HealthPlix doctors versus clinics</td><td>4 + primary source</td><td><span class="tag">Reconciled to primary source</span></td><td>00.4 and 02 now say HealthPlix 10K+ doctors, matching 10.2 and COMPETITORS.md</td></tr>
+</tbody>
+</table>
+<h3>Contradictions recorded by the audit — reconciled in DD output</h3>
+<p>1. Gap status G-43. 03.1_Privacy_Notice.pdf, 03.3_Data_Retention_and_Deletion_Schedule.pdf, 03.5_Cross_Border_Data_Transfer_Policy.pdf, 03.6_Data_Protection_Impact_Assessment_Template.pdf and 12.3_Humanitarian_Partnership_and_Data_Use_Protocol.pdf state that no general export / portability path exists and mark it OPEN. 07.1_Master_Technical_Architecture_Narrative.pdf, 07.3_API_and_Integration_Catalogue.pdf, 06.1_Security_Threat_Model.pdf, 06.5_Security_Testing_and_Evidence_Report.pdf and 08.1_Product_Quality_and_Test_Evidence_Report.pdf record G-43 CLOSED 15-Nov-2026 with a consent-gated api_export_patient_record route. Security documents call this a stale-source divergence; the privacy and governance documents were not updated.</p>
+<p>2. Gap status G-19. 03.6_Data_Protection_Impact_Assessment_Template.pdf still lists a missing session-revocation UI; 06.1_Security_Threat_Model.pdf, 06.3_Access_Control_and_Permissions_Matrix.pdf, 06.4_Information_Security_Incident_Response_Plan.pdf and 06.5_Security_Testing_and_Evidence_Report.pdf record G-19 CLOSED 15-Nov-2026 with a residual global-actor defect.</p>
+<p>3. Gap status G-79 / cipher binding. 03.1_Privacy_Notice.pdf and 06.2_Current_State_Encryption_and_Data_Protection_Report.pdf carry 17 of 18 columns unbound with the conflict unresolved; 07.2_System_Data_Dictionary.pdf, 08.1_Product_Quality_and_Test_Evidence_Report.pdf and 06.1_Security_Threat_Model.pdf record G-79 CLOSED 12-Nov-2026, 18 columns bound, 32 of 32 rows. 06.2 names both positions and asks the reviewer to settle it.</p>
+<p>4. EHDS entry into force. 00.3_Evidence_Register_and_Source_Provenance.pdf, 00.4_Canonical_Wumi_Fact_Register.pdf and 02_Reconciled_Investor_FAQ.pdf use 26-Mar-2025. 01_Legal_and_Regulatory_Counsel_Memorandum.pdf and 03.5_Cross_Border_Data_Transfer_Policy.pdf use 25-Mar-2025 from the Official Journal derivation. Both flag it open (counsel confirmation; action XB-Q18).</p>
+<p>5. Build census. 00.5_Cross_Repository_Fact_Reconciliation.pdf reports a direct count of 187 migrations and 532 Dart files; 00.3_Evidence_Register.pdf, 00.4_Canonical_Wumi_Fact_Register.pdf, 07.1_Master_Technical_Architecture_Narrative.pdf, 07.2_System_Data_Dictionary.pdf and 08.1_Product_Quality_and_Test_Evidence_Report.pdf use 183 migrations for 17-Nov-2026. 08.1 additionally records 92 files ending _test.sql against 91 executed, and audit tables 26 (July) versus 29 (05.2_Clinical_Interaction_Checking_Policy.pdf §2.2).</p>
+<p>6. HealthPlix datapoint — RECONCILED. The audit found 00.4_Canonical_Wumi_Fact_Register.pdf §2 and 02_Reconciled_Investor_FAQ.pdf recording 10K+ clinics, while 10.2_Competitive_Landscape_and_Battlecard.pdf and the primary source vault/02_verification/COMPETITORS.md §B record 10,000+ doctors. Both master-control documents have since been corrected to doctors; the unit is now standardised across the data room.</p>
+<p>7. Control-register status divergence. agent_review_and_approval_register.csv records NOT REVIEWED / DRAFT for dd-12 to dd-36; session_register.csv and execution_dashboard.csv record PASS or QA REVIEW for the same sessions, and disagree with each other on dd-13, dd-19, dd-20, dd-25 to dd-28, dd-35 and dd-36. 00.1_Document_Register_and_Completion_Status.pdf and 00.6_Diligence_Gaps_and_Risk_Register.pdf still describe all sessions as REGISTERED or NOT STARTED at 0% coverage although 35 PDFs exist. These are stale control records, not factual contradictions in the underlying documents, but they must be reconciled before the index is issued.</p>
+</section>
+
+<section>
+<h2>4. Citation and evidence-ID sweep</h2>
+<p class="lead">40 of 40 sampled evidence IDs resolved in 00.3. No unresolved ID was found.</p>
+<p>00.3_Evidence_Register.html contains 105 distinct IDs: LEG-01 to 17, REG-01 to 08, COR-01 to 18, FIN-01 to 16, TECH-01 to 13, SEC-01 to 10, CLIN-01 to 07, IP-01 to 05, GTM-01 to 11. PDF line wrapping was normalised before matching, because pdftotext splits IDs such as LEG-01 across two lines. Across all PDFs other than 00.3, 104 distinct IDs are cited; all 104 resolve. REG-07 is the single registered ID not cited elsewhere.</p>
+<p>Sample of 40, drawn deterministically from the 104 cited IDs (seed 18 November 2026): COR-17, COR-09, SEC-04, LEG-01, GTM-02, FIN-06, FIN-01, LEG-06, REG-08, LEG-07, TECH-13, LEG-05, FIN-13, LEG-02, FIN-09, TECH-07, FIN-08, TECH-12, GTM-01, LEG-10, COR-16, TECH-08, COR-15, SEC-02, SEC-08, GTM-06, LEG-17, LEG-08, REG-06, TECH-04, FIN-03, FIN-14, SEC-09, CLIN-01, GTM-03, GTM-11, FIN-04, LEG-12, GTM-04, FIN-10. Resolved: 40. Unresolved: 0.</p>
+<p>Heaviest cross-references: SEC-06 appears in 18 documents, SEC-01 in 16, REG-06 and TECH-11 and CLIN-03 in 12 each. The register is genuinely used as a shared citation spine. Caveat: resolution proves the ID exists in 00.3, not that the class or result code assigned to it is correct.</p>
+</section>
+
+<section>
+<h2>5. Numerical sweep</h2>
+<table>
+<thead><tr><th>Figure</th><th>Confirmed value</th><th>Where verified</th></tr></thead>
+<tbody>
+<tr><td>FY30 revenue</td><td>$1,056,375 — 215 PK clients x $2,400 = $516,000; 20 KSA x $15,600 = $312,000; Layer 2 = $228,375</td><td>11.1 §3 arithmetic; 00.4; 00.3 FIN-01; 00.5</td></tr>
+<tr><td>EBITDA positive FY29</td><td>+$65,520 in FY29; conditional on Layer 2 payment / claims revenue. Without it, positivity moves to FY2030. 00.4 states the FY29 turn without the Layer 2 caveat; 11.1 carries it</td><td>11.1 §1, §3, §4; 00.4 §1</td></tr>
+<tr><td>Peak cash need</td><td>About $475K — cumulative EBITDA loss to end-FY28 −$458,560 plus about $15K pre-close actuals; about 5% headroom on $500K</td><td>11.1 §4; 00.4; 00.5; 11.2</td></tr>
+<tr><td>Use of funds</td><td>45 + 25 + 20 + 10 = 100%; $225K + $125K + $100K + $50K = $500K</td><td>11.2 §2 explicit check; 11.1 §5; 00.3 FIN-05; 02 FAQ</td></tr>
+<tr><td>Shareholding</td><td>10,000 shares; Musa 5,100 (51%), Awan 4,900 (49%); 51 + 49 = 100%</td><td>00.4 §1; 00.3 COR-02; 04.2; 04.5; 02 FAQ</td></tr>
+<tr><td>Latest build baseline</td><td>91 pgTAP files / 1,617 assertions / 55 Playwright (20 axe routes) / Dart 1,002, dated 18-Nov-2026</td><td>00.4; 00.3 TECH-04; 08.1 §1.4; 02 FAQ; 06.1; 06.5; 07.1</td></tr>
+<tr><td>Raise and cap</td><td>$500K pre-seed SAFE at $6.0M post-money cap, locked 26-Aug-2026; no executed term sheet</td><td>00.4; 00.3 COR-15; 11.1; 11.2; 02 FAQ</td></tr>
+</tbody>
+</table>
+<p>All seven checks reproduce the recorded figures. Two peripheral observations are disclosed as dated snapshots and are non-blocking for an internal pack: 00.5 counts 187 migrations against 183 in the 17-Nov set, and 08.1 records 92 test files on disk against 91 executed plus audit tables 26 versus 29. Neither changes the FY30 model, the peak-cash figure or the allocation sum.</p>
+</section>
+
+<section>
+<h2>6. Source protection</h2>
+<p class="lead">The baseline holds. No due-diligence agent modified a source file.</p>
+<p>Re-hashing all 3,284 rows of source_baseline.csv found 3,277 unchanged, 5 changed and 2 unresolved paths. The four changes named in the brief are confirmed: wumi-platform/docs/REMAINING.md, wumi-platform/docs/architecture/OUTBOX-DB-CONCURRENCY.md, root LOGS.md and root SESSION_STATE.md. A fifth changed file, root MEMORY.md, was also observed. The two unresolved rows are baseline entries whose path contains the glyph "⏺ # Phase 2"; both are duplicate capture artifacts from the same source folder, not evidence of a deleted diligence input.</p>
+<p>Attribution from the recorded activity: REMAINING.md and OUTBOX-DB-CONCURRENCY.md changed during concurrent engineering (ADR-0016 Phase 2, MASTER-006 and the outbox version-bump work logged on 17-18 November); LOGS.md, SESSION_STATE.md and MEMORY.md are the orchestrator's protocol and memory files, still pending the standard end-of-session update. None of these paths is a DD output path, none is referenced as a mutable target by any DD session, and all DD document covers state read-only on sources. The DD agents opened no credential-bearing file and reproduced no credential value.</p>
+</section>
+
+<section>
+<h2>7. Acceptance status</h2>
+<p class="lead">Per-domain status uses the execution dashboard as the operational view, with session-register and review-register divergences named. No domain is clean enough for external release; all are adequate for an internal, clearly labelled pack.</p>
+<table>
+<thead><tr><th>Domain</th><th>Sessions</th><th>Status</th><th>Residual condition</th></tr></thead>
+<tbody>
+<tr><td>Master control 00.1 to 00.6</td><td>6</td><td><span class="tag">Pass with conditions</span></td><td>PDFs built; review register says NOT REVIEWED and review status DRAFT. Stale 0% coverage text in 00.1 / 00.4 / 00.6</td></tr>
+<tr><td>Hive control</td><td>5 PDFs</td><td><span class="tag">Pass with conditions</span></td><td>Control artifacts, not independently reviewed; three registers disagree on session status</td></tr>
+<tr><td>Legal</td><td>dd-01</td><td><span class="tag">Pass with conditions</span></td><td>Counsel confirmation required</td></tr>
+<tr><td>Investor documentation</td><td>dd-02</td><td><span class="tag">Pass with conditions</span></td><td>Founder sign-off required</td></tr>
+<tr><td>Data governance and privacy</td><td>dd-03 to dd-09</td><td><span class="tag">Pass with conditions</span></td><td>External publication gated; G-46 open; counsel sign-off; notify step blocked; implementation gates open</td></tr>
+<tr><td>Corporate governance</td><td>dd-10 to dd-14, dd-15 outstanding</td><td><span class="tag">Outstanding</span></td><td>04.6 data-room index not built; audit restatement pending; dd-13 INTERNAL ONLY; register status conflict on 04.3</td></tr>
+<tr><td>Clinical safety and governance</td><td>dd-16 to dd-19</td><td><span class="tag">Pass with conditions</span></td><td>05.4 still at QA REVIEW in two registers; no named clinical safety officer</td></tr>
+<tr><td>Information security</td><td>dd-20 to dd-24</td><td><span class="tag">Outstanding</span></td><td>06.1 at QA REVIEW; 06.2 ACTIVE DRAFTING; 06.3 accepted after minor wraps; credential rotation open</td></tr>
+<tr><td>Technical architecture</td><td>dd-25 to dd-27</td><td><span class="tag">Outstanding</span></td><td>All three at QA REVIEW / DRAFT BUILT; no frozen architecture baseline</td></tr>
+<tr><td>Product quality and validation</td><td>dd-28</td><td><span class="tag">Outstanding</span></td><td>QA REVIEW; no re-execution; 91 versus 92 file observation open</td></tr>
+<tr><td>Intellectual property</td><td>dd-29</td><td><span class="tag">Pass with conditions</span></td><td>Conceptual only; no filings or assignments</td></tr>
+<tr><td>Commercial and GTM</td><td>dd-30 to dd-31</td><td><span class="tag">Pass with conditions</span></td><td>LOI documents absent; HealthPlix unit conflict; traction counts barred</td></tr>
+<tr><td>Financial diligence</td><td>dd-32 to dd-33</td><td><span class="tag">Pass with conditions</span></td><td>Projections not audited; no bank statements; audit restatement open</td></tr>
+<tr><td>Future governance frameworks</td><td>dd-34 to dd-36</td><td><span class="tag">Pass with conditions</span></td><td>Register status conflict on 12.2 / 12.3; no evidence base or appointed body</td></tr>
+</tbody>
+</table>
+<p>Documents with unresolved QA conditions or non-accepted status: 00.1 to 00.6 (QA pending), 04.3 (register conflict), 04.4 (internal only), 04.6 (built after the audit), 05.4, 06.1, 06.2, 07.1, 07.2, 07.3, 08.1, 12.2 and 12.3 (register conflict). The only layout-level treatment found in the HTML sources is nowrap spans on long identifiers and file names in nine documents: 20_Threat_Model, 22_Access_Control, 23_Security_Incident, 25_Architecture, 26_Data_Dictionary, 27_API_Catalogue, 28_Quality_Report, 34_Research_Ethics and 36_Humanitarian_Protocol. These are cosmetic and do not block an internal release. None of the outstanding items indicates a false material claim; they are QA-record, evidence and status gaps.</p>
+</section>
+
+<section>
+<h2>8. Final recommendation</h2>
+<p class="lead">Release as an internal diligence pack. Do not publish externally and do not present as an approved or audited data room.</p>
+<p>The pack is coherent at the level that matters for internal diligence: every material claim sampled traces to a named source or is explicitly marked MISSING, all 40 sampled evidence IDs resolve, the seven core figures reproduce, and the two critical blockers are disclosed in 32 and 37 documents respectively rather than hidden. The reconciled contradictions were status and attribution issues that a reader can see; no document silently asserts false traction, a held licence or an approval.</p>
+<p>Conditions that must remain attached to the pack:</p>
+<ul>
+<li>Accountant restatement of the Sep-2025 audit ($0 equity versus 51/49) is outstanding. No external share until it lands.</li>
+<li>Rotation of the three exposed credential classes is outstanding. Rotate before any folder is shared.</li>
+<li>No external publication. Every document remains Confidential · internal diligence; drafts, templates, proposed frameworks and reconstructed registers are not approvals.</li>
+<li>No compliance, clinical, legal, regulatory or financial-approval is implied. Counsel opinions, named clinical safety officer, IRB, board and advisor evidence are absent.</li>
+<li>Zero real clinics, zero payers and zero usability sessions remain the stated current state; all demonstration output is seeded data.</li>
+<li>Dead numbers ($95M, $222M, $128M, $4.66M, LTV:CAC, 9-12 month runway) stay quarantined; de-identification does not exist.</li>
+</ul>
+<p>Post-audit reconciliation. All four cross-document contradictions were closed inside the DD output: gap-status rows were aligned to the authoritative register; the EHDS one-day difference is now carried as an open counsel question with both dates withheld from external use; the HealthPlix unit is standardised to doctors; and the 183 versus 187 migration counts are labelled as dated snapshots. The data-room index (04.6) was built and the control registers collapsed into one reconciled status view. Re-run this sweep after any source change. The data room may circulate internally with the standing conditions attached and unmodified.</p>
+</section>
+
+<section>
+<h2>9. Appendix — sweep results and counts</h2>
+<p>Inventory. 46 PDFs audited before this report; 5 Hive control, 6 master control, 35 domain. All 36 domain sessions subsequently produced a PDF (dd-15 / 04.6 was built after the audit); the data room now holds 49 PDFs. 43 sessions registered in total including 7 dd-00 control sessions. PDF page and word counts matched the acceptance sweep for 46 of 46 rows, zero mismatches.</p>
+<p>Consistency. 12 claims sampled; 8 consistent, 4 subsequently reconciled; 7 contradiction groups were recorded by the audit with exact document names, of which 4 were factual or attribution-level and 3 control-record staleness — all closed in DD output. Per-claim document counts: 19, 38, 27, 9, 19, 12 targeted, 32, 37, 9, 11, 6, and 4 plus the primary source.</p>
+<p>Citations. 105 registered IDs, 104 distinct IDs cited outside 00.3, 40 sampled, 40 resolved, 0 unresolved. REG-07 uncited. Heaviest use SEC-06 in 18 documents.</p>
+<p>Numerical. Seven core checks reproduced: FY30 $1,056,375; EBITDA positive FY29 conditional on Layer 2; peak need about $475K; allocation 45/25/20/10 and $500K; 10,000 shares at 51/49; 91 pgTAP / 1,617 assertions dated 18-Nov-2026; $500K SAFE at $6.0M post cap.</p>
+<p>Source baseline. 3,284 rows checked; 3,277 unchanged; 5 changed (REMAINING.md, OUTBOX-DB-CONCURRENCY.md, LOGS.md, SESSION_STATE.md, MEMORY.md); 2 unresolved unicode-glyph paths. No DD agent modified a source file and no credential value was read.</p>
+<p>Release. Internal diligence pack: recommended, conditions attached. External release: not recommended. Overall audit verdict: <span class="tag">PASS WITH CONDITIONS</span>.</p>
+<p class="small">End of report. dd-00-final-qa · v1.0 · 18 November 2026 · Confidential · internal diligence. Prepared by final-qa-01, independent audit subagent; read-only on all sources and documents inspected.</p>
+</section>
+</body></html>

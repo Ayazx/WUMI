@@ -1,0 +1,27 @@
+- generic [active] [ref=f8e1]:
+  - main [ref=f8e2]:
+    - navigation "Main" [ref=f8e3]:
+      - generic [ref=f8e4]: Wumi
+      - link "Overview" [ref=f8e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f8e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f8e7] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f8e8] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f8e9] [cursor=pointer]:
+        - /url: /worklist
+      - link "Sessions" [ref=f8e10] [cursor=pointer]:
+        - /url: /sessions
+      - link "Offline queue" [ref=f8e11] [cursor=pointer]:
+        - /url: /outbox
+      - button "Sign out" [ref=f8e13]
+    - paragraph [ref=f8e14]: "Facility: Wumi Dev Clinic"
+    - generic [ref=f8e52]:
+      - heading "This record is not open to you" [level=1] [ref=f8e53]
+      - paragraph [ref=f8e54]: You are signed in, but nothing on this patient is visible to you right now.
+      - paragraph [ref=f8e55]: "Access to a patient record comes from treatment, the patient's consent, or break-glass. A visit that has been signed and closed is no longer an open treatment relationship — which is why signing a visit removes the record from your list. Nothing has been lost: the note is stored, and the patient can still show it to you."
+      - link "Back to the queue" [ref=f8e56] [cursor=pointer]:
+        - /url: /queue
+  - alert [ref=f8e51]

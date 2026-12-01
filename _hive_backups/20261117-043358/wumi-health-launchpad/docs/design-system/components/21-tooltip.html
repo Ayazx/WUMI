@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 21 Tooltip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 72px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── tooltip ──────────────────────────────────────
+   dotted hairline underline trigger; paper card with
+   1px ink border; mono term, sans definition; 200ms
+   grace so passing pointer doesn't flash. */
+.prose { max-width: 560px; font-size: 18px; line-height: 1.7; color: var(--ink); }
+.tip { position: relative; cursor: help; }
+.tip::after { /* dotted underline — the affordance */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 1px;
+  border-bottom: 1.5px dotted rgba(10,10,10,.4);
+}
+.tip .bubble {
+  position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%) translateY(5px);
+  width: max-content; max-width: 300px; padding: 11px 13px;
+  background: var(--card); border: 1px solid var(--ink); border-radius: var(--radius-1);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 13.5px; line-height: 1.45; color: var(--muted); text-align: left;
+  opacity: 0; visibility: hidden; pointer-events: none; z-index: 10;
+  transition: opacity .2s var(--ease), transform .25s var(--ease), visibility .2s;
+}
+.tip .bubble b { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--emerald); margin-bottom: 4px; }
+.tip:hover .bubble, .tip:focus-visible .bubble {
+  opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+}
+.tip:focus-visible { outline: none; }
+/* paper notch */
+.tip .bubble::after {
+  content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: var(--ink); border-bottom-width: 0;
+}
+.tip .bubble::before {
+  content: ""; position: absolute; top: calc(100% - 1px); left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: var(--card); border-bottom-width: 0; z-index: 1;
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 21 · tooltip</p>
+    <h1>Terms with <em>hover definitions</em>.</h1>
+    <p class="lead">Clinical and PHI vocabulary gets a dotted hairline underline and a paper card: mono term, plain-language definition, hard ink border with an offset print shadow. Keyboard-focusable.</p>
+  </header>
+
+  <p class="prose">
+    Every record is <span class="tip" tabindex="0">PHI-encrypted<span class="bubble"><b>PHI</b>Protected Health Information — any data that can identify a patient. Encrypted at rest in Wumi.</span></span> at rest, matched to the national ID through a <span class="tip" tabindex="0">CNIC anchor<span class="bubble"><b>CNIC</b>Citizen's national identity number. Used once, at record creation — never displayed in full.</span></span>, and shared only through the <span class="tip" tabindex="0">consent ledger<span class="bubble"><b>Consent ledger</b>Append-only record of every grant and denial. The patient decides who sees what.</span></span> — where <span class="tip" tabindex="0">denial always wins<span class="bubble"><b>Denial wins</b>A denial overrides any standing grant, immediately and permanently.</span></span>.
+  </p>
+</main>
+</body>
+</html>

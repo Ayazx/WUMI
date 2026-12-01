@@ -1,0 +1,76 @@
+- generic [active] [ref=f16e1]:
+  - main [ref=f16e2]:
+    - navigation [ref=f16e3]:
+      - generic [ref=f16e4]: Wumi
+      - link "Overview" [ref=f16e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f16e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f16e7] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f16e8] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f16e9] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f16e10] [cursor=pointer]:
+        - /url: /billing
+      - link "Rails" [ref=f16e11] [cursor=pointer]:
+        - /url: /rails
+      - link "Lab" [ref=f16e12] [cursor=pointer]:
+        - /url: /lab
+      - link "Pharmacy" [ref=f16e13] [cursor=pointer]:
+        - /url: /pharmacy
+      - button "Sign out" [ref=f16e15]
+    - heading "Lab inbox" [level=1] [ref=f16e16]
+    - paragraph [ref=f16e17]: 5 waiting to be claimed · 6 in the inbox
+    - table [ref=f16e19]:
+      - rowgroup [ref=f16e20]:
+        - row [ref=f16e21]:
+          - columnheader "Patient" [ref=f16e22]
+          - columnheader "Test" [ref=f16e23]
+          - columnheader "Priority" [ref=f16e24]
+          - columnheader "Status" [ref=f16e25]
+          - columnheader [ref=f16e26]
+      - rowgroup [ref=f16e27]:
+        - row [ref=f16e28]:
+          - cell "WMH-QK3WGSN7" [ref=f16e29]
+          - cell "Comprehensive metabolic 2000 panel - Serum or Plasma24323-8" [ref=f16e30]
+          - cell "urgent" [ref=f16e31]
+          - cell "active" [ref=f16e32]
+          - cell [ref=f16e33]:
+            - button "Accept" [ref=f16e35]
+        - row [ref=f16e36]:
+          - cell "WMH-QK3WGSN7" [ref=f16e37]
+          - cell "CBC panel - Blood by Automated count58410-2" [ref=f16e38]
+          - cell "routine" [ref=f16e39]
+          - cell "active" [ref=f16e40]
+          - cell [ref=f16e41]:
+            - button "Accept" [ref=f16e43]
+        - row [ref=f16e44]:
+          - cell "WMH-QK3WGSN7" [ref=f16e45]
+          - cell "Lipid 1996 panel - Serum or Plasma24331-1" [ref=f16e46]
+          - cell "routine" [ref=f16e47]
+          - cell "claimed" [ref=f16e48]
+          - cell [ref=f16e49]
+        - row [ref=f16e50]:
+          - cell "WMH-QK3WGSN7" [ref=f16e51]
+          - cell "CBC panel - Blood by Automated count58410-2" [ref=f16e52]
+          - cell "routine" [ref=f16e53]
+          - cell "active" [ref=f16e54]
+          - cell [ref=f16e55]:
+            - button "Accept" [ref=f16e57]
+        - row [ref=f16e58]:
+          - cell "WMH-QK3WGSN7" [ref=f16e59]
+          - cell "CBC panel58410-2" [ref=f16e60]
+          - cell "routine" [ref=f16e61]
+          - cell "active" [ref=f16e62]
+          - cell [ref=f16e63]:
+            - button "Accept" [ref=f16e65]
+        - row [ref=f16e66]:
+          - cell "WMH-QK3WGSN7" [ref=f16e67]
+          - cell "HbA1c4548-4" [ref=f16e68]
+          - cell "routine" [ref=f16e69]
+          - cell "active" [ref=f16e70]
+          - cell [ref=f16e71]:
+            - button "Accept" [ref=f16e73]
+  - alert [ref=f16e74]

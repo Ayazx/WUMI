@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wumi Health — records the patient owns</title>
+  <meta name="description" content="Clinic OS, consent-governed CNIC-anchored records, and labs/pharmacy rails. Pakistan first." />
+  <meta name="theme-color" content="#09181b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309181b'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23f5f6fa'%3EW%3C/text%3E%3Ccircle cx='24.5' cy='9.5' r='2.6' fill='%23c7ff2e'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wumi Health — healthcare records the patient owns" />
+  <meta property="og:description" content="Clinic OS + consent-governed CNIC-anchored records + labs/pharmacy rails. The patient decides who sees what. Denial always wins." />
+  <meta property="og:site_name" content="Wumi Health" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/app.ts"></script>
+</head>
+<body>
+
+  <!-- 1 · header -->
+  <header id="siteHeader">
+    <a class="wordmark" href="#top">Wumi<em>.</em></a>
+    <nav>
+      <a href="#platform">Platform</a>
+      <a href="#consent">Consent</a>
+      <a href="#trust">Trust</a>
+      <a class="cta" href="#contact">Request a demo</a>
+    </nav>
+  </header>
+
+  <!-- 2 · hero -->
+  <section class="hero" id="top">
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="kicker">Clinic OS · Pakistan</p>
+      <h1>Healthcare records the <span class="u">patient owns</span> — infrastructure Pakistan trusts.</h1>
+      <p class="lede">A clinic operating system with consent-governed, CNIC-anchored records, plus labs and pharmacy rails. The patient decides who sees what. Denial always wins.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-acid" href="#contact">Request a demo</a>
+        <a class="btn btn-ghost" href="#platform">See the platform</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · stats band (the one acid block) -->
+  <div class="band" data-reveal>
+    <div class="band-inner">
+      <div class="stat"><div class="n">6 / 13</div><div class="l">Build phases closed</div></div>
+      <div class="stat"><div class="n">40</div><div class="l">Tables under row-level security</div></div>
+      <div class="stat"><div class="n">748</div><div class="l">Database security assertions passing</div></div>
+      <div class="stat"><div class="n">26</div><div class="l">Tables with immutable audit</div></div>
+    </div>
+  </div>
+
+  <!-- 4 · problem -->
+  <section id="problem">
+    <div class="section-inner" data-reveal>
+      <p class="kicker">The problem</p>
+      <h2>Paper dies in folders.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="idx">01</span>
+          <h3>Records don't move</h3>
+          <p>A patient's history lives in a folder at one clinic. The next clinic starts from zero — repeated tests, missed interactions, no continuity.</p>
+        </div>
+        <div class="row">
+          <span class="idx">02</span>
+          <h3>Denial doesn't exist in legacy HMIS</h3>
+          <p>Hospital systems were built for billing, not for the patient. There is no switch that says "this clinic may not see my record" — because there is no shared record.</p>
+        </div>
+        <div class="row">
+          <span class="idx">03</span>
+          <h3>Consent is a checkbox</h3>
+          <p>Where consent exists, it is a signature on intake — blanket, irrevocable, unenforced. Real consent is scoped, revocable, and logged.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · platform rails -->
+  <section class="rails" id="platform">
+    <div class="section-inner" data-reveal>
+      <p class="kicker">The platform</p>
+      <h2>Three rails, one gate.</h2>
+      <p class="section-lede">Every read and write passes a fail-closed consent gate before it touches the record.</p>
+      <svg viewBox="0 0 1080 360" role="img" aria-label="Diagram: Clinic OS, Consent Ledger, and Labs + Pharmacy rails all passing through a fail-closed consent gate">
+        <defs>
+          <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#93a9ac"/>
+          </marker>
+        </defs>
+        <!-- rails -->
+        <g font-family="JetBrains Mono, monospace" font-size="13" fill="#f5f6fa">
+          <rect x="40" y="40"  width="240" height="64" rx="14" fill="none" stroke="rgba(245,246,250,.18)"/>
+          <text x="60" y="78">Clinic OS</text>
+          <rect x="40" y="148" width="240" height="64" rx="14" fill="none" stroke="rgba(245,246,250,.18)"/>
+          <text x="60" y="186">Consent Ledger</text>
+          <rect x="40" y="256" width="240" height="64" rx="14" fill="none" stroke="rgba(245,246,250,.18)"/>
+          <text x="60" y="294">Labs + Pharmacy</text>
+        </g>
+        <!-- flows into gate -->
+        <g stroke="#93a9ac" stroke-width="1" fill="none" marker-end="url(#arr)">
+          <path d="M280,72  C420,72  460,168 560,172"/>
+          <path d="M280,180 C420,180 460,180 548,180"/>
+          <path d="M280,288 C420,288 460,192 560,188"/>
+        </g>
+        <!-- gate -->
+        <rect x="560" y="120" width="220" height="120" rx="18" fill="#061114" stroke="#c7ff2e" stroke-width="1.5"/>
+        <text x="600" y="172" font-family="JetBrains Mono, monospace" font-size="13" fill="#c7ff2e">CONSENT GATE</text>
+        <text x="600" y="196" font-family="JetBrains Mono, monospace" font-size="11" fill="#93a9ac">fail-closed</text>
+        <!-- record -->
+        <path d="M780,180 H900" stroke="#93a9ac" stroke-width="1" marker-end="url(#arr)"/>
+        <rect x="908" y="132" width="132" height="96" rx="14" fill="none" stroke="#00cec9" stroke-width="1.5"/>
+        <text x="928" y="172" font-family="JetBrains Mono, monospace" font-size="12" fill="#00cec9">PATIENT</text>
+        <text x="928" y="192" font-family="JetBrains Mono, monospace" font-size="12" fill="#00cec9">RECORD</text>
+        <!-- statuses -->
+        <g font-family="JetBrains Mono, monospace" font-size="11">
+          <text x="60" y="140" fill="#25c77a">● Live</text>
+          <text x="60" y="248" fill="#00cec9">● In flight</text>
+        </g>
+      </svg>
+      <p class="rail-note">Clinic OS and Consent Ledger are Live. The interaction-checking pharmacy rail is In flight.</p>
+    </div>
+  </section>
+
+  <!-- 6 · consent demo -->
+  <section class="demo" id="consent">
+    <div class="section-inner" data-reveal>
+      <p class="kicker">Consent, demonstrated</p>
+      <h2>The patient decides who sees what.</h2>
+      <p class="section-lede">Scoped, revocable, and appended to an immutable ledger. Try it — denial always wins.</p>
+      <div class="matrix" id="consentMatrix">
+        <button class="matrix-row" type="button" data-scope="encounter" aria-pressed="true">
+          <span><span class="scope">Encounter notes</span><span class="desc">diagnoses, treatment plans, visit history</span></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <button class="matrix-row" type="button" data-scope="chemistry" aria-pressed="true">
+          <span><span class="scope">Lab chemistry</span><span class="desc">results published straight to the record</span></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <button class="matrix-row" type="button" data-scope="imaging" aria-pressed="false">
+          <span><span class="scope">Imaging</span><span class="desc">radiology reports and scans</span></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <button class="matrix-row" type="button" data-scope="notes" aria-pressed="false">
+          <span><span class="scope">Private notes</span><span class="desc">free-text PHI, encrypted at rest</span></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <div class="matrix-foot">
+          <span id="consentStatus" role="status" aria-live="polite"></span>
+          <button id="denyAll" type="button">Deny all</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · thesis -->
+  <section class="thesis" id="thesis">
+    <div class="section-inner" data-reveal>
+      <p class="kicker">Thesis</p>
+      <h2>Infrastructure, not an app.</h2>
+      <dl>
+        <div class="dl-row">
+          <dt>Patient-held</dt>
+          <dd>The record is anchored to the patient's <strong>CNIC</strong> and carried on a <strong>scannable QR health card</strong>. It belongs to the patient, not the clinic.</dd>
+        </div>
+        <div class="dl-row">
+          <dt>Consent-governed</dt>
+          <dd>Access is scoped and revocable. Every grant and denial is <strong>appended to an immutable audit ledger</strong> — 26 tables, no silent reads.</dd>
+        </div>
+        <div class="dl-row">
+          <dt>Rails, not features</dt>
+          <dd>Labs publish straight to the record. Pharmacy checks interactions <strong>fail-closed</strong>. These are rails every clinic rides, not features one clinic buys.</dd>
+        </div>
+        <div class="dl-row">
+          <dt>Pakistan first</dt>
+          <dd>Built for CNIC identity, local pricing, and local clinics. MENA follows once the rails carry load at home.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 8 · trust -->
+  <section class="trust" id="trust">
+    <div class="section-inner" data-reveal>
+      <p class="kicker">Trust</p>
+      <h2>Security you can count.</h2>
+      <div class="trust-card">
+        <div>
+          <div class="cnic"><span class="tick">✓</span> 42201-******7-1</div>
+          <p style="color:var(--muted);font-size:14px;margin:16px 0 0">Identity is CNIC-anchored; numbers are masked everywhere they render.</p>
+        </div>
+        <ul class="trust-list">
+          <li><span class="tick">✓</span><span><strong>748</strong> database security assertions passing</span></li>
+          <li><span class="tick">✓</span><span><strong>40</strong> tables under row-level security</span></li>
+          <li><span class="tick">✓</span><span><strong>26</strong> tables with immutable audit</span></li>
+          <li><span class="tick">✓</span><span>Free-text PHI <strong>encrypted at rest</strong></span></li>
+        </ul>
+      </div>
+      <div class="founders">
+        <div class="founder">
+          <div class="name">Muhammed Musa</div>
+          <div class="role">Founder &amp; CEO · Ph.D. CS</div>
+          <p>Leads all engineering.</p>
+        </div>
+        <div class="founder">
+          <div class="name">Ayaz Ahmed Awan, MD</div>
+          <div class="role">Co-founder · Physician</div>
+          <p>Practicing physician, 12+ publications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · closing CTA -->
+  <section class="closing" id="contact">
+    <div class="section-inner" data-reveal>
+      <h2>Run your clinic on rails the patient controls.</h2>
+      <div class="hero-ctas" style="justify-content:center">
+        <a class="btn btn-acid" href="mailto:hello@wumihealth.com?subject=Demo%20request">Request a demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · footer -->
+  <footer>
+    <div class="footer-inner">
+      <span>Wumi Health · Pakistan</span>
+      <span><a href="mailto:hello@wumihealth.com">hello@wumihealth.com</a></span>
+      <span>Clinic OS — Live · Pharmacy rail — In flight</span>
+    </div>
+  </footer>
+
+</body>
+</html>

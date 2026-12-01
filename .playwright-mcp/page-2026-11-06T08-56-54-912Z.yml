@@ -1,0 +1,39 @@
+- generic [active] [ref=f15e1]:
+  - main [ref=f15e23]:
+    - navigation [ref=f15e24]:
+      - generic [ref=f15e25]: Wumi
+      - link "Overview" [ref=f15e26] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f15e27] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f15e28] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f15e29] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f15e30] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f15e31] [cursor=pointer]:
+        - /url: /billing
+      - link "Rails" [ref=f15e32] [cursor=pointer]:
+        - /url: /rails
+      - link "Lab" [ref=f15e33] [cursor=pointer]:
+        - /url: /lab
+      - link "Pharmacy" [ref=f15e34] [cursor=pointer]:
+        - /url: /pharmacy
+      - button "Sign out" [ref=f15e36]
+    - generic [ref=f15e38]:
+      - paragraph [ref=f15e39]: Wumi workstation
+      - heading "lab.tech@wumihealth.dev" [level=1] [ref=f15e40]
+      - paragraph [ref=f15e41]: "role: lab_technician · session: aal2 · perms v1"
+    - generic [ref=f15e42]:
+      - generic [ref=f15e43]:
+        - paragraph [ref=f15e44]: "1"
+        - paragraph [ref=f15e45]: Staff in scope
+      - generic [ref=f15e46]:
+        - paragraph [ref=f15e47]: "1"
+        - paragraph [ref=f15e48]: Facilities
+      - generic [ref=f15e49]:
+        - paragraph [ref=f15e50]: "0"
+        - paragraph [ref=f15e51]: Appointments
+    - paragraph [ref=f15e52]: Patients are intentionally not readable as a table for staff roles — the cork board, lookup and encounter screens go through the same RPCs the mobile app uses. Those workspaces come next.
+  - alert [ref=f15e15]: lab.tech@wumihealth.dev

@@ -1,0 +1,70 @@
+{
+  "run": "mwwjg91z",
+  "sessions": [
+    {
+      "role": "specialist",
+      "subtask_id": "s1",
+      "tools": [
+        "shell"
+      ],
+      "tool_inputs": [
+        "{\"command\":\"printf 'verified s1' > agent-work-s1.txt && shasum -a 256 agent-work-s1.txt\",\"workdir\":\"/Users/mac/Founder-OS/WUMI/wumi-hive/state/af-real-agent-loop-mwwjg91z/06-ai\"}"
+      ],
+      "final_text": "",
+      "finish": "tool-calls",
+      "independent_digest": "f2f6b6cf29b4f69a14ef41d2661dee16c42a2d97c7009c61eb57402a99ba1147",
+      "reported_digest": "",
+      "passed": true
+    },
+    {
+      "role": "chief",
+      "instruction_id": "773fc3f7-4fa3-457f-a355-f683da30cff1",
+      "named_tool": "hive_chief_report",
+      "tool_result": "[{\"type\":\"text\",\"text\":\"{\\\"report_id\\\":\\\"65a4e568-47f3-447d-9a11-1ed61241868f\\\",\\\"status\\\":\\\"REPORTED\\\"}\"}]",
+      "final_text": "",
+      "finish": "tool-calls",
+      "report_id": "65a4e568-47f3-447d-9a11-1ed61241868f"
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "f2f6b6cf29b4f69a14ef41d2661dee16c42a2d97c7009c61eb57402a99ba1147",
+      "reported_digest": "",
+      "passed": true
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "f2f6b6cf29b4f69a14ef41d2661dee16c42a2d97c7009c61eb57402a99ba1147",
+      "reported_digest": "",
+      "passed": true
+    },
+    {
+      "role": "founder",
+      "session_id": "ses_debbd7ad4ffeSPFB6kkWQT65cw",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "role": "chief",
+      "session_id": "ses_debbd7abaffe4MwgfrWSUJxD2Q",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "role": "specialist",
+      "session_id": "ses_debbd7ab1ffeGyo9vR4kSPY7Ow",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "note": "Disposable LLM agents; MCP bound to isolated clone."
+}

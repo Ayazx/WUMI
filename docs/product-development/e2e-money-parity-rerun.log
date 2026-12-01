@@ -1,0 +1,231 @@
+
+> hospital-web@0.1.0 test:e2e
+> playwright test
+
+
+Running 58 tests using 1 worker
+
+  ✓   1 [setup] › tests/auth.setup.ts:12:1 › authenticate as staff (5.9s)
+  ✓   2 [chromium] › tests/a11y.spec.ts:38:3 › a11y: / has no serious or critical violations (3.1s)
+  ✓   3 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /queue has no serious or critical violations (2.5s)
+  ✓   4 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /reception has no serious or critical violations (2.6s)
+  ✓   5 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /schedule has no serious or critical violations (2.2s)
+  ✓   6 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /worklist has no serious or critical violations (1.9s)
+  ✓   7 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /billing has no serious or critical violations (2.0s)
+  ✓   8 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /rails has no serious or critical violations (2.6s)
+  ✓   9 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /lab has no serious or critical violations (2.0s)
+  ✓  10 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /pharmacy has no serious or critical violations (2.0s)
+  ✓  11 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /login has no serious or critical violations (2.3s)
+  ✓  12 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /login/mfa has no serious or critical violations (1.7s)
+  ✓  13 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /unavailable has no serious or critical violations (1.7s)
+  ✓  14 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /merge has no serious or critical violations (1.7s)
+  ✓  15 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /operations has no serious or critical violations (1.6s)
+  ✓  16 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /sessions has no serious or critical violations (2.3s)
+  ✓  17 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /patients/e0000000-0000-0000-0000-0000000000d1 has no serious or critical violations (2.2s)
+  ✓  18 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /billing/b1000000-0000-0000-0000-000000000001 has no serious or critical violations (1.8s)
+  ✓  19 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /billing/b1000000-0000-0000-0000-000000000001/receipt has no serious or critical violations (1.6s)
+  ✓  20 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /lab/5a000000-0000-0000-0000-0000000000a3 has no serious or critical violations (1.5s)
+  ✓  21 [chromium] › tests/errors.spec.ts:8:1 › a known refusal code becomes a sentence and keeps the code (6ms)
+  ✓  22 [chromium] › tests/errors.spec.ts:14:1 › a dropped connection does not read as a permission problem (4ms)
+  ✓  23 [chromium] › tests/errors.spec.ts:22:1 › an unknown code still says something, and names itself (2ms)
+  ✘  24 [chromium] › tests/facility-context.spec.ts:34:1 › a forged organizationId query cannot change the worklist scope (1.9s)
+  ✓  25 [chromium] › tests/facility-context.spec.ts:51:1 › a forged facility cookie cannot select an unowned organization (2.8s)
+  ✘  26 [chromium] › tests/facility-context.spec.ts:69:1 › an explicit facility choice survives refresh (8.4s)
+  ✓  27 [chromium] › tests/merge.spec.ts:40:1 › a merged record lands on the survivor and says so (1.0s)
+  ✘  28 [chromium] › tests/merge.spec.ts:47:1 › an administrator merges two records from the merge desk, and the duplicate opens the survivor (4.0s)
+  ✘  29 [chromium] › tests/operations.spec.ts:13:1 › an administrator freezes writes, reads still work, and an incident is closed (3.0m)
+  ✓  30 [chromium] › tests/records.spec.ts:15:1 › the session list names this device and states the token window (1.5s)
+  ✓  31 [chromium] › tests/records.spec.ts:23:1 › the clinician who signed a visit can read it again (863ms)
+  ✓  32 [chromium] › tests/records.spec.ts:30:1 › exporting a patient the caller cannot read is refused, not silently empty (368ms)
+  ✘  33 [chromium] › tests/schedule-recovery.spec.ts:55:1 › a taken slot offers an alternative, and picking it books (17.0s)
+  ✓  34 [chromium] › tests/schedule-recovery.spec.ts:115:1 › a claimed inbox item appears in an open tab without a reload (40.6s)
+  ✓  35 [chromium] › tests/shell-regression.spec.ts:43:3 › clinic.admin: shell links are keyboard reachable and layout fits mobile (7.9s)
+  ✓  36 [chromium] › tests/shell-regression.spec.ts:43:3 › doctor: shell links are keyboard reachable and layout fits mobile (6.5s)
+  ✓  37 [chromium] › tests/shell-regression.spec.ts:43:3 › lab.tech: shell links are keyboard reachable and layout fits mobile (6.3s)
+  ✓  38 [chromium] › tests/shell-regression.spec.ts:73:1 › receipt stays nav-free after shell migration (3.7s)
+  ✓  39 [chromium] › tests/shell-regression.spec.ts:84:1 › unauthenticated direct route goes to sign-in, no shell content (759ms)
+  ✓  40 [chromium] › tests/shell-regression.spec.ts:99:1 › cross-tenant typed route is refused by its own RPC, not by a hidden link (3.9s)
+  ✓  41 [chromium] › tests/shell-regression.spec.ts:113:1 › facility switch clears patient-scoped context and sets the chosen org (9.0s)
+  ✓  42 [chromium] › tests/shell-roles.spec.ts:89:3 › doctor: one shell, capability links, hidden deep link refused (5.1s)
+  ✓  43 [chromium] › tests/shell-roles.spec.ts:89:3 › nurse: one shell, capability links, hidden deep link refused (7.1s)
+  ✓  44 [chromium] › tests/shell-roles.spec.ts:89:3 › clinic.admin: one shell, capability links, hidden deep link refused (6.8s)
+  ✓  45 [chromium] › tests/shell-roles.spec.ts:89:3 › hospital.admin: one shell, capability links, hidden deep link refused (10.1s)
+  ✓  46 [chromium] › tests/shell-roles.spec.ts:89:3 › pharmacist: one shell, capability links, hidden deep link refused (16.0s)
+  ✓  47 [chromium] › tests/shell-roles.spec.ts:89:3 › lab.tech: one shell, capability links, hidden deep link refused (1.2m)
+  ✓  48 [chromium] › tests/smoke.spec.ts:19:1 › queue renders the day board (1.7s)
+  ✓  49 [chromium] › tests/smoke.spec.ts:25:1 › schedule shows either bookable slots or why there are none (1.5s)
+  ✓  50 [chromium] › tests/smoke.spec.ts:34:1 › schedule resolves a patient by CNIC (1.4s)
+  ✓  51 [chromium] › tests/smoke.spec.ts:41:1 › patient workspace shows the encounter form (2.1s)
+  ✓  52 [chromium] › tests/smoke.spec.ts:48:1 › reception looks a patient up by CNIC (2.7s)
+  ✓  53 [chromium] › tests/smoke.spec.ts:61:1 › unknown identifier reports no record (1.1s)
+  ✓  54 [chromium] › tests/verification.spec.ts:13:1 › reception offers only the configured provider and records a pending verification (2.3s)
+  ✓  55 [chromium] › tests/verification.spec.ts:43:1 › a crafted ok=verified link cannot claim an event that does not exist (1.1s)
+  ✓  56 [chromium] › tests/write-path.spec.ts:58:1 › a clinician orders, the lab results and releases, the result is final (15.0s)
+  ✓  57 [chromium] › tests/write-path.spec.ts:99:1 › a pharmacist claims a prescription and dispenses it (12.4s)
+  ✓  58 [chromium] › tests/write-path.spec.ts:141:1 › a colleague's stale save is refused, not silently applied (14.1s)
+
+
+  1) [chromium] › tests/facility-context.spec.ts:34:1 › a forged organizationId query cannot change the worklist scope 
+
+    Error: worklist did not return data: {"error":"not_authorized"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      42 |     // The un-forged request must actually succeed; otherwise equality would be a vacuous test.
+      43 |     const payload = JSON.parse(plain);
+    > 44 |     expect(payload.items && typeof payload.items === 'object', `worklist did not return data: ${plain.slice(0,120)}`).toBe(true);
+         |                                                                                                                       ^
+      45 |     expect(forged).toBe(plain);
+      46 |   } finally {
+      47 |     await context.close();
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/facility-context.spec.ts:44:119
+
+    Error Context: test-results/facility-context-a-forged--023cf-t-change-the-worklist-scope-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/facility-context-a-forged--023cf-t-change-the-worklist-scope-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/facility-context-a-forged--023cf-t-change-the-worklist-scope-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/facility-context.spec.ts:69:1 › an explicit facility choice survives refresh 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#active-facility')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('#active-facility') with timeout 5000ms
+      - waiting for locator('#active-facility')
+
+
+      79 |     await page.reload();
+      80 |     const select = page.locator("#active-facility");
+    > 81 |     await expect(select).toBeVisible();
+         |                          ^
+      82 |     const options = select.locator("option");
+      83 |     expect(await options.count()).toBeGreaterThanOrEqual(2);
+      84 |     const other = await options.nth(1).getAttribute("value");
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/facility-context.spec.ts:81:26
+
+    Error Context: test-results/facility-context-an-explic-e9b3e-ity-choice-survives-refresh-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/facility-context-an-explic-e9b3e-ity-choice-survives-refresh-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/facility-context-an-explic-e9b3e-ity-choice-survives-refresh-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/merge.spec.ts:47:1 › an administrator merges two records from the merge desk, and the duplicate opens the survivor 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected pattern: /Merged/i
+    Error: strict mode violation: getByRole('status') resolved to 2 elements:
+        1) <p role="status" class="mr-3 text-xs text-warn">No facility selected. Desk links are hidden; each…</p> aka getByText('No facility selected. Desk')
+        2) <p role="status" class="mt-6 rounded-lg border border-accent/30 bg-accent-surface/40 px-3 py-2 text-sm text-accent-ink">Merged. The duplicate now opens WMH-0C5GE62P; its…</p> aka getByText('Merged. The duplicate now')
+
+    Call log:
+      - Expect "toContainText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        3 × locator resolved to <p role="status" class="mr-3 text-xs text-warn">No facility selected. Desk links are hidden; each…</p>
+          - unexpected value "No facility selected. Desk links are hidden; each page still checks its own authority."
+
+
+      82 |     await page.getByRole("button", { name: "Merge duplicate" }).click();
+      83 |
+    > 84 |     await expect(page.getByRole("status")).toContainText(/Merged/i);
+         |                                            ^
+      85 |
+      86 |     // The duplicate now answers with the survivor, and says which id was asked for.
+      87 |     await page.goto(`/patients/${DUP}`);
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/merge.spec.ts:84:44
+
+    Error Context: test-results/merge-an-administrator-mer-d5f8d-uplicate-opens-the-survivor-chromium/error-context.md
+
+    Error Context: test-results/merge-an-administrator-mer-d5f8d-uplicate-opens-the-survivor-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/merge-an-administrator-mer-d5f8d-uplicate-opens-the-survivor-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/merge-an-administrator-mer-d5f8d-uplicate-opens-the-survivor-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/operations.spec.ts:13:1 › an administrator freezes writes, reads still work, and an incident is closed 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: page.goto: Target page, context or browser has been closed
+
+      79 |   } finally {
+      80 |     // (5) Always lift the freeze, whatever happened above.
+    > 81 |     await page.goto("/operations");
+         |                ^
+      82 |     const unfreeze = page.getByLabel("What was found and resolved");
+      83 |     if (await unfreeze.isVisible().catch(() => false)) {
+      84 |       await unfreeze.fill("e2e cleanup");
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/operations.spec.ts:81:16
+
+    Error Context: test-results/operations-an-administrato-a30d2-k-and-an-incident-is-closed-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/operations-an-administrato-a30d2-k-and-an-incident-is-closed-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/operations-an-administrato-a30d2-k-and-an-incident-is-closed-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/schedule-recovery.spec.ts:55:1 › a taken slot offers an alternative, and picking it books 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('form:has(input[name="patientId"])').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('form:has(input[name="patientId"])').first() with timeout 15000ms
+      - waiting for locator('form:has(input[name="patientId"])').first()
+
+
+      73 |
+      74 |   const openSlot = page.locator('form:has(input[name="patientId"])').first();
+    > 75 |   await expect(openSlot).toBeVisible({ timeout: 15_000 });
+         |                          ^
+      76 |   const start = await openSlot.locator('input[name="start"]').inputValue();
+      77 |   const end = await openSlot.locator('input[name="end"]').inputValue();
+      78 |
+        at /Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/schedule-recovery.spec.ts:75:26
+
+    Error Context: test-results/schedule-recovery-a-taken--71f5a-native-and-picking-it-books-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/schedule-recovery-a-taken--71f5a-native-and-picking-it-books-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/schedule-recovery-a-taken--71f5a-native-and-picking-it-books-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [chromium] › tests/facility-context.spec.ts:34:1 › a forged organizationId query cannot change the worklist scope 
+    [chromium] › tests/facility-context.spec.ts:69:1 › an explicit facility choice survives refresh 
+    [chromium] › tests/merge.spec.ts:47:1 › an administrator merges two records from the merge desk, and the duplicate opens the survivor 
+    [chromium] › tests/operations.spec.ts:13:1 › an administrator freezes writes, reads still work, and an incident is closed 
+    [chromium] › tests/schedule-recovery.spec.ts:55:1 › a taken slot offers an alternative, and picking it books 
+  53 passed (9.0m)

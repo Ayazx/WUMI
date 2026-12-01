@@ -1,0 +1,214 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Clinical Safety</p>
+<h1>Clinical Interaction Checking Policy</h1>
+<p class="sub">Current-state policy record for automated allergy and drug–drug interaction checking in the medication-order and dispensing workflow. Draft for diligence. Unsigned. No named clinical safety officer exists. No claim of clinical validation or physician approval is made.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-17-interaction-policy</div></div>
+<div class="meta-row"><div class="meta-label">Prepared by</div><div class="meta-value">DD-HIVE document session dd-17 · AI-assisted read-only research · registered role Clinical Lead; no runtime subagent ID recorded</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Draft — unsigned, no clinical officer</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Purpose, scope, method and limitations</h2>
+<p class="lead">This document records what the Wumi interaction checker does today, what it does not do, where its evidence is weak, and what must exist before any clinical sign-off. It is a current-state diligence record, not a prescription of clinical doctrine and not an approval of the product.</p>
+<p><span class="tag">WARNING — UNSIGNED</span> This policy is unsigned. No named clinical safety officer exists (gap G-68); no clinical incident review board and no periodic hazard review exist. The G-82 contraindication-override question is BLOCKED on clinical sign-off. The originally planned source-drug-pair table was retracted after research found copyright and zero-pair problems in its cited sources. No statement here asserts clinical validation, clinician approval, regulatory clearance, or fitness for patient care.</p>
+<h3>1.1 Purpose</h3>
+<p>To give data-room reviewers, engineers, and any future appointed clinical safety officer one accurate statement of (i) the implemented safety checks and their failure behaviour; (ii) the contradiction between the user interface and the server gate; (iii) the limits of the underlying reference data; (iv) the human-factors requirements that are not yet met; and (v) the governance and evidence required to close the policy.</p>
+<h3>1.2 Scope</h3>
+<p>In scope: allergy and interaction checks at medication order and dispense; the four severity tiers; the pharmacy desk and pharmacist mobile surfaces; the reference table and its provenance; fail-closed behaviour; audit and reason capture; and the display of findings to the user.</p>
+<p>Out of scope: intended-use determination (none exists; dd-16 is a proposed statement only); clinical risk management file (dd-18); break-glass authorisation (dd-19); medical-device classification; renal, hepatic, pregnancy and paediatric dose adjustment; real-world clinical deployment; and any claim that a clinician has reviewed or approved a pair, a tier, or this policy.</p>
+<h3>1.3 Method</h3>
+<p>Read-only review of: the three controlling registers (Canonical Facts, Evidence Register, Gaps and Risk Register); the Legal and Regulatory Counsel Memorandum (dd-01); the healthcare constitution in <span class="tag">wumi-platform/docs/constitution/05-HEALTHCARE/</span>; the decision note <span class="tag">docs/clinical/CONTRAINDICATION-POLICY.md</span>; the security constitution rules HS-02 and HS-04; <span class="tag">docs/REMAINING.md</span>; <span class="tag">docs/DEMO.md</span>; the engineering briefing extract; and the implementation SQL, Dart and TypeScript identified in section 8. No source file was modified. No claim is made that any control was executed, observed in a clinic, or independently tested by this author.</p>
+<h3>1.4 Limitations</h3>
+<ul>
+<li>All clinical-loop capability is demonstrated on seeded data only. Zero real clinics, zero paying customers, zero usability sessions and zero screen-reader sessions are recorded (CLIN-01, CLIN-06; evidence register; REMAINING.md).</li>
+<li>No sensitivity, specificity, false-positive rate, false-negative rate, coverage statistic or clinical outcome measure exists for the checker.</li>
+<li>No intended-use determination, no clinical risk file, no external validation, and no medical-device classification ruling exists (legal memorandum §7; gap register dd-16/dd-18; Q10, Q21, Q22).</li>
+<li>Severity tiers in the reference table are authored by Wumi Health, not inherited from an expert panel; the table's own comment makes the pre-production sign-off gate DF-80 mandatory, and that gate is not recorded as closed.</li>
+<li>Build measurements are time-stamped (latest baseline 18-Nov-2026: 91 pgTAP files / 1,617 assertions). Older census figures must not be mixed in (canonical facts; evidence register TECH-03/04/05).</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Current implementation — as-built record</h2>
+<p class="lead">The facts in this section are repository facts described in internal engineering documents. They are not clinical doctrine and are not verified operation by this document.</p>
+<h3>2.1 Safety case paths</h3>
+<p><span class="tag">PRESCRIBING</span> Order → allergy check → interaction check → refusal or accept → audit. Residual recorded in the safety doc: a patient with an unrecorded allergy is not protected by software; the mitigation is workflow (ask, then record).</p>
+<p><span class="tag">DISPENSING</span> Claim → step-up password → interaction check → acknowledgement or refusal → dispense row → audit. G-03 is CLOSED (12-Nov-2026): the inbox renders each gating finding with a paired mechanism and action line and a per-finding coded-reason picker, and the pharmacy write-path test proves the dispense completes. The live surface defect is G-82, where the picker and the RPC disagree.</p>
+<h3>2.2 Components and behaviour</h3>
+<table>
+<thead><tr><th>Component</th><th>Current behaviour</th><th>Source locator</th></tr></thead>
+<tbody>
+<tr><td>Reference table</td><td><span class="tag">public.drug_interactions</span> curated RX-02 reference. Count measured from the seed in migration …0103 on 18-Nov-2026: 66 rows — 1 contraindicated, 27 major, 38 moderate. Ingredient pairs (RxNorm) and ATC class pairs. Every row carries an exact source locator; severity and class expansion are authored by Wumi Health, not inherited from a published panel. Table comment: sign-off is a pre-production gate (DF-80); must not reach prod unsigned. SELECT granted to active authenticated users under RLS.</td><td>…0103_rx02_reference_layer.sql lines 259–335, 951–1004</td></tr>
+<tr><td>Severity tiers</td><td>CHECK constraint over four tiers: contraindicated / major / moderate / minor. Gating set at dispense is contraindicated + major; major includes every unresolved finding. Minor is data-only and never rendered. Moderate renders and never gates.</td><td>…0103 line 270; …0105_api_dispense_medication.sql lines 562–567; medication_safety.dart lines 25–55</td></tr>
+<tr><td>Contraindication</td><td>Database hard stop: RAISE EXCEPTION 'contraindicated_blocked'; The hard stop is proven by dispense_test.sql assertion 15. The non-overridable comment and the DF-83 / Phase 9 deferral come from code comments, not from that assertion.</td><td>…0105 lines 569–575; dispense_test.sql lines 306–313</td></tr>
+<tr><td>Major finding</td><td>Requires a non-blank coded reason keyed to the current finding_id; stale or fabricated acknowledgements are refused. Optional free-text note is encrypted and never load-bearing (D6-44). Six-code vocabulary ported to both clients. A bare acknowledgement is not an override.</td><td>…0105 lines 577–615; pharmacy/page.tsx lines 30–46; HC-04</td></tr>
+<tr><td>Moderate finding</td><td>Warn card, always visible, never gates, no acknowledgement affordance (D6-43).</td><td>medication_safety.dart lines 25–55; interaction_safety_panel.dart lines 41–45</td></tr>
+<tr><td>Fail closed</td><td>If the check cannot run at all — engine/dataset error or offline — the state is SafetyFailed: the dispense CTA is blocked and Retry is offered; never a blind dispense. Server-side refusal is the governing control; a client-only check is forbidden (CS-03).</td><td>interaction_safety_panel.dart lines 9–24; safety doc CS-03; engineering briefing lines 425–426</td></tr>
+<tr><td>Allergy</td><td>allergy_intolerances checked before every medication order and dispense; allergen_cross_map carries tiered severity, mechanism, management and source; medication_safety refusal with reason required. Hazard H-02 control marked complete in the hazard log, with severity Catastrophic.</td><td>CLINICAL-SAFETY.md §1–3; HEALTHCARE-DOMAIN-MODEL.md §2; …0103 lines 344–371</td></tr>
+<tr><td>Reason, step-up and audit</td><td>HS-02: an allergy or interaction refusal requires actor, timestamp and non-empty reason, stored encrypted in medication_dispenses.interaction_override_reason_cipher. HS-04: dispense requires password re-entry. CS-01: no safety check bypassed without recorded actor, time and non-empty reason. Audit trigger on 29 tables; refusals by code are an intended operational signal; incident log G-54 has sev1 for clinical data at risk, with logged/acknowledged/resolved transitions audited.</td><td>SECURITY-CONSTITUTION.md HS-02/HS-04; CLINICAL-SAFETY.md CS-01; CLINICAL-DATA-INTEGRITY.md §1; OBSERVABILITY.md line 51; INCIDENTS.md</td></tr>
+</tbody>
+</table>
+<p class="small">The reference table's stated source basis is FDA-approved labeling via DailyMed SPL setids and sections extracted and verified 2026-07-17, marked "cited, not copied". This is the current curated set; it is distinct from the retracted planned source described in section 5.3. Neither source basis constitutes clinical validation.</p>
+</section>
+
+<section>
+<h2>3. The G-82 contradiction — override is not operative</h2>
+<p class="lead">A documented disagreement between client surfaces and the server gate. Override must not be presented as available. The database refuses the contraindicated dispense regardless of any reason recorded in the interface.</p>
+<table>
+<thead><tr><th>Surface</th><th>What it presents</th><th>Server reality</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Workstation pharmacy picker</td><td>Shows the same six coded reasons for both contraindicated and major findings, including benefit_outweighs_risk and patient_counselled.</td><td>Contraindicated raises contraindicated_blocked unconditionally; no acknowledgement is accepted. Recording a reason and retrying yields a second refusal.</td><td>Defect — offers an override the RPC refuses (G-82)</td></tr>
+<tr><td>Refusal copy, errors.ts</td><td>"Blocked by a safety check. A pharmacist must record a reason to proceed."</td><td>No reason can permit the dispense. The sentence is false for a contraindicated finding.</td><td>False copy — must be corrected</td></tr>
+<tr><td>API contract, API-STANDARDS.md</td><td>contraindicated_blocked described as "banner + override path".</td><td>No override path exists in the server gate. The contract row is false.</td><td>False contract — must be corrected</td></tr>
+<tr><td>Pharmacist mobile panel</td><td>Contraindicated hoisted into a hard-stop banner; Dispense CTA disabled; no override on this surface in v1; Decline or prescriber re-scripts.</td><td>Consistent with the database hard stop.</td><td>Aligned with server</td></tr>
+<tr><td>Database …0105</td><td>RAISE EXCEPTION 'contraindicated_blocked'; non-overridable in v1.</td><td>Governing control. Holds.</td><td>Operative</td></tr>
+</tbody>
+</table>
+<p><span class="tag">CORRECTION TO OLD EVIDENCE</span> The gap register's earlier wording — that the RPC accepts any non-blank code — was true when written (2026-11-12) but is stale. The live defect is the disagreement, not a permissive RPC. The decision note records two unsigned options: A, prescriber re-authorisation with a bounded reason set; B, a hard stop with no override and a renamed refusal code. Neither is signed. No code was changed. This policy adopts neither option and presents override as unavailable in all cases.</p>
+<p><span class="tag">HS-02 IS A DIFFERENT MECHANISM</span> Allergy and interaction refusal reasons — actor, timestamp and non-empty encrypted reason under HS-02, plus the CS-01 bypass-record rule — are an accountability and audit mechanism. They are not a tier override. The major-finding coded reason is keyed to the current finding_id (D6-44) and does not relax a contraindication. The presence of a reason field anywhere in the interface must never be read as evidence that a contraindicated dispense can proceed.</p>
+</section>
+
+<section>
+<h2>4. Failure modes — current handling and explicit gaps</h2>
+<p class="lead">Where the sources record a control, it is recorded as described in an internal engineering document. Where no source was located, the entry is an explicit gap, not a negative finding.</p>
+<table>
+<thead><tr><th>Failure mode</th><th>Current handling</th><th>Gap / status</th></tr></thead>
+<tbody>
+<tr><td>False positives</td><td>Alert-fatigue design: only top tiers interrupt; moderate renders as a warn card and never gates; the curated contraindicated set is one pair, so the hard stop is rare. Every row carries a source locator that a reviewer can re-check.</td><td>No measured false-positive rate. No clinician review of whether any blocked pair is clinically appropriate to block. No override route for a disputed contraindicated finding. The picker/copy mismatch in section 3 could cause users to attempt a futile override.</td></tr>
+<tr><td>False negatives</td><td>Allergy check runs at order and dispense; fail-closed rule prevents a dispense when the check cannot run; unresolved findings are included in the gating set.</td><td>The safety doc states that an unrecorded allergy is not protected by any software. No measured sensitivity. Pre-claim drug-name masking is recorded as not working (CLIN-03) and must not be described as working. No real-world outcome data.</td></tr>
+<tr><td>Missing pairs</td><td>66 curated rows exist, with exact source locators and Wumi-authored severity. ATC class-pair rows allow class-level expansion.</td><td>No formulary-coverage metric, no comprehensive drug universe, no evidence that all locally dispensed combinations are represented. Class expansion is Wumi-authored and unsigned. Absence of a pair produces no finding and no warning — the checker is silent.</td></tr>
+<tr><td>Stale data</td><td>Source locators pinned to DailyMed SPL setids and sections, extracted and verified 2026-07-17; rows are migrations with exact locators; reference table is RLS-gated.</td><td>No update cadence, no versioning policy for the source sections, and no re-verification date after 2026-07-17 is evidenced. DF-80 pre-production sign-off gate is not recorded as closed.</td></tr>
+<tr><td>Duplicate therapy</td><td>No source located.</td><td>Explicit gap. No duplicate-therapy or therapeutic-duplication detection is described in the healthcare constitution, the reference table, or the dispense gate.</td></tr>
+<tr><td>Allergies</td><td>allergy_intolerances checked at order and dispense; allergen_cross_map gives every allergy/cross-reactivity finding a tier; H-02 control marked complete; refusal must name the hazard in clinical language (CS-02); HS-02 reason capture.</td><td>The hazard remains Catastrophic in severity; the control's real-world effectiveness is untested. No named clinical reviewer for the cross-reactivity map (G-63 terminology reviewer has the permission but no named grantee).</td></tr>
+<tr><td>Renal / hepatic dosing</td><td>Displays management prose where a curated pair exists; DI-06 requires derived values such as eGFR to store the formula/version.</td><td>Explicit gap. No dose-adjustment logic keyed to renal or hepatic function is evidenced in the checker. eGFR presence is a derived-value rule, not a dosing check.</td></tr>
+<tr><td>Pregnancy</td><td>No source located.</td><td>Explicit gap. No pregnancy or lactation warning tier, rule, or reference data is evidenced.</td></tr>
+<tr><td>Paediatrics</td><td>No source located.</td><td>Explicit gap. No age-, weight- or paediatric-specific tiering or dosing check is evidenced.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>5. Evidence-quality register for the source table</h2>
+<h3>5.1 What the source table is</h3>
+<p>A curated in-database reference (<span class="tag">public.drug_interactions</span>, migration …0103) created as the RX-02 safety reference layer. Its seed contains 66 rows measured 18-Nov-2026. Each row holds a mechanism and a management action in Wumi's own prose, and an exact source locator. The source locators in the current seed are FDA-approved labeling references identified by DailyMed SPL setid and section, extracted and verified 2026-07-17 and marked "cited, not copied". Severity and ATC class expansion are explicitly authored by Wumi Health and are not inherited from a published panel. RLS permits SELECT only to active authenticated users.</p>
+<h3>5.2 Limitations carried into this policy</h3>
+<ul>
+<li>Small curated set with no coverage denominator; silence is not safety.</li>
+<li>Severity tiers are Wumi-authored. The safety doc's [UNVERIFIED] tags stress that these are internal design decisions, not signed clinical rules.</li>
+<li>No independent clinical review of any pair, mechanism, management line, tier or class expansion is evidenced.</li>
+<li>No sensitivity, specificity, outcome, or usability measurement. A ✅ in the repository means "works end to end on seeded data in one market, one currency, one language, one facility archetype".</li>
+<li>The table's own comment makes sign-off a pre-production gate (DF-80) and states it must not reach production unsigned. Closure is not evidenced.</li>
+<li>The estimated clinical severity scale (Hazard H-03 "Catastrophic") and the interaction tier "contraindicated" are different scales; no mapping exists in the repository.</li>
+<li>DF-81: a WHO ATC/DDD copyright and licensing question was left OPEN by the research pass and was never evaluated; do not present the reference table as licence-cleared.</li>
+<li>D6-42: QT x QT coverage is deliberately narrower than the locked design (CredibleMeds List 1 not used). The source marks this "NOT SILENT"; it remains a coverage limitation.</li>
+</ul>
+<h3>5.3 What was retracted</h3>
+<p><span class="tag">ENGINEERING BRIEFING — Wumi-Health-Stack-Briefing.extract.md, lines 428–433</span> The plan was to build the interaction database from a published academic source. A deep research pass — authorized after the source was already treated as settled — found the primary paper is copyrighted and not open-access, that a second cited source contains zero drug pairs, and that the clinical severity tiers planned were Wumi's invention rather than inherited expert judgment as claimed. The decision built on that assumption was retracted and rewritten. This policy does not rely on the retracted source and does not attribute the current severity tiers to any external expert body.</p>
+<h3>5.4 Required before clinical sign-off</h3>
+<ul>
+<li>Appointment of a named clinical safety officer (G-68) with authority to sign safety policy and changes to safety checks.</li>
+<li>Sign-off of one G-82 option (A or B), the closed reason set if A, and the exact patient-facing notice for either option.</li>
+<li>Independent clinician review and sign-off of every pair, tier, mechanism, management line, source locator and class expansion in the reference table; closure of DF-80.</li>
+<li>An intended-use determination (dd-16) and a clinical risk management file (dd-18), including a reviewed hazard log and a stated mapping between hazard severity and interaction tier.</li>
+<li>Medical-device classification questions answered for DRAP (Q10), FDA CDS four criteria (Q21) and EU MDR Rule 11 (Q22) by qualified counsel; no device claim is made here.</li>
+<li>Correction of the false override copy in errors.ts and API-STANDARDS.md and of the picker's reason vocabulary; confirming G-03 closure and correcting the G-82 picker so one surface completes the dispense path.</li>
+<li>Test evidence: the contraindication-policy pgTAP file for the chosen option, the Playwright assertion that the picker offers only what the RPC accepts, and the existing assertion 15 preserved or deliberately replaced.</li>
+<li>Patient-facing interaction copy, which does not exist in the repository today.</li>
+</ul>
+</section>
+
+<section>
+<h2>6. Human factors — basis, display and non-concealment</h2>
+<p class="lead">A clinician must be able to see the basis for a finding. The described current shape — fail closed without a visible basis — is the opposite of that requirement and is the highest-risk finding in the legal memorandum's FDA CDS analysis (criterion 4). This section states requirements, not current compliance.</p>
+<h3>6.1 Display requirements</h3>
+<ul>
+<li>State the severity tier in clinical language, not as a bare code; pair the refusal code with a human sentence, never a generic error (API-03 / WF-09).</li>
+<li>Identify the interacting medicines or classes by name and identifier, not only by internal RXCUI/ATC value.</li>
+<li>Show the mechanism prose and the management/action line recorded for the finding.</li>
+<li>Show the exact source locator for the pair — SPL setid and section — so the basis can be independently reviewed.</li>
+<li>Show the finding_id against which any coded reason is recorded, and record actor and timestamp for every reason or acknowledgement.</li>
+<li>Show the fail-closed state explicitly when the check cannot run: the action is blocked, Retry is offered, and no blind dispense is possible.</li>
+<li>Name the hazard in clinical language for allergy refusals, including the recorded allergy and its date where present (CS-02).</li>
+<li>Show the unresolved status when a finding cannot be classified; unresolved findings are in the gating set.</li>
+</ul>
+<h3>6.2 What must not be hidden</h3>
+<ul>
+<li>That severity tiers and class expansion are Wumi-authored, not expert-panel derived, and that the retracted source is not the basis of the current table.</li>
+<li>That the reference table is unsigned and the DF-80 pre-production gate is not recorded as closed.</li>
+<li>That coverage is partial and that absence of a finding is not evidence of safety.</li>
+<li>That a hard stop occurred, why it occurred, and that no override exists in v1; the discrepancies in section 3 must be corrected, not concealed behind a generic refusal sentence.</li>
+<li>That no clinical validation, physician approval, usability session or screen-reader session supports the checker.</li>
+<li>Any recorded reason, acknowledgement, refusal, step-up event or incident. Audit must remain append-only and attributable (HS-02, HS-03, HS-04).</li>
+</ul>
+<p class="small">Time-critical decisions and opaque bases fail the reviewability criterion independently. A client-side check must never be the sole control (CS-03). Automation bias is the stated concern; the interface must support independent review rather than replace it.</p>
+</section>
+
+<section>
+<h2>7. Governance</h2>
+<h3>7.1 Named clinical safety officer — absent</h3>
+<p>There is no clinical safety officer, no incident review board and no periodic hazard review. The safety document records the acceptance condition "a named clinical safety owner and a review cadence exist" as not met (§4–5, gap G-68). The gap register rates this HIGH (R-09) and records that it blocks dd-16 through dd-19 and all clinical claims. This policy cannot be signed in that absence.</p>
+<h3>7.2 Sign-off</h3>
+<p>CS-04 requires a clinician reviewer's sign-off, recorded in the pull request, for any change to a safety check. The G-82 decision note sets out the sign-off table: a named clinician — the clinical safety officer or a prescriber explicitly authorised by clinical governance — signs one option, defines "prescriber" and the closed reason set if A, and defines the patient notice in either case. The founder and CEO or engineering owner may accept product cost and workflow change but cannot substitute for the clinical signature. No signature exists on either instrument.</p>
+<h3>7.3 Change control</h3>
+<p>Changes to a pair, tier, mechanism, management line, source locator or class expansion must be a migration and a pull request with a recorded clinician reviewer, under the DF-80 pre-production gate; the reference table is RLS-gated and corrections to clinical facts elsewhere are append-only addenda rather than rewrites. This is the required control, not evidence that it has been applied: no signed change record is in the evidence set.</p>
+<h3>7.4 Audit</h3>
+<p>An audit trigger is described on 29 tables; dispensing writes a dispense row and records the acknowledgement; HS-02 stores the reason encrypted; step-up events are recorded in security_events; refusals by code are an intended operational signal; and the generic incident log G-54 records sev1 clinical-data incidents with logged, acknowledged and resolved transitions audited. These are engineered mechanisms described in documents, not independently verified operation.</p>
+<h3>7.5 Incident escalation</h3>
+<p>A generic incident procedure exists, but no named clinical role is defined to triage an interaction-related safety incident, no clinical safety review board exists, and no periodic hazard review cadence is recorded. Escalation from a dispense refusal or a suspected false negative to a clinically qualified decision-maker is therefore undefined. This is an open governance gap, not a covered pathway.</p>
+</section>
+
+<section>
+<h2>8. Evidence appendix, sign-off blocks and open items</h2>
+<h3>8.1 Evidence appendix</h3>
+<table>
+<thead><tr><th>Reference</th><th>Locator</th><th>Supports</th><th>Class / limitation</th></tr></thead>
+<tbody>
+<tr><td>CLIN-01, CLIN-06, CLIN-07</td><td>Evidence Register §1</td><td>Clinical loop on seeded data; zero paying customers and zero usability/screen-reader sessions; FHIR structural validation only</td><td>V — no clinical evidence</td></tr>
+<tr><td>CLIN-02</td><td>Evidence Register §1</td><td>Pharmacy fail-closed interaction checker in flight, Phase 06</td><td>P (PLANNED) in 00.3, result PART; 00.4 §3 lists the same claim under management-reported — lineage conflict recorded, not resolved</td></tr>
+<tr><td>CLIN-03</td><td>Evidence Register §1; S2 #3</td><td>Pre-claim drug-name masking not working — do not describe as working</td><td>V — negative finding</td></tr>
+<tr><td>CLIN-04</td><td>Evidence Register §1; S7 l16–20</td><td>Contraindication policy needs named safety officer; database hard-stops dispense</td><td>M / PART — needs signed policy and officer</td></tr>
+<tr><td>Legal memorandum §7, Q21, Q22</td><td>01_Legal_and_Regulatory_Counsel_Memorandum.html</td><td>FDA CDS criterion 4 reviewability failure; MDR Rule 11 and DRAP classification questions open</td><td>Issue-spotting only — not a legal opinion</td></tr>
+<tr><td>Clinical safety doc §1–5</td><td>constitution/05-HEALTHCARE/CLINICAL-SAFETY.md</td><td>Hazards H-02/H-03, CS-01–CS-06, three safety-case paths, absent clinical governance</td><td>Internal design record — [UNVERIFIED] clinical assertions</td></tr>
+<tr><td>G-82 decision note §2, §6, §8</td><td>docs/clinical/CONTRAINDICATION-POLICY.md</td><td>Server/client disagreement; two unsigned options; sign-off table; gap row</td><td>BLOCKED — needs clinical sign-off; no code changed</td></tr>
+<tr><td>Security constitution HS-02, HS-04</td><td>constitution/08-SECURITY-AND-PRIVACY/SECURITY-CONSTITUTION.md</td><td>Encrypted refusal reason; step-up for dispensing</td><td>Design requirement, not verified operation</td></tr>
+<tr><td>Implementation SQL and tests</td><td>…0103_rx02_reference_layer.sql lines 259–335, 951–1004; …0105_api_dispense_medication.sql lines 562–615; dispense_test.sql assertion 15</td><td>Tiers, hard stop, per-finding acknowledgement, source locators, DF-80 gate, curated count 66</td><td>Repository measurement 18-Nov-2026</td></tr>
+<tr><td>Client surfaces</td><td>pharmacy/page.tsx lines 30–46; errors.ts lines 17–18; interaction_safety_panel.dart lines 9–45; API-STANDARDS.md line 34</td><td>Six-reason picker on both tiers; false refusal copy; fail-closed panel; false contract row</td><td>Repository facts; do not present override as available</td></tr>
+<tr><td>Demo runbook</td><td>docs/DEMO.md step 7 and "What to say, and what not to say"</td><td>Per-finding coded acknowledgement; G-82 disclosed on screen; do not claim usable, accessible or fast</td><td>Runbook on seeded local stack only</td></tr>
+<tr><td>Engineering briefing</td><td>vault/00_inbox/Wumi-Health-Stack-Briefing.extract.md lines 425–426 (fail-closed requirement) and 428–433 (retraction)</td><td>Fail-closed requirement; retraction of planned source table — copyright, zero pairs, invented tiers</td><td>Internal briefing extract</td></tr>
+<tr><td>Control registers</td><td>00.3 / 00.4 / 00.6 in _control/html/</td><td>Evidence IDs, canonical admission rule, G-68/G-82 gap, R-09 severity, seven gating blockers</td><td>Draft for independent QA</td></tr>
+</tbody>
+</table>
+<h3>8.2 Sign-off blocks — all unsigned</h3>
+<table>
+<thead><tr><th>Role</th><th>Required action</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Named clinical safety officer (G-68)</td><td>Appoint; sign this policy; sign one G-82 option, the closed reason set if A, and the patient notice; review reference table and hazard log</td><td>ABSENT — role does not exist</td></tr>
+<tr><td>Independent clinical reviewer</td><td>Review each pair, tier, mechanism, management line and source locator; record CS-04 sign-off in the change PR</td><td>NOT APPOINTED</td></tr>
+<tr><td>Founder / CEO and engineering owner</td><td>Accept product cost and workflow change after clinical signature; cannot substitute for it</td><td>NOT SIGNED</td></tr>
+<tr><td>Qualified counsel</td><td>Answer Q10 (DRAP), Q21 (FDA CDS) and Q22 (EU MDR Rule 11) classification questions</td><td>NOT OBTAINED</td></tr>
+<tr><td>Independent QA reviewer</td><td>Verify the PDF against sources and close the evidence gate</td><td>PENDING</td></tr>
+</tbody>
+</table>
+<h3>8.3 Open items</h3>
+<table>
+<thead><tr><th>ID</th><th>Open item</th><th>Gate / owner</th></tr></thead>
+<tbody>
+<tr><td>O-01</td><td>Appoint a named clinical safety officer and establish a hazard-review cadence (G-68, R-09)</td><td>GATE 5 — founder / clinical governance</td></tr>
+<tr><td>O-02</td><td>Sign one G-82 option; correct picker, errors.ts, API-STANDARDS.md and the stale gap wording; do not present override as available</td><td>GATE 5 — named clinician, then engineering</td></tr>
+<tr><td>O-03</td><td>Close DF-80: independent clinical review and sign-off of the reference table before production use</td><td>GATE 5 — clinical reviewer</td></tr>
+<tr><td>O-04</td><td>Produce intended-use determination (dd-16) and clinical risk management file (dd-18)</td><td>GATE 5 — clinical lead</td></tr>
+<tr><td>O-05</td><td>Obtain device-classification views under DRAP, FDA CDS criteria and EU MDR Rule 11 (Q10, Q21, Q22)</td><td>GATE 2 — qualified counsel</td></tr>
+<tr><td>O-06</td><td>Define reviewable-basis display and patient-facing copy; prove with Playwright and pgTAP evidence</td><td>GATE 5 — clinical + engineering + QA</td></tr>
+<tr><td>O-07</td><td>Confirm G-03 closure (closed 12-Nov-2026) and correct the G-82 picker; document renal/hepatic, pregnancy, paediatric and duplicate-therapy gaps or add rules</td><td>GATE 5 — clinical + product</td></tr>
+<tr><td>O-08</td><td>Define clinical incident escalation to a named decision-maker; no clinical review board exists</td><td>GATE 5 — clinical governance</td></tr>
+</tbody>
+</table>
+<p class="small">End of policy. This document asserts no clinical validation and no physician approval. All signature blocks are empty. All findings about controls are records of internal engineering descriptions, not verified operation.</p>
+</section>
+</body></html>

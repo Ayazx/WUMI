@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 29 InputSet + FormField</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a; --alert: #c92028; --info: #0984e3;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 72px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── form field wrapper ───────────────────────────
+   label · control · helper · error/success. State
+   reads through the hairline ring, never a red box. */
+.ff { display: grid; gap: 7px; }
+.ff-label { font-size: 13.5px; font-weight: 700; letter-spacing: .01em; }
+.ff-label .opt { margin-left: 7px; font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.ctrl { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.inp {
+  width: 100%; min-height: 48px; border: 0; border-radius: var(--radius-1);
+  padding: 12px 14px; background: var(--card); color: var(--ink);
+  font: inherit; font-size: 16px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: box-shadow .18s var(--ease);
+}
+.inp::placeholder { color: color-mix(in oklch, var(--muted), var(--paper) 22%); }
+.inp:hover { box-shadow: inset 0 0 0 1px rgba(10,10,10,.24); }
+.inp:focus-visible { outline: none; box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--emerald), var(--ink) 10%), var(--focus); }
+.inp:disabled { opacity: .5; pointer-events: none; }
+.inp[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--alert); }
+.inp[aria-invalid="true"]:focus-visible { box-shadow: inset 0 0 0 1.5px var(--alert), var(--focus); }
+textarea.inp { min-height: 120px; resize: vertical; line-height: 1.5; }
+select.inp { appearance: none; cursor: pointer; padding-right: 40px; }
+.chev { position: absolute; right: 14px; width: 14px; height: 14px; stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; pointer-events: none; }
+.ctrl .affix { align-self: stretch; display: grid; place-items: center; padding: 0 14px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); border-left: 1px solid var(--hairline-soft); }
+/* search affordance */
+.search .inp { padding-left: 42px; }
+.search svg.mag { position: absolute; left: 15px; width: 16px; height: 16px; stroke: var(--muted); stroke-width: 1.9; fill: none; stroke-linecap: round; pointer-events: none; }
+/* helper + validation rows */
+.ff-msg { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+.ff-msg svg { width: 14px; height: 14px; flex: 0 0 auto; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ff-msg.err { color: var(--alert); }
+.ff-msg.err svg { stroke: var(--alert); }
+.ff-msg.ok { color: var(--emerald); }
+.ff-msg.ok svg { stroke: var(--emerald); }
+/* char meter — hairline, not a bar fight */
+.meter { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.meter i { flex: 1; height: 2px; border-radius: 2px; background: var(--hairline-soft); overflow: hidden; display: block; }
+.meter i b { display: block; height: 100%; background: var(--emerald); transform-origin: left; transform: scaleX(var(--fill, 0)); transition: transform .3s var(--ease), background-color .3s; }
+.meter.over b { background: var(--alert); }
+.meter.over { color: var(--alert); }
+
+/* checks + radios: editorial rows (spec §7 hairline-row grammar) */
+.checklist { display: grid; border-top: 1px solid var(--hairline); }
+.chk { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 15px 2px; border-bottom: 1px solid var(--hairline); cursor: pointer; position: relative; }
+.chk input { position: absolute; opacity: 0; }
+.chk .box { width: 20px; height: 20px; border-radius: 6px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--hairline); display: grid; place-items: center; transition: background-color .18s var(--ease), box-shadow .18s; }
+.chk .box::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg) scale(0); transition: transform .25s var(--ease); }
+.chk input:checked + .box { background: var(--leaf); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--emerald), transparent 40%); }
+.chk input:checked + .box::after { transform: rotate(-45deg) scale(1); }
+.chk input:focus-visible + .box { box-shadow: inset 0 0 0 1.5px var(--hairline), 0 0 0 3px var(--paper), 0 0 0 4.5px color-mix(in oklch, var(--leaf), transparent 78%); }
+.chk .txt b { display: block; font-size: 14.5px; font-weight: 700; }
+.chk .txt span { font-size: 13px; color: var(--muted); }
+.chk .note { font-family: var(--font-mono); font-size: 10.5px; color: var(--emerald); letter-spacing: .05em; text-transform: uppercase; }
+/* radio: ring instead of box */
+.chk.radio .box { border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--hairline); }
+.chk.radio .box::after { width: 8px; height: 8px; border: 0; background: var(--ink); border-radius: 50%; transform: scale(0); }
+.chk.radio input:checked + .box { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.chk.radio input:checked + .box::after { transform: scale(1); }
+
+/* number stepper */
+.num { display: inline-flex; align-items: center; border-radius: var(--radius-1); background: var(--card); box-shadow: inset 0 0 0 1px var(--hairline); overflow: hidden; }
+.num button { width: 44px; height: 48px; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 18px; color: var(--ink); transition: background-color .15s var(--ease), transform .14s var(--ease); }
+.num button:hover { background: var(--editorial); }
+.num button:active { transform: scale(.98); }
+.num button:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px var(--emerald); }
+.num input { width: 74px; height: 48px; border: 0; background: transparent; text-align: center; font-family: var(--font-mono); font-size: 15px; color: var(--ink); outline: none; -moz-appearance: textfield; appearance: textfield; }
+.num input::-webkit-outer-spin-button, .num input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; }
+.sect { margin-top: 56px; }
+.sect > .mono { color: var(--muted); display: block; margin-bottom: 18px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 29 · input set + form field</p>
+    <h1>Forms that state <em>their case</em>.</h1>
+    <p class="lead">The full input grammar on Clinic Paper: label · control · helper · error/success, each stated through hairline rings — never a red box flood. Hover, focus, disabled, invalid, all deliberate.</p>
+  </header>
+
+  <section class="grid" aria-label="Input states">
+    <div class="ff">
+      <label class="ff-label" for="i1">Patient full name</label>
+      <div class="ctrl"><input class="inp" id="i1" type="text" value="Ayesha Raza" autocomplete="name"></div>
+      <p class="ff-msg">As printed on the CNIC — matched at record creation.</p>
+    </div>
+
+    <div class="ff">
+      <label class="ff-label" for="i2">Clinic email <span class="opt">required</span></label>
+      <div class="ctrl"><input class="inp" id="i2" type="email" value="records.wumi.health" autocomplete="email" aria-invalid="true"></div>
+      <p class="ff-msg err"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5m0 3v.01"></path></svg>Enter a valid clinic email — the domain must resolve.</p>
+    </div>
+
+    <div class="ff">
+      <label class="ff-label" for="i3">Clinical note <span class="opt">optional</span></label>
+      <div class="ctrl"><textarea class="inp" id="i3" maxlength="280" oninput="meter(this)">Follow-up in two weeks. Consent reviewed before clinician access — scope: encounter record only.</textarea></div>
+      <div class="meter" id="m3"><i><b></b></i><span id="mc3">112 / 280</span></div>
+    </div>
+
+    <div class="ff">
+      <label class="ff-label" for="i4">City</label>
+      <div class="ctrl">
+        <select class="inp" id="i4">
+          <option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Peshawar</option><option>Quetta</option>
+        </select>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </div>
+      <p class="ff-msg">Clinic city — determines the jurisdiction on the consent notice.</p>
+    </div>
+
+    <div class="ff">
+      <label class="ff-label" for="i5">Search queue</label>
+      <div class="ctrl search">
+        <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+        <input class="inp" id="i5" type="search" placeholder="Name or masked CNIC fragment…">
+      </div>
+      <p class="ff-msg ok"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5"></path></svg>Indexed — results respect consent scope.</p>
+    </div>
+
+    <div class="ff">
+      <label class="ff-label" for="i6">Encounters per week</label>
+      <div class="num">
+        <button type="button" aria-label="Decrease" onclick="step(this,-10)">−</button>
+        <input id="i6" type="number" value="240" inputmode="numeric">
+        <button type="button" aria-label="Increase" onclick="step(this,10)">+</button>
+      </div>
+      <p class="ff-msg">Approximate is fine — used for demo sizing only.</p>
+    </div>
+
+    <div class="ff">
+      <label class="ff-label" for="i7">Record ID <span class="opt">read-only</span></label>
+      <div class="ctrl">
+        <input class="inp" id="i7" value="wumi.health/r/42201-…7-1" readonly style="font-family: var(--font-mono); font-size: 14px;">
+        <span class="affix">copy</span>
+      </div>
+      <p class="ff-msg">System-assigned. Read-only fields carry their provenance.</p>
+    </div>
+
+    <div class="ff">
+      <label class="ff-label" for="i8">Referring clinic</label>
+      <div class="ctrl"><input class="inp" id="i8" type="text" disabled value="Pending referral access"></div>
+      <p class="ff-msg">Disabled until a referral grant lands in the ledger.</p>
+    </div>
+  </section>
+
+  <section class="sect" aria-label="Choice rows">
+    <span class="mono">Checks + radios — hairline-row grammar</span>
+    <div class="checklist">
+      <label class="chk">
+        <input type="checkbox" checked>
+        <span class="box"></span>
+        <span class="txt"><b>Consent recorded before access</b><span>Every grant lands in the ledger before the record opens.</span></span>
+        <span class="note">Live</span>
+      </label>
+      <label class="chk">
+        <input type="checkbox">
+        <span class="box"></span>
+        <span class="txt"><b>PHI encrypted at rest</b><span>Free-text PHI is encrypted at the storage layer.</span></span>
+        <span class="note">Live</span>
+      </label>
+      <label class="chk radio">
+        <input type="radio" name="rail" checked>
+        <span class="box"></span>
+        <span class="txt"><b>Clinic queue</b><span>Default surface for encounter work.</span></span>
+        <span class="note">Live</span>
+      </label>
+      <label class="chk radio">
+        <input type="radio" name="rail">
+        <span class="box"></span>
+        <span class="txt"><b>Lab inbox</b><span>Results rail — publishes on arrival.</span></span>
+        <span class="note">In flight</span>
+      </label>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  window.meter = (ta) => {
+    const m = document.getElementById('m3');
+    m.querySelector('b').style.setProperty('--fill', (ta.value.length / ta.maxLength).toFixed(3));
+    document.getElementById('mc3').textContent = `${ta.value.length} / ${ta.maxLength}`;
+    m.classList.toggle('over', ta.value.length > ta.maxLength * 0.92);
+  };
+  const ta = document.getElementById('i3'); window.meter(ta);
+  window.step = (btn, d) => {
+    const inp = btn.parentElement.querySelector('input');
+    inp.value = Math.max(0, parseInt(inp.value || '0') + d);
+  };
+})();
+</script>
+</body>
+</html>

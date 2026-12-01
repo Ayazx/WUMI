@@ -1,0 +1,150 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Data Governance</p>
+<h1>Data Processor and Subprocessor Register</h1>
+<p class="sub">A register of third parties evidenced as receiving or hosting Wumi platform data, separated into actual, contemplated and unknown. Prepared for internal corporate due diligence. This document is incomplete and makes no compliance claim.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-04-processor-register</div></div>
+<div class="meta-row"><div class="meta-label">Document lead</div><div class="meta-value">Privacy / data governance document lead</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Draft — incomplete, not for external use</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Purpose, scope, method and limitations</h2>
+<p class="lead">Purpose: to record, read-only, every third-party processor and subprocessor that the available sources show as receiving or hosting Wumi platform data, and to state plainly where no evidence exists. The register is an honesty instrument, not a completed compliance artifact.</p>
+<p><span class="tag">HEADLINE</span> No complete processor register exists today. Gap G-46 ("No processor register — who receives what") is OPEN. The engineering counterpart, the public.processors table, holds three rows and is itself described as "not a complete register". No signed data-processing agreement has been seen by any source inspected. Contract status for both production-relevant rows is unknown, and the production hosting region is undecided [PENDING LEGAL].</p>
+<p>Scope. The entity is WUMI HEALTH (PRIVATE) LIMITED, incorporated 28 July 2025 in Pakistan. The register covers the Wumi platform stack as measured: the marketing site wumihealth.com, the clinical workstation, the local development stack, and the third parties named in engineering, deployment and diligence sources. It covers third-party service providers only. In-product recipients (treating clinics, clinicians, labs and pharmacies) are internal role actors governed by consent and row-level security, and are described in the Privacy Notice rather than in this register.</p>
+<p>Method. Sources were inspected read-only; no source file was modified and no credential file was opened. Every row cites the source that supports it. Status codes are: <span class="tag">ACTUAL</span> evidenced as in use (including local/dev-only infrastructure), <span class="tag">CONTEMPLATED</span> named in sources as a required or planned integration but not implemented or contracted, <span class="tag">UNKNOWN</span> no source establishes existence or terms. "No evidence" is never recorded as "does not exist". No vendor has been invented: where a function is planned but no provider is named, the row says so.</p>
+<p>Limitations. The platform is pre-production: zero real clinics, zero paying customers, and all demonstrated processing runs on seeded, fake data. The hosting region, transfer mechanism, subprocessor chains and contract terms are unestablished. Build-census figures conflict across dated measurement sets; the latest baseline at 18 November 2026 is 91 pgTAP files / 1,617 assertions. Two inherited diligence blockers apply to this document: the September 2025 audit restatement and rotation of exposed credentials. This is a design and evidence posture, not legal advice, not a certification, and not a notice for external publication. Sources: 00.4 §§1/5/6; 00.6 §§2–3; PRIVACY.md §§3/7; PROCESSORS.md.</p>
+</section>
+
+<section>
+<h2>2. Register</h2>
+<p class="lead">Rows are ordered ACTUAL first, then CONTEMPLATED, then UNKNOWN. "Contractual status" reports what the sources say, not what ought to be true. Region "Unknown" means no source records it.</p>
+<table>
+<thead><tr><th>Processor / service</th><th>Function</th><th>Data categories received</th><th>Location / region</th><th>Contractual status</th><th>Verification source</th><th>Status</th><th>Risk note</th></tr></thead>
+<tbody>
+<tr><td>Supabase — Postgres, Auth, Storage, Vault</td><td>Database, identity, private file storage, key custody</td><td>All application data: relational records, auth sessions, private storage objects, Vault-held PHI keys; C3 national identifiers and C4 clinical narrative in ciphertext</td><td>"Vendor region per project settings"; no production region decision [PENDING LEGAL]; hosted demo project (ref in note)</td><td>unknown — no signed DPA seen; Supabase access token pasted in chat, rotation pending</td><td>PROCESSORS.md; PRIVACY.md §7; DEPLOY.md; SYSTEM-INVENTORY.md; S21/S8</td><td>ACTUAL</td><td>PHI host; no DPA; region undecided; token rotation open.</td></tr>
+<tr><td>Vercel — wumihealth.com and mcorpltc/wumi-workstation</td><td>Static/edge hosting, delivery, Deployment Protection (Vercel Authentication)</td><td>Site assets and request metadata (IP, headers); workstation currently serves seeded demo data behind a Vercel sign-in gate; no real patient data in evidence</td><td>Unknown — global edge network; no region recorded in sources</td><td>Not evidenced — no DPA or terms located; Vercel CLI token held in local auth.json</td><td>DEPLOY.md; SYSTEM-INVENTORY.md; project memory (team mcorpltc)</td><td>ACTUAL</td><td>No DPA or region; future production use in scope.</td></tr>
+<tr><td>Google Workspace / Gmail</td><td>Email and administrative identity</td><td>Account-administration artefacts and email; credential artefacts evidence an admin bulk-add file and Gmail backup codes; editor signed in as ayaz@wumihealth.com</td><td>Unknown — not specified in sources</td><td>Unknown — no DPA or service terms evidenced</td><td>Canonical SEC-08; S25/S26 (filename only); project memory</td><td>ACTUAL</td><td>Critical credential exposure; rotate before data-room share.</td></tr>
+<tr><td>Kong — local API gateway</td><td>Local request routing</td><td>Requests in transit; no durable storage claimed</td><td>Local container</td><td>unknown (source value) — dev tooling</td><td>PROCESSORS.md</td><td>ACTUAL (local / dev only)</td><td>Dev only; reassess if hosted.</td></tr>
+<tr><td>Mailpit — local mail sink</td><td>Local development email capture</td><td>Dev-only captured email, seeded demo notifications</td><td>Local container</td><td>none — dev tooling</td><td>PROCESSORS.md; SYSTEM-INVENTORY.md</td><td>ACTUAL (local / dev only)</td><td>Dev only; no patient email.</td></tr>
+<tr><td>NADRA — Nishan verification seam</td><td>CNIC / identity verification</td><td>CNIC and identity identifiers for verification; seam returns "unverified" by design</td><td>Unknown — NADRA national systems; no hosting region evidenced</td><td>No DPA, no licence; G-07 items open; adapter disabled.</td><td>REMAINING.md G-07; S2/S5; S22; LEG-12/13</td><td>CONTEMPLATED</td><td>Disabled; no approval; never call it live.</td></tr>
+<tr><td>Messaging / WhatsApp gateway (Meta; no SMS vendor named)</td><td>Notifications, appointment reminders</td><td>Would receive phone numbers, message templates and notification metadata; none flowing today</td><td>Unknown</td><td>None; not wired (G-15); signature [UNVERIFIED].</td><td>REMAINING.md G-15; PRIVACY.md §7; PROCESSORS.md item 3; SYSTEM-INVENTORY.md</td><td>CONTEMPLATED</td><td>No provider named; add before code path ships.</td></tr>
+<tr><td>Payment gateway / rails settlement (provider unnamed)</td><td>Payment acceptance and payout/rail settlement</td><td>Would receive invoice and payment data plus identifiers; the 2.5% rails take is reported as accruing in-product in the engineering inventory (FIN-15, management-reported and contested), not through an external gateway</td><td>Unknown</td><td>None; SBP EMI licence gates PK payments.</td><td>LEG-11; S3; S5 sl10; DATABASE-INVENTORY.md; 00.4 §6</td><td>CONTEMPLATED</td><td>No gateway named; SBP EMI gate unresolved.</td></tr>
+<tr><td>AI / model provider (provider unnamed)</td><td>Future encounter drafts, record summaries, interaction-checker support</td><td>Would require PHI if ever enabled; no model output enters the clinical record today</td><td>Unknown — offshore use is [PENDING LEGAL]</td><td>None; G-69…74 require signed PHI-permitted terms.</td><td>REMAINING.md G-69…74; PRIVACY.md §§3/7; S10; PROCESSORS.md item 4</td><td>CONTEMPLATED</td><td>P-10/G-47 block PHI transfer; no model today.</td></tr>
+<tr><td>All other processors and subprocessors</td><td>Unknown</td><td>Unknown</td><td>Unknown</td><td>Unknown — no inventory evidenced</td><td>PRIVACY.md §7; PROCESSORS.md; 00.4 §6</td><td>UNKNOWN</td><td>No evidence; not proof of absence.</td></tr>
+</tbody>
+</table>
+<p class="small">Project-identifier conflict recorded but not resolved: DEPLOY.md and canonical S13 refer to Supabase project gqztkqgqqcboykoimwqv (reported DNS-failing on 16 November, restored ACTIVE_HEALTHY on 17 November); wumi-health-launchpad/docs/SESSION_STATE.md line 24 and root SESSION_STATE.md line 254 record a different, INACTIVE launchpad project utvzfqqlznzwbzndpjdf. GoDaddy is referenced as domain registrar/DNS provider in project memory but is not entered as a data processor because no personal-data processing by it is evidenced.</p>
+</section>
+
+<section>
+<h2>3. Actual versus contemplated separation, and the state of G-46</h2>
+<p class="lead">The statuses above are not interchangeable. ACTUAL means a source shows the service running or its artefacts in use. CONTEMPLATED means a source names a function as required or planned but no integration, contract or provider selection is evidenced. UNKNOWN means the sources are silent.</p>
+<h3>Actual processors evidenced</h3>
+<p>Supabase is the production-relevant data host and the only evidenced holder of application data and PHI key material. Vercel hosts the public site and the seeded workstation demo. Google Workspace and Gmail are evidenced indirectly through administrative and credential artefacts, not through a contract or a data-flow document. Kong and Mailpit are local development tooling recorded in the engineering table with contract_status = unknown; they are not production PHI processors today.</p>
+<h3>Contemplated processors</h3>
+<p>NADRA, messaging/WhatsApp, payment/rails settlement and AI/model provision appear in sources only as walls, gaps or plans. Each is disabled, absent or ungated. None has a named, contracted vendor in the evidence set — the only exception is the platform name "Meta/WhatsApp" in gap G-15, which is a platform reference, not evidence of an executed agreement. Every one of these must enter the register before its integration ships, per the rule in PROCESSORS.md; that rule is documented but not currently enforced in CI.</p>
+<h3>Explicit statement on G-46</h3>
+<p><span class="tag">OPEN</span> No complete processor register exists today. Gap G-46 is open. The engineering table public.processors, read through api_list_processors(), contains three rows and is expressly described as "not a complete register". Both production-relevant rows carry contract_status = unknown and verified_at = never — no human check. PRIVACY.md §7 acceptance criterion 4 — "a processor register exists and is reviewed per release" — is not met. This HTML register is a diligence reconstruction of what sources prove; it is not an implemented control and does not close G-46. Sources: PRIVACY.md §§6/7; PROCESSORS.md §§1–5; 00.6 dd-04; 00.4 §6.</p>
+</section>
+
+<section>
+<h2>4. Minimum-necessary rule (P-11) and current enforcement</h2>
+<p class="lead">P-11, verbatim from PRIVACY.md §2: "A third-party processor (AI provider, messaging provider, lab) gets the minimum data needed for its function, never a chart dump. Contractual controls are a prerequisite, not a follow-up."</p>
+<p>Current enforcement status: <span class="tag">NOT VERIFIABLE</span> P-11 cannot be demonstrated for any third party today. There is no complete processor register (G-46), no per-processor field schedule, no signed DPA, and no verified region or transfer mechanism. The rule is a written engineering principle, not an auditable control.</p>
+<p>What is enforced in-product, which is not the same thing: consent-gated projections to clinics, labs and pharmacies are scoped to encounter and category and enforced in row-level security; C4 clinical narrative and C3 identifiers are encrypted with Vault-held keys; and P-10/G-47 prevent clinical data from leaving the tenant for research, analytics or model training. The pharmacy drug-name masking before claim is NOT working and must not be relied on as a minimisation control (CLIN-03).</p>
+<p>Partial process discipline that does exist: PROCESSORS.md requires a row to be added before an integration ships, category descriptions but no patient examples, contract status to be set only by a person holding the document (never inferred from a vendor marketing page), and verified_at to stay NULL until a human checks the row. Migration …0182 deliberately cleared a seeded now() value that had falsely claimed an inspection nobody performed. These are good rules; none closes G-46, and none governs Vercel, Google Workspace or the contemplated providers in practice. Sources: PRIVACY.md §2 P-06/P-10/P-11, §6 G-46/G-47, §7; PROCESSORS.md §§1/4; canonical CLIN-03; 00.6 R-15.</p>
+</section>
+
+<section>
+<h2>5. Contractual prerequisites checklist</h2>
+<p class="lead">Each item is a prerequisite for issuing or onboarding a processor, not a statement that the prerequisite is satisfied. All are currently open.</p>
+<table>
+<thead><tr><th>Prerequisite</th><th>Present state</th><th>Evidence / open item</th></tr></thead>
+<tbody>
+<tr><td>Signed DPA with each processor handling personal data</td><td>None seen. No row has contract_status = signed_dpa.</td><td>PROCESSORS.md item 1; PRIVACY.md §3 [PENDING LEGAL]</td></tr>
+<tr><td>BAA where a US customer would make Wumi a covered entity or business associate</td><td>Determination not made; no HIPAA claim permitted.</td><td>PRIVACY.md §3; 00.6 dd-03 item 2</td></tr>
+<tr><td>Subprocessor inventory, flow-down terms and approval right</td><td>No vendor terms in evidence; downstream chains unexamined.</td><td>PROCESSORS.md §3; 00.4 §6</td></tr>
+<tr><td>Audit rights and current assurance reports</td><td>None evidenced; no right-to-audit clause or SOC/ISO report on file.</td><td>00.4 §6 (no DPA register)</td></tr>
+<tr><td>Breach notification duty, recipient and deadline</td><td>Unresolved [PENDING LEGAL]; no breach register or rehearsal.</td><td>PRIVACY.md §3; 00.6 dd-06; R-15</td></tr>
+<tr><td>Deletion and return of data at termination</td><td>No contractual terms; no retention schedule or legal-hold rule (G-42/G-44/G-50).</td><td>03 Privacy Notice §8; 00.6 dd-05</td></tr>
+<tr><td>Transfer mechanism and decided hosting region</td><td>No transfer map; region [PENDING LEGAL]; no SCC or adequacy analysis evidenced.</td><td>03 Privacy Notice §9; DEPLOY.md; 00.6 dd-07</td></tr>
+<tr><td>Per-processor data-category schedule enforcing P-11</td><td>None; only the three-row engineering table exists.</td><td>PRIVACY.md §7; G-46</td></tr>
+<tr><td>Review cadence and human verification of each row</td><td>No forced cadence; verified_at records no human check; monthly access review does not cover the table.</td><td>PROCESSORS.md item 5; PRIVACY.md §7 acceptance 4</td></tr>
+</tbody>
+</table>
+<p class="small">Sequencing note: legal determination of the applicable Pakistan data law, lawful basis, breach-notification window and localisation status precedes final contract terms. Counsel opinion does not exist in the evidence set.</p>
+</section>
+
+<section>
+<h2>6. Onboarding and change-control procedure — proposed, not in force</h2>
+<p class="lead">The following is a proposed control. It is not currently enforced in CI, no accountable owner has been assigned, and no DPO has been appointed. It is recorded so that the gap has a defined remediation shape.</p>
+<ul>
+<li>Before any integration is enabled, add a processor row; the documented engineering rule already says a row precedes the code path, but nothing enforces it. Record canonical name, role, data categories only (never patient examples), region, owner and contract status.</li>
+<li>Set contract status only from a document held and read by a named person. Do not infer a DPA, region or subprocessor chain from a vendor marketing page. Keep verified_at NULL until that human check is performed.</li>
+<li>Legal gate: counsel determination of applicable law and lawful basis; signed DPA for every processor handling personal data; BAA addendum where a US customer makes it necessary.</li>
+<li>Minimisation gate (P-11): list the exact fields the function needs, obtain named-reviewer sign-off, and prohibit chart dumps. Record the field schedule with the row.</li>
+<li>Region and transfer gate: decide hosting region with legal, complete a transfer map and record the transfer mechanism before any offshore access is permitted.</li>
+<li>Subprocessor gate: obtain the vendor's subprocessor list, confirm flow-down terms and an approval or objection right, and register downstream parties or state explicitly that none are known.</li>
+<li>Security gate: confirm audit rights, breach duties, deletion/return terms, key custody and alignment with the retention schedule; reconcile against the single-DEK disclosure (E-06).</li>
+<li>Release gate: review the register per release, as PRIVACY.md §7 acceptance criterion 4 requires; refresh verified_at on a fixed cadence and treat stale dates as information.</li>
+<li>Change control: any change of vendor, region, data category or contract status creates a new reviewed version with an audit-log entry and fresh approval; decommissioning requires recorded deletion or return.</li>
+<li>Ownership gate: assign an engineering register owner and a legal signatory. The DPO role does not exist today, so this gate cannot be fully staffed until that appointment is made.</li>
+</ul>
+<p class="small">Shortcut: this procedure is drafted from rules already written in PROCESSORS.md and PRIVACY.md; it adds no new system. Limit: it has no enforcement mechanism and no owner, so it must not be described as an operating control.</p>
+</section>
+
+<section>
+<h2>7. Evidence appendix</h2>
+<p class="lead">Sources inspected read-only. S-codes follow the master evidence register. Credential-bearing files were identified by filename and header only; no credential value was read or reproduced.</p>
+<table>
+<thead><tr><th>Reference</th><th>Source</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.4 Canonical Facts</td><td>_control/html/00.4_Canonical_Facts.html</td><td>Admission rule; TECH-07 stack; SEC-08 credential exposure; LEG-11/12/13 regulatory posture; deployment status; missing processor register (§6)</td></tr>
+<tr><td>00.3 Evidence Register</td><td>_control/html/00.3_Evidence_Register.html</td><td>Claim IDs and provenance: TECH-11, SEC-06/08, LEG-11/12/13, FIN-15, REG-06</td></tr>
+<tr><td>00.6 Gaps and Risk</td><td>_control/html/00.6_Gaps_and_Risk_Register.html</td><td>dd-04 "no DPA / subprocessor inventory evidenced"; R-02 credential rotation; R-15 regulatory dependencies; GATE blockers</td></tr>
+<tr><td>03 Privacy Notice</td><td>_control/html/03_Privacy_Notice.html</td><td>Recipients table (§7), international transfers (§9), maturity and items to complete (§§17–18, item 4)</td></tr>
+<tr><td>PRIVACY.md</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/PRIVACY.md · WUMI-SEC-006 v1.0</td><td>P-06/P-10/P-11/P-12; legal-unresolved table §3; G-46/G-47; acceptance criterion 4 §7</td></tr>
+<tr><td>PROCESSORS.md</td><td>wumi-platform/docs/compliance/PROCESSORS.md · written 2026-11-15</td><td>Three-row public.processors register; contract_status meanings; missing DPAs, region, AI and messaging rows; rules for adding a row; verified_at reset in migration …0182</td></tr>
+<tr><td>SYSTEM-INVENTORY.md</td><td>wumi-platform/docs/constitution/01-CURRENT-STATE/SYSTEM-INVENTORY.md · WUMI-CS-001</td><td>Components: Supabase, Vercel marketing site, Mailpit; absent capabilities including AI gateway, WhatsApp, NADRA</td></tr>
+<tr><td>DATABASE-INVENTORY.md</td><td>wumi-platform/docs/constitution/01-CURRENT-STATE/DATABASE-INVENTORY.md · WUMI-CS-002</td><td>Vault schema, money tables (rails entries), absent WhatsApp and AI-run tables</td></tr>
+<tr><td>REMAINING.md</td><td>wumi-platform/docs/REMAINING.md · measured 2026-11-17/18</td><td>G-07 NADRA, G-15 WhatsApp, G-69…G-74 AI provider requirements, latest measurement baseline</td></tr>
+<tr><td>DEPLOY.md</td><td>wumi-platform/docs/operations/DEPLOY.md · 2026-11-16/17</td><td>Vercel project and team, Supabase project gqztkqgqqcboykoimwqv, hosted deployment, deployment protection, token-rotation instruction</td></tr>
+<tr><td>Project memory</td><td>/Users/mac/Founder-OS/WUMI/MEMORY.md · "Infrastructure facts"</td><td>Vercel project prj_EltNoSdWCAfpLEKtXJ5UbREzqPat, team mcorpltc, domain wumihealth.com, DNS at GoDaddy → Vercel</td></tr>
+<tr><td>S25 / S26 / S27</td><td>Named credential-bearing files and chat assertion — by filename/header only</td><td>Google Workspace admin bulk-add PDF, Gmail backup codes, Supabase token pasted in chat; rotation required (R-02)</td></tr>
+</tbody>
+</table>
+
+<h3>Open items</h3>
+<table>
+<thead><tr><th>#</th><th>Open item</th><th>Status</th><th>Source / gate</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Complete processor register; G-46 remains open; engineering table has three admittedly incomplete rows</td><td>OPEN</td><td>G-46; PROCESSORS.md; 00.6 dd-04</td></tr>
+<tr><td>2</td><td>Signed DPA for every processor handling personal data; none seen</td><td>OPEN</td><td>PROCESSORS.md item 1; PRIVACY.md §3</td></tr>
+<tr><td>3</td><td>Production region decision and cross-border transfer mechanism for Supabase</td><td>OPEN — [PENDING LEGAL]</td><td>PROCESSORS.md item 2; DEPLOY.md; dd-07</td></tr>
+<tr><td>4</td><td>Subprocessor inventory, flow-down and approval rights for Vercel, Supabase and Google Workspace</td><td>OPEN</td><td>PROCESSORS.md §3; no terms in evidence</td></tr>
+<tr><td>5</td><td>Audit rights and assurance reports on file</td><td>OPEN</td><td>00.4 §6</td></tr>
+<tr><td>6</td><td>Breach-notification recipient, deadline, register and rehearsal</td><td>OPEN</td><td>PRIVACY.md §3; dd-06; R-15</td></tr>
+<tr><td>7</td><td>Deletion/return terms and retention schedule; legal-hold rule</td><td>OPEN</td><td>G-42/G-44/G-50; dd-05</td></tr>
+<tr><td>8</td><td>HIPAA covered-entity/business-associate determination and BAA position</td><td>OPEN — [PENDING LEGAL]</td><td>PRIVACY.md §3; dd-03 item 2</td></tr>
+<tr><td>9</td><td>Rotate Workspace admin credentials, Gmail backup codes and Supabase token</td><td>OPEN — CRITICAL</td><td>SEC-08; DEPLOY.md; R-02; before any folder share</td></tr>
+<tr><td>10</td><td>Appoint an accountable register owner and a data-protection officer; establish a privacy contact</td><td>OPEN — none appointed</td><td>03 Privacy Notice §16; dd-03 item 3</td></tr>
+<tr><td>11</td><td>NADRA licence, sandbox, pricing, sub-tenancy answer, consent wording and legal review</td><td>OPEN — adapter disabled</td><td>G-07; LEG-12/LEG-13</td></tr>
+<tr><td>12</td><td>Select a PHI-permitted AI provider with signed terms, evaluation dataset and named reviewer</td><td>OPEN — none contracted</td><td>G-69…G-74; P-10/G-47</td></tr>
+<tr><td>13</td><td>Verify messaging/WhatsApp signature algorithm and complete Meta business verification; name any SMS provider</td><td>OPEN — [UNVERIFIED]</td><td>G-15; PROCESSORS.md item 3</td></tr>
+<tr><td>14</td><td>Resolve SBP EMI licence and name any payment gateway before processing payments</td><td>OPEN — no vendor named</td><td>LEG-11; canonical S3 red flag 9</td></tr>
+<tr><td>15</td><td>Verify contract status and region for Vercel, Google Workspace and the domain registrar</td><td>OPEN — no source</td><td>This register §2</td></tr>
+<tr><td>16</td><td>Reconcile Supabase project references gqztkqgqqcboykoimwqv vs utvzfqqlznzwbzndpjdf and DNS-fail vs restored status</td><td>OPEN — conflict</td><td>S13/DEPLOY.md vs wumi-health-launchpad/docs/SESSION_STATE.md line 24</td></tr>
+<tr><td>17</td><td>Independent QA review and reconciliation with sibling data-governance documents</td><td>OPEN — not reviewed</td><td>Inherited; 00.6 QA gate</td></tr>
+<tr><td>18</td><td>Clear inherited data-room blockers: September 2025 audit restatement and credential rotation</td><td>OPEN — GATE 5 / before share</td><td>R-01/R-02; 00.6 §2</td></tr>
+</tbody>
+</table>
+<p class="small">Publication rule: no processor or subprocessor may be described as contracted, audited or approved until the corresponding open item is closed with a document in evidence. This document must not be used to support a compliance certification.</p>
+</section>
+</body></html>

@@ -1,0 +1,24 @@
+✔ gateway delivers exactly once by idempotency key (345.872285ms)
+✔ stale fencing token is refused at the gateway (11.432929ms)
+✔ report.ready wakes Founder once and survives restart reconciliation (186.012013ms)
+✔ failed provider turn is not recorded as completed (67.794131ms)
+✔ migrations apply and replay idempotently (109.250761ms)
+✔ backfill maps legacy statuses without overwriting backfilled rows (18.779514ms)
+✔ report insert emits exactly one report.ready signal (18.135498ms)
+✔ one in-flight turn per agent is enforced (49.668731ms)
+✔ failure classification separates quota, auth, missing, busy and success (61.028529ms)
+✔ lease fencing rejects stale owner after takeover (240.190046ms)
+✔ governor denies unknown tools and escalates class C/D (52.021001ms)
+✔ event bus advances cursor once and tolerates replay (73.738279ms)
+✔ watchdog emits one stuck signal for an old CREATED instruction (48.373598ms)
+✔ proposed ruleset matches Permission.Ruleset schema shape (4.71263ms)
+✔ proposed ruleset denies writes and protected paths (0.622267ms)
+✔ capability matrix is deny-by-default for Founder (1.626088ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2812.149409

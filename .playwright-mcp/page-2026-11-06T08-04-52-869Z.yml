@@ -1,0 +1,57 @@
+- generic [active] [ref=f4e1]:
+  - alert [ref=f4e53]: Create Next App
+  - main [ref=f4e223]:
+    - navigation [ref=f4e224]:
+      - generic [ref=f4e225]: Wumi
+      - link "Overview" [ref=f4e226] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f4e227] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f4e228] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f4e229] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f4e230] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f4e231] [cursor=pointer]:
+        - /url: /billing
+      - button "Sign out" [ref=f4e233]
+    - generic [ref=f4e234]:
+      - generic [ref=f4e235]:
+        - paragraph [ref=f4e236]: INV-20261106-00003
+        - heading "PKR 2,700 · paid" [level=1] [ref=f4e285]:
+          - text: PKR 2,700
+          - generic [ref=f4e238]: · paid
+        - paragraph [ref=f4e239]: paid PKR 2,700 · outstanding PKR 0
+      - link "Patient record →" [ref=f4e240] [cursor=pointer]:
+        - /url: /patients/e0000000-0000-0000-0000-0000000000d1
+    - paragraph [ref=f4e241]: Saved.
+    - table [ref=f4e243]:
+      - rowgroup [ref=f4e244]:
+        - row [ref=f4e245]:
+          - columnheader "Description" [ref=f4e246]
+          - columnheader "Qty" [ref=f4e247]
+          - columnheader "Unit" [ref=f4e248]
+          - columnheader "Amount" [ref=f4e249]
+      - rowgroup [ref=f4e250]:
+        - row [ref=f4e251]:
+          - cell "Outpatient consultation" [ref=f4e252]
+          - cell "1" [ref=f4e253]
+          - cell "PKR 1,500" [ref=f4e254]
+          - cell "PKR 1,500" [ref=f4e255]
+        - row [ref=f4e256]:
+          - cell "HbA1c" [ref=f4e257]
+          - cell "1" [ref=f4e258]
+          - cell "PKR 1,200" [ref=f4e259]
+          - cell "PKR 1,200" [ref=f4e260]
+    - generic [ref=f4e278]:
+      - heading "Payments · 2" [level=2] [ref=f4e286]
+      - list [ref=f4e280]:
+        - listitem [ref=f4e281]:
+          - generic [ref=f4e282]: PKR 1,000
+          - generic [ref=f4e283]: cash
+          - generic [ref=f4e284]: 2026-11-06 08:04
+        - listitem [ref=f4e287]:
+          - generic [ref=f4e288]: PKR 1,700
+          - generic [ref=f4e289]: cash
+          - generic [ref=f4e290]: 2026-11-06 08:04

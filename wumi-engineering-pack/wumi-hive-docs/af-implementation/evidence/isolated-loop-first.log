@@ -1,0 +1,27 @@
+✖ three consecutive cycles run through supervisor runtime, not injected prompts (13583.670464ms)
+✔ executor failure is recorded as failure and dead-lettered; unrelated safe work continues (4409.097262ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19894.956454
+
+✖ failing tests:
+
+test at tests/isolated-loop.test.mjs:85:1
+✖ three consecutive cycles run through supervisor runtime, not injected prompts (13583.670464ms)
+  AssertionError [ERR_ASSERTION]: wake stages persisted across restart
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/isolated-loop.test.mjs:150:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

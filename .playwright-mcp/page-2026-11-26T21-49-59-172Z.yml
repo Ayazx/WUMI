@@ -1,0 +1,60 @@
+- generic [ref=f2e1]:
+  - main [ref=f2e2]:
+    - navigation "Main" [ref=f2e3]:
+      - generic [ref=f2e4]: Wumi
+      - link "Overview" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+      - link "Queue" [ref=f2e6] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f2e7] [cursor=pointer]:
+        - /url: /schedule
+      - link "Billing" [ref=f2e8] [cursor=pointer]:
+        - /url: /billing
+      - link "Rails" [ref=f2e9] [cursor=pointer]:
+        - /url: /rails
+      - link "Merge" [ref=f2e10] [cursor=pointer]:
+        - /url: /merge
+      - link "Operations" [ref=f2e11] [cursor=pointer]:
+        - /url: /operations
+      - link "Sessions" [ref=f2e12] [cursor=pointer]:
+        - /url: /sessions
+      - link "Offline queue" [ref=f2e13] [cursor=pointer]:
+        - /url: /outbox
+      - button "Sign out" [ref=f2e15]
+    - paragraph [ref=f2e16]: "Facility: Wumi Dev Clinic"
+    - generic [ref=f2e17]:
+      - heading "Register patient" [level=1] [ref=f2e18]
+      - paragraph [ref=f2e19]: Same authoritative backend as mobile. A possible match is a warning only — never a merge.
+      - generic [ref=f2e20]:
+        - generic [ref=f2e21]:
+          - generic [ref=f2e22]:
+            - text: Given name
+            - textbox "Given name" [ref=f2e23]: DemoNov30
+          - generic [ref=f2e24]:
+            - text: Family name
+            - textbox "Family name" [ref=f2e25]: Synthetic
+        - generic [ref=f2e26]:
+          - text: CNIC
+          - textbox "CNIC" [ref=f2e27]:
+            - /placeholder: 0312345678 or 031234567890
+            - text: "9990000111333"
+        - generic [ref=f2e28]:
+          - generic [ref=f2e29]:
+            - text: Date of birth
+            - textbox "Date of birth" [ref=f2e30]: 1990-01-01
+          - generic [ref=f2e31]:
+            - text: Gender
+            - combobox "Gender" [active] [ref=f2e32]:
+              - option "Select…"
+              - option "Male"
+              - option "Female" [selected]
+              - option "Other"
+        - generic [ref=f2e33]:
+          - text: Phone
+          - textbox "Phone" [ref=f2e34]:
+            - /placeholder: "03011234567"
+        - generic [ref=f2e35]:
+          - text: Email (optional)
+          - textbox "Email (optional)" [ref=f2e36]
+        - button "Register patient" [ref=f2e37]
+  - alert [ref=f2e38]

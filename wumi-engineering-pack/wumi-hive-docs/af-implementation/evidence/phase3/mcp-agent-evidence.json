@@ -1,0 +1,497 @@
+{
+  "session_id": "ses_deddb3de2ffe24Wm24hYH0p3qh",
+  "events": [
+    {
+      "type": "server.connected",
+      "fields": [
+        "id",
+        "type",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "session.execution.started",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "data",
+        "durable"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "mcp.status.changed",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "type": "session.tool.called",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data",
+        "durable"
+      ]
+    },
+    {
+      "type": "session.tool.success",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "location",
+        "data",
+        "durable"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "step": "mcp_status",
+      "status": "missing"
+    },
+    {
+      "step": "prompt",
+      "status": 200,
+      "answer": "[{\"type\":\"reasoning\",\"text\":\"The user wants me to use the wumi-hive MCP tool `hive_exec_status` and reply with only the number of executive instructions it reports.\\n\\nI need to find this tool. It's an MCP tool. Let me use the execute tool with the search function to find it, or check MCP resources.",
+      "answer_error": null
+    }
+  ]
+}

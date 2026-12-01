@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 03 QrHealthCard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-soft: 0 18px 50px rgba(10,10,10,.08), 0 1px 0 rgba(255,255,255,.9) inset;
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "The Seasons", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 56px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 560px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── the card ────────────────────────────────────── */
+.card-stage { display: grid; place-items: center; perspective: 1100px; padding: 24px 0; }
+.health-card {
+  position: relative; width: min(400px, 100%); cursor: pointer;
+  background: repeating-linear-gradient(180deg, rgba(10,10,10,.02) 0 1px, transparent 1px 4px), var(--card);
+  border-radius: var(--radius-card); padding: 28px;
+  box-shadow: var(--shadow-soft);
+  transform-style: preserve-3d;
+  transition: transform .5s var(--ease), box-shadow .3s var(--ease);
+}
+.health-card::before { content: ""; position: absolute; inset: 9px; border-radius: var(--radius-1); box-shadow: inset 0 0 0 1px rgba(10,10,10,.13); pointer-events: none; }
+.health-card::after { content: ""; position: absolute; inset: 12px; border-radius: var(--radius-1); box-shadow: inset 0 0 0 .5px rgba(10,10,10,.07); pointer-events: none; }
+.health-card:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; }
+.mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--leaf); color: var(--ink); font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.card-live { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--emerald); letter-spacing: .06em; text-transform: uppercase; }
+.card-live .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 3px var(--card), 0 0 0 4px color-mix(in oklch, var(--leaf), transparent 62%); }
+
+.card-body { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+
+/* QR module: deterministic pattern from the patient's record hash — CSS grid, no image */
+.qr {
+  position: relative; width: 128px; height: 128px; padding: 10px; border-radius: var(--radius-2);
+  background: var(--card); box-shadow: inset 0 0 0 1px var(--hairline);
+  overflow: hidden;
+}
+.qr-grid { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); gap: 2.5px; }
+.qr-grid i { border-radius: 1.5px; background: transparent; }
+.qr-grid i.on { background: var(--ink); }
+/* corner locks: the three finder squares, drawn — they tighten (scale .85) on hover */
+.qr-corners { position: absolute; inset: 10px; pointer-events: none; }
+.qr-corner { position: absolute; width: 30px; height: 30px; border-radius: var(--radius-1); box-shadow: inset 0 0 0 7.5px var(--ink); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.qr-corner.tl { top: 0; left: 0; } .qr-corner.tr { top: 0; right: 0; } .qr-corner.bl { bottom: 0; left: 0; }
+.health-card:hover .qr-corner { transform: scale(.98); box-shadow: inset 0 0 0 7px var(--ink); }
+
+/* scanline: sweeps on hover — flat hairline, not a glow bar */
+.qr-scan {
+  position: absolute; left: 6px; right: 6px; top: 0; height: 2px; border-radius: 2px;
+  background: var(--emerald); opacity: 0; transform: translateY(6px);
+  pointer-events: none;
+}
+.health-card:hover .qr-scan { opacity: .85; animation: scan-sweep 1.5s var(--ease) infinite; }
+@keyframes scan-sweep { 0% { transform: translateY(6px); opacity: 0; } 12% { opacity: .85; } 88% { opacity: .85; } 100% { transform: translateY(104px); opacity: 0; } }
+
+.card-meta { display: grid; gap: 12px; min-width: 0; }
+.card-name { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 1.05; font-weight: 400; }
+.card-rows { display: grid; gap: 8px; }
+.card-row { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--hairline-soft); }
+.card-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.card-row dt { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.card-row dd { margin: 0; font-family: var(--font-mono); font-size: 14px; }
+.card-row dd.mask { color: var(--muted); }
+
+.card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.card-foot .mono { color: var(--muted); }
+.verified-chip { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--emerald); }
+.verified-chip svg { width: 16px; height: 16px; }
+.verified-chip path { stroke: var(--leaf); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 26; stroke-dashoffset: 26; animation: check-draw .6s var(--ease) .3s forwards; }
+@keyframes check-draw { to { stroke-dashoffset: 0; } }
+
+/* hint row below card */
+.stage-note { text-align: center; margin-top: 20px; }
+.stage-note .mono { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-scan { animation: none; }
+  .verified-chip path { animation: none; stroke-dashoffset: 0; }
+  .health-card, .qr-corner { transition-duration: 1ms; }
+}
+@media (max-width: 480px) {
+  .card-body { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .card-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 03 · qr-health-card</p>
+    <h1>The record, <em>carried</em> by the patient.</h1>
+    <p class="lead">A CNIC-anchored health card with a scannable QR. Hover: the card tilts to your pointer, corner locks tighten, and a scanline sweeps the module. The patient decides who sees what.</p>
+  </header>
+
+  <div class="card-stage">
+    <article class="health-card" id="card" aria-label="Patient QR health card — A. Raza">
+      <div class="card-head">
+        <span class="wordmark"><span class="mark">WH</span>Wumi Health</span>
+        <span class="card-live"><span class="dot"></span>Live</span>
+      </div>
+
+      <div class="card-body">
+        <div class="qr" aria-hidden="true">
+          <div class="qr-grid" id="qrGrid"></div>
+          <div class="qr-corners">
+            <span class="qr-corner tl"></span><span class="qr-corner tr"></span><span class="qr-corner bl"></span>
+          </div>
+          <span class="qr-scan"></span>
+        </div>
+
+        <div class="card-meta">
+          <h3 class="card-name">A. Raza</h3>
+          <dl class="card-rows">
+            <div class="card-row"><dt>Masked CNIC</dt><dd class="mask">42201-******7-1</dd></div>
+            <div class="card-row"><dt>Blood</dt><dd>O+</dd></div>
+            <div class="card-row"><dt>Consent</dt><dd>Scoped — clinic only</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span class="mono">Scan at point of care</span>
+        <span class="verified-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"></path></svg>CNIC verified</span>
+      </div>
+    </article>
+  </div>
+  <p class="stage-note"><span class="mono">hover the card — tilt · corner locks · scan sweep</span></p>
+</main>
+
+<script>
+(() => {
+  // deterministic QR pattern from a record seed — same patient, same pattern, every render
+  const seed = 'wumi-42201-1234567-1';
+  let h = 2166136261;
+  for (const c of seed) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rand = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000) / 1000; };
+
+  const grid = document.getElementById('qrGrid');
+  const N = 9;
+  const cornerZone = (r, c) => (r < 3 && c < 3) || (r < 3 && c > N - 4) || (r > N - 4 && c < 3);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const cell = document.createElement('i');
+    if (!cornerZone(r, c) && rand() > 0.52) cell.className = 'on';
+    grid.appendChild(cell);
+  }
+
+  // pointer tilt: subtle, capped at 6deg — card follows the cursor, flat lighting
+  const card = document.getElementById('card');
+  const stage = document.querySelector('.card-stage');
+  stage.addEventListener('pointermove', (e) => {
+    const b = card.getBoundingClientRect();
+    const px = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
+    const py = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+    card.style.setProperty('--ry', ((px - 0.5) * 10).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((0.5 - py) * 8).toFixed(2) + 'deg');
+  });
+  stage.addEventListener('pointerleave', () => {
+    card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg');
+  });
+})();
+</script>
+</body>
+</html>

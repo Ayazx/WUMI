@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 07 AvatarFrame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --skin: #e8d5b5; --skin2: #f0cfae; --skin3: #e2c8b8; --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(860px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+.row { display: grid; grid-template-columns: 170px 1fr; gap: 28px; padding: 32px 0; border-top: 1px solid var(--hairline); align-items: center; }
+.row:last-of-type { border-bottom: 1px solid var(--hairline); }
+.row-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.demo { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+
+/* ── avatar grammar ───────────────────────────────
+   frame = initials on editorial tint, hairline ring.
+   status = flat dot at the rim, positioned on the ring.
+   verified = emerald check chip bottom-right. */
+.avatar { position: relative; width: 44px; height: 44px; }
+.avatar.lg { width: 64px; height: 64px; }
+.avatar .face {
+  width: 100%; height: 100%; border-radius: 50%;
+  display: grid; place-items: center;
+  background-color: var(--editorial);
+  background-image: repeating-linear-gradient(0deg, rgba(10,10,10,.02) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(10,10,10,.02) 0 1px, transparent 1px 3px);
+  color: var(--ink);
+  font-family: var(--font-mono); font-size: 14px; font-weight: 600;
+  text-shadow: 0 .5px .5px rgba(10,10,10,.2);
+  box-shadow: inset 0 0 0 1px var(--hairline-soft);
+  transition: transform .25s var(--ease);
+}
+.avatar.lg .face { font-size: 19px; }
+.avatar:hover .face { transform: scale(1.05); }
+/* status dot — sits ON the ring, not floating outside it */
+.avatar .st {
+  position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--leaf); border: 2.5px solid var(--card);
+}
+.avatar.lg .st { width: 14px; height: 14px; }
+.avatar .st.inflight { background: color-mix(in oklch, var(--emerald), var(--paper) 55%); border-color: var(--editorial); }
+.avatar .st.denied { background: var(--ink); }
+/* verified chip */
+.avatar .vf {
+  position: absolute; right: -5px; bottom: -5px; width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--card); box-shadow: var(--shadow-tight);
+}
+.avatar.lg .vf { width: 22px; height: 22px; right: -3px; bottom: -3px; }
+.avatar .vf svg { width: 11px; height: 11px; }
+.avatar.lg .vf svg { width: 13px; height: 13px; }
+.avatar .vf path { stroke: var(--emerald); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* patient variant — flat tone placeholder, initials carry identity */
+.avatar .face.photo-ar { background-color: var(--skin); }
+.avatar .face.photo-sm { background-color: var(--skin2); }
+.avatar .face.photo-mi { background-color: var(--skin3); }
+
+/* stack — ledger cohort; hover raises the hovered head and shows name */
+.stack { display: flex; }
+.stack .avatar { width: 38px; height: 38px; margin-left: -10px; transition: transform .22s var(--ease), z-index 0s; }
+.stack .avatar:first-child { margin-left: 0; }
+.stack .avatar .face { font-size: 12px; }
+.stack .avatar:hover { transform: translateY(-6px); z-index: 3; }
+.stack .avatar .st { width: 9px; height: 9px; border-width: 2px; }
+/* +N overflow chip */
+.more-chip {
+  width: 38px; height: 38px; margin-left: -10px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--card);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--muted);
+  box-shadow: var(--shadow-tight);
+}
+
+/* consent state ring — emerald arc drawn to 66%: scoped consent meter */
+.consent-ring .face { box-shadow: inset 0 0 0 1px var(--hairline-soft); }
+.consent-ring svg.ring { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); }
+.consent-ring svg.ring circle { fill: none; stroke-width: 2.5; }
+.consent-ring svg.ring .track { stroke: var(--hairline-soft); }
+.consent-ring svg.ring .arc { stroke: var(--emerald); stroke-linecap: round; stroke-dasharray: 157; stroke-dashoffset: 157; transition: stroke-dashoffset 1s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) { .avatar .face, .stack .avatar { transition-duration: 1ms; } .consent-ring svg.ring .arc { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 07 · avatar frames</p>
+    <h1>Faces, <em>governed</em> by state.</h1>
+    <p class="lead">Initials on editorial tint by default, flat status dot on the rim, emerald check for CNIC-verified. The consent ring draws an arc to show granted scope — 66% means scoped, not full access.</p>
+  </header>
+
+  <section aria-label="Avatar variants">
+    <div class="row">
+      <span class="row-label">Sizes + status</span>
+      <div class="demo">
+        <span class="avatar"><span class="face">AR</span><span class="st" title="Live"></span></span>
+        <span class="avatar"><span class="face">SM</span><span class="st inflight" title="In flight"></span></span>
+        <span class="avatar lg"><span class="face">MI</span><span class="st denied" title="Denied"></span></span>
+        <span class="avatar lg"><span class="face">AA</span><span class="vf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"></path></svg></span></span>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="row-label">Verified · photo</span>
+      <div class="demo">
+        <span class="avatar lg"><span class="face photo photo-ar">AR</span><span class="vf"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5"></path></svg></span></span>
+        <span class="avatar lg"><span class="face photo photo-sm">SM</span><span class="st"></span></span>
+        <span class="avatar lg"><span class="face photo photo-mi">MI</span></span>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="row-label">Consent ring</span>
+      <div class="demo">
+        <span class="avatar lg consent-ring">
+          <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="track" cx="28" cy="28" r="25"></circle><circle class="arc" cx="28" cy="28" r="25" data-pct="66"></circle></svg>
+          <span class="face">AR</span>
+        </span>
+        <span class="avatar lg consent-ring">
+          <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="track" cx="28" cy="28" r="25"></circle><circle class="arc" cx="28" cy="28" r="25" data-pct="100"></circle></svg>
+          <span class="face">AA</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="row-label">Stack</span>
+      <div class="demo">
+        <div class="stack">
+          <span class="avatar"><span class="face photo photo-ar">AR</span><span class="st"></span></span>
+          <span class="avatar"><span class="face photo photo-sm">SM</span><span class="st inflight"></span></span>
+          <span class="avatar"><span class="face photo photo-mi">MI</span></span>
+          <span class="avatar"><span class="face">HK</span><span class="st"></span></span>
+          <span class="more-chip" title="26 audit tables watching">+26</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  // draw consent arcs on load — dashoffset from full to pct
+  document.querySelectorAll('.consent-ring .arc').forEach((c) => {
+    const pct = parseFloat(c.dataset.pct) / 100;
+    const len = 2 * Math.PI * 25; // r=25
+    c.setAttribute('stroke-dasharray', String(len));
+    c.style.strokeDashoffset = String(len);
+    requestAnimationFrame(() => { c.style.strokeDashoffset = String(len * (1 - pct)); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+✔ eligibility rejects unmet criteria and missing evidence (44.342933ms)
+✔ existing failed wake key does not suppress re-delivery (root cause) (95.510794ms)
+✔ persisted decision prevents any further wake (23.212356ms)
+✔ prompt accepted without decision is not re-prompted; timeout never becomes acceptance (112.774363ms)
+✔ failed dispatch is bounded, observable and retried by reconciliation (114.882664ms)
+✔ report ledger adopts a report persisted before an interrupted writer returned (25.850299ms)
+✔ gateway with supervisor lease role accepts current token and refuses stale token (46.337233ms)
+✔ expired supervisor lease is reacquired with a current fencing token (424.673068ms)
+✔ Governor explicitly authorizes Founder decision tool and denies unknown callers (31.190521ms)
+✔ next task cannot be selected before a terminal Founder decision (348.746942ms)
+✔ report ledger reuses same payload, quarantines conflicts (33.889722ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1631.312364

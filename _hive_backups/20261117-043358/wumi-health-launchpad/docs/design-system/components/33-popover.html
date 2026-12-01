@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 33 Popover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --shadow-pop: 0 0 0 1px rgba(10,10,10,.09), 0 1px 1px rgba(10,10,10,.05), 0 4px 10px -2px rgba(10,10,10,.06), 0 12px 28px -6px rgba(10,10,10,.08), 0 32px 64px -16px rgba(10,10,10,.16), inset 0 1px 0 rgba(255,255,255,.9);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 540px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+.stage { padding: 60px 24px; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-tight); display: flex; justify-content: center; }
+
+/* ── popover ──────────────────────────────────────
+   rich anchored panel: trigger swaps label, panel
+   springs from its anchor, outside-click + Esc close,
+   focus moves in and restores. Denser than a tooltip,
+   calmer than a modal. */
+.trigger { min-height: 46px; display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: var(--radius-1); padding: 12px 18px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; background: var(--ink); color: var(--paper); box-shadow: 0 1px 2px rgba(10,10,10,.25); transition: transform .14s var(--ease), background-color .2s; }
+.trigger:active { transform: scale(.98); }
+.trigger:hover { background: color-mix(in oklch, var(--ink), var(--emerald) 22%); }
+.trigger:focus-visible { outline: none; box-shadow: 0 1px 2px rgba(10,10,10,.25), var(--focus); }
+.pop {
+  position: absolute; z-index: 30; width: 320px; padding: 20px;
+  background: var(--card); border-radius: var(--radius-card); box-shadow: --shadow-pop; box-shadow: var(--shadow-pop);
+  opacity: 0; transform: translateY(-8px) scale(.97); transform-origin: bottom left;
+  pointer-events: none; transition: opacity .22s var(--ease), transform .3s var(--ease);
+}
+.pop.open { opacity: 1; transform: none; pointer-events: auto; }
+.pop-head { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+.pop-face { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--editorial); font-family: var(--font-mono); font-size: 13px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--hairline-soft); }
+.pop-head b { display: block; font-size: 15px; }
+.pop-head span { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); letter-spacing: .04em; }
+.pop p { margin: 0 0 14px; font-size: 14px; color: var(--muted); line-height: 1.55; }
+.pop p b { color: var(--ink); }
+.pop-facts { border-top: 1px solid var(--hairline); padding-top: 10px; display: grid; gap: 6px; }
+.pop-facts span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .03em; }
+.pop-facts span b { color: var(--emerald); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 33 · popover</p>
+    <h1>Context, <em>anchored</em>.</h1>
+    <p class="lead">Rich context panels — patient summaries, term explainers — springing from their trigger. Esc and outside-click dismiss; focus restores to the trigger.</p>
+  </header>
+
+  <div class="stage">
+    <div style="position: relative;">
+      <button class="trigger" id="trig" aria-haspopup="dialog" aria-expanded="false">Who is A. Raza?</button>
+      <div class="pop" id="pop" role="dialog" aria-label="A. Raza summary">
+        <div class="pop-head">
+          <span class="pop-face">AR</span>
+          <div><b>A. Raza</b><span>42201-******7-1 · clinic os</span></div>
+        </div>
+        <p>Patient-owned record, <b>CNIC-anchored</b>. Two active grants, one standing denial — third-party requests are refused and ledgered.</p>
+        <div class="pop-facts">
+          <span>consent <b>scoped — live</b></span>
+          <span>ledger <b>2 grants · 1 denial</b></span>
+          <span>audit <b>26 tables watching</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const trig = document.getElementById('trig');
+  const pop = document.getElementById('pop');
+  let openState = false;
+
+  const open = () => {
+    openState = true;
+    pop.classList.add('open');
+    trig.setAttribute('aria-expanded', 'true');
+    pop.querySelectorAll('button, [href]').forEach(() => {});
+    // position: above the trigger, left-aligned; flip below if no room
+    const tb = trig.getBoundingClientRect();
+    const pb = pop.getBoundingClientRect();
+    let top = tb.top - pb.height - 12;
+    if (top < 12) top = tb.bottom + 12;
+    pop.style.top = Math.max(12, tb.top - pb.height - 12) + 'px';
+  };
+  const close = () => {
+    openState = false;
+    pop.classList.remove('open');
+    trig.setAttribute('aria-expanded', 'false');
+    trig.focus();
+  };
+  trig.addEventListener('click', () => openState ? close() : open());
+  document.addEventListener('pointerdown', (e) => { if (openState && !pop.contains(e.target) && !trig.contains(e.target)) { close(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openState) { e.preventDefault(); close(); } });
+  pop.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && !e.shiftKey && document.activeElement === pop) { e.preventDefault(); trig.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

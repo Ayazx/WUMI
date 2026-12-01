@@ -1,0 +1,152 @@
+{
+  "run": "mwx8xlk5",
+  "clone": "postgresql://postgres:postgres@127.0.0.1:64330/wumi_hive_af_recovery5_20261126",
+  "fatal": null,
+  "trace": [
+    {
+      "boundary": "specialist",
+      "tag": "s1-bf2a6688",
+      "turn_id": "msg_216d172ec001Xi3w8ADcBGnQJy",
+      "tools": [
+        "write",
+        "shell"
+      ],
+      "passed": true,
+      "digest": "217e5db18c1cad89bedaf3ff4a46bde0ebf8e10df6e7fe8aeaeb0eb0cd32c73e",
+      "evd_id": "EVD-RSTAG-mwx8xlk5-s1-bf2a6688"
+    },
+    {
+      "boundary": "specialist_reuse",
+      "tag": "s1-bf2a6688",
+      "reused": true,
+      "digest": "217e5db18c1cad89bedaf3ff4a46bde0ebf8e10df6e7fe8aeaeb0eb0cd32c73e",
+      "evd_id": "EVD-RSTAG-mwx8xlk5-s1-bf2a6688"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "bf2a6688-910d-4070-998d-9a275564f397",
+      "report_id": "d1666939-b4f1-4b2a-a1bb-fcaf51283892",
+      "turn_id": "msg_216d3dab6001fyYimS3sfdTlld",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-8b6d8137",
+      "turn_id": "msg_216d41e82001I9eUJ0gzFLTRgj",
+      "tools": [
+        "write",
+        "shell"
+      ],
+      "passed": true,
+      "digest": "08821b17ad86e33a028a0fe8aae4a1f1f4765a58925da1030bb19d1162e17ae1",
+      "evd_id": "EVD-RSTAG-mwx8xlk5-s1-8b6d8137"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "8b6d8137-516c-4caf-9f79-8b4ef93793b9",
+      "report_id": "7fbdc8cd-497c-45be-b6ef-310a3246bd39",
+      "turn_id": "msg_216d4513f001NBfuOF1SGnM4fh",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-d6a6e685",
+      "turn_id": "msg_216d4943800116jYkDvASUIW0P",
+      "tools": [
+        "write",
+        "shell"
+      ],
+      "passed": true,
+      "digest": "314a5769d11b33a44a46c12708fe13a3ed59016fc47cdbfa12b7c33464fda58d",
+      "evd_id": "EVD-RSTAG-mwx8xlk5-s1-d6a6e685"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "d6a6e685-1578-4bfd-a3da-fb1a10cffc28",
+      "report_id": "04bebf97-f062-4be3-ad7d-e3dc25917582",
+      "turn_id": "msg_216d4c2ce0014PTvvqSGE5dnf4",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "cleanup",
+      "role": "founder",
+      "session_id": "ses_de930673affeR1p4N5Z0FYNmN6",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "chief",
+      "session_id": "ses_de9306214ffef1P8rdMDoGdlTA",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "specialist",
+      "session_id": "ses_de93060ecffemJnOOM79HzR7P4",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "assertResults": [
+    {
+      "invariant": "A: report resumed once",
+      "ok": false
+    },
+    {
+      "invariant": "A: artifact not repeated",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "B: no duplicate report",
+      "ok": false
+    },
+    {
+      "invariant": "B: event → Founder decision",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "C: wake failure recorded",
+      "ok": true
+    },
+    {
+      "invariant": "C: wake recovered once",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "D: no duplicate proposal",
+      "ok": true
+    },
+    {
+      "invariant": "D: runtime resumed",
+      "ok": true
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_stubs": false
+}

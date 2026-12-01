@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi Health — Consent-governed health records for Pakistan</title>
+<meta name="description" content="Wumi is a clinic operating system built on a patient-held, CNIC-anchored medical record. Every read is a consent event. Denial always wins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── Linear design-system tokens (contract) ───────────────────────── */
+:root {
+  --bg:           #08090a;
+  --surface:      #191a1b;
+  --surface-warm: var(--surface);
+  --fg:   #f7f8f8;
+  --fg-2: #d0d6e0;
+  --muted: #8a8f98;
+  --meta:  #62666d;
+  --border:      rgba(255, 255, 255, 0.08);
+  --border-soft: rgba(255, 255, 255, 0.05);
+  --accent:        #5e6ad2;
+  --accent-on:     #ffffff;
+  --accent-hover:  #828fff;
+  --accent-active: #4752c4;
+  --success: #27a644;
+  --warn:    #eab308;
+  --danger:  #dc2626;
+  --font-display: "Inter Variable", "Inter", "SF Pro Display", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-body:    "Inter Variable", "Inter", "SF Pro Display", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "Berkeley Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-lg:   18px;
+  --text-xl:   24px;
+  --text-2xl:  32px;
+  --text-3xl:  48px;
+  --text-4xl:  72px;
+  --leading-body:     1.5;
+  --leading-tight:    1.00;
+  --tracking-display: -0.022em;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --section-y-desktop: 80px;
+  --section-y-tablet:  48px;
+  --section-y-phone:   32px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-pill: 9999px;
+  --elev-flat:   none;
+  --elev-ring:   0 0 0 1px var(--border);
+  --elev-raised:
+    rgba(0, 0, 0, 0.4) 0px 2px 4px,
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  --focus-ring:
+    0 0 0 2px color-mix(in oklab, var(--accent), transparent 30%),
+    0 4px 12px rgba(0, 0, 0, 0.1);
+  --motion-fast:   150ms;
+  --motion-base:   200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max:            1200px;
+  --container-gutter-desktop: 24px;
+  --container-gutter-tablet:  16px;
+  --container-gutter-phone:   12px;
+}
+
+/* ─── Wumi brand overlay (explicit user override: single accent) ───── */
+:root{
+  --s0:#08090a; --s1:#0d0e10; --s2:#131417; --s3:#191a1e; --s4:#22242a;
+  --line: rgba(255,255,255,.07);
+  --line-strong: rgba(255,255,255,.12);
+  --line-soft: rgba(255,255,255,.05);
+  --accent:#c7ff2e; --accent-on:#0a0c05; --accent-hover:#d6ff5c; --accent-active:#a8e01f;
+  --accent-soft: rgba(199,255,46,.12);
+  --teal:#00cec9;
+  --red:#e5484d;
+  --font-grotesk:"Space Grotesk","Inter",-apple-system,system-ui,sans-serif;
+  --font-ui:"Inter","SF Pro Display",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Monaco,Consolas,monospace;
+  --fg-3:#62666d;
+  --measure: 62ch;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--s0);color:var(--fg);
+  font-family:var(--font-ui);font-size:16px;line-height:1.5;
+  font-feature-settings:"cv01","ss03";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent-soft);color:var(--fg)}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:4px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"cv01","ss03"}
+.fg{color:var(--fg)}
+.muted{color:var(--muted)}
+.faint{color:var(--fg-3)}
+
+/* ─── Type scale ───────────────────────────────────────────────────── */
+.d1{font-family:var(--font-grotesk);font-weight:500;font-size:clamp(40px,7.4vw,80px);line-height:.97;letter-spacing:-0.035em;margin:0}
+.d2{font-family:var(--font-grotesk);font-weight:500;font-size:clamp(28px,4.6vw,52px);line-height:1.01;letter-spacing:-0.03em;margin:0}
+.d3{font-family:var(--font-grotesk);font-weight:500;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-0.022em;margin:0}
+h3,h4{margin:0}
+.h-ui{font-family:var(--font-ui);font-weight:600;letter-spacing:-0.01em}
+.lead{font-size:clamp(16px,1.35vw,18px);line-height:1.62;letter-spacing:-0.01em;color:var(--fg-2);max-width:var(--measure)}
+.body{font-size:15px;line-height:1.62;letter-spacing:-0.011em;color:var(--muted)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3);display:inline-flex;align-items:center;gap:8px;margin:0}
+.section-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
+
+/* ─── Layout primitives ────────────────────────────────────────────── */
+.container{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 24px}
+.narrow{max-width:760px;margin:0 auto;padding:0 24px}
+section{position:relative}
+.hairtop{border-top:1px solid var(--line)}
+.hairbot{border-bottom:1px solid var(--line)}
+
+/* ─── Status pills / dots ──────────────────────────────────────────── */
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--radius-pill);
+  padding:3px 9px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;line-height:1.4}
+.dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.pill.is-live .dot{background:var(--accent)}
+.pill.is-flight .dot{background:var(--teal)}
+.pill.is-deny .dot{background:var(--red)}
+.badge{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;padding:2px 7px;border-radius:4px;border:1px solid var(--line);line-height:1.4}
+.badge.grant{color:var(--accent);border-color:color-mix(in oklab,var(--accent),transparent 62%);background:color-mix(in oklab,var(--accent),transparent 92%)}
+.badge.deny{color:var(--red);border-color:color-mix(in oklab,var(--red),transparent 62%);background:color-mix(in oklab,var(--red),transparent 92%)}
+.badge.inflight{color:var(--teal);border-color:color-mix(in oklab,var(--teal),transparent 62%);background:color-mix(in oklab,var(--teal),transparent 92%)}
+
+/* ─── Buttons ──────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;
+  border-radius:var(--radius-sm);font-family:var(--font-ui);font-size:14px;font-weight:600;letter-spacing:-0.01em;
+  border:1px solid transparent;transition:background var(--motion-fast) var(--ease-standard),color var(--motion-fast) var(--ease-standard),border-color var(--motion-fast) var(--ease-standard),transform var(--motion-fast) var(--ease-standard)}
+.btn-primary{background:var(--accent);color:var(--accent-on)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:active{background:var(--accent-active);transform:translateY(1px)}
+.btn-ghost{background:rgba(255,255,255,.02);color:var(--fg-2);border-color:var(--line-strong)}
+.btn-ghost:hover{background:rgba(255,255,255,.06);color:var(--fg)}
+.btn-sm{height:34px;padding:0 12px;font-size:13px}
+
+/* ─── Nav ──────────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;background:var(--s0);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-grotesk);font-weight:600;font-size:16px;letter-spacing:-0.02em}
+.brandmark{width:20px;height:20px;flex:0 0 auto}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--muted);letter-spacing:-0.005em;transition:color var(--motion-fast) var(--ease-standard)}
+.nav-links a:hover{color:var(--fg)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-toggle{display:none}
+
+/* ─── Hero ─────────────────────────────────────────────────────────── */
+.hero{padding:96px 0 72px}
+.hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.hero-copy .lead{margin:0 auto}
+.hero h1{max-width:16ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.hero-meta{font-family:var(--font-mono);font-size:12px;color:var(--fg-3);letter-spacing:.01em}
+.hero-meta a{color:var(--muted);border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.hero-meta a:hover{color:var(--fg);border-color:var(--fg-2)}
+
+/* ─── Window / product chrome ──────────────────────────────────────── */
+.window{border:1px solid var(--line);border-radius:14px;background:var(--s1);overflow:hidden;
+  box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 24px 60px -30px rgba(0,0,0,.9)}
+.window-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:var(--s0);min-height:46px}
+.wb-left,.wb-right{display:flex;align-items:center;gap:10px;min-width:0}
+.wb-title{font-size:13px;font-weight:600;letter-spacing:-0.01em;color:var(--fg)}
+.wb-sep{color:var(--fg-3)}
+.wb-id{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.window-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px;
+  border-top:1px solid var(--line);background:var(--s0);font-size:12px}
+.window-foot .mono{font-size:11.5px;color:var(--muted)}
+#consentStatus{transition:color var(--motion-fast) var(--ease-standard)}
+#consentStatus.warn{color:var(--red)}
+
+/* ─── Hero consent ledger ──────────────────────────────────────────── */
+.hero-product{margin-top:56px}
+.cl-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.cl-left{border-right:1px solid var(--line);min-width:0}
+.cl-right{min-width:0;background:var(--s1)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.panel-head .ph-title{font-size:12.5px;font-weight:600;letter-spacing:-0.005em;color:var(--fg-2)}
+.deny-all{font-family:var(--font-mono);font-size:11px;color:var(--muted);border:1px solid var(--line-strong);border-radius:5px;
+  padding:5px 9px;min-height:30px;transition:color var(--motion-fast) var(--ease-standard),border-color var(--motion-fast) var(--ease-standard),background var(--motion-fast) var(--ease-standard)}
+.deny-all:hover{color:var(--red);border-color:color-mix(in oklab,var(--red),transparent 55%);background:color-mix(in oklab,var(--red),transparent 92%)}
+.scope{display:flex;align-items:center;gap:14px;padding:12px 14px;border-bottom:1px solid var(--line-soft);min-width:0;
+  transition:background var(--motion-fast) var(--ease-standard)}
+.scope:hover{background:var(--s3)}
+.scope:last-child{border-bottom:0}
+.scope-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.scope-name{font-size:14px;font-weight:500;letter-spacing:-0.005em;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scope-sub{font-size:12px;color:var(--fg-3);letter-spacing:-0.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scope-who{font-family:var(--font-mono);font-size:11px;color:var(--fg-3);flex:0 0 auto;display:none}
+.scope[data-state="deny"] .scope-name{color:var(--muted)}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--s0);flex:0 0 auto}
+.seg-btn{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;color:var(--fg-3);padding:5px 9px;border-radius:4px;min-height:26px;
+  transition:color var(--motion-fast) var(--ease-standard),background var(--motion-fast) var(--ease-standard)}
+.seg-btn:hover{color:var(--fg-2)}
+.seg-btn.allow.is-on{color:var(--accent);background:color-mix(in oklab,var(--accent),transparent 90%)}
+.seg-btn.deny.is-on{color:var(--red);background:color-mix(in oklab,var(--red),transparent 90%)}
+.cl-note{padding:11px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--fg-3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cl-note .mono{color:var(--fg-2)}
+
+.ledger{max-height:392px;overflow:hidden}
+.ledger-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:10px 14px;border-bottom:1px solid var(--line-soft);min-width:0}
+.ledger-row:last-child{border-bottom:0}
+.lr-time{font-family:var(--font-mono);font-size:11.5px;color:var(--fg-3)}
+.lr-body{font-size:12.5px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr-scope{color:var(--fg-2)}
+.lr-actor{color:var(--fg-2)}
+.lr-badge{font-family:var(--font-mono);font-size:10.5px;padding:2px 7px;border-radius:4px;border:1px solid var(--line);flex:0 0 auto}
+.lr-badge.grant{color:var(--accent);border-color:color-mix(in oklab,var(--accent),transparent 62%)}
+.lr-badge.deny{color:var(--red);border-color:color-mix(in oklab,var(--red),transparent 62%)}
+.ledger-row.new{animation:rowIn .3s var(--ease-standard)}
+@keyframes rowIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ─── Proof strip ──────────────────────────────────────────────────── */
+.proof{margin-top:96px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--s1)}
+.proof-inner{padding:40px 0}
+.proof-label{margin-bottom:26px}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.proof-item{padding:0 28px;border-left:1px solid var(--line);min-width:0}
+.proof-item:first-child{border-left:0;padding-left:0}
+.proof-num{display:block;font-family:var(--font-mono);font-size:clamp(30px,3.6vw,44px);font-weight:500;letter-spacing:-0.03em;color:var(--fg);line-height:1}
+.proof-num .frac{color:var(--fg-3)}
+.proof-num.accent{color:var(--accent)}
+.proof-cap{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:20ch;letter-spacing:-0.005em}
+
+/* ─── Problem ──────────────────────────────────────────────────────── */
+.problem{padding:120px 0}
+.problem-head{max-width:720px;margin-bottom:56px}
+.problem-list{list-style:none;margin:0;padding:0}
+.problem-row{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start;
+  padding:34px 0;border-top:1px solid var(--line)}
+.problem-row:last-child{border-bottom:1px solid var(--line)}
+.pr-index{font-family:var(--font-mono);font-size:12px;color:var(--fg-3);padding-top:8px}
+.pr-title{font-family:var(--font-grotesk);font-weight:500;font-size:clamp(20px,2.2vw,28px);line-height:1.1;letter-spacing:-0.025em;margin:0;text-wrap:balance}
+.pr-body{font-size:15px;line-height:1.62;color:var(--muted);letter-spacing:-0.008em;margin:0;max-width:52ch;padding-top:2px}
+
+/* ─── Platform diagram ─────────────────────────────────────────────── */
+.platform{padding:120px 0;background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.platform-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+.platform-head p{margin:0}
+.diagram{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.86fr) minmax(0,1.06fr);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--s2)}
+.dcol{min-width:0;padding:20px}
+.drails{border-right:1px solid var(--line);background:var(--s2)}
+.dgate{border-right:1px solid var(--line);background:var(--s3);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.drecord{background:var(--s2)}
+.dcol-head{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3);margin:0 0 16px}
+.rail{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line-soft);min-width:0}
+.rail:first-of-type{border-top:0}
+.rail-main{min-width:0;flex:1 1 auto}
+.rail-name{display:block;font-size:14px;font-weight:600;letter-spacing:-0.01em;color:var(--fg)}
+.rail-sub{display:block;font-size:12px;color:var(--fg-3);letter-spacing:-0.004em;margin-top:2px}
+.rail-arrow{font-family:var(--font-mono);color:var(--fg-3);flex:0 0 auto}
+.gate-mark{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.gate-title{font-family:var(--font-grotesk);font-weight:500;font-size:22px;letter-spacing:-0.025em;margin:0}
+.gate-copy{font-size:13px;line-height:1.55;color:var(--muted);margin:0;max-width:30ch}
+.record-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft);font-size:13px;min-width:0}
+.record-line:first-of-type{border-top:0}
+.record-line .k{color:var(--fg-3)}
+.record-line .v{font-family:var(--font-mono);font-size:12px;color:var(--fg-2);text-align:right;overflow-wrap:anywhere}
+
+/* ─── Interface sections (three proof surfaces) ────────────────────── */
+.interfaces{padding:120px 0;display:flex;flex-direction:column;gap:128px}
+.iface{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:48px;align-items:center}
+.iface.flip{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+.iface.flip .iface-copy{order:2}
+.iface.flip .iface-prod{order:1}
+.iface-copy{min-width:0}
+.iface-copy .d3{margin-bottom:14px}
+.iface-copy p{margin:0 0 20px}
+.spec{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.spec li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.spec .spec-k{font-family:var(--font-mono);color:var(--fg-3);font-size:11px;flex:0 0 auto;min-width:78px}
+.spec .spec-v{color:var(--fg-2)}
+
+/* clinic os window */
+.patient-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px;border-bottom:1px solid var(--line);min-width:0}
+.patient-name{font-family:var(--font-grotesk);font-weight:500;font-size:17px;letter-spacing:-0.02em}
+.patient-attr{font-family:var(--font-mono);font-size:11.5px;color:var(--fg-3)}
+.tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line);background:var(--s0);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-size:12.5px;font-weight:500;color:var(--fg-3);padding:11px 12px;border-bottom:1.5px solid transparent;white-space:nowrap;min-height:40px;
+  transition:color var(--motion-fast) var(--ease-standard)}
+.tab:hover{color:var(--fg-2)}
+.tab.on{color:var(--fg);border-bottom-color:var(--accent)}
+.os-body{padding:14px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vital{padding:11px 12px;border-left:1px solid var(--line);min-width:0}
+.vital:first-child{border-left:0}
+.vital .vk{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--fg-3);text-transform:uppercase}
+.vital .vv{display:block;font-family:var(--font-mono);font-size:15px;color:var(--fg);margin-top:5px}
+.vital .vv em{font-style:normal;font-size:11px;color:var(--fg-3)}
+.note-block{border:1px solid var(--line);border-radius:8px;padding:13px 14px;background:var(--s0);min-width:0}
+.note-block .nk{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+.note-block p{margin:7px 0 0;font-size:13px;line-height:1.55;color:var(--fg-2)}
+.order-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line-soft);min-width:0}
+.order-row:first-child{border-top:0}
+.order-name{font-size:13.5px;font-weight:500;letter-spacing:-0.005em;color:var(--fg)}
+.order-meta{font-family:var(--font-mono);font-size:11px;color:var(--fg-3)}
+
+/* audit chain */
+.chain-row{position:relative;padding:14px 16px 14px 36px;border-bottom:1px solid var(--line-soft);min-width:0}
+.chain-row:last-child{border-bottom:0}
+.chain-row::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:1px;background:var(--line)}
+.chain-row:first-child::before{top:22px}
+.chain-row:last-child::before{bottom:calc(100% - 26px)}
+.chain-row::after{content:"";position:absolute;left:11px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--s2);border:1px solid var(--line-strong)}
+.chain-row.locked::after{background:var(--accent);border-color:var(--accent)}
+.chain-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.chain-seq{font-family:var(--font-mono);font-size:11px;color:var(--fg-3)}
+.chain-act{font-size:13px;color:var(--fg-2);min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chain-hashes{margin-top:7px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-family:var(--font-mono);font-size:11px;color:var(--fg-3)}
+.chain-hashes .h{color:var(--muted);overflow-wrap:anywhere}
+.chain-caption{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--s3)}
+.chain-caption div{padding:16px;border-left:1px solid var(--line);min-width:0}
+.chain-caption div:first-child{border-left:0}
+.cc-k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+.cc-v{display:block;margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* identity card */
+.id-wrap{display:flex;justify-content:flex-start}
+.id-card{width:100%;max-width:380px;border:1px solid var(--line);border-radius:16px;background:var(--s2);padding:20px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 30px 70px -40px rgba(0,0,0,.9)}
+.id-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.id-brand{display:flex;align-items:center;gap:8px;font-family:var(--font-grotesk);font-weight:600;font-size:14px;letter-spacing:-0.02em}
+.id-kind{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
+.id-body{display:flex;gap:16px;padding:18px 0}
+.monogram{width:52px;height:52px;flex:0 0 auto;border-radius:12px;border:1px solid var(--line-strong);background:var(--s3);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-grotesk);font-weight:500;font-size:18px;letter-spacing:-0.02em;color:var(--fg-2)}
+.id-name{font-family:var(--font-grotesk);font-weight:500;font-size:19px;letter-spacing:-0.025em}
+.id-sub{font-family:var(--font-mono);font-size:11px;color:var(--fg-3);margin-top:4px}
+.id-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding-top:16px;border-top:1px solid var(--line)}
+.id-field .ik{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+.id-field .iv{font-family:var(--font-mono);font-size:14px;color:var(--fg);margin-top:6px;letter-spacing:0}
+.id-field.highlight .iv{color:var(--accent)}
+.qr{width:104px;height:104px;padding:7px;background:#f7f8f8;border-radius:8px;flex:0 0 auto}
+.qr svg{display:block;width:100%;height:100%}
+.id-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:10.5px;color:var(--fg-3)}
+
+/* ─── Thesis (quiet pause) ─────────────────────────────────────────── */
+.thesis{padding:150px 0}
+.thesis .narrow{display:flex;flex-direction:column;gap:56px;max-width:840px}
+.thesis .d2{max-width:24ch}
+.tenets{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}
+.tenet{min-width:0}
+.tenet .t-k{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:.04em}
+.tenet h3{font-family:var(--font-grotesk);font-weight:500;font-size:19px;letter-spacing:-0.02em;margin:9px 0 7px}
+.tenet p{margin:0;font-size:14px;line-height:1.6;color:var(--muted);max-width:42ch}
+
+/* ─── Founders ─────────────────────────────────────────────────────── */
+.founders{padding:96px 0 110px;border-top:1px solid var(--line)}
+.founders-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--s1);min-width:0;
+  transition:border-color var(--motion-fast) var(--ease-standard)}
+.founder:hover{border-color:var(--line-strong)}
+.founder .monogram{width:60px;height:60px;font-size:20px}
+.founder-name{font-family:var(--font-grotesk);font-weight:500;font-size:21px;letter-spacing:-0.025em}
+.founder-role{font-size:13px;color:var(--fg-2);margin-top:5px;letter-spacing:-0.005em}
+.founder-bio{font-size:13px;line-height:1.6;color:var(--muted);margin:12px 0 0}
+
+/* ─── Closing CTA ──────────────────────────────────────────────────── */
+.closing{padding:140px 0;border-top:1px solid var(--line);text-align:center}
+.closing .narrow{display:flex;flex-direction:column;align-items:center;gap:22px}
+.closing .d2{max-width:20ch}
+.closing-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.closing-mail{font-family:var(--font-mono);font-size:12.5px;color:var(--fg-3)}
+.closing-mail a{color:var(--muted);border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.closing-mail a:hover{color:var(--fg)}
+
+/* ─── Footer ───────────────────────────────────────────────────────── */
+.footer{border-top:1px solid var(--line);background:var(--s0)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.footer-links a{font-size:12.5px;color:var(--fg-3);transition:color var(--motion-fast) var(--ease-standard)}
+.footer-links a:hover{color:var(--fg-2)}
+.footer-copy{font-family:var(--font-mono);font-size:11px;color:var(--fg-3)}
+
+/* ─── Reveal ───────────────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(11px);transition:opacity .5s var(--ease-standard),transform .5s var(--ease-standard)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────── */
+@media (max-width:1024px){
+  .cl-body{grid-template-columns:1fr}
+  .cl-left{border-right:0;border-bottom:1px solid var(--line)}
+  .ledger{max-height:none}
+  .diagram{grid-template-columns:1fr}
+  .drails{border-right:0;border-bottom:1px solid var(--line)}
+  .dgate{border-right:0;border-bottom:1px solid var(--line)}
+  .iface,.iface.flip{grid-template-columns:1fr;gap:32px}
+  .iface.flip .iface-copy{order:1}
+  .iface.flip .iface-prod{order:2}
+  .platform-head{grid-template-columns:1fr;gap:18px;align-items:start}
+  .scope-who{display:none}
+}
+@media (max-width:768px){
+  .container{padding:0 16px}
+  .narrow{padding:0 16px}
+  .nav-links{display:none}
+  .hero{padding:64px 0 48px}
+  .hero-product{margin-top:36px}
+  .proof{margin-top:64px}
+  .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 0}
+  .proof-item{padding:0 18px}
+  .proof-item:nth-child(odd){border-left:0;padding-left:0}
+  .proof-item:nth-child(even){border-left:1px solid var(--line)}
+  .proof-item:nth-child(3),.proof-item:nth-child(4){padding-top:0}
+  .problem{padding:80px 0}
+  .problem-row{grid-template-columns:40px minmax(0,1fr);gap:16px;padding:26px 0}
+  .pr-body{grid-column:2;padding-top:10px}
+  .platform{padding:80px 0}
+  .interfaces{padding:80px 0;gap:84px}
+  .thesis{padding:96px 0}
+  .thesis .narrow{gap:40px}
+  .tenets{grid-template-columns:1fr;gap:28px}
+  .founders{padding:64px 0 72px}
+  .founder-grid{grid-template-columns:1fr}
+  .closing{padding:96px 0}
+  .vitals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vital:nth-child(3){border-left:0}
+  .vital:nth-child(3),.vital:nth-child(4){border-top:1px solid var(--line)}
+  .chain-caption{grid-template-columns:1fr}
+  .chain-caption div{border-left:0;border-top:1px solid var(--line)}
+  .chain-caption div:first-child{border-top:0}
+}
+@media (max-width:480px){
+  .hero-actions{width:100%;flex-direction:column}
+  .hero-actions .btn{width:100%}
+  .seg-btn{padding:6px 8px}
+  .scope{gap:10px}
+  .ledger-row{grid-template-columns:52px minmax(0,1fr) auto;gap:8px}
+  .lr-body{white-space:normal;line-height:1.4}
+  .id-body{flex-direction:column;gap:12px}
+  .id-fields{grid-template-columns:1fr;justify-items:start}
+  .qr{width:120px;height:120px}
+  .founder{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" data-od-id="site-nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Wumi Health home">
+      <svg class="brandmark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="1.25" y="1.25" width="21.5" height="21.5" rx="6" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+        <path d="M6 8.5l2.4 7 2.1-5 2.1 5L15 8.5" stroke="#c7ff2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="17.6" cy="8.4" r="1.5" fill="#f7f8f8"/>
+      </svg>
+      <span>Wumi Health</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#platform">Platform</a>
+      <a href="#proof">Interfaces</a>
+      <a href="#thesis">Thesis</a>
+      <a href="#founders">Founders</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-ghost btn-sm" href="#contact" data-od-id="nav-cta">Request access</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO: product-led, consent ledger is the visual ───────────── -->
+  <section class="hero" data-od-id="hero">
+    <div class="container hero-copy reveal">
+      <p class="eyebrow"><span class="dot" style="background:var(--accent)"></span>Digital health infrastructure · Pakistan</p>
+      <h1 class="d1" data-od-id="hero-headline">The patient decides who sees what.</h1>
+      <p class="lead">Wumi is a clinic operating system built on a patient-held, CNIC-anchored record. Every read is a consent event; every event is written to an append-only ledger. <span class="fg">Denial always wins.</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact" data-od-id="hero-primary-cta">Request access</a>
+        <a class="btn btn-ghost" href="#platform">See the platform</a>
+      </div>
+      <p class="hero-meta">Live: labs results publish to the record · In flight: pharmacy interaction checker</p>
+    </div>
+
+    <div class="container hero-product reveal" data-od-id="hero-consent-ledger">
+      <div class="window">
+        <div class="window-bar">
+          <div class="wb-left">
+            <svg class="brandmark" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:16px;height:16px">
+              <path d="M6 8.5l2.4 7 2.1-5 2.1 5L15 8.5" stroke="#c7ff2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="wb-title">Consent Ledger</span>
+            <span class="wb-sep">/</span>
+            <span class="wb-id">PT-42201-******7-1</span>
+          </div>
+          <div class="wb-right">
+            <span class="pill is-live"><span class="dot"></span>Live</span>
+            <span class="pill">ledger v1.4</span>
+          </div>
+        </div>
+
+        <div class="cl-body">
+          <div class="cl-left">
+            <div class="panel-head">
+              <span class="ph-title">Access scopes</span>
+              <button class="deny-all" id="denyAll" data-od-id="deny-all" type="button">Deny all</button>
+            </div>
+            <div class="scope-list" id="scopeList">
+              <div class="scope" data-scope="diagnostics" data-actor="City General Labs" data-state="grant">
+                <div class="scope-main"><span class="scope-name">Diagnostics &amp; labs</span><span class="scope-sub">Lab results, imaging, vitals</span></div>
+                <span class="scope-who mono">City General Labs</span>
+                <div class="seg" role="group" aria-label="Consent for diagnostics">
+                  <button class="seg-btn allow is-on" data-act="allow" type="button" aria-pressed="true">Allow</button>
+                  <button class="seg-btn deny" data-act="deny" type="button" aria-pressed="false">Deny</button>
+                </div>
+              </div>
+              <div class="scope" data-scope="pharmacy" data-actor="Wumi Pharmacy" data-state="grant">
+                <div class="scope-main"><span class="scope-name">Pharmacy &amp; prescriptions</span><span class="scope-sub">Dispensing, interaction checks</span></div>
+                <span class="scope-who mono">Wumi Pharmacy</span>
+                <div class="seg" role="group" aria-label="Consent for pharmacy">
+                  <button class="seg-btn allow is-on" data-act="allow" type="button" aria-pressed="true">Allow</button>
+                  <button class="seg-btn deny" data-act="deny" type="button" aria-pressed="false">Deny</button>
+                </div>
+              </div>
+              <div class="scope" data-scope="referrals" data-actor="Referral desk" data-state="grant">
+                <div class="scope-main"><span class="scope-name">Specialist referrals</span><span class="scope-sub">Outbound referral summaries</span></div>
+                <span class="scope-who mono">Referral desk</span>
+                <div class="seg" role="group" aria-label="Consent for referrals">
+                  <button class="seg-btn allow is-on" data-act="allow" type="button" aria-pressed="true">Allow</button>
+                  <button class="seg-btn deny" data-act="deny" type="button" aria-pressed="false">Deny</button>
+                </div>
+              </div>
+              <div class="scope" data-scope="emergency" data-actor="City General ER" data-state="grant">
+                <div class="scope-main"><span class="scope-name">Emergency override</span><span class="scope-sub">Break-glass, logged and reviewed</span></div>
+                <span class="scope-who mono">City General ER</span>
+                <div class="seg" role="group" aria-label="Consent for emergency override">
+                  <button class="seg-btn allow is-on" data-act="allow" type="button" aria-pressed="true">Allow</button>
+                  <button class="seg-btn deny" data-act="deny" type="button" aria-pressed="false">Deny</button>
+                </div>
+              </div>
+              <div class="scope" data-scope="mental-health" data-actor="Off-network clinic" data-state="deny">
+                <div class="scope-main"><span class="scope-name">Mental health</span><span class="scope-sub">Encounter notes, prescriptions</span></div>
+                <span class="scope-who mono">Off-network clinic</span>
+                <div class="seg" role="group" aria-label="Consent for mental health">
+                  <button class="seg-btn allow" data-act="allow" type="button" aria-pressed="false">Allow</button>
+                  <button class="seg-btn deny is-on" data-act="deny" type="button" aria-pressed="true">Deny</button>
+                </div>
+              </div>
+              <div class="scope" data-scope="reproductive-health" data-actor="Off-network clinic" data-state="deny">
+                <div class="scope-main"><span class="scope-name">Reproductive health</span><span class="scope-sub">Encounters, procedures</span></div>
+                <span class="scope-who mono">Off-network clinic</span>
+                <div class="seg" role="group" aria-label="Consent for reproductive health">
+                  <button class="seg-btn allow" data-act="allow" type="button" aria-pressed="false">Allow</button>
+                  <button class="seg-btn deny is-on" data-act="deny" type="button" aria-pressed="true">Deny</button>
+                </div>
+              </div>
+            </div>
+            <div class="cl-note">Patient-held · CNIC-anchored · <span class="mono">42201-******7-1</span></div>
+          </div>
+
+          <div class="cl-right">
+            <div class="panel-head">
+              <span class="ph-title">Audit ledger</span>
+              <span class="mono faint" style="font-size:11px">append-only</span>
+            </div>
+            <div class="ledger" id="auditLedger">
+              <div class="ledger-row">
+                <span class="lr-time mono">09:41:07</span>
+                <span class="lr-body"><span class="lr-scope mono">diagnostics</span> read by <span class="lr-actor">City General Labs</span></span>
+                <span class="lr-badge grant">granted</span>
+              </div>
+              <div class="ledger-row">
+                <span class="lr-time mono">09:38:52</span>
+                <span class="lr-body"><span class="lr-scope mono">mental-health</span> requested by <span class="lr-actor">Off-network clinic</span></span>
+                <span class="lr-badge deny">denied</span>
+              </div>
+              <div class="ledger-row">
+                <span class="lr-time mono">09:22:14</span>
+                <span class="lr-body"><span class="lr-scope mono">pharmacy</span> read by <span class="lr-actor">Wumi Pharmacy</span></span>
+                <span class="lr-badge grant">granted</span>
+              </div>
+              <div class="ledger-row">
+                <span class="lr-time mono">08:57:33</span>
+                <span class="lr-body"><span class="lr-scope mono">reproductive-health</span> requested by <span class="lr-actor">Off-network clinic</span></span>
+                <span class="lr-badge deny">denied</span>
+              </div>
+              <div class="ledger-row">
+                <span class="lr-time mono">08:44:01</span>
+                <span class="lr-body"><span class="lr-scope mono">referrals</span> written by <span class="lr-actor">Referral desk</span></span>
+                <span class="lr-badge grant">granted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="window-foot">
+          <span class="mono" id="consentStatus">4 scopes granted · ledger appended</span>
+          <span class="mono faint">head 0x9f3c…a71d</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROOF STRIP: data, not a card farm ────────────────────────── -->
+  <section class="proof" id="proof" data-od-id="proof-strip">
+    <div class="container proof-inner">
+      <p class="section-label proof-label">Verified build status</p>
+      <div class="proof-grid">
+        <div class="proof-item">
+          <span class="proof-num accent" data-od-id="proof-748">748</span>
+          <span class="proof-cap">database security assertions passing</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-num" data-od-id="proof-40">40</span>
+          <span class="proof-cap">tables under row-level security</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-num" data-od-id="proof-26">26</span>
+          <span class="proof-cap">tables with immutable audit</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-num" data-od-id="proof-phases">6<span class="frac">/13</span></span>
+          <span class="proof-cap">build phases closed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROBLEM: editorial full-width row list ────────────────────── -->
+  <section class="problem" data-od-id="problem">
+    <div class="container problem-head reveal">
+      <h2 class="d2">Three things the legacy record never solved.</h2>
+    </div>
+    <ul class="container problem-list">
+      <li class="problem-row reveal">
+        <span class="pr-index">01</span>
+        <h3 class="pr-title">Paper dies in folders.</h3>
+        <p class="pr-body">Records live in physical files. When a patient moves clinic, the history stays behind — or gets lost in transit. There is no version of the truth to reconcile against.</p>
+      </li>
+      <li class="problem-row reveal">
+        <span class="pr-index">02</span>
+        <h3 class="pr-title">Denial doesn&rsquo;t exist in legacy HMIS.</h3>
+        <p class="pr-body">Conventional systems model access as permission granted at onboarding. There is no mechanism for a patient to refuse a specific scope — and no record that they did.</p>
+      </li>
+      <li class="problem-row reveal">
+        <span class="pr-index">03</span>
+        <h3 class="pr-title">Consent is a checkbox.</h3>
+        <p class="pr-body">A single signature at registration is treated as blanket, permanent permission. Nothing ties a specific read to a specific agreement at a specific time.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── PLATFORM: rails converging through a fail-closed gate ─────── -->
+  <section class="platform" id="platform" data-od-id="platform">
+    <div class="container platform-head reveal">
+      <h2 class="d2">Three rails. One gate.</h2>
+      <p class="body">Clinic OS writes the encounter. Labs and pharmacy publish to the record. Everything that crosses a boundary passes through the consent gate — and the gate defaults to closed.</p>
+    </div>
+    <div class="container reveal">
+      <div class="diagram" data-od-id="platform-diagram">
+        <div class="dcol drails">
+          <p class="dcol-head">Rails</p>
+          <div class="rail">
+            <div class="rail-main"><span class="rail-name">Clinic OS</span><span class="rail-sub">Encounters, orders, scheduling</span></div>
+            <span class="pill is-live"><span class="dot"></span>Live</span>
+            <span class="rail-arrow">→</span>
+          </div>
+          <div class="rail">
+            <div class="rail-main"><span class="rail-name">Labs</span><span class="rail-sub">Results publish straight to the record</span></div>
+            <span class="pill is-live"><span class="dot"></span>Live</span>
+            <span class="rail-arrow">→</span>
+          </div>
+          <div class="rail">
+            <div class="rail-main"><span class="rail-name">Pharmacy</span><span class="rail-sub">Fail-closed drug-interaction checker</span></div>
+            <span class="pill is-flight"><span class="dot"></span>In flight</span>
+            <span class="rail-arrow">→</span>
+          </div>
+        </div>
+        <div class="dcol dgate">
+          <span class="gate-mark">Fail-closed</span>
+          <h3 class="gate-title">Consent Gate</h3>
+          <p class="gate-copy">No grant, no read. If a check cannot complete, the request is denied — never defaulted open.</p>
+        </div>
+        <div class="dcol drecord">
+          <p class="dcol-head">Patient record</p>
+          <div class="record-line"><span class="k">Holder</span><span class="v">Patient</span></div>
+          <div class="record-line"><span class="k">Identity</span><span class="v">42201-******7-1</span></div>
+          <div class="record-line"><span class="k">Scopes</span><span class="v">6 declared</span></div>
+          <div class="record-line"><span class="k">Audit</span><span class="v">append-only · 26 tables</span></div>
+          <div class="record-line"><span class="k">PHI at rest</span><span class="v">encrypted (free-text)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTERFACES: three real product fragments ──────────────────── -->
+  <section class="interfaces" data-od-id="interfaces">
+
+    <!-- A. Clinic OS encounter -->
+    <div class="container iface">
+      <div class="iface-copy reveal">
+        <h3 class="d3">The encounter, on one surface.</h3>
+        <p class="body">Patient header, vitals, visit notes and orders in a single working screen. Free-text PHI is encrypted at rest; every order row carries its own state and its own audit trail.</p>
+        <ul class="spec">
+          <li><span class="spec-k">Identity</span><span class="spec-v">CNIC-anchored patient record</span></li>
+          <li><span class="spec-k">At rest</span><span class="spec-v">Free-text PHI encrypted</span></li>
+          <li><span class="spec-k">Orders</span><span class="spec-v">Lab and pharmacy rails attached</span></li>
+        </ul>
+      </div>
+      <div class="iface-prod reveal">
+        <div class="window" data-od-id="ui-clinic-os">
+          <div class="window-bar">
+            <div class="wb-left"><span class="wb-title">Encounter</span><span class="wb-sep">/</span><span class="wb-id">ENC-4471</span></div>
+            <div class="wb-right"><span class="pill is-live"><span class="dot"></span>Live</span></div>
+          </div>
+          <div class="patient-head">
+            <span class="patient-name">Ayesha S.</span>
+            <span class="patient-attr">CNIC 42201-******7-1</span>
+            <span class="patient-attr">41 · F</span>
+            <span class="patient-attr">MRN WU-88214</span>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Encounter sections">
+            <button class="tab on" type="button" role="tab" aria-selected="true">Encounter</button>
+            <button class="tab" type="button" role="tab" aria-selected="false">Orders</button>
+            <button class="tab" type="button" role="tab" aria-selected="false">Notes</button>
+            <button class="tab" type="button" role="tab" aria-selected="false">History</button>
+          </div>
+          <div class="os-body">
+            <div class="vitals">
+              <div class="vital"><span class="vk">BP</span><span class="vv">118<em>/76</em></span></div>
+              <div class="vital"><span class="vk">HR</span><span class="vv">82<em> bpm</em></span></div>
+              <div class="vital"><span class="vk">Temp</span><span class="vv">37.1<em>°C</em></span></div>
+              <div class="vital"><span class="vk">SpO₂</span><span class="vv">98<em>%</em></span></div>
+            </div>
+            <div class="note-block">
+              <span class="nk">Visit note</span>
+              <p>Subjective: intermittent chest discomfort on exertion, 3 days. Objective: vitals stable, no acute distress. Plan: baseline labs, review in 48h.</p>
+            </div>
+            <div>
+              <div class="order-row">
+                <span class="order-name">Complete blood count</span>
+                <span class="order-meta">Lab · City General</span>
+                <span class="pill is-live"><span class="dot"></span>Live</span>
+              </div>
+              <div class="order-row">
+                <span class="order-name">Lipid profile</span>
+                <span class="order-meta">Lab · City General</span>
+                <span class="pill is-live"><span class="dot"></span>Live</span>
+              </div>
+              <div class="order-row">
+                <span class="order-name">Amoxicillin 500 mg</span>
+                <span class="order-meta">Pharmacy · interaction check</span>
+                <span class="pill is-flight"><span class="dot"></span>In flight</span>
+              </div>
+            </div>
+          </div>
+          <div class="window-foot">
+            <span class="mono">saved · 14:02:19</span>
+            <span class="mono faint">phi encrypted at rest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. Audit chain viewer -->
+    <div class="container iface flip">
+      <div class="iface-copy reveal">
+        <h3 class="d3">Every access is a chained entry.</h3>
+        <p class="body">The ledger is append-only. Each entry carries the hash of the entry before it, so a removed or altered record breaks the chain on inspection. Twenty-six tables are covered by immutable audit.</p>
+        <ul class="spec">
+          <li><span class="spec-k">Structure</span><span class="spec-v">Append-only, hash-linked</span></li>
+          <li><span class="spec-k">Coverage</span><span class="spec-v">26 tables with immutable audit</span></li>
+          <li><span class="spec-k">Reads</span><span class="spec-v">Every read is a consent event</span></li>
+        </ul>
+      </div>
+      <div class="iface-prod reveal">
+        <div class="window" data-od-id="ui-audit-chain">
+          <div class="window-bar">
+            <div class="wb-left"><span class="wb-title">Audit chain</span><span class="wb-sep">/</span><span class="wb-id">PT-42201-******7-1</span></div>
+            <div class="wb-right"><span class="pill"><span class="dot" style="background:var(--fg-2)"></span>immutable</span></div>
+          </div>
+          <div>
+            <div class="chain-row locked">
+              <div class="chain-top">
+                <span class="chain-seq">#00412 · 14:02:19</span>
+                <span class="chain-act">diagnostics read · City General Labs</span>
+                <span class="badge grant">granted</span>
+              </div>
+              <div class="chain-hashes"><span>hash</span><span class="h">0x9f3c…a71d</span><span>prev</span><span class="h">0x71e0…4b92</span></div>
+            </div>
+            <div class="chain-row locked">
+              <div class="chain-top">
+                <span class="chain-seq">#00411 · 14:01:44</span>
+                <span class="chain-act">mental-health requested · Off-network clinic</span>
+                <span class="badge deny">denied</span>
+              </div>
+              <div class="chain-hashes"><span>hash</span><span class="h">0x71e0…4b92</span><span>prev</span><span class="h">0x2ac8…0f3e</span></div>
+            </div>
+            <div class="chain-row locked">
+              <div class="chain-top">
+                <span class="chain-seq">#00410 · 13:58:02</span>
+                <span class="chain-act">pharmacy read · Wumi Pharmacy</span>
+                <span class="badge grant">granted</span>
+              </div>
+              <div class="chain-hashes"><span>hash</span><span class="h">0x2ac8…0f3e</span><span>prev</span><span class="h">0xc40b…9d17</span></div>
+            </div>
+            <div class="chain-row locked">
+              <div class="chain-top">
+                <span class="chain-seq">#00409 · 13:51:37</span>
+                <span class="chain-act">scope declaration updated · patient</span>
+                <span class="badge grant">written</span>
+              </div>
+              <div class="chain-hashes"><span>hash</span><span class="h">0xc40b…9d17</span><span>prev</span><span class="h">0x8fe2…61aa</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="chain-caption" data-od-id="audit-chain-legend">
+          <div><span class="cc-k">Append-only</span><span class="cc-v">No update or delete path exists for ledger rows.</span></div>
+          <div><span class="cc-k">Hash-linked</span><span class="cc-v">Each entry commits to the hash before it.</span></div>
+          <div><span class="cc-k">Reviewed</span><span class="cc-v">Break-glass reads are flagged for review.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C. CNIC-anchored identity card -->
+    <div class="container iface">
+      <div class="iface-copy reveal">
+        <h3 class="d3">Identity anchored to the CNIC.</h3>
+        <p class="body">The record is keyed to the national identity number, not to a clinic&rsquo;s local patient ID. The health card carries a scannable QR block and a masked CNIC — enough to route a record, not enough to expose it.</p>
+        <ul class="spec">
+          <li><span class="spec-k">Anchor</span><span class="spec-v">CNIC-anchored identity</span></li>
+          <li><span class="spec-k">Card</span><span class="spec-v">Scannable QR health card</span></li>
+          <li><span class="spec-k">Display</span><span class="spec-v">Masked: 42201-******7-1</span></li>
+        </ul>
+      </div>
+      <div class="iface-prod reveal id-wrap">
+        <div class="id-card" data-od-id="ui-identity-card">
+          <div class="id-top">
+            <div class="id-brand">
+              <svg class="brandmark" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:16px;height:16px">
+                <path d="M6 8.5l2.4 7 2.1-5 2.1 5L15 8.5" stroke="#c7ff2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Wumi Health
+            </div>
+            <span class="id-kind">Health Card</span>
+          </div>
+          <div class="id-body">
+            <div class="monogram" aria-hidden="true">AS</div>
+            <div>
+              <div class="id-name">Ayesha Siddiqui</div>
+              <div class="id-sub">MRN WU-88214 · holder: patient</div>
+            </div>
+          </div>
+          <div class="id-fields">
+            <div>
+              <div class="id-field highlight">
+                <span class="ik">CNIC</span>
+                <span class="iv">42201-******7-1</span>
+              </div>
+              <div class="id-field" style="margin-top:14px">
+                <span class="ik">Date of birth</span>
+                <span class="iv">1985-03-14</span>
+              </div>
+            </div>
+            <div class="qr" id="qr" role="img" aria-label="Scannable health card QR code"></div>
+          </div>
+          <div class="id-foot">
+            <span>scan to route</span>
+            <span>NADRA-anchored</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THESIS: quiet single-column pause ─────────────────────────── -->
+  <section class="thesis" id="thesis" data-od-id="thesis">
+    <div class="narrow reveal">
+      <h2 class="d2">A medical record should belong to the person it describes.</h2>
+      <div class="tenets">
+        <div class="tenet">
+          <span class="t-k">01</span>
+          <h3>Patient-held</h3>
+          <p>The record travels with the patient, not the clinic. Leaving a provider does not mean leaving your history behind.</p>
+        </div>
+        <div class="tenet">
+          <span class="t-k">02</span>
+          <h3>Consent-governed</h3>
+          <p>Access is granted scope by scope and revocable at any time. Denial is a first-class state, not an exception path.</p>
+        </div>
+        <div class="tenet">
+          <span class="t-k">03</span>
+          <h3>Rails, not features</h3>
+          <p>Wumi provides the infrastructure — identity, consent, audit, labs and pharmacy rails. Clinics build their practice on top.</p>
+        </div>
+        <div class="tenet">
+          <span class="t-k">04</span>
+          <h3>Pakistan first, MENA next</h3>
+          <p>Built around CNIC-anchored identity and the economics of the region&rsquo;s clinics, from the ground up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOUNDERS ──────────────────────────────────────────────────── -->
+  <section class="founders" id="founders" data-od-id="founders">
+    <div class="container">
+      <div class="founders-head reveal">
+        <h2 class="d3">Built by an engineer and a physician.</h2>
+        <span class="section-label">Founders</span>
+      </div>
+      <div class="founder-grid">
+        <article class="founder reveal" data-od-id="founder-musa">
+          <div class="monogram" aria-hidden="true">MM</div>
+          <div>
+            <div class="founder-name">Muhammed Musa</div>
+            <div class="founder-role">Founder &amp; CEO</div>
+            <p class="founder-bio">Ph.D. in Computer Science. Leads all engineering — identity, the consent ledger, and the security model behind it.</p>
+          </div>
+        </article>
+        <article class="founder reveal" data-od-id="founder-awan">
+          <div class="monogram" aria-hidden="true">AA</div>
+          <div>
+            <div class="founder-name">Ayaz Ahmed Awan, MD</div>
+            <div class="founder-role">Co-founder</div>
+            <p class="founder-bio">Practicing physician with 12+ publications. Shapes the clinical workflows and the rails clinicians actually use.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CLOSING CTA ───────────────────────────────────────────────── -->
+  <section class="closing" id="contact" data-od-id="closing-cta">
+    <div class="narrow reveal">
+      <h2 class="d2">Health records that default to the patient.</h2>
+      <p class="lead" style="text-align:center">If a consent check cannot complete, access is denied. Denial always wins.</p>
+      <div class="closing-actions">
+        <a class="btn btn-primary" href="mailto:hello@wumihealth.com" data-od-id="closing-primary-cta">Request access</a>
+        <a class="btn btn-ghost" href="#proof">Review the interfaces</a>
+      </div>
+      <p class="closing-mail">hello@<a href="mailto:hello@wumihealth.com">wumihealth.com</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" data-od-id="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#top">
+      <svg class="brandmark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="1.25" y="1.25" width="21.5" height="21.5" rx="6" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+        <path d="M6 8.5l2.4 7 2.1-5 2.1 5L15 8.5" stroke="#c7ff2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Wumi Health</span>
+    </a>
+    <div class="footer-links">
+      <a href="#platform">Platform</a>
+      <a href="#proof">Interfaces</a>
+      <a href="#thesis">Thesis</a>
+      <a href="mailto:hello@wumihealth.com">hello@wumihealth.com</a>
+    </div>
+    <span class="footer-copy">© 2026 Wumi Health · Live / In flight</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── Scroll reveal ─────────────────────────────────────────────── */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ── Interactive consent demo ──────────────────────────────────── */
+  var list = document.getElementById("scopeList");
+  var statusEl = document.getElementById("consentStatus");
+  var ledger = document.getElementById("auditLedger");
+  var denyAll = document.getElementById("denyAll");
+  if (!list || !statusEl || !ledger) return;
+
+  var scopes = Array.prototype.slice.call(list.querySelectorAll(".scope"));
+
+  function grantedCount() {
+    return scopes.filter(function (s) { return s.dataset.state === "grant"; }).length;
+  }
+  function stamp() {
+    var d = new Date();
+    return [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) {
+      return (n < 10 ? "0" : "") + n;
+    }).join(":");
+  }
+  function updateStatus() {
+    var n = grantedCount();
+    if (n === 0) {
+      statusEl.textContent = "all denied \u2014 denial always wins";
+      statusEl.classList.add("warn");
+    } else {
+      statusEl.textContent = n + (n === 1 ? " scope" : " scopes") + " granted \u00b7 ledger appended";
+      statusEl.classList.remove("warn");
+    }
+  }
+  function appendLedger(row, state) {
+    var scope = row.dataset.scope;
+    var actor = row.dataset.actor || "Off-network clinic";
+    var el = document.createElement("div");
+    el.className = "ledger-row new";
+    el.innerHTML =
+      '<span class="lr-time mono">' + stamp() + "</span>" +
+      '<span class="lr-body"><span class="lr-scope mono">' + scope + "</span> " +
+        (state === "grant" ? "read by " : "requested by ") +
+        '<span class="lr-actor">' + actor + "</span></span>" +
+      '<span class="lr-badge ' + (state === "grant" ? "grant" : "deny") + '">' +
+        (state === "grant" ? "granted" : "denied") + "</span>";
+    ledger.insertBefore(el, ledger.firstChild);
+    while (ledger.children.length > 7) ledger.removeChild(ledger.lastElementChild);
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () { el.classList.remove("new"); });
+    }
+  }
+  function setState(row, state, log) {
+    if (row.dataset.state === state) return;
+    row.dataset.state = state;
+    var btns = row.querySelectorAll(".seg-btn");
+    Array.prototype.forEach.call(btns, function (b) {
+      var on = b.dataset.act === (state === "grant" ? "allow" : "deny");
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (log) appendLedger(row, state);
+    updateStatus();
+  }
+
+  list.addEventListener("click", function (e) {
+    var btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    var row = btn.closest(".scope");
+    if (!row) return;
+    setState(row, btn.dataset.act === "allow" ? "grant" : "deny", true);
+  });
+
+  if (denyAll) {
+    denyAll.addEventListener("click", function () {
+      var changed = false;
+      scopes.forEach(function (row) {
+        if (row.dataset.state !== "deny") { setState(row, "deny", false); changed = true; }
+      });
+      if (changed) {
+        var el = document.createElement("div");
+        el.className = "ledger-row new";
+        el.innerHTML =
+          '<span class="lr-time mono">' + stamp() + "</span>" +
+          '<span class="lr-body">patient revoked <span class="lr-scope mono">all scopes</span></span>' +
+          '<span class="lr-badge deny">denied</span>';
+        ledger.insertBefore(el, ledger.firstChild);
+        while (ledger.children.length > 7) ledger.removeChild(ledger.lastElementChild);
+        if (window.requestAnimationFrame) {
+          window.requestAnimationFrame(function () { el.classList.remove("new"); });
+        }
+      }
+      updateStatus();
+    });
+  }
+  updateStatus();
+
+  /* ── Deterministic QR block for the identity card ──────────────── */
+  var qr = document.getElementById("qr");
+  if (qr && qr.innerHTML.trim() === "") {
+    var N = 25, seed = 0x2f6b;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    function finder(dx, dy) {
+      return (dx === 0 || dx === 6 || dy === 0 || dy === 6) ||
+             (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+    }
+    var rects = "";
+    for (var y = 0; y < N; y++) {
+      for (var x = 0; x < N; x++) {
+        var on = rnd() > 0.52;
+        var handled = false;
+        var f = [[0, 0], [N - 7, 0], [0, N - 7]];
+        for (var i = 0; i < f.length; i++) {
+          var dx = x - f[i][0], dy = y - f[i][1];
+          if (dx >= 0 && dx < 7 && dy >= 0 && dy < 7) { on = finder(dx, dy); handled = true; }
+        }
+        if (!handled) {
+          if (x === 6) on = (y % 2 === 0);
+          if (y === 6) on = (x % 2 === 0);
+        }
+        if (on) rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      }
+    }
+    qr.innerHTML = '<svg viewBox="0 0 ' + N + " " + N + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges"><g fill="#0a0b0c">' + rects + "</g></svg>";
+  }
+})();
+</script>
+</body>
+</html>

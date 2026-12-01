@@ -1,0 +1,44 @@
+{
+  "run": "mwwiybtm",
+  "sessions": [
+    {
+      "role": "specialist",
+      "subtask_id": "s1",
+      "named_tool": "execute",
+      "tool_input": {
+        "code": "return await tools[\"wumi-hive\"].hive_exec_status({})"
+      },
+      "tool_result": "[{\"type\":\"text\",\"text\":\"Unknown tool 'wumi-hive.hive_exec_status'. Did you mean tools.supabase.list_branches?\\nUse search to find available tools.\"}]",
+      "final_text": "",
+      "finish": "tool-calls"
+    },
+    {
+      "role": "chief",
+      "instruction_id": "37812c26-cbf0-4d9b-94d7-83d9fc56875f",
+      "named_tool": "hive_chief_report",
+      "tool_result": "[{\"type\":\"text\",\"text\":\"{\\\"report_id\\\":\\\"6b01f206-090e-4f84-b5c1-80eb139f3505\\\",\\\"status\\\":\\\"REPORTED\\\"}\"}]",
+      "final_text": "",
+      "finish": "tool-calls",
+      "report_id": "6b01f206-090e-4f84-b5c1-80eb139f3505"
+    },
+    {
+      "role": "founder",
+      "session_id": "ses_debca3d0affeY0E64TCmHQVbJg",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "role": "chief",
+      "session_id": "ses_debca3cddffeR82jLLY2fWrOFz",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "role": "specialist",
+      "session_id": "ses_debca3ccbffeOj36DXHxnvm2dj",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "note": "Disposable LLM agents; MCP bound to isolated clone."
+}

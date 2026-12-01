@@ -1,0 +1,151 @@
+{
+  "run": "mwxepxbc",
+  "clone": "postgresql://postgres:postgres@127.0.0.1:64330/wumi_hive_af_recovery9_20261126",
+  "server_version": "2.3.2",
+  "cli_version": "2.4.1 (not used by disposable sessions)",
+  "fatal": null,
+  "trace": [
+    {
+      "boundary": "specialist",
+      "tag": "s1-0cb0189a",
+      "turn_id": "msg_217647b75001EhFFLmTmMDaD2S",
+      "tools": [
+        "read",
+        "read",
+        "read",
+        "shell",
+        "edit",
+        "edit"
+      ],
+      "passed": false,
+      "digest": "fc4842ba786bf44f9e2dcf8ef17c9cd618be9405ff3b2c090df0837d1d3d09db",
+      "evd_id": "EVD-RSTAG-mwxepxbc-s1-0cb0189a"
+    },
+    {
+      "boundary": "specialist_reuse",
+      "tag": "s1-0cb0189a",
+      "reused": true,
+      "digest": "fc4842ba786bf44f9e2dcf8ef17c9cd618be9405ff3b2c090df0837d1d3d09db",
+      "evd_id": "EVD-RSTAG-mwxepxbc-s1-0cb0189a"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-ec231930",
+      "turn_id": "msg_21764f8af0018aMu52Pe3NaMzG",
+      "tools": [
+        "shell",
+        "edit",
+        "edit"
+      ],
+      "passed": true,
+      "digest": "dd1972a8cc338afd1a282f7a3b31b3be7bf9f2d3558c67bc258b5c3aa794b530",
+      "evd_id": "EVD-RSTAG-mwxepxbc-s1-ec231930"
+    },
+    {
+      "boundary": "specialist_reuse",
+      "tag": "s1-ec231930",
+      "reused": true,
+      "digest": "dd1972a8cc338afd1a282f7a3b31b3be7bf9f2d3558c67bc258b5c3aa794b530",
+      "evd_id": "EVD-RSTAG-mwxepxbc-s1-ec231930"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-8a9f3753",
+      "turn_id": "msg_21768ce55001UDENB62nTkvOSj",
+      "tools": [
+        "shell",
+        "edit",
+        "edit"
+      ],
+      "passed": true,
+      "digest": "80d260e7773de981b4b67327d2b26ddf79fff0bfcb634dfec9995137dc54e2dd",
+      "evd_id": "EVD-RSTAG-mwxepxbc-s1-8a9f3753"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-5f0d7608",
+      "turn_id": "msg_21769e4a8001Wi7SW772BKyl38",
+      "tools": [
+        "shell",
+        "edit",
+        "edit"
+      ],
+      "passed": true,
+      "digest": "05e7f89029151a330e0698c2ec499dbe38f0ad40b59a9d51de7e36ca318b0df5",
+      "evd_id": "EVD-RSTAG-mwxepxbc-s1-5f0d7608"
+    },
+    {
+      "boundary": "cleanup",
+      "role": "founder",
+      "session_id": "ses_de89c1841ffeLZ98CC0ahAJT8M",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "chief",
+      "session_id": "ses_de89c17b2ffe48YwZoKRgAh66o",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "specialist",
+      "session_id": "ses_de89c1786ffeTl4hWp7eRxNpc6",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "assertResults": [
+    {
+      "invariant": "specialist artifact verified",
+      "ok": false
+    },
+    {
+      "invariant": "A: report resumed once",
+      "ok": false
+    },
+    {
+      "invariant": "A: artifact not repeated",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "B: no duplicate report",
+      "ok": false
+    },
+    {
+      "invariant": "B: event → Founder decision",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "C: wake failure recorded",
+      "ok": false
+    },
+    {
+      "invariant": "C: wake recovered once",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "D: no duplicate proposal",
+      "ok": true
+    },
+    {
+      "invariant": "D: runtime resumed",
+      "ok": true
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_stubs": false
+}

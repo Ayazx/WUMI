@@ -1,0 +1,9 @@
+- generic [ref=f23e1]:
+  - main [ref=f23e16]:
+    - generic [ref=f23e17]:
+      - paragraph [ref=f23e18]: Wumi Health
+      - heading "Two-factor verification" [level=1] [ref=f23e19]
+      - paragraph [ref=f23e20]: Staff accounts require a code from your authenticator app.
+      - textbox "000000" [active] [ref=f23e21]
+      - button "Verify" [ref=f23e22]
+  - alert [ref=f23e15]

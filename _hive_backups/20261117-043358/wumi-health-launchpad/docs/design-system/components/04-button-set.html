@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 04 ButtonSet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-soft: 0 18px 50px rgba(10,10,10,.08), 0 1px 0 rgba(255,255,255,.9) inset;
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "The Seasons", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+  --press: var(--ease);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── shared button physics ───────────────────────────
+   press = scale .97 + shadow collapse, released with spring. 
+   ink primary also gets a hairline sheen-slide on hover. */
+.btn {
+  position: relative; overflow: hidden;
+  min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  border: 0; border-radius: var(--radius-1); padding: 12px 20px; cursor: pointer; white-space: nowrap;
+  font-family: var(--font-body); font-size: 15px; font-weight: 500; color: var(--ink); background: transparent;
+  transition: transform .16s var(--press), box-shadow .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.btn:active { transform: scale(.98); }
+.btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.btn svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* primary — ink keycap: inset top-light + bottom-dark + contact/ambient drop */
+.btn-primary { background: var(--ink); color: var(--paper);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.35), 0 1px 2px rgba(10,10,10,.22), 0 8px 20px rgba(10,10,10,.14); }
+.btn-primary:hover { background: color-mix(in oklch, var(--ink), var(--emerald) 22%); }
+.btn-primary:active { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -1px 0 rgba(0,0,0,.2), 0 2px 6px rgba(10,10,10,.18); }
+
+/* secondary — white card on paper */
+.btn-secondary { background: var(--card); box-shadow: var(--shadow-tight); }
+.btn-secondary:hover { box-shadow: 0 14px 34px rgba(10,10,10,.1), 0 0 0 1px rgba(10,10,10,.1); }
+.btn-secondary:active { box-shadow: 0 4px 12px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.09); }
+
+/* ghost — hairline only, fills faintly on hover */
+.btn-ghost { box-shadow: inset 0 0 0 1px var(--hairline); }
+.btn-ghost:hover { background: color-mix(in oklch, var(--card), var(--paper) 40%); box-shadow: inset 0 0 0 1px rgba(10,10,10,.22); }
+
+/* pill — emerald text, for link-adjacent emphasis */
+.btn-pill { min-height: 38px; padding: 8px 16px; border-radius: var(--radius-pill); color: var(--emerald); font-size: 14px; box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--emerald), transparent 68%); }
+.btn-pill:hover { background: color-mix(in oklch, var(--emerald), transparent 92%); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--emerald), transparent 42%); }
+
+/* danger — denial. ink ring, no red flood: denial is permanent, stated calmly */
+.btn-deny { box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 700; }
+.btn-deny:hover { background: var(--ink); color: var(--paper); }
+
+/* icon — square soft card */
+.btn-icon { width: 46px; padding: 0; border-radius: var(--radius-1); background: var(--card); box-shadow: var(--shadow-tight); }
+.btn-icon:active { box-shadow: 0 4px 12px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.09); }
+
+/* small */
+.btn-small { min-height: 34px; padding: 7px 12px; border-radius: var(--radius-1); font-size: 13px; }
+
+/* disabled */
+.btn:disabled, .btn-disabled { cursor: not-allowed; transform: none !important; color: color-mix(in oklch, var(--muted), var(--paper) 38%); background: color-mix(in oklch, var(--paper), var(--card) 50%); box-shadow: inset 0 0 0 1px var(--hairline-soft); }
+.btn:disabled::after { display: none; }
+
+/* split — primary action + anchored menu */
+.split { display: inline-flex; border-radius: var(--radius-1); box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 10px 22px rgba(10,10,10,.14); background: var(--ink); transition: box-shadow .2s var(--ease); }
+.split:hover { box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 14px 30px rgba(10,10,10,.18); }
+.split > button { border: 0; cursor: pointer; color: var(--paper); background: transparent; font: inherit; font-weight: 500; padding: 12px 14px 12px 20px; display: inline-flex; align-items: center; gap: 8px; transition: background-color .18s var(--ease); }
+.split .split-main { border-radius: var(--radius-1) 0 0 12px; }
+.split .split-menu { border-radius: 0 12px 12px 0; border-left: 1px solid rgba(255,255,255,.14); padding: 12px 12px; }
+.split .split-menu svg { width: 14px; height: 14px; transition: transform .25s var(--ease); }
+.split .split-menu[aria-expanded="true"] svg { transform: rotate(180deg); }
+.split .split-main:hover, .split .split-menu:hover { background: color-mix(in oklch, var(--ink), var(--emerald) 22%); }
+.split .split-main:active, .split .split-menu:active { transform: scale(.98); }
+
+/* segmented — machined dial: recessed groove track, raised key thumb, dial notch */
+.segmented {
+  position: relative; display: inline-flex; height: 40px; padding: 3px;
+  border-radius: var(--radius-1);
+  background: color-mix(in oklch, var(--paper), var(--ink) 3.5%);
+  box-shadow: inset 0 1px 2px rgba(10,10,10,.12), inset 0 -1px 0 rgba(255,255,255,.65), inset 0 0 0 1px var(--hairline-soft);
+  transition: box-shadow .18s var(--ease);
+}
+.segmented:focus-within {
+  box-shadow: inset 0 1px 2px rgba(10,10,10,.12), inset 0 -1px 0 rgba(255,255,255,.65), inset 0 0 0 1px var(--hairline-soft),
+    0 0 0 3px var(--paper), 0 0 0 4.5px color-mix(in oklch, var(--leaf), transparent 78%);
+}
+.seg-thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: 0; z-index: 1;
+  border-radius: 5px; background: var(--card);
+  box-shadow: 0 1px 2px rgba(10,10,10,.22), 0 0 0 .75px rgba(10,10,10,.10), inset 0 1px 0 rgba(255,255,255,.95);
+  transition: transform .4s var(--ease), width .4s var(--ease);
+}
+.seg-div { position: absolute; top: 8px; bottom: 8px; width: 1px; background: rgba(10,10,10,.10); z-index: 0; pointer-events: none; }
+.segmented button { position: relative; z-index: 2; border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 500; letter-spacing: .01em; color: var(--muted); padding: 0 18px; border-radius: 5px; transition: color .25s var(--ease), font-weight .2s; }
+.segmented button[aria-pressed="true"] { color: var(--ink); font-weight: 700; letter-spacing: 0; }
+.segmented button[aria-pressed="true"]::after {
+  content: ""; position: absolute; bottom: 5px; left: 50%; width: 10px; height: 2px;
+  transform: translateX(-50%); background: var(--emerald); border-radius: 1px;
+}
+
+/* layout rows */
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 22px 0; border-top: 1px solid var(--hairline); }
+.row:last-of-type { border-bottom: 1px solid var(--hairline); }
+.row-label { flex: 0 0 130px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .split, .seg-thumb, .split .split-menu svg { transition-duration: 1ms; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 04 · button set</p>
+    <h1>Actions with <em>weight</em>.</h1>
+    <p class="lead">Seven button types, one press physics: every press collapses to .965 scale and springs back. Primary carries a quiet sheen; denial stays calm — ink ring, never a red flood.</p>
+  </header>
+
+  <section aria-label="Button types">
+    <div class="row">
+      <span class="row-label">Core</span>
+      <button class="btn btn-primary">Grant access</button>
+      <button class="btn btn-secondary">View ledger</button>
+      <button class="btn btn-ghost">Export record</button>
+      <button class="btn btn-pill">CNIC verified</button>
+    </div>
+
+    <div class="row">
+      <span class="row-label">Denial / icon</span>
+      <button class="btn btn-deny">Deny request</button>
+      <button class="btn btn-icon" aria-label="Search queue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button>
+      <button class="btn btn-icon" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+      <button class="btn btn-secondary btn-small">Small action</button>
+      <button class="btn" disabled>Disabled</button>
+    </div>
+
+    <div class="row">
+      <span class="row-label">Split</span>
+      <div class="split">
+        <button class="split-main">Grant access</button>
+        <button class="split-menu" aria-expanded="false" aria-label="More grant options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="row-label">Segmented</span>
+      <div class="segmented" id="seg">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button aria-pressed="true" data-i="0">Clinic</button>
+        <button aria-pressed="false" data-i="1">Labs</button>
+        <button aria-pressed="false" data-i="2">Pharmacy</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  // split menu toggle — arrow flips
+  document.querySelector('.split-menu').addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+  });
+
+  // segmented: thumb + dial dividers + keyboard
+  const seg = document.getElementById('seg');
+  const thumb = seg.querySelector('.seg-thumb');
+  const buttons = [...seg.querySelectorAll('button')];
+  const divs = buttons.slice(1).map(() => {
+    const s = document.createElement('i'); s.className = 'seg-div';
+    seg.appendChild(s); return s;
+  });
+  function move(btn) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    thumb.style.width = btn.offsetWidth + 'px';
+    thumb.style.transform = `translateX(${btn.offsetLeft - 3}px)`;
+    divs.forEach((d, i) => { d.style.left = (buttons[i + 1].offsetLeft - 1) + 'px'; });
+  }
+  function moveIdx(i) { move(buttons[Math.max(0, Math.min(buttons.length - 1, i))]); }
+  buttons.forEach(b => b.addEventListener('click', () => move(b)));
+  seg.addEventListener('keydown', (e) => {
+    const cur = buttons.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+    if (e.key === 'ArrowRight') { e.preventDefault(); moveIdx(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); moveIdx(cur - 1); }
+  });
+  addEventListener('resize', () => divs.forEach((d, i) => { d.style.left = (buttons[i + 1].offsetLeft - 1) + 'px'; }));
+  thumb.style.transition = 'none'; move(buttons[0]);
+  requestAnimationFrame(() => thumb.style.transition = '');
+})();
+</script>
+</body>
+</html>

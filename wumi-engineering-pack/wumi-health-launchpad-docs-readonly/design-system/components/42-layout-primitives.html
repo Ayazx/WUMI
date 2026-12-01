@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 42 Layout Primitives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+/* ── layout primitives ─────────────────────────────
+   Class-only composition, no JS. Namespaced l-*
+   Container / stack / inline / grid / split /
+   aspect / scroll / divider. Spacing from tokens. */
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.l-container { width: min(860px, calc(100% - 48px)); margin-inline: auto; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; padding-top: 96px; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 560px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+/* ── the primitives ── */
+.l-stack { display: grid; gap: var(--sp-4); }
+.l-stack.s2 { gap: var(--sp-2); } .l-stack.s3 { gap: var(--sp-3); } .l-stack.s5 { gap: var(--sp-5); } .l-stack.s6 { gap: var(--sp-6); } .l-stack.s7 { gap: var(--sp-7); }
+.l-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.l-inline.s2 { gap: var(--sp-2); } .l-inline.s4 { gap: var(--sp-4); }
+.l-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.l-split { display: grid; gap: var(--sp-6); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .l-split { grid-template-columns: 2fr 3fr; } .l-split.even { grid-template-columns: 1fr 1fr; } }
+.l-aside { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 720px) { .l-aside { grid-template-columns: 220px 1fr; } }
+.l-aspect { position: relative; aspect-ratio: var(--ar, 16/9); }
+.l-scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; border-radius: var(--radius-2); box-shadow: inset 0 0 0 1px var(--hairline-soft); }
+.l-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+.l-scroll::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 4px; }
+.l-divider { border: 0; border-top: 1px solid var(--hairline); margin: var(--sp-6) 0; }
+.l-divider.strong { border-top-width: 2px; border-top-color: var(--ink); }
+.l-panel { background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-tight); padding: var(--sp-5); }
+
+/* demo content */
+.sec { margin-bottom: 64px; scroll-margin-top: 24px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 1px solid var(--hairline); padding-top: 16px; margin-bottom: 24px; }
+.sec-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; }
+.sec-head code { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.demo-block { background: var(--editorial); border-radius: var(--radius-1); padding: 14px 16px; font-family: var(--font-mono); font-size: 12px; display: grid; place-items: center; min-height: 48px; box-shadow: inset 0 0 0 1px var(--hairline-soft); }
+.demo-block.inkd { background: var(--ink); color: var(--paper); }
+.pill { font-family: var(--font-mono); font-size: 10px; letter-spacing: .07em; text-transform: uppercase; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--card); box-shadow: inset 0 0 0 1px var(--hairline); }
+.scroll-demo { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 12px; padding: 14px; }
+</style>
+</head>
+<body>
+<div class="l-container">
+  <header class="masthead">
+    <p class="mono">component 42 · layout primitives</p>
+    <h1>Composition, <em>before content</em>.</h1>
+    <p class="lead">Class-only layout grammar: stack, inline, grid, split, aside, aspect, scroll, divider, panel. Spacing comes from tokens — never a magic 17.</p>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Stack</h2><code>.l-stack · gap 16 (s2→s7 overrides)</code></div>
+    <div class="l-stack">
+      <div class="demo-block">queue</div>
+      <div class="demo-block">encounter</div>
+      <div class="demo-block">labs</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Inline</h2><code>.l-inline · wrap, center, gap 12</code></div>
+    <div class="l-inline">
+      <span class="pill">Live</span>
+      <span class="pill">In flight</span>
+      <span class="pill">748 assertions</span>
+      <span class="pill">40 RLS</span>
+      <span class="pill">26 audit tables</span>
+      <span class="pill">6/13 phases</span>
+      <span class="pill">CNIC-anchored</span>
+      <span class="pill">QR health card</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Grid</h2><code>.l-grid · auto-fit 220 min</code></div>
+    <div class="l-grid">
+      <div class="demo-block">clinic os</div>
+      <div class="demo-block">consent ledger</div>
+      <div class="demo-block">labs rail</div>
+      <div class="demo-block">pharmacy rail</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Split</h2><code>.l-split · 2fr/3fr ≥720px, stacks below</code></div>
+    <div class="l-split">
+      <div class="demo-block inkd">statement</div>
+      <div class="demo-block">proof surface</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Aside</h2><code>.l-aside · 220px rail + fluid</code></div>
+    <div class="l-aside">
+      <div class="l-panel" style="padding: var(--sp-4);">
+        <span class="mono" style="font-size:10px; color: var(--emerald)">left rail</span>
+        <p style="margin:8px 0 0; font-size:13px; color: var(--muted)">sticky context</p>
+      </div>
+      <div class="l-panel">
+        <span class="mono" style="font-size:10px; color: var(--emerald)">main</span>
+        <p style="margin:8px 0 0; font-size:14px;">Content column with its own hierarchy; rail collapses above it on mobile.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Aspect + Scroll</h2><code>.l-aspect --ar · .l-scroll thin</code></div>
+    <div class="l-split even">
+      <div class="l-aspect" style="--ar: 4/3; border-radius: var(--radius-2); background: var(--editorial); box-shadow: inset 0 0 0 1px var(--hairline-soft); display: grid; place-items: center;">
+        <span class="mono" style="font-size:10px; color: var(--muted)">4/3 frame</span>
+      </div>
+      <div class="l-scroll">
+        <div class="scroll-demo">
+          <div class="demo-block">2025 q3</div>
+          <div class="demo-block">q4</div>
+          <div class="demo-block">2026 q1</div>
+          <div class="demo-block">q2</div>
+          <div class="demo-block">q3</div>
+          <div class="demo-block">q4</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="l-divider">
+  <p class="mono" style="color: var(--muted); text-align: center; margin: 0 0 64px;">divider · hairline — the layout breathes between sections</p>
+  <hr class="l-divider strong">
+  <p class="mono" style="color: var(--muted); text-align: center; margin: 0 0 64px;">strong divider · 2px ink — the act break</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "run": "mwwjrbx7",
+  "trace": [
+    {
+      "cycle": 1,
+      "selected": "CAND-AGENT-LOOP-mwwjrbx7-1",
+      "reports": 0
+    },
+    {
+      "cycle": 2,
+      "selected": "CAND-AGENT-LOOP-mwwjrbx7-2",
+      "reports": 0,
+      "wakes": "consumed"
+    },
+    {
+      "cycle": 3,
+      "selected": "CAND-AGENT-LOOP-mwwjrbx7-3",
+      "reports": 0,
+      "wakes": "consumed"
+    },
+    {
+      "cycle": 4,
+      "selected": null,
+      "reports": 0,
+      "wakes": "consumed"
+    }
+  ],
+  "specialist_tool_calls": 0,
+  "chief_reports_persisted": 0,
+  "new_report_rows": 0,
+  "wake_prompts_accepted": 69,
+  "founder_turn": null,
+  "trace_rows": [
+    {
+      "role": "specialist",
+      "subtask_id": "s1-c78dea9d",
+      "tools": [
+        "read",
+        "read",
+        "read"
+      ],
+      "tool_inputs": [
+        "{\"path\":\"/Users/mac/Founder-OS/WUMI/MEMORY.md\"}",
+        "{\"path\":\"/Users/mac/Founder-OS/WUMI/SESSION_STATE.md\"}",
+        "{\"path\":\"/Users/mac/Founder-OS/WUMI/LOGS.md\"}"
+      ],
+      "final_text": "",
+      "finish": "tool-calls",
+      "independent_digest": "a7a13342a4a0ce5b4ad9cb710ee37f4bf80032d7626c80de9e8538c40463cc14",
+      "reported_digest": "",
+      "passed": false
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1-c78dea9d",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "a7a13342a4a0ce5b4ad9cb710ee37f4bf80032d7626c80de9e8538c40463cc14",
+      "reported_digest": "",
+      "passed": false
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1-c13bd014",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "0055793cd86899a0bf3906901d251d38ead2589ed894cd57fbc68b32d7704b23",
+      "reported_digest": "",
+      "passed": false
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1-c13bd014",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "0055793cd86899a0bf3906901d251d38ead2589ed894cd57fbc68b32d7704b23",
+      "reported_digest": "",
+      "passed": false
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1-e90c16cd",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "51e5665ae8f62e1705306edf71cd2e89b7a0338a6ed96f4273fdf8c913d8d186",
+      "reported_digest": "",
+      "passed": false
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1-e90c16cd",
+      "tools": [],
+      "tool_inputs": [],
+      "final_text": "",
+      "finish": null,
+      "independent_digest": "51e5665ae8f62e1705306edf71cd2e89b7a0338a6ed96f4273fdf8c913d8d186",
+      "reported_digest": "",
+      "passed": false
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_executor": false
+}

@@ -1,0 +1,14 @@
+✔ eligibility rejects unmet criteria and missing evidence (276.508706ms)
+✔ existing failed wake key does not suppress re-delivery (root cause) (885.591307ms)
+✔ persisted decision prevents any further wake (52.774893ms)
+✔ prompt accepted without decision is not re-prompted; timeout never becomes acceptance (146.61621ms)
+✔ failed dispatch is bounded, observable and retried by reconciliation (266.507864ms)
+✔ report ledger reuses same payload, quarantines conflicts (47.726954ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2498.413212

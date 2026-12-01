@@ -1,0 +1,4 @@
+9f4f8f506cc104dfe08e47fb43a3a188612dc67e512ef58d9ef1964be946e70c  modules/agent-turn.mjs
+c1ace2645cbd0602b542a334534a830747639d4f44960d7304cbd6a83c8c7f4b  tests/agent-turn.test.mjs
+de67e2e547ad44fa88b481ec9e7819e689a888deec3fee8891cf79d962d5aed5  tests/real-agent-loop.probe.mjs
+8a7386d8b724b93a5d8d87b31ff3eb18fb235617d5a6480fe45eb3b98efbd097  docs/af-implementation/evidence/real-agent-loop-final.log

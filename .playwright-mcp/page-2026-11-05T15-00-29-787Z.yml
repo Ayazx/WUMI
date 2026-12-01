@@ -1,0 +1,18 @@
+- main [ref=f5e2]:
+  - generic [ref=f5e3]:
+    - generic [ref=f5e4]:
+      - paragraph [ref=f5e5]: Wumi workstation
+      - heading "clinic.admin@wumihealth.dev" [level=1] [ref=f5e6]
+      - paragraph [ref=f5e7]: "role: unknown"
+    - button "Sign out" [ref=f5e9]
+  - generic [ref=f5e10]:
+    - generic [ref=f5e11]:
+      - paragraph [ref=f5e12]: "0"
+      - paragraph [ref=f5e13]: Patients visible to you
+    - generic [ref=f5e14]:
+      - paragraph [ref=f5e15]: —
+      - paragraph [ref=f5e16]: Appointments today
+    - generic [ref=f5e17]:
+      - paragraph [ref=f5e18]: —
+      - paragraph [ref=f5e19]: Awaiting results
+  - paragraph [ref=f5e20]: "First slice: session, role claim and RLS-scoped reads are live. The reception, clinical and billing workspaces come next."

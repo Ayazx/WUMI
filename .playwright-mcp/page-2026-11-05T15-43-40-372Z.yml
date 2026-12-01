@@ -1,0 +1,26 @@
+- generic [active] [ref=f27e1]:
+  - main [ref=f27e2]:
+    - navigation [ref=f27e3]:
+      - generic [ref=f27e4]: Wumi
+      - link "Overview" [ref=f27e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f27e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Worklist" [ref=f27e7] [cursor=pointer]:
+        - /url: /worklist
+      - button "Sign out" [ref=f27e9]
+    - generic [ref=f27e10]:
+      - heading "Dev Patient" [level=1] [ref=f27e11]
+      - paragraph [ref=f27e12]: WMH-SH36G8PD · male · born 1990-04-12
+    - generic [ref=f27e13]:
+      - heading "New encounter" [level=2] [ref=f27e14]
+      - generic [ref=f27e15]:
+        - textbox "Reason for visit" [ref=f27e16]
+        - textbox "Clinical note" [ref=f27e17]
+        - textbox "Assessment" [ref=f27e18]
+        - button "Save encounter" [ref=f27e19]
+    - generic [ref=f27e20]:
+      - heading "Encounters · 0" [level=2] [ref=f27e21]
+      - list [ref=f27e22]:
+        - listitem [ref=f27e23]: No encounters yet.
+  - alert [ref=f27e24]

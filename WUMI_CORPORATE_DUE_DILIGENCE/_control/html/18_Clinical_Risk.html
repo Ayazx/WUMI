@@ -1,0 +1,193 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Clinical Safety</p>
+<h1>Clinical Risk Management Register</h1>
+<p class="sub">A proposed clinical risk register for the Wumi platform, prepared for clinical and regulatory review. It is a structured hazard record on seeded, non-clinical data — not a clinical validation, not a medical-device file, and not evidence of any approval.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Document type</div><div class="meta-value">Proposed register · hazard / severity / likelihood structure · not ISO 14971 certification</div></div>
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-18-clinical-risk</div></div>
+<div class="meta-row"><div class="meta-label">Prepared by</div><div class="meta-value">DD-HIVE document session dd-18 · AI-assisted read-only research; not clinical or legal review</div></div>
+<div class="meta-row"><div class="meta-label">Prepared for</div><div class="meta-value">Founders, nominated clinical safety officer, qualified regulatory counsel</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Proposed register — no clinical sign-off</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Cover note, purpose, scope, method and limitations</h2>
+<p class="lead">This document proposes a risk-management register for a platform that supports clinical workflow and record-keeping. It gathers hazards already described in the governing sources into one reviewable table, assigns a qualitative severity and likelihood to each, and records which controls exist and which are absent. It is a starting position for a real clinical review, not the outcome of one.</p>
+<p><span class="tag">NO FORMAL RISK FILE</span> No formal clinical risk management file exists. The Gaps and Risk Register records session dd-18 as "No clinical risk file; zero usability or screen-reader sessions". The interaction policy lists a clinical risk management file (dd-18) as an open item required before clinical sign-off. This document is a proposal only; it does not close that gap.</p>
+<p><span class="tag">NO CLINICAL OFFICER</span> No named clinical safety officer has been appointed. There is no incident review board and no periodic hazard review. Gap G-68 is open, G-82 (contraindication override policy) cannot be signed without a named officer, and risk R-09 rates this HIGH. No clinician has reviewed or approved this register. It must not be read as physician approval or endorsement.</p>
+<p><span class="tag">NO CLINICAL VALIDATION</span> No clinical validation study, clinical outcomes study, usability study or screen-reader session has been performed. The 00.6 Gaps and Risk Register records zero real clinics, zero paying customers, zero usability sessions and zero screen-reader sessions; all demonstrated processing runs on seeded, fake data. No statement here asserts clinical efficacy, safety in use, accuracy of any clinical output, or measured benefit.</p>
+<p><span class="tag">NOT ISO 14971</span> This is a proposed register using a recognised hazard / severity / likelihood structure drawn from the platform's own clinical-safety document (WUMI-HC-006). It is not an ISO 14971 certification, not a conformity assessment, not a medical-device file, not a DPIA, and not a regulatory submission. No medical-device classification has been determined.</p>
+<h3>Purpose</h3>
+<p>To give a future clinical reviewer one consolidated, evidence-traceable hazard table; to distinguish implemented controls from design-only rules and absent controls; to state residual risk without accepting it; and to state precisely which validation, governance and evidence must exist before any clinical claim can be made.</p>
+<h3>Scope</h3>
+<p>The entity is WUMI HEALTH (PRIVATE) LIMITED, a Pakistan private company limited by shares incorporated 28 July 2025. Scope covers the two applications described in the company brief — the patient and staff mobile application and the hospital workstation — with the shared database, consent and audit machinery, and the six functional modules addressed in the intended-use statement. Lifecycle stage is pre-clinical pilot: no real clinic is live, no patient care is delivered through the product, no real patient data is processed, and the applications operate on seeded data in a local and access-restricted hosted demonstration.</p>
+<h3>Method</h3>
+<p>Read-only review of the controlling due-diligence registers (00.4 Canonical Facts, 00.3 Evidence Register, 00.6 Gaps and Risk Register), the intended-use statement (16), the interaction policy (17), the DPIA Template (08), the healthcare and AI constitution in wumi-platform/docs/constitution/, REMAINING.md, the contraindication decision note in docs/clinical/, and the sibling clinical documents. Hazards are carried forward from WUMI-HC-006 §1 where a matching hazard exists; additional hazards are drawn from the interaction policy, the data-integrity document and the gap register. Every factual statement is traceable to the appendix in section 7. No source file was modified.</p>
+<h3>Limitations</h3>
+<p>Severity, likelihood and residual ratings are qualitative judgements, not measured rates; no probability, incidence or outcome data exists. Build and product facts are time-stamped and conflict across dated measurement sets; where sources disagree, both are named rather than reconciled. Legal and regulatory determinations are absent and are recorded as UNVERIFIED or PENDING LEGAL. Governance appointments are absent. No residual risk in this register has been accepted by any person, and no signature, approval or acceptance is recorded anywhere in this document.</p>
+<p class="small">This is internal diligence material. It is not for external publication, regulatory submission, clinical use, or use as a compliance artifact. It makes no clinical efficacy claim and implies no physician approval. Source keys and evidence IDs resolve to the master evidence register; see section 7.</p>
+</section>
+
+<section>
+<h2>2. Scope definition — intended use, users, setting and lifecycle</h2>
+<p class="lead">The register inherits its boundary from the proposed intended-use statement (dd-16, session 16). That statement is itself proposed and unsigned; it is not an intended-use determination and no device classification has been made.</p>
+<h3>Intended-use reference</h3>
+<p>Boundary adopted from session 16: Wumi is a clinic operating system and patient-held record that supports authorised staff in keeping a structured clinical record, managing visit workflow, placing and receiving laboratory orders and results, writing and dispensing prescriptions, and recording payment. The product stores and displays clinical information created by people; it does not originate clinical judgement. The exclusions adopted are: no diagnosis, no treatment recommendation, no patient-specific risk scoring, no outbreak detection, no emergency triage, no autonomous clinical action, and no AI-generated content in the record.</p>
+<h3>Intended users</h3>
+<p>Patient (holder of the consent-governed, CNIC-anchored record); receptionist / front desk; clinician (doctor or nurse); laboratory technician; pharmacist; and administrator (clinic, hospital or super administrator). Each is a designed role described in the controlling sources; each current-state boundary and unresolved role gap is carried into the hazard table where relevant. No clinician has reviewed this register.</p>
+<h3>Intended setting</h3>
+<p>Pilot outpatient clinics in Pakistan, using the national identity anchor where available and a temporary, explicitly unverified identifier otherwise. Pakistan is the first and only planned cell; the second market is modelled and unfunded. No clinic pilot, no real deployment, no cross-border patient flow and no humanitarian deployment exists or is claimed.</p>
+<h3>Lifecycle stage</h3>
+<p>Pre-clinical pilot / pre-production. The clinical loop, including encounter documentation, orders, e-prescribing and lab publish-to-record, is shipped on seeded data only (CLIN-01). The pharmacy fail-closed checker is described as in flight (CLIN-02). AI implementation is absent (CLIN-05). The workstation is not a deployed production clinical service; the hosted demonstration is access-restricted and seeded. The September 2025 audit restatement and rotation of three exposed credential classes remain open and gate the whole data room.</p>
+<p class="small">Sources: 16 §§2–6; 00.4 §1 clinical/product rows and §4 planned items; 00.6 dd-16/dd-17/dd-18/dd-19 and the seven gating blockers; 00.3 CLIN-01/02/05/06; 08 §1 and §2.8.</p>
+</section>
+
+<section>
+<h2>3. Scoring convention and risk register</h2>
+<p class="lead">Sixteen hazards are recorded. Severity uses the platform's standard clinical-risk scale: Catastrophic (death or severe harm), Major, Moderate, Minor. Likelihood is a qualitative judgement (Rare / Unlikely / Possible / Likely), not a measured rate. Residual risk is a provisional qualitative band, High / Medium / Low; it is unaccepted throughout. Per WUMI-HC-006 §1, a Catastrophic hazard with a partial control is a launch blocker.</p>
+<p><span class="tag">STATUS KEY</span> In "Existing controls", a control is labelled as implemented-on-seeded-data, partial, design-only, or none. "Status" is OPEN, BLOCKED or UNPROVEN; compound labels such as "OPEN — UNPROVEN" and "BLOCKED — OPEN" combine two of these states. Owners are roles, not named individuals; where the named role does not exist, that is stated. No residual risk has been accepted.</p>
+<table>
+<thead><tr><th>Hazard</th><th>Harmful situation</th><th>Severity</th><th>Likelihood</th><th>Existing controls (status)</th><th>Residual risk</th><th>Mitigation owner (role)</th><th>Status</th><th>Evidence ID</th></tr></thead>
+<tbody>
+<tr><td>CR-01 · Wrong-patient record (H-01)</td><td>A chart is opened or written for the wrong patient; care, medicine or a result lands in the wrong record.</td><td>Catastrophic</td><td>Possible</td><td>CNIC blind index; has_patient_access re-resolved at write; masked identifiers. Status: partial — identity may still resolve by name or a stale screen.</td><td>High — Catastrophic with partial control is a launch blocker. Unaccepted.</td><td>Named clinical safety officer (none appointed) with engineering</td><td>OPEN</td><td>CLINICAL-SAFETY H-01; 00.4 §1; 16 §3</td></tr>
+<tr><td>CR-02 · Signed-note closure (H-06)</td><td>An unsigned draft is read or acted on as a signed clinical fact, or a later correction is mistaken for the original.</td><td>Major</td><td>Possible</td><td>Draft / signed distinction required; corrections append via encounter_addenda (DI-05). Status: partial — UI conflation under review (G-84); workstation provenance absent (G-25 / DI-04).</td><td>Medium to High. Unaccepted.</td><td>Named clinical safety officer (none) with engineering</td><td>OPEN</td><td>H-06; CLINICAL-DATA-INTEGRITY §1 / DI-04 / DI-05; 16 §5</td></tr>
+<tr><td>CR-03 · Lab prefill mistaken as authoritative (DF-48)</td><td>A non-authoritative reference-range prefill is treated as a confirmed range and used to interpret a result clinically.</td><td>Major</td><td>Likely</td><td>Ranges labelled "LAB-CONFIRMABLE PREFILL, NON-AUTHORITATIVE"; lab must confirm before clinical use. Status: design and label control only, not validated; derived-value rule DI-06 applies.</td><td>High. Unaccepted.</td><td>Named clinical safety officer (none) with laboratory lead</td><td>OPEN</td><td>16 §5 and §7.4; DF-48; DI-06; 00.3 CLIN-07</td></tr>
+<tr><td>CR-04 · Abnormal flag failure (H-05)</td><td>A provisional result is read as final, or an abnormal flag is not seen or is wrong, and clinical action follows.</td><td>Major</td><td>Possible</td><td>Status field on every read; sign-then-publish; flag computed on write against a labelled, confirmable range. Status: partial — no external FHIR conformance.</td><td>Medium to High. Unaccepted.</td><td>Named clinical safety officer (none) with engineering</td><td>OPEN</td><td>H-05; DI-03; 16 §4 and §5</td></tr>
+<tr><td>CR-05 · Interaction false negative (H-03 / H-02 residual)</td><td>A harmful combination is dispensed because the pair is absent from the curated table, class expansion misses it, or an allergy is unrecorded; the checker is silent.</td><td>Catastrophic</td><td>Possible</td><td>Curated 66-row table with source locators; allergy check at order and dispense; fail-closed when the check cannot run. Status: partial — no sensitivity, coverage or outcome measure; no clinician review of pairs or tiers; an unrecorded allergy is not protected by any software; CLIN-03 masking not working.</td><td>High — Catastrophic with partial control. Unaccepted.</td><td>Named clinical safety officer (none) and independent clinical reviewer (none)</td><td>OPEN</td><td>17 §4 and §5; CLINICAL-SAFETY H-02 / H-03; CLIN-02 / CLIN-03</td></tr>
+<tr><td>CR-06 · Contraindication override pressure (G-82)</td><td>Picker and refusal copy offer an override the server refuses; a pharmacist records a reason, retries, or believes the dispense was authorised.</td><td>Catastrophic</td><td>Possible</td><td>Database hard stop contraindicated_blocked, non-overridable in v1, proven by dispense_test.sql assertion 15. Status: operative at server, but six-reason picker shown for both tiers and false override copy in errors.ts and API-STANDARDS.md.</td><td>High. Unaccepted; no policy option signed.</td><td>Named clinical safety officer (none); founder / engineering cannot substitute for the clinical signature</td><td>BLOCKED — OPEN</td><td>G-82; CONTRAINDICATION-POLICY §2 / §3 / §6; 17 §3; 00.6 R-09</td></tr>
+<tr><td>CR-07 · Masking failure (CLIN-03)</td><td>The pre-claim drug name is visible at the pharmacy desk; the expectation of a blinded review is false and invites premature handling.</td><td>Major</td><td>Likely</td><td>Pre-claim drug-name masking is designed but not effective. Status: none operative.</td><td>High. Unaccepted.</td><td>Engineering function</td><td>OPEN</td><td>CLIN-03; 17 §2.5; 16 §5</td></tr>
+<tr><td>CR-08 · Expired or stale medicine data (DF-80)</td><td>Interaction or severity facts are out of date; a dispense decision rests on an unverified source section.</td><td>Major</td><td>Possible</td><td>Source locators pinned to DailyMed SPL setids and sections, verified 2026-07-17. Status: partial — no update cadence, no versioning policy, no re-verification after that date; DF-80 pre-production sign-off gate not closed.</td><td>Medium to High. Unaccepted.</td><td>Named clinical safety officer (none) with engineering</td><td>OPEN</td><td>17 §4 stale data and §5.2; DF-80</td></tr>
+<tr><td>CR-09 · Duplicate patient merge (H-07 / ID-07)</td><td>History is split across duplicate records; a clinician sees an incomplete record and repeats or misses care.</td><td>Major</td><td>Possible</td><td>Merge pointer, RPCs and /merge desk ship; family-wide summary deliberately absent on a consent decision; DI-07 merge rule applies only when built. Status: partial / none for the split-history hazard.</td><td>High. Unaccepted.</td><td>Named clinical safety officer (none) with product and engineering</td><td>OPEN</td><td>H-07; DI-07; REMAINING G-06 tail; 00.6 dd-18</td></tr>
+<tr><td>CR-10 · Break-glass misuse (dd-19)</td><td>An emergency pretext is used to read a chart without a legitimate treatment relationship; C4 narrative is exposed.</td><td>Major</td><td>Possible</td><td>Written reason of at least 10 characters; three per actor per rolling hour; audited; visible to patient; deny-wins; step-up. Status: partial — governing procedure unapproved (dd-19); no named officer.</td><td>Medium to High. Unaccepted.</td><td>Named clinical safety officer (none); founder as interim decision-maker only</td><td>OPEN</td><td>DPIA-R-04; HS-05; AC-07; 00.6 dd-19 only (no dedicated gap ID; G-65 is encounter optimistic lock, G-07 is NADRA verification)</td></tr>
+<tr><td>CR-11 · Offline stale write (H-09 / G-27 / G-65)</td><td>A stale eligible write replays, or two devices overwrite each other; a safety decision is re-applied from stale state and the record is lost on conflict.</td><td>Major</td><td>Possible</td><td>Clinical writes never queued; four safe, idempotent operations; version-token guard; restart-safe encrypted envelope; negative tests pass. Status: partial — real handset / platform keystore, joined two-device run and race R1 UNPROVEN; G-27 unproven end to end.</td><td>Medium to High. Unaccepted.</td><td>Engineering function with QA and security function</td><td>OPEN — UNPROVEN</td><td>TECH-09; H-09; G-27; G-65; REMAINING Milestone 003; DPIA-R-11</td></tr>
+<tr><td>CR-12 · Export of incomplete record (G-43 / G-14)</td><td>A permission-filtered structured or FHIR bundle is mistaken for a complete clinical record; omissions mislead a receiving clinician.</td><td>Major</td><td>Possible</td><td>Export is a read and audited as a read (DI-08), chart-gated and consent-filtered; FHIR bundle emits eight resource types. Status: partial — no external FHIR validator, no consent-aware bundle, no round-trip; G-14 recorded CLOSED for emission but structural validation only; current-state conflict UNVERIFIED.</td><td>Medium to High. Unaccepted.</td><td>Named clinical safety officer (none) with engineering</td><td>OPEN — UNVERIFIED</td><td>DI-08; G-14; G-43; 16 §5 and §7.4; CLIN-07</td></tr>
+<tr><td>CR-13 · Missing audit entry (DI-02 / E-07 / G-25)</td><td>A clinical change cannot be attributed, an incident cannot be reconstructed, or ciphertext is swapped between two patients.</td><td>Major</td><td>Possible</td><td>Append-only trigger on 29 tables with server-side actor and correlation id; C4 decrypt reads audited. Status: partial — append-only defeatable by a database superuser, no tamper-evidence, ciphertext not row-bound (E-07), workstation writes no provenance (G-25 / DI-04).</td><td>Medium to High. Unaccepted.</td><td>Engineering function with security function</td><td>OPEN</td><td>CLINICAL-DATA-INTEGRITY §1 / §2 / DI-04; E-07; G-25; DPIA-R-10</td></tr>
+<tr><td>CR-14 · AI draft accepted without review (H-08)</td><td>Generated text enters a clinical record as fact without clinician review; a false finding or treatment enters the chart.</td><td>Catastrophic</td><td>Unlikely today; Possible if Phases 10–12 are enabled</td><td>AI Constitution draft-until-signed (CS-05); provenance carries model, prompt version and approving actor once signed (DI-03). Status: design only — no gateway, no evaluation set, no named clinical reviewer, no model output in the clinical record today.</td><td>Low exposure today; High if enabled. Provisional, unaccepted.</td><td>Named clinical safety officer (none) with founder</td><td>OPEN — BLOCKED on G-69…G-74</td><td>H-08; CLIN-05; 16 §6; REMAINING AI walls</td></tr>
+<tr><td>CR-15 · Wrong dose or unit (H-04)</td><td>A mismatched unit is accepted and the wrong dose is dispensed or recorded.</td><td>Major</td><td>Unlikely</td><td>Unit match enforced in dispense and result; marked complete in the hazard log. Status: implemented on seeded data only; no real-world verification.</td><td>Medium. Unaccepted.</td><td>Named clinical safety officer (none) with engineering</td><td>OPEN — control unverified in real use</td><td>H-04; CLINICAL-DATA-INTEGRITY §1 guarantee 5</td></tr>
+<tr><td>CR-16 · Super-admin reach and deny-override (G-41 / G-85)</td><td>A global membership reaches 30 RPCs and 7 of 18 permissions everywhere; one login can read or alter records across facilities, and a deny can lock a facility's only administrator out.</td><td>Major</td><td>Possible</td><td>Deny-wins in the database; per-user overrides; suspended users fail closed; audit. Status: partial — three narrowing proposals and four G-85 options, none implemented or signed.</td><td>High. Unaccepted.</td><td>Engineering function with founder; decisions unsigned</td><td>OPEN</td><td>G-41; G-85; SEC-10; DPIA-R-05; REMAINING</td></tr>
+</tbody>
+</table>
+<p class="small">Hazard IDs CR-01…CR-16 are local to this proposed register. H-01…H-10 are the hazard IDs in WUMI-HC-006. DPIA-R-nn are local to the DPIA Template and R-nn are the severity-ranked diligence risks in 00.6 §3. Severity language here is a qualitative clinical-risk judgement, not a diligence severity rating and not a measured probability.</p>
+</section>
+
+<section>
+<h2>4. Risk acceptance criteria and acceptance authority</h2>
+<p class="lead">No residual risk in section 3 has been accepted. The acceptance conditions recorded in the governing safety document are not met, and no person with authority to accept clinical residual risk has been appointed.</p>
+<h3>Criteria recorded in the governing source (not met)</h3>
+<ul>
+<li>H-07, H-08 and H-09 must have controls, or the features must be blocked (WUMI-HC-006 §5 condition 1). H-08 has a design-only control; H-07 and H-09 have no complete control.</li>
+<li>G-03 closed 12-Nov-2026 and G-10 closed 11-Nov-2026 per the authoritative gap register; the residuals still printed in WUMI-HC-006 §3/§5 are stale and are not restated as current. The live dispense defect is G-82, where the picker, the RPC and the refusal copy disagree. Result entry is no longer mobile-only.</li>
+<li>A named clinical safety owner and a review cadence must exist (§5 condition 3). Neither exists (G-68).</li>
+<li>The hazard log must be reviewed before every release that touches a safety check (§5 condition 4; CS-04, CS-06). No such review record is evidenced.</li>
+</ul>
+<h3>Proposed acceptance rule (not in force)</h3>
+<p>High residual risk is not acceptable for any clinical pilot. Medium residual risk may be accepted only with a named clinical safety officer, a documented compensating control and a dated review (CS-06). Low residual risk may be accepted by that officer with an independent QA record. A Catastrophic hazard with a partial control remains a launch blocker regardless of likelihood. This rule is proposed by this register; it has not been adopted by any governance body.</p>
+<h3>Who may accept</h3>
+<p>Proposed authority: a named clinical safety officer for clinical residual risk; qualified counsel for device-classification questions Q10, Q21 and Q22; an independent QA reviewer to verify the evidence at the QA gate; and the accountable executive (founder) for the business decision after clinical and counsel review. The founder or engineering owner cannot substitute for the clinical signature (CONTRAINDICATION-POLICY §6).</p>
+<p><span class="tag">OPEN — NO ONE APPOINTED</span> No clinical safety officer, no incident review board, no periodic hazard review, no named independent clinical reviewer, no counsel opinion and no QA sign-off exist. Acceptance authority is therefore vacant. Nothing in this register constitutes an acceptance decision, and no acceptance entry in section 4 may be filled on the strength of this document alone.</p>
+</section>
+
+<section>
+<h2>5. Traceability</h2>
+<p class="lead">The mapping below is proposed by this register. It links each hazard cluster to the intended-use statement (session 16) and to the named open gaps and risk. Where a gap is recorded as closed in a source, that is stated rather than restated as open.</p>
+<table>
+<thead><tr><th>Intended-use / source anchor</th><th>Hazard IDs</th><th>Gap / risk</th><th>Trace note</th></tr></thead>
+<tbody>
+<tr><td>16 §2 proposed intended purpose — record keeping</td><td>CR-02, CR-09, CR-12, CR-13</td><td>00.6 dd-18; DI-04 / DI-05 / DI-07 / DI-08</td><td>Signed-note closure, duplicate history, export and audit attribution are the record-integrity boundary of the proposed purpose.</td></tr>
+<tr><td>16 §3 users and settings</td><td>CR-01, CR-10, CR-16</td><td>dd-19 (no dedicated G-ID); G-41 / G-85</td><td>Wrong-patient, break-glass and super-admin reach follow from the named roles and the unnarrowed privilege model.</td></tr>
+<tr><td>16 §4 explicit exclusions</td><td>CR-14</td><td>CLIN-05; G-69…G-74</td><td>"No AI-generated content in the record" is an exclusion; the hazard stays design-only until AI Phases 10–12 are gated.</td></tr>
+<tr><td>16 §5 laboratory orders and results</td><td>CR-03, CR-04</td><td>DF-48; DI-06; CLIN-07</td><td>Non-authoritative prefill and provisional-result status are stated module boundaries.</td></tr>
+<tr><td>16 §5 interaction checking and e-Rx</td><td>CR-05, CR-06, CR-07, CR-08, CR-15</td><td>G-82; CLIN-02 / CLIN-03; DF-80</td><td>False negative, override pressure, masking, stale data and unit mismatch are the interaction / dispense cluster.</td></tr>
+<tr><td>16 §5 record export</td><td>CR-12</td><td>G-14; G-43</td><td>G-43 CLOSED 15-Nov-2026 for the consent-gated JSON bundle; FHIR emission closed structurally under G-14 with no external validator.</td></tr>
+<tr><td>Named clinical safety officer</td><td>CR-01, CR-02, CR-03, CR-05, CR-06, CR-08, CR-10, CR-12, CR-14, CR-15</td><td>G-68; R-09</td><td>Every hazard needing a clinical acceptance decision or a signed policy depends on G-68. R-09 rates the absence HIGH and blocks dd-16…dd-19 and all clinical claims.</td></tr>
+<tr><td>Contraindication override policy</td><td>CR-06</td><td>G-82</td><td>BLOCKED — two unsigned options; no code changed; picker copy mismatch is the live defect.</td></tr>
+<tr><td>Break-glass authorisation</td><td>CR-10</td><td>dd-19 only (no dedicated G-ID)</td><td>Controls designed; authorisation record and sign-off absent (dd-19).</td></tr>
+<tr><td>Offline conflict / stale write</td><td>CR-11</td><td>G-27; G-65</td><td>Clinical writes never queued, but the end-to-end path, real handset keystore and race R1 are UNPROVEN.</td></tr>
+<tr><td>FHIR / export conformance</td><td>CR-12</td><td>G-14</td><td>ARCHITECTURAL-GAPS.md §14 records G-14 CLOSED for bundle emission; no external FHIR validator, so FHIR-03 cannot pass. The task framing of G-14 as "open" is not adopted; the residual conformance limitation is carried as open.</td></tr>
+<tr><td>Highest diligence risk</td><td>CR-06 and the governance cluster above</td><td>R-09</td><td>"No named clinical safety officer; contraindication policy unsigned" — required action: appoint officer, sign one policy option, enforce refusal.</td></tr>
+</tbody>
+</table>
+<p class="small">Intended-use reference: 16_Intended_Use.html (dd-16-intended-use), itself proposed and unsigned. No trace entry in this table closes a gap; each records where the hazard sits against an existing open item.</p>
+</section>
+
+<section>
+<h2>6. Validation and monitoring requirements</h2>
+<p class="lead">What is missing is stated as missing, not inferred. What is proposed is labelled proposed. No validation, monitoring cadence or clinical review is in force today.</p>
+<h3>What is missing</h3>
+<ul>
+<li><span class="tag">CLINICAL REVIEW</span> No named clinical safety officer, no independent clinical reviewer, no incident review board, no periodic hazard review, and no signed review of this hazard log or any safety check.</li>
+<li><span class="tag">USABILITY</span> Zero usability sessions. No task-based study of the dispense, lab-result, signing or break-glass paths on any user group.</li>
+<li><span class="tag">SCREEN READER</span> Zero screen-reader sessions. Accessibility has automated axe coverage on 20 routes only; no human assistive-technology session is recorded.</li>
+<li><span class="tag">PERFORMANCE</span> No measured p95 on any safety-critical path. Rate-limit ceilings are unmeasured judgements and must be revisited after real traffic; a performance document is still to be written.</li>
+<li><span class="tag">CLINICAL VALIDATION</span> No clinical validation or outcomes study; no sensitivity, specificity, coverage or outcome measure for the interaction checker; no independent clinical review of any pair, tier, mechanism, source locator or class expansion; DF-80 not closed.</li>
+<li><span class="tag">REAL-WORLD EVIDENCE</span> Zero real clinics, zero paying customers, zero real patients; all ✅ marks mean "works end to end on seeded data in one market, one currency, one language, one facility archetype".</li>
+</ul>
+<h3>What is proposed</h3>
+<ul>
+<li>Appoint a named clinical safety officer and establish a hazard-review cadence; review the hazard log before every release that touches a safety check (G-68, R-09, CS-04, CS-06).</li>
+<li>Perform task-based usability and screen-reader sessions on the dispense, result-signing, note-signing and break-glass paths before any real clinic; record protocols, participants and outcomes.</li>
+<li>Measure p95 on the safety-critical paths and set rate-limit ceilings from measured traffic; replace the unverified 30-second inbox poll interval with a measured p95.</li>
+<li>Close DF-80 with independent clinical review of the reference table; close one G-82 option with a named clinician and prove it with the specified pgTAP file plus a Playwright assertion that the picker offers only what the RPC accepts; preserve or deliberately replace assertion 15.</li>
+<li>Confirm the offline residuals — real handset / platform keystore, a joined Supabase plus Dart two-device run, and race R1 — before crediting the stale-write control (G-27 / G-65).</li>
+<li>Define a reviewable basis for every safety finding (drug pair, source locator, patient-specific inputs, known and unknown) so a clinician can independently inspect it; this is both the safety control and the FDA CDS criterion 4 design constraint.</li>
+<li>Define clinical incident escalation to a named decision-maker; no clinical review board exists today (17 §7.5).</li>
+<li>Proposed reassessment triggers: first real clinic or paying customer; any new processing purpose; enablement of AI Phases 10–12; a hosting-region or cross-border decision; any change to a safety check or encryption architecture; any S1 incident; any new processor; a decision on children's data; a change in applicable law; and an annual periodic review. No schedule is in force.</li>
+</ul>
+<p class="small">All proposed items depend on appointments and decisions that do not exist. They are requirements, not current compliance, and none has been performed or signed.</p>
+</section>
+
+<section>
+<h2>7. Evidence appendix, sign-off blocks and open items</h2>
+<h3>7.1 Sources inspected</h3>
+<table>
+<thead><tr><th>Reference</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.4 Canonical Facts</td><td>Admission rule; clinical loop shipped on seeded data; zero real clinics, payers, usability or screen-reader sessions; AI implementation absent; FHIR structural validation only; MISSING set includes a named clinical safety officer and measured p95 (§§1, 4, 6).</td></tr>
+<tr><td>00.3 Evidence Register</td><td>CLIN-01–CLIN-07 (clinical loop, checker in flight, masking not working, hard stop and unsigned policy, AI absent, no validation, FHIR limit); TECH-09/TECH-11/TECH-12; SEC-01/SEC-06/SEC-10; GTM-10; cross-source conflicts 9 and 20.</td></tr>
+<tr><td>00.6 Gaps and Risk Register</td><td>dd-16 "No intended-use determination"; dd-17 "G-82 needs named safety officer"; dd-18 "No clinical risk file; zero usability or screen-reader sessions"; dd-19 break-glass gap; gating blocker "no named clinical safety officer"; risk R-09 HIGH (§§1, 2, 3).</td></tr>
+<tr><td>16 Intended Use (dd-16)</td><td>Proposed purpose, users and setting; exclusions; module boundaries including non-authoritative lab prefill; AI rule; device-classification interface; claims bar; unsigned sign-off blocks.</td></tr>
+<tr><td>17 Interaction Policy (dd-17)</td><td>As-built behaviour of the interaction checker; 66 curated rows; four severity tiers; G-82 picker / server disagreement; false refusal copy; fail-closed rule; failure-mode table; stale-data and evidence-quality limits; human-factors and governance requirements.</td></tr>
+<tr><td>08 DPIA Template (dd-08)</td><td>Method and limitations; DPIA-R-04 break-glass, DPIA-R-05 super-admin, DPIA-R-10 audit integrity, DPIA-R-11 offline queue, DPIA-R-13 legal; risk register convention that ratings are qualitative; proposed reassessment triggers.</td></tr>
+<tr><td>CLINICAL-SAFETY.md · WUMI-HC-006</td><td>Hazards H-01–H-10 with severity and control status; Catastrophic-with-partial-control launch blocker rule; CS-01–CS-06; three safety-case paths; §4 clinical governance absent; §5 acceptance not met.</td></tr>
+<tr><td>CLINICAL-DATA-INTEGRITY.md · WUMI-HC-005</td><td>Seven integrity guarantees; DI-01–DI-08; E-07 ciphertext not row-bound; G-65 no optimistic lock; G-66 plaintext numeric observations; G-67 analyte / panel check; G-25 workstation provenance.</td></tr>
+<tr><td>REMAINING.md</td><td>G-82/G-68 dependency; G-41/G-85; G-06 merge tail; AI walls G-69…G-74; walls and unproven offline residuals; "Claims this product may not make yet"; latest measurement baseline.</td></tr>
+<tr><td>CONTRAINDICATION-POLICY.md · G-82</td><td>Two unsigned options; server/client disagreement; [UNVERIFIED] tags; pgTAP proof sets for each option; sign-off table; no code changed; gap row for the orchestrator.</td></tr>
+<tr><td>ARCHITECTURAL-GAPS.md</td><td>G-14 recorded CLOSED for FHIR bundle emission with structural validation only; G-06 built with family-summary tail open; G-43 closed for structured export.</td></tr>
+<tr><td>Project memory</td><td>/Users/mac/Founder-OS/WUMI/MEMORY.md; SESSION_STATE.md; LOGS.md — durable product and governance posture (read-only).</td></tr>
+</tbody>
+</table>
+<h3>7.2 Sign-off blocks — intentionally unsigned</h3>
+<table>
+<thead><tr><th>Role</th><th>Required decision</th><th>Name / signature</th><th>Date</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Named clinical safety officer (G-68)</td><td>Review and accept or reject the hazard table, severities and residual bands; sign the contraindication and break-glass policies; set the review cadence.</td><td>[TO BE COMPLETED — no officer appointed]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Independent clinical reviewer</td><td>Review each pair, tier, mechanism, management line and source locator; record CS-04 sign-off in the change PR.</td><td>[TO BE COMPLETED — not appointed]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Qualified regulatory counsel</td><td>Answer device-classification questions Q10 (DRAP), Q21 (FDA CDS) and Q22 (EU MDR Rule 11); confirm what may be claimed.</td><td>[TO BE COMPLETED — no opinion]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Independent QA reviewer</td><td>Verify every statement against cited sources and reconcile the export and build-census conflicts identified in section 5.</td><td>[TO BE COMPLETED — no signature]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Accountable executive (founder)</td><td>Accept or reject the proposed register after clinical and counsel review; confirm it is not used as a compliance artifact or clinical file.</td><td>[TO BE COMPLETED — no signature]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+</tbody>
+</table>
+<p class="small">No person has signed this document. Its status remains "Proposed register — no clinical sign-off". It makes no clinical efficacy claim and implies no physician approval. A signature block must not be filled on the strength of this document alone.</p>
+<h3>7.3 Open items</h3>
+<ul>
+<li>Appoint a named clinical safety officer (G-68); sign one G-82 option, the closed reason set if A and the patient notice in either case; establish a periodic hazard review (R-09).</li>
+<li>Ratify the Break-Glass Procedure with an authorisation record and sign-off (dd-19 only; no dedicated G-ID in the authoritative register).</li>
+<li>Prove the offline residuals — real handset / platform keystore, joined two-device run and race R1 — before crediting the stale-write control (G-27 / G-65).</li>
+<li>Close DF-80 with independent clinical review of the interaction reference table; make pre-claim drug-name masking effective or remove the claim (CLIN-03).</li>
+<li>Resolved by dated status: G-43 CLOSED 15-Nov-2026 for the consent-gated JSON bundle, and G-14 CLOSED for structural FHIR bundle emission with no external validator. Older "no export path" rows are superseded.</li>
+<li>Correct the false override copy in errors.ts and API-STANDARDS.md and the picker's reason vocabulary; do not present an override as available (G-82).</li>
+<li>Define the reviewable-basis display and patient-facing interaction copy; prove with pgTAP and Playwright evidence.</li>
+<li>Resolve the duplicate-family summary consent decision so a merged duplicate's rows are not read under a consent never granted for them (G-06 tail).</li>
+<li>Produce a formal intended-use determination and device-classification rulings; obtain written answers to counsel Q10, Q21 and Q22.</li>
+<li>Perform clinical validation, usability and screen-reader testing, and measure p95 and rate-limit ceilings, before any efficacy, usability or safety-in-use claim.</li>
+<li>Do not enable AI Phases 10–12 until the gateway, evaluation set, PHI-permitted provider and named clinical reviewer exist (G-69…G-74).</li>
+<li>Clear the inherited data-room blockers — the September 2025 audit restatement and rotation of three exposed credential classes — before this register is shared as part of a data room.</li>
+</ul>
+<p class="small">Completion rule: this document becomes a clinical risk management register only when a named clinical safety officer and qualified counsel have reviewed it, the hazards are re-rated against real processing, the open items above are closed with dated evidence, and the sign-off blocks in section 7.2 are completed by named parties. Until then it remains a proposal. End of register.</p>
+</section>
+</body></html>

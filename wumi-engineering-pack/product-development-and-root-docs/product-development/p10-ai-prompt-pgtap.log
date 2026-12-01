@@ -1,0 +1,89 @@
+ plan  
+-------
+ 1..12
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"d0000000-0000-0000-0000-000000000002","role":"authenticated"}
+(1 row)
+
+                        set_config                         
+-----------------------------------------------------------
+ {"ok": true, "version": 1, "prompt_key": "aitest_scribe"}
+(1 row)
+
+                  is                  
+--------------------------------------
+ ok 1 - (1) define returns prompt_key
+(1 row)
+
+                    is                     
+-------------------------------------------
+ ok 2 - (1b) first definition is version 1
+(1 row)
+
+                        set_config                         
+-----------------------------------------------------------
+ {"ok": true, "version": 2, "prompt_key": "aitest_scribe"}
+(1 row)
+
+                    ok                     
+-------------------------------------------
+ ok 3 - (2) re-define creates next version
+(1 row)
+
+               ok               
+--------------------------------
+ ok 4 - (3) publish v1 succeeds
+(1 row)
+
+               throws_ok                
+----------------------------------------
+ ok 5 - (4) republishing v1 is rejected
+(1 row)
+
+                    is                     
+-------------------------------------------
+ ok 6 - (5) resolve version 1 is published
+(1 row)
+
+                             is                             
+------------------------------------------------------------
+ ok 7 - (5b) exact-version resolution returns original text
+(1 row)
+
+                  is                   
+---------------------------------------
+ ok 8 - (6) history contains v1 and v2
+(1 row)
+
+                                                                                  set_config                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"status": "accepted", "version": 1, "created_at": "2026-11-25T20:16:17.052446+00:00", "prompt_key": "aitest_scribe", "execution_id": "3726dcf1-7d05-4378-8398-828f1d70ea27"}
+(1 row)
+
+                                                                                                                ok                                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ ok 9 - (7) execution record accepted with no usage: {"status": "accepted", "version": 1, "created_at": "2026-11-25T20:16:17.052446+00:00", "prompt_key": "aitest_scribe", "execution_id": "3726dcf1-7d05-4378-8398-828f1d70ea27"}
+(1 row)
+
+                             throws_ok                             
+-------------------------------------------------------------------
+ ok 10 - (8) quantitative usage without estimate/model is rejected
+(1 row)
+
+                 throws_ok                 
+-------------------------------------------
+ ok 11 - (9) estimated + model is rejected
+(1 row)
+
+                  ok                  
+--------------------------------------
+ ok 12 - (10) definitions are audited
+(1 row)
+
+ finish 
+--------
+(0 rows)
+

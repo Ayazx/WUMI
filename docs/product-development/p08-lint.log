@@ -1,0 +1,15 @@
+
+> hospital-web@0.1.0 lint
+> eslint && node scripts/check-tokens.mjs && node scripts/check-phi-logs.mjs
+
+
+/Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/src/lib/ai-prompt-registry.mjs
+  5:7  warning  'SCHEMA_KEYS' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/mac/Founder-OS/WUMI/wumi-platform/apps/hospital-web/tests/schedule-recovery.spec.ts
+  24:7  warning  'CARD' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+
+design tokens: no palette literals or hex colours outside globals.css
+phi logs: 258 files scanned, no identifier in a log statement

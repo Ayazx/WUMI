@@ -1,0 +1,82 @@
+- generic [active] [ref=e1]:
+  - main [ref=e23]:
+    - navigation "Main" [ref=e24]:
+      - generic [ref=e25]: Wumi
+      - link "Overview" [ref=e26] [cursor=pointer]:
+        - /url: /
+      - link "Queue" [ref=e27] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=e28] [cursor=pointer]:
+        - /url: /schedule
+      - link "Billing" [ref=e29] [cursor=pointer]:
+        - /url: /billing
+      - link "Rails" [ref=e30] [cursor=pointer]:
+        - /url: /rails
+      - link "Merge" [ref=e31] [cursor=pointer]:
+        - /url: /merge
+      - link "Operations" [ref=e32] [cursor=pointer]:
+        - /url: /operations
+      - link "Sessions" [ref=e33] [cursor=pointer]:
+        - /url: /sessions
+      - link "Offline queue" [ref=e34] [cursor=pointer]:
+        - /url: /outbox
+      - button "Sign out" [ref=e36]
+    - paragraph [ref=e37]: "Facility: Wumi Dev Clinic"
+    - generic [ref=e38]:
+      - generic [ref=e39]:
+        - paragraph [ref=e40]: Wumi workstation
+        - heading "Wumi Dev Clinic" [level=1] [ref=e41]
+        - paragraph [ref=e42]:
+          - text: Friday, 27 November 2026 · clinic.admin@wumihealth.dev · clinic_admin · session aal2 ·
+          - link "sessions" [ref=e43] [cursor=pointer]:
+            - /url: /sessions
+      - generic [ref=e44]:
+        - link [ref=e45] [cursor=pointer]:
+          - /url: /queue
+          - paragraph [ref=e46]: "0"
+          - paragraph [ref=e47]: In the waiting room
+          - paragraph [ref=e48]: Front desk queue →
+        - link [ref=e49] [cursor=pointer]:
+          - /url: /lab
+          - paragraph [ref=e50]: "0"
+          - paragraph [ref=e51]: Results to release
+          - paragraph [ref=e52]: Lab inbox →
+        - link [ref=e53] [cursor=pointer]:
+          - /url: /pharmacy
+          - paragraph [ref=e54]: "0"
+          - paragraph [ref=e55]: Scripts to dispense
+          - paragraph [ref=e56]: Pharmacy inbox →
+        - link [ref=e57] [cursor=pointer]:
+          - /url: /billing
+          - paragraph [ref=e58]: "1"
+          - paragraph [ref=e59]: Unpaid invoices
+          - paragraph [ref=e60]: Billing · PKR 1,500 outstanding →
+      - generic [ref=e61]:
+        - heading "One patient, one record, six desks" [level=2] [ref=e62]
+        - paragraph [ref=e63]: The same patient id carries through every step below. Nothing is re-keyed, and no desk can see what another desk has not been granted.
+        - list [ref=e64]:
+          - listitem [ref=e65]:
+            - link "Register" [ref=e66] [cursor=pointer]:
+              - /url: /reception
+            - generic [aria-hidden] [ref=e67]: →
+          - listitem [ref=e68]:
+            - link "Arrive" [ref=e69] [cursor=pointer]:
+              - /url: /queue
+            - generic [aria-hidden] [ref=e70]: →
+          - listitem [ref=e71]:
+            - link "Clinician" [ref=e72] [cursor=pointer]:
+              - /url: /patients
+            - generic [aria-hidden] [ref=e73]: →
+          - listitem [ref=e74]:
+            - link "Result" [ref=e75] [cursor=pointer]:
+              - /url: /lab
+            - generic [aria-hidden] [ref=e76]: →
+          - listitem [ref=e77]:
+            - link "Dispense" [ref=e78] [cursor=pointer]:
+              - /url: /pharmacy
+            - generic [aria-hidden] [ref=e79]: →
+          - listitem [ref=e80]:
+            - link "Bill & receipt" [ref=e81] [cursor=pointer]:
+              - /url: /billing
+      - paragraph [ref=e82]: "Counts come from the same server calls each workspace uses, so a desk you have not been granted shows “—” rather than a zero. Patients are never readable as a table: the cork board, lookup and encounter screens all go through the same RPCs the mobile app uses."
+  - alert [ref=e15]: Wumi Dev Clinic

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 22 Tabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 72px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── tabs ─────────────────────────────────────────
+   serif labels; ink underline thumb slides like the
+   pill-navbar; panels crossfade with height ease. */
+.tabset { display: grid; gap: 34px; }
+.tablist { position: relative; display: flex; gap: 30px; border-bottom: 1px solid var(--hairline); }
+.thumb { position: absolute; bottom: -1px; left: 0; height: 2.5px; width: 0; background: var(--ink); transition: transform .34s var(--ease), width .34s var(--ease); }
+.tab { position: relative; border: 0; background: transparent; cursor: pointer; padding: 14px 2px 16px; font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--muted); transition: color .25s var(--ease); }
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab .count { font-family: var(--font-mono); font-size: 11px; color: var(--emerald); margin-left: 7px; letter-spacing: .02em; }
+.panels { position: relative; }
+.panel { display: none; }
+.panel.on { display: block; animation: panel-in .4s var(--ease); }
+@keyframes panel-in { from { opacity: 0; transform: translateY(7px); } }
+.panel h3 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 400; font-size: 27px; }
+.panel p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 540px; }
+.panel .facts { margin-top: 22px; display: grid; gap: 0; border-top: 1px solid var(--hairline); }
+.fact { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 12px 2px; border-bottom: 1px solid var(--hairline-soft); font-size: 14px; }
+.fact .k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); align-self: center; }
+@media (prefers-reduced-motion: reduce) { .thumb, .panel.on { transition-duration: 1ms; animation-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 22 · tabs</p>
+    <h1>Sections under an <em>ink underline</em>.</h1>
+    <p class="lead">Serif tab labels with a sliding 2.5px ink underline; panels crossfade in. Arrow keys move between tabs — same grammar as the pill navbar, flatter.</p>
+  </header>
+
+  <div class="tabset">
+    <div class="tablist" role="tablist" aria-label="Record sections" id="tablist">
+      <span class="thumb" aria-hidden="true"></span>
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p1">Record<span class="count">748</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2">Ledger<span class="count">26</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p3">Rails<span class="count">2</span></button>
+    </div>
+    <div class="panels">
+      <section class="panel on" role="tabpanel" id="p1">
+        <h3>The one-record principle</h3>
+        <p>One patient, one CNIC-anchored record, carried across every clinic on the platform. Encrypted at rest, governed by consent, proven by 748 passing security assertions.</p>
+        <div class="facts">
+          <div class="fact"><span class="k">RLS tables</span><span>40 — clinicians see their clinic, patients see their record.</span></div>
+          <div class="fact"><span class="k">Audit tables</span><span>26 — append-only, hash-chained evidence.</span></div>
+        </div>
+      </section>
+      <section class="panel" role="tabpanel" id="p2">
+        <h3>Consent, as a ledger</h3>
+        <p>Every grant and denial lands as an immutable entry — timestamped, actor-scoped, hash-chained to the previous one. The patient decides who sees what; denial always wins.</p>
+        <div class="facts">
+          <div class="fact"><span class="k">Entries</span><span>Append-only. No edits, no deletions, ever.</span></div>
+          <div class="fact"><span class="k">Patient control</span><span>Revocation is immediate across every downstream rail.</span></div>
+        </div>
+      </section>
+      <section class="panel" role="tabpanel" id="p3">
+        <h3>Labs in, pharmacy out</h3>
+        <p>Lab results publish straight to the record; pharmacy dispenses through a fail-closed interaction gate. Two rails, one record, zero re-entry.</p>
+        <div class="facts">
+          <div class="fact"><span class="k">Labs</span><span>In flight — ordered panels land on arrival.</span></div>
+          <div class="fact"><span class="k">Pharmacy</span><span>In flight — unsafe pairs never pass the gate.</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const list = document.getElementById('tablist');
+  const tabs = [...list.querySelectorAll('.tab')];
+  const thumb = list.querySelector('.thumb');
+  const panels = [...document.querySelectorAll('.panel')];
+
+  const move = (tab) => {
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    panels.forEach(p => p.classList.toggle('on', p.id === tab.getAttribute('aria-controls')));
+    thumb.style.width = tab.offsetWidth + 'px';
+    thumb.style.transform = `translateX(${tab.offsetLeft}px)`;
+  };
+  tabs.forEach(t => {
+    t.addEventListener('click', () => move(t));
+    t.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(t);
+      if (e.key === 'ArrowRight') { e.preventDefault(); const n = tabs[(i + 1) % tabs.length]; move(n); n.focus(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i - 1 + tabs.length) % tabs.length]; move(n); n.focus(); }
+    });
+  });
+  thumb.style.transition = 'none'; move(tabs[0]);
+  requestAnimationFrame(() => thumb.style.transition = '');
+})();
+</script>
+</body>
+</html>

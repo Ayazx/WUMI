@@ -1,0 +1,202 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Information Security</p>
+<h1>Security Testing and Evidence Report</h1>
+<p class="sub">A read-only compilation of the security test evidence recorded in the engineering and diligence sources, mapped to the threats in the corporate threat model. This is an evidence inventory, not a test result and not an assurance opinion.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Document type</div><div class="meta-value">Security testing and evidence compilation · internal diligence</div></div>
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-24-security-testing</div></div>
+<div class="meta-row"><div class="meta-label">Prepared by</div><div class="meta-value">Corporate DD Hive · Security Lead lane</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Evidence compilation — no independent assessment</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Cover note, purpose, scope, method and limitations</h2>
+<p class="lead">This report inventories the security-relevant tests that the sources say exist, maps each of the twenty threats in the corporate threat model to the test evidence that bears on it, and states plainly where no evidence exists. Every count in this report is a dated snapshot transcribed from a named register. No count is a result produced by this session.</p>
+<p><span class="tag">NO RE-EXECUTION</span> No test suite was re-executed by this session. No pgTAP, Playwright, Dart, integration, race or migration test was run. No test was written, modified, fixed or validated. Every figure below is read from a source document or observed as a file on disk; pass/fail claims are those of the source, carried forward as dated statements, not independently confirmed here.</p>
+<p><span class="tag">NO ASSURANCE</span> No penetration test has been performed. No independent security assessment has been performed. No TLS test has been performed. No test has been run against production. There is no certification, attestation or audit opinion in this report. The platform as evidenced is a pre-production system on seeded demonstration data: zero real clinics, zero paying customers, zero usability sessions and zero screen-reader sessions are in evidence.</p>
+<h3>Purpose</h3>
+<p>To give a diligence reader a single, honest map of what security testing exists, what each test actually covers, and which threats are unsupported by test evidence. The report is written so that a reviewer can distinguish an executed denial assertion from a written rule, a dated count from a control result, and a stale registry entry from the test file it misdescribes.</p>
+<h3>Scope</h3>
+<p>Scope covers the test layers evidenced in the two product repositories: the Supabase pgTAP database suite and its race harnesses, the Flutter unit and integration tests, the Playwright browser and axe accessibility tests, the GitHub Actions CI gates, and the test-registry and quality documentation that describes them. It covers the twenty threats T-01 to T-20 of the corporate threat model (dd-20) as the mapping frame. It does not cover host or container hardening, operating-system patching, image provenance, supply-chain compromise beyond the dependency audit named in the CI configuration, physical security of clinic hardware, or regulatory breach-notification testing.</p>
+<h3>Method</h3>
+<p>Read-only review of the controlling due-diligence registers (00.3 Evidence Register, 00.4 Canonical Facts, 00.6 Gaps and Risk Register, 20 Threat Model, 21 Encryption, 22 Access Control), the platform quality and test-registry documents (SECURITY-TESTING.md, SYSTEM-TEST-MATRIX.md, PERFORMANCE-TESTING.md), REMAINING.md, the three CI workflow files, the Supabase test directory listing, the Flutter integration-test directory listing, and direct inspection of the three test files named in the inherited conflict. No source file was modified. No credential value was read or reproduced. Coverage status is a judgement of whether a named test file bears on a threat; it is not a claim that the test passed when this report was written.</p>
+<h3>Limitations</h3>
+<p>Four incompatible build censuses exist across dated sources and none is reconciled here: July 2026 (321 Dart files / 99 migrations / 748 database assertions; 40 RLS tables / 110 policies / 26 audit tables / 13 cipher columns); 7 November 2026 (135 migrations / 63 tables / 103 policies / 398 Dart files / 1,254 assertions / 130 RPCs); 17 November 2026 (183 migrations / 87 pgTAP files / 1,566 assertions / Dart 1,002 with 1 skipped / 42 Playwright tests / 20 axe routes); and 18 November 2026 (91 pgTAP files / 1,617 assertions / 55 Playwright tests / 20 axe routes / Dart 1,002). This report uses the 18 November baseline as the latest labelled snapshot and names the others as historical, exactly as the controlling registers do.</p>
+<p>Further limitations carried forward unchanged: the appendix-table count of 26 tables is from the July census and its current count is unverified; the cipher-column count is 13 in July and 18 on 7 November; the permission count is 13 in one source and 18 in another; rate-limit ceilings are unmeasured judgements; the hosted Supabase project references and DNS-fail versus restored status remain unreconciled; legal determinations and governance appointments are absent. The inherited test-registry conflict in section 6 is recorded, not resolved.</p>
+<p class="small">Internal diligence material. Not for external publication, regulatory submission or use as a compliance artifact. Every assertion in this report resolves to a source in section 8. Where the sources conflict, both sides are named rather than silently reconciled.</p>
+</section>
+
+<section>
+<h2>2. Test inventory by layer</h2>
+<p class="lead">Counts below are the figures in the controlling registers at the dates shown. They describe the size of a suite, not its result. The 91-file / 1,617-assertion pgTAP figure is the 18 November 2026 clean-reset measurement; a direct file listing at the time of this report showed 92 files ending _test.sql on disk, a difference this report records rather than resolves.</p>
+<table>
+<thead><tr><th>Layer</th><th>Tool and scope</th><th>Count (dated snapshot)</th><th>What it is said to prove</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Schema and rule</td><td>pgTAP · supabase/tests/*_test.sql · authority, RLS, money invariants, state machines</td><td>91 files / 1,617 assertions (18-Nov-2026)</td><td>Database-enforced rules, denials and refusal codes on seeded data</td><td>00.4 TECH-04; 00.3 TECH-04; REMAINING.md 18-Nov entry</td></tr>
+<tr><td>Browser surface</td><td>Playwright · workstation tests including axe accessibility routes</td><td>55 tests / 20 axe routes (18-Nov-2026)</td><td>A real browser completes workflows against a production build; automated accessibility checks only</td><td>00.4 TECH-04; REMAINING.md 18-Nov entry</td></tr>
+<tr><td>Domain and UI unit</td><td>flutter test · widget logic, providers, formatting, offline paths</td><td>1,002 passed, 1 skipped (17-Nov-2026 baseline)</td><td>Application-layer logic, not device-hardware behaviour</td><td>00.4 Technical build rows; REMAINING.md header</td></tr>
+<tr><td>Mobile integration</td><td>Flutter integration_test/ · harness plus clinical and consent journeys</td><td>13 Dart files listed on disk (not re-run)</td><td>Journeys such as consent grant/revoke, break-glass, audited cross-actor read, clinical loop and claim flow</td><td>Directory listing of wumi-health/integration_test (read-only)</td></tr>
+<tr><td>CI gates</td><td>GitHub Actions · Three workflows: ci.yml (wumi-health) and ci.yml plus e2e.yml (wumi-platform)</td><td>Three workflows inspected (not re-run)</td><td>Lint, PHI-log gate with planted-violation self-test, secret scan, dependency audit, migration and pgTAP invocation, guarded e2e</td><td>ci.yml (wumi-health); ci.yml and e2e.yml (wumi-platform)</td></tr>
+<tr><td>Negative RLS and tenant denial</td><td>pgTAP files named in the test matrix and threat model</td><td>7 negative files recorded; 5 named in the matrix</td><td>Cross-actor and cross-facility reads return zero rows or raise a named refusal</td><td>20 Threat Model T-03; SYSTEM-TEST-MATRIX.md §2; SECURITY-TESTING.md §1</td></tr>
+<tr><td>Migration and race</td><td>01_migrations_smoke.sql and five shell harnesses under supabase/tests/race/</td><td>1 smoke file / 5 race scripts on disk (dated 5-Nov-2026)</td><td>Migration re-run cleanliness and appointment/pharmacy claim and dispense race behaviour</td><td>Directory listing of wumi-health/supabase/tests (read-only); LOGS 17-Nov migration entries</td></tr>
+</tbody>
+</table>
+<p class="small">The historical 55-file / 1,254-assertion pgTAP and 6-test Playwright figures in SYSTEM-TEST-MATRIX.md are a 7 November 2026 census. They are not the current baseline and are not mixed with the 18 November figures anywhere in this report.</p>
+</section>
+
+<section>
+<h2>3. CI gates and supporting test detail</h2>
+<h3>3.1 PHI log gate (G-31)</h3>
+<p>The workstation ci.yml runs npm run lint with WUMI_MIGRATIONS_DIR pointing at the sibling schema repository. The workflow comment and the step name state that the lint step includes the design-token gate (G-75) and the PHI-log gate (G-31), both with planted-violation self-tests, and that the PHI gate fails closed rather than silently scanning only src/ when the schema checkout is unavailable. This is a description of configured behaviour in the workflow file. This session did not execute the gate or plant a violation.</p>
+<h3>3.2 Token gate and fail-closed behaviour</h3>
+<p>The platform e2e.yml carries a guard step that checks for WUMI_SCHEMA_TOKEN and the WUMI_SCHEMA_REPO variable. When either is absent, the job emits a notice stating that the e2e gate is INACTIVE and that nothing was tested, and skips every subsequent step. This is fail-visible rather than fail-red, recorded as G-76 in the workflow. The schema job in the health repository runs supabase start, supabase db reset and supabase test db directly, with no schema-token dependency.</p>
+<h3>3.3 CI secret absence and branch protection</h3>
+<p>Neither WUMI_SCHEMA_REPO_TOKEN (required by the platform build job to check out the schema for the PHI gate) nor WUMI_SCHEMA_TOKEN / WUMI_SCHEMA_REPO (required to activate e2e) is present in the evidenced configuration. Branch protection is not applied and needs repository administration. These are configuration gaps recorded in 00.3 TECH-13, REMAINING.md and the threat model T-12; they are not test results.</p>
+<h3>3.4 Negative RLS and tenant tests</h3>
+<p>The test matrix names auth_rls_test.sql, consent_rls_test.sql, lab_inbox_rls_test.sql, pharmacy_inbox_rls_test.sql and vault_boundary_test.sql as the cross-actor denial files, with the assertion that cross-actor reads return zero rows silently. The threat model records seven negative pgTAP files and states that coverage is partial, not one negative per PHI RPC. Additional boundary files present on disk include auth_boundaries_security_test.sql, access_matrix_membership_test.sql, appointment_write_boundary_test.sql and dispense_write_boundary_test.sql.</p>
+<h3>3.5 Migration and race evidence</h3>
+<p>Direct inspection of supabase/tests/race/ found five shell harnesses: appointment_booking_race.sh, pharmacy_claim_race.sh, pharmacy_dispense_race.sh, mutate_and_run.sh and mutate_lifecycle_and_run.sh, each dated 5 November 2026. A migration smoke file 01_migrations_smoke.sql is present. The build logs record that migration 187 and later migrations were re-run cleanly after local resets; that historical statement is carried forward from the logs, not re-verified here.</p>
+<p class="small">Files were listed by name and, where relevant, by header comment only. No test body was executed and no assertion count was recomputed from a suite run.</p>
+</section>
+
+<section>
+<h2>4. Threat-to-test coverage map</h2>
+<p class="lead">Each of the twenty threats T-01 to T-20 from the dd-20 threat model is marked COVERED, PARTIAL or NOT COVERED against the test evidence named in the sources. COVERED means a named denial or invariant test bears directly on the threat; PARTIAL means a test bears on part of it while a stated residual remains; NOT COVERED means no test file was found that bears on the threat, or the relevant control is recorded as absent or defective. These are evidence-map judgements, not pass/fail results.</p>
+<table>
+<thead><tr><th>Threat</th><th>Status</th><th>Test evidence bearing on it</th><th>Basis for the status</th></tr></thead>
+<tbody>
+<tr><td>T-01 Client-side privilege tampering (role claimed in JWT)</td><td><span class="tag">PARTIAL</span></td><td>auth_rls_test.sql, auth_boundaries_security_test.sql, access_matrix_membership_test.sql</td><td>Authority resolution and role boundaries are tested; no automated lint forbids a future token-based role read, as the threat model states.</td></tr>
+<tr><td>T-02 Super-admin blast radius (global membership)</td><td><span class="tag">NOT COVERED</span></td><td>can_admin_user_window_test.sql (measurement); SUPER-ADMIN-REACH.md</td><td>Reach is measured, not narrowed; three proposals are unimplemented and no denial test for a narrowed reach exists.</td></tr>
+<tr><td>T-03 Cross-tenant read via an RPC omitting p_organization_id</td><td><span class="tag">PARTIAL</span></td><td>auth_rls_test.sql, lab_inbox_rls_test.sql, pharmacy_inbox_rls_test.sql, vault_boundary_test.sql</td><td>Seven negative files recorded, but not one negative per PHI RPC.</td></tr>
+<tr><td>T-04 Direct table writes bypassing RPC checks and audit</td><td><span class="tag">PARTIAL</span></td><td>billing_core_test.sql, audit_trigger_gate_test.sql, audit_test.sql, ciphertext_binding_test.sql</td><td>RLS, money-write boundaries and row binding are tested (G-79 closed 12-Nov, 18 of 18 columns bound); a database owner or service-role actor still bypasses and there is no WORM store. CONFLICT: 21_Encryption.md still carries the stale E-07 figure of 17 of 18 unbound; both sides are named, not reconciled here.</td></tr>
+<tr><td>T-05 Audit log disabled or altered by a database owner</td><td><span class="tag">PARTIAL</span></td><td>audit_test.sql, audit_trigger_gate_test.sql</td><td>Append-only triggers and action vocabulary are tested for application roles; owner bypass, no tamper-evidence, no alert consumer and unverified table count remain.</td></tr>
+<tr><td>T-06 Single DEK for all PHI</td><td><span class="tag">NOT COVERED</span></td><td>ciphertext_binding_test.sql (binding only)</td><td>Ciphertext binding is tested; no test evidences key separation. E-06 is an open gap.</td></tr>
+<tr><td>T-07 No key rotation or versioning after a suspected leak</td><td><span class="tag">NOT COVERED</span></td><td>None found</td><td>E-08 records no rotation procedure and no read-old/write-new path; no rotation test exists.</td></tr>
+<tr><td>T-08 Pre-claim drug-name leak in pharmacy</td><td><span class="tag">NOT COVERED</span></td><td>pharmacy_claim_test.sql, pharmacy_claim_race.sh</td><td>Masking is designed but NOT working (CLIN-03); claim and race tests do not establish a minimisation control.</td></tr>
+<tr><td>T-09 Offline queue read from a stolen device</td><td><span class="tag">PARTIAL</span></td><td>integration_test/consent_grant_revoke_test.dart, integration_test/audited_cross_actor_read_test.dart, Flutter outbox unit tests</td><td>Eligibility and restart-safe envelope are tested layer-locally; real handset and platform keystore backing remain UNPROVEN (G-26).</td></tr>
+<tr><td>T-10 Session revocation gaps</td><td><span class="tag">PARTIAL</span></td><td>session_revocation_test.sql</td><td>G-19 closed 15-Nov-2026 with tests; the global-actor revoke branch remains defective (G-41 finding, not a G-19 defect) and the token-expiry window is stated in the UI.</td></tr>
+<tr><td>T-11 Credential exposure (Workspace PDF, backup codes, chat token)</td><td><span class="tag">NOT COVERED</span></td><td>gitleaks step in both CI workflows (preventive scan only)</td><td>Three credential classes remain unrotated; a future-repo scan is not remediation of the exposed artefacts.</td></tr>
+<tr><td>T-12 CI cannot check schema repo; branch protection absent</td><td><span class="tag">PARTIAL</span></td><td>ci.yml PHI gate self-tests; e2e.yml guard step</td><td>Fail-closed and fail-visible behaviour is configured with planted-violation self-tests (not executed in this session); the required secrets and branch protection are absent, so the full gate cannot run.</td></tr>
+<tr><td>T-13 Hosted region undecided</td><td><span class="tag">NOT COVERED</span></td><td>None found</td><td>Legal determination pending; no test or transfer-map evidence.</td></tr>
+<tr><td>T-14 Processor chain incomplete, no DPAs</td><td><span class="tag">NOT COVERED</span></td><td>None found</td><td>G-46 open; no test evidences a complete processor register or signed terms.</td></tr>
+<tr><td>T-15 FHIR export or portability leaks a chart dump</td><td><span class="tag">PARTIAL</span></td><td>fhir_export_test.sql, fhir_schema_test.sql, patient_record_export_test.sql</td><td>G-43 closed 15-Nov-2026 for the JSON bundle with a no-ciphertext assertion; minimum-data and notice rules are written only, and FHIR has structural validation with no external conformance.</td></tr>
+<tr><td>T-16 Future AI provider receives PHI</td><td><span class="tag">NOT COVERED</span></td><td>None found</td><td>AI implementation absent; P-10 and G-47 prohibit clinical data leaving the tenant; no provider terms, dataset or named reviewer.</td></tr>
+<tr><td>T-17 MFA factor enrolled by an attacker holding a session</td><td><span class="tag">PARTIAL</span></td><td>mfa_test.sql</td><td>aal2 enforcement is tested; no re-authentication before enrolment, as the threat model records.</td></tr>
+<tr><td>T-18 Credential stuffing and RPC abuse, no platform throttle</td><td><span class="tag">PARTIAL</span></td><td>rate_limit_test.sql (8 assertions), read_rate_limit_test.sql (5 assertions)</td><td>The per-user database limiter and its refusal code are unit-tested; no per-IP or edge throttle, no measured ceilings and no demonstrated 429 behaviour at scale (G-30/G-35). The break-glass fourth call is not tested.</td></tr>
+<tr><td>T-19 Database dump exposes demographic and numeric envelope</td><td><span class="tag">PARTIAL</span></td><td>ciphertext_binding_test.sql</td><td>C4 and C3 encryption is exercised; names, dates, amounts and numeric observations are plaintext by design, with no control or test for the dump case (E-10/G-66).</td></tr>
+<tr><td>T-20 CNIC blind-index pepper enables offline enumeration</td><td><span class="tag">PARTIAL</span></td><td>Consent and identity files present in the suite; no named pepper-specific test found</td><td>HMAC blind index with vault pepper is implemented (E-02); no key-access audit is evidenced and no dedicated test file was identified.</td></tr>
+</tbody>
+</table>
+<p class="small">Summary of the map: 0 threats marked COVERED, 12 marked PARTIAL and 8 marked NOT COVERED. The absence of a COVERED mark reflects the strict definition used above and the number of controls the sources themselves record as partial, absent or unproven. It is not a statement that the corresponding code is defective beyond what the cited sources say.</p>
+</section>
+
+<section>
+<h2>5. Explicit gaps and untested areas</h2>
+<p class="lead">The following are carried as open. Each is a gap in evidence or a gap in a control, not a negative fact proved about the system.</p>
+<table>
+<thead><tr><th>Gap</th><th>What the sources say</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>G-30 rate-limit verification</td><td>SECURITY-TESTING.md lists rate-limit verification as absent (G-30); the threat model states no per-IP or per-actor edge throttle and rate-limit ceilings are unmeasured judgements. Two per-user database limiter test files exist and are unit-tested, but platform-wide verification and measured ceilings are absent.</td><td>SECURITY-TESTING.md §2; 20 Threat Model T-18; REMAINING.md; rate_limit_test.sql; read_rate_limit_test.sql</td></tr>
+<tr><td>Break-glass fourth call</td><td>Abuse case 6, "break-glass 4th call in an hour returns rate_limited", is listed as a test owed before a paying facility. No file bearing specifically on that fourth call was identified. Assertion 19 of consent_rls_test.sql covers the short reason, not the hourly ceiling.</td><td>SECURITY-TESTING.md §3; consent_rls_test.sql assertion 19</td></tr>
+<tr><td>No p95 measurement</td><td>Only microsecond-scale count(*) floors on a tiny seeded dataset were measured on 8 November 2026; the load-test plan is explicitly "not built" and the p95 RPC measurement is an outstanding item.</td><td>PERFORMANCE-TESTING.md §§1, 2, 4; REMAINING.md; 00.4 Canonical Facts (MISSING list)</td></tr>
+<tr><td>No usability or screen-reader sessions</td><td>Zero usability sessions and zero screen-reader sessions; automated axe coverage across 20 routes is the only accessibility evidence.</td><td>REMAINING.md "Claims this product may not make yet"; 00.4 Canonical Facts; 00.3 CLIN-06</td></tr>
+<tr><td>No hosted restore drill (G-05)</td><td>Local restore rehearsal passed; hosted PITR is unmeasured even though a hosted demo project exists. No hosted drill was run by this session.</td><td>REMAINING.md "Walls"; 20 Threat Model T-12 / open items; 00.6 dd-24</td></tr>
+<tr><td>No key rotation test (E-08)</td><td>No rotation procedure and no phi_dek_v2 read-old/write-new path; no rehearsal and no test.</td><td>21 Encryption E-08; 20 Threat Model T-07; ENCRYPTION.md §§5, 7</td></tr>
+<tr><td>No independent penetration test</td><td>Never performed. SECURITY-TESTING.md schedules an external test annually "once a customer requires it"; no such engagement is evidenced.</td><td>SECURITY-TESTING.md §§2, 5; 20 Threat Model cover note</td></tr>
+<tr><td>Branch protection absent</td><td>Not applied; needs repository administration. No merge-control test exists.</td><td>REMAINING.md "Walls"; 00.3 TECH-13; 20 Threat Model T-12</td></tr>
+<tr><td>CI secret absent</td><td>WUMI_SCHEMA_REPO_TOKEN and WUMI_SCHEMA_TOKEN / WUMI_SCHEMA_REPO are absent. The PHI gate therefore fails closed and the e2e gate skips with a notice. This session did not create or verify any secret.</td><td>00.3 TECH-13; REMAINING.md G-31/G-76; ci.yml and e2e.yml workflow files</td></tr>
+<tr><td>No TLS configuration test</td><td>No test of TLS configuration, certificate chain or transport settings was found, and none was performed by this session.</td><td>Absence in sources inspected; 20 Threat Model boundary rule S-07 is a written rule, not a test result</td></tr>
+<tr><td>Dependency audit and secret scan status</td><td>SECURITY-TESTING.md (measured 8 November 2026) records both as absent; both now appear as workflow steps (gitleaks, npm audit --omit=dev --audit-level=critical). The registry entry is stale on this point; the workflow configuration is the later evidence.</td><td>SECURITY-TESTING.md §2; wumi-health ci.yml; wumi-platform ci.yml §security job</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>6. Inherited conflict — stale test registries misattribute the short-reason assertion</h2>
+<p class="lead">Two test registries attribute the short-reason refusal to the break-glass step-up file. Direct inspection of the test files by this session shows the assertion is in the consent RLS suite. The discrepancy is recorded as an inherited conflict; the registries are not corrected by this report.</p>
+<p><span class="tag">REGISTRY A</span> SECURITY-TESTING.md (WUMI-QA-004 v1.0, measured 8 November 2026), section 1, row "Break-glass reason length": test vault_stepup, assertion "&lt; 10 chars refused".</p>
+<p><span class="tag">REGISTRY B</span> SYSTEM-TEST-MATRIX.md (WUMI-TEST-001 v1.0, measured 7 November 2026), section 2, row "Break-glass / step-up": test files vault_stepup_test.sql and vault_pin_test.sql, assertion "reason ≥ 10 chars, password re-entry".</p>
+<p><span class="tag">OBSERVED</span> consent_rls_test.sql assertion 19 reads: "CONSENT-05 bgDoctor with a too-short reason is refused: reason_required". It calls api_break_glass_access with the reason string 'short' and expects the named refusal code reason_required. Direct inspection of vault_stepup_test.sql found no assertion about reason length or break-glass reason.</p>
+<p><span class="tag">INHERITED</span> Both registries are stale on this point. No test file was edited, no assertion was re-run, and no registry was amended by this session. A future quality or evidence owner should reconcile the two registry rows against consent_rls_test.sql assertion 19 and reissue the registries under a new dated revision.</p>
+</section>
+
+<section>
+<h2>7. Evidence quality statement</h2>
+<p class="lead">No figure in this report is presented as a control result. A count is the size of a suite at a stated date; a pass claim belongs to the source that made it.</p>
+<ul>
+<li>All test counts are dated snapshots. The 18 November 2026 baseline of 91 pgTAP files / 1,617 assertions and 55 Playwright tests / 20 axe routes is the latest labelled set in the controlling registers. The 7 November and 17 November sets are named as historical and are never combined with it.</li>
+<li>Four conflicting build censuses are named rather than reconciled: July 2026; 7 November 2026; 17 November 2026; 18 November 2026. The conflict is cross-source item 3 in the evidence register and a contradicted row in the canonical fact register.</li>
+<li>A direct file listing found 92 files ending _test.sql against the register's 91 executed. The difference is recorded, not explained; the register figure is used because it is the dated measurement, and the file count is stated as an observation only.</li>
+<li>File-presence checks (for example the five race harnesses, thirteen integration-test Dart files and three CI workflows) establish that a path exists. They do not establish that the file passes, is wired into CI, or is current.</li>
+<li>Two source statements carry explicit internal conflict: the short-reason assertion attribution in section 6, and the absent-versus-present status of secret scanning and dependency audit in section 5. Both are surfaced, neither is silently resolved.</li>
+<li>This session executed no test, ran no suite, created no secret, changed no control and modified no source. Every status in section 4 is a documented evidence judgment, not a verification performed here.</li>
+</ul>
+</section>
+
+<section>
+<h2>8. Sequenced recommendations</h2>
+<p class="lead">Sequence is by dependency and diligence impact. Owners are roles; no individual is named because the sources name none for the required appointments. No item is recorded as done.</p>
+<table>
+<thead><tr><th>Sequence</th><th>Action</th><th>Why now</th><th>Owner (role)</th></tr></thead>
+<tbody>
+<tr><td>0 — before any data-room share</td><td>Rotate the three exposed credential classes and remove the credential-bearing artefacts from the data-room candidate set. No testing report offsets a live exposure.</td><td>Critical severity; gates the whole diligence set.</td><td>Founders; Security function</td></tr>
+<tr><td>1</td><td>Re-run one clean-reset suite and freeze a single dated build census; reissue every figure that currently cites a conflicting set.</td><td>Four censuses make any test coverage claim ambiguous.</td><td>Engineering lead; Evidence owner</td></tr>
+<tr><td>2</td><td>Create WUMI_SCHEMA_REPO_TOKEN and WUMI_SCHEMA_TOKEN / WUMI_SCHEMA_REPO, then apply branch protection and activate the guarded e2e gate.</td><td>PHI gate fails closed and e2e skips; SQL changes and merges are unverified.</td><td>Infrastructure lead; Repository administrator</td></tr>
+<tr><td>3</td><td>Write the ten abuse cases in SECURITY-TESTING.md section 3 as failing denial tests before any paying facility; include specifically the break-glass fourth call returning rate_limited.</td><td>These are the acceptance tests the source itself names as owed.</td><td>Security function; Engineering</td></tr>
+<tr><td>4</td><td>Add platform-wide rate-limit verification at the edge and measure every ceiling under representative load; record the 429 behaviour.</td><td>Per-user limiter tests exist, but G-30/G-35 remain open at scale.</td><td>Infrastructure lead; Engineering</td></tr>
+<tr><td>5</td><td>Commission an independent penetration test and a TLS configuration test; define the annual external cadence.</td><td>No penetration test, independent assessment or TLS test exists.</td><td>Security function; Founders</td></tr>
+<tr><td>6</td><td>Rehearse a hosted PITR restore into a scratch project (G-05) and a phi_dek_v2 rotation on dev data (E-08), recording both as dated drill evidence.</td><td>Neither recovery path has been exercised.</td><td>Infrastructure lead; Engineering (cryptography)</td></tr>
+<tr><td>7</td><td>Instrument p50 and p95 per RPC and build the synthetic load-test plan; retire the unmeasured [UNVERIFIED] poll interval.</td><td>Performance has floors on tiny data, no p95 and no load test.</td><td>Engineering (performance)</td></tr>
+<tr><td>8</td><td>Commission human usability and screen-reader sessions and record findings against the twenty axe routes.</td><td>Automated axe coverage is not a human accessibility session.</td><td>Clinical product owner; User research lead</td></tr>
+<tr><td>9</td><td>Correct SECURITY-TESTING.md and SYSTEM-TEST-MATRIX.md to cite consent_rls_test.sql assertion 19 for the short-reason refusal, under a new dated revision.</td><td>The inherited conflict misdirects a future reviewer to the wrong test file.</td><td>Quality lead; Evidence owner</td></tr>
+<tr><td>10</td><td>Add denial tests for super-admin narrowing, blind-index key access and the outcome of the plaintext-envelope ADR once each decision is signed.</td><td>T-02, T-19 and T-20 have no test that would fail if the rule regressed.</td><td>Security function; Engineering</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>9. Evidence appendix</h2>
+<p class="lead">Every statement in this report resolves to one of the sources below. Source keys S1–S30 referred to in the control registers resolve to the absolute paths recorded in the 00.3 evidence register and the source-discovery baseline.</p>
+<table>
+<thead><tr><th>Reference</th><th>Source</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.3</td><td>_control/html/00.3_Evidence_Register.html</td><td>TECH-04 (18-Nov census), TECH-13 (CI secret and branch protection), SEC-09 (CI fail-closed), SEC-10 (super-admin reach), CLIN-06 (zero usability sessions), cross-source conflict 3.</td></tr>
+<tr><td>00.4</td><td>_control/html/00.4_Canonical_Facts.html</td><td>Admission rule; 18-Nov build baseline; historical censuses; missing hosted PITR, p95 and rate-limit ceilings.</td></tr>
+<tr><td>00.6</td><td>_control/html/00.6_Gaps_and_Risk_Register.html</td><td>dd-24 gap statement; R-04 build-metric conflict; R-12 CI gate, branch protection and hosted restore; severity scale.</td></tr>
+<tr><td>20</td><td>_control/html/20_Threat_Model.html</td><td>Threats T-01 to T-20, their controls and evidence IDs; no independent assessment; conflicts carried forward.</td></tr>
+<tr><td>21</td><td>_control/html/21_Encryption.html</td><td>E-06 single DEK, E-08 no rotation, E-10 plaintext envelope, cipher-column count conflict.</td></tr>
+<tr><td>22</td><td>_control/html/22_Access_Control.html</td><td>CI secret absence; break-glass and step-up; G-41 super-admin reach; G-85 deny override.</td></tr>
+<tr><td>WUMI-QA-004</td><td>wumi-platform/docs/constitution/09-QUALITY-ASSURANCE/SECURITY-TESTING.md</td><td>Automated security test inventory; manual and absent areas; ten owed abuse cases; rules ST-01 to ST-04; cadence.</td></tr>
+<tr><td>WUMI-TEST-001</td><td>wumi-platform/docs/constitution/12-TEST-REGISTRY/SYSTEM-TEST-MATRIX.md</td><td>7-Nov layer counts; rule-to-file coverage; browser coverage and G-02; definition of a sufficient test.</td></tr>
+<tr><td>WUMI-QA-005</td><td>wumi-platform/docs/constitution/09-QUALITY-ASSURANCE/PERFORMANCE-TESTING.md</td><td>8-Nov microsecond floors; p50/p95 not measured; load-test plan not built.</td></tr>
+<tr><td>REMAINING</td><td>wumi-platform/docs/REMAINING.md</td><td>17-Nov and 18-Nov measurements; G-05 hosted PITR, G-30 rate limits, G-31 and G-76 gates; branch protection; claims the product may not make.</td></tr>
+<tr><td>TEST FILES</td><td>wumi-health/supabase/tests/ (directory listing, read-only)</td><td>92 files ending _test.sql; 01_migrations_smoke.sql; five race harnesses under race/; named files in the coverage map.</td></tr>
+<tr><td>ASSERTION CHECK</td><td>wumi-health/supabase/tests/consent_rls_test.sql; vault_stepup_test.sql</td><td>Assertion 19 is the too-short reason case returning reason_required; no reason-length assertion found in vault_stepup_test.sql.</td></tr>
+<tr><td>INTEGRATION</td><td>wumi-health/integration_test/ (directory listing, read-only)</td><td>Thirteen Dart files including consent, break-glass, audited cross-actor read, clinical loop and claim-flow journeys.</td></tr>
+<tr><td>CI</td><td>wumi-health/.github/workflows/ci.yml; wumi-platform/.github/workflows/ci.yml; wumi-platform/.github/workflows/e2e.yml</td><td>PHI gate self-test, fail-closed schema checkout, secret scan, dependency audit, pgTAP invocation and guarded e2e with skip notice.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>10. Open items and status statement</h2>
+<h3>Open items</h3>
+<ul>
+<li>No reconciliation of the four build censuses; no single authoritative dated baseline has been issued across all materials.</li>
+<li>The 91-executed versus 92-on-disk pgTAP file difference is unexamined.</li>
+<li>The inherited short-reason assertion conflict between the two test registries is unresolved.</li>
+<li>The stale secret-scan and dependency-audit entries in SECURITY-TESTING.md are uncorrected.</li>
+<li>No independent penetration test, TLS test, hosted restore drill, key-rotation rehearsal, p95 measurement, usability session or screen-reader session is in evidence.</li>
+<li>G-30 rate-limit verification at scale, the break-glass fourth-call denial test, branch protection and the three CI secrets remain open.</li>
+<li>Eight threats in the coverage map are NOT COVERED and twelve are PARTIAL; none is marked COVERED under the strict definition used here.</li>
+<li>The inherited September 2025 audit restatement and credential-rotation blockers remain open and gate the data room independently of this report.</li>
+</ul>
+<h3>Status statement</h3>
+<p>This is an evidence compilation produced by read-only inspection. It contains no test result generated by this session, no independent assessment and no assurance. Control and test statuses are carried forward from the sources named in section 9, with the conflicts and missing evidence stated in sections 5, 6 and 7. No figure in this report should be quoted as a passing control result without re-execution under a dated, labelled baseline.</p>
+</section>
+</body></html>

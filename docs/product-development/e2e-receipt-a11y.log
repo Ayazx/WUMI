@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [setup] › tests/auth.setup.ts:12:1 › authenticate as staff (7.1s)
+  ✓  2 [chromium] › tests/a11y.spec.ts:38:3 › a11y: /billing/b1000000-0000-0000-0000-000000000001/receipt has no serious or critical violations (4.9s)
+
+  2 passed (24.5s)

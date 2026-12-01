@@ -1,0 +1,96 @@
+/**
+ * Refusal codes are API contract (API-03): the RPC raises P0001 with a stable
+ * snake_case message and the UI must show a human sentence plus the code, never
+ * the bare code and never a generic "error" (WF-09).
+ */
+const human: Record<string, string> = {
+  not_authorized:
+    "Your role cannot open patient records. Ask a clinician or an administrator to look this up.",
+  not_authenticated: "Your session expired. Sign in again.",
+  lookup_input_required: "Type a CNIC or scan a card first.",
+  rate_limited:
+    "Too many requests from this account in this window. Nothing further was read or written. Wait until the window ends, then try once more.",
+  invalid_argument: "That value is not valid. Check it and try again.",
+  insufficient_authority: "You do not have permission for this action.",
+  not_found: "No matching record.",
+  patient_not_found: "No such patient record.",
+  contraindicated_blocked:
+    "Blocked by a safety check. A pharmacist must record a reason to proceed.",
+  already_claimed: "Someone else has already taken this item. Refresh the list.",
+  slot_taken:
+    "Someone else just took that time. Pick one of the alternative times below, or choose another day.",
+  conflict: "The record changed while you were working. Reload and try again.",
+  encounter_conflict:
+    "A colleague saved this encounter while you were writing. Reload to see their note — your text has not been saved.",
+  analyte_not_in_panel:
+    "That analyte is not part of the panel that was ordered. Add the test as its own order instead.",
+  step_up_required:
+    "That password was not accepted, so nothing was signed. Try again.",
+  reauth_required:
+    "Signing and dispensing need your own password. That one was not accepted, so nothing was written.",
+  reason_required: "A reason is required for this action.",
+  // Lab
+  empty_report: "A report with no results cannot be released. Enter at least one value.",
+  report_not_for_order: "That report does not belong to this order.",
+  unit_mismatch: "That unit does not match the analyte. Check the result's unit.",
+  invalid_interpretation:
+    "That abnormal flag is not one the database accepts (normal, low, high, or critical).",
+  invalid_priority: "That priority is not one the lab queue accepts.",
+  invalid_range: "A reference range needs both a low and a high, and low cannot exceed high.",
+  not_a_lab_member: "You are not a member of a laboratory, so the lab desk is not open to you.",
+  // Pharmacy
+  prescription_expired: "This prescription has expired. The prescriber has to issue a new one.",
+  prescription_not_dispensable:
+    "This prescription cannot be dispensed in its current state — check whether it was already filled or cancelled.",
+  no_refills_left: "No refills left. The prescriber has to authorise another one.",
+  over_dispense: "That is more than the prescribed quantity.",
+  unacknowledged_interaction:
+    "Every safety finding needs a recorded reason before this can be dispensed.",
+  safety_check_failed:
+    "The interaction check could not run, so nothing was dispensed. Try again; if it keeps failing, a pharmacist has to review outside the system.",
+  safety_findings_changed:
+    "The safety findings changed while you were reviewing. Reload and review them again.",
+  invalid_fulfillment_actor: "That kind of desk cannot fill this prescription.",
+  not_a_pharmacy_member:
+    "You are not a member of a pharmacy, so the pharmacy desk is not open to you.",
+  no_valid_targets: "No desk at this facility can receive this item.",
+  // Records and visits
+  encounter_not_editable:
+    "That visit is signed and closed. A change now needs an addendum, not an edit.",
+  encounter_not_found: "No such visit on this record.",
+  encounter_not_finalized:
+    "This visit is not signed yet, so it is edited rather than amended. Nothing was added.",
+  addendum_text_required: "Type the addendum before saving.",
+  linked_encounter_locked_or_invalid:
+    "The visit this belongs to is closed, so nothing can be added to it.",
+  invalid_encounter_class: "That visit type is not one the facility offers (for example AMB or EMER).",
+  invalid_visibility_scope: "That visibility scope is not one this record supports.",
+  unknown_practitioner: "That practitioner is not registered at this facility.",
+  // Requests and lists
+  invalid_quantity: "Quantity has to be a number greater than zero.",
+  invalid_arguments: "Some values were rejected. Check the fields and try again.",
+  range_too_large: "That date range is too wide to load. Narrow it and try again.",
+  too_many_ids: "Too many items were sent at once.",
+};
+
+/**
+ * A dropped connection is not a refusal. Every read and write in this app goes through
+ * the same client, so a dead network arrives here as a fetch error — and without this it
+ * rendered as "Something went wrong (TypeError: fetch failed)", which reads like a
+ * permission problem and sends people to the wrong person for help.
+ */
+const unreachable =
+  /fetch failed|failed to fetch|network|ECONNREFUSED|ECONNRESET|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|socket hang up/i;
+
+export function isUnreachable(code: string | undefined | null): boolean {
+  return !!code && unreachable.test(code);
+}
+
+export function refusal(code: string | undefined | null): string {
+  if (!code) return "Something went wrong. Try again.";
+  if (isUnreachable(code)) {
+    return `The workstation cannot reach the server, so nothing was read or saved. Check the connection and try again. (${code})`;
+  }
+  const sentence = human[code];
+  return sentence ? `${sentence} (${code})` : `Something went wrong (${code}).`;
+}

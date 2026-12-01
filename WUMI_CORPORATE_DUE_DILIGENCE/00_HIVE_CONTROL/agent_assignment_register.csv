@@ -1,0 +1,5 @@
+role,assignment,session_count,activation
+Chief Orchestrator,"central command, canonical facts, final approval",1,ACTIVE
+Domain Leads,12 domain leads as listed,12,REGISTERED
+Document Leads,one per document session,43,REGISTERED
+Independent Reviewers,"one per document, assigned at QA gate",43,QUEUE

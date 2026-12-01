@@ -1,0 +1,243 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Data Governance</p>
+<h1>Privacy Notice</h1>
+<p class="sub">A description of processing activities as actually designed and implemented in the Wumi platform, prepared for internal corporate due diligence. This is a design-posture document, not a compliance claim and not a notice approved for external publication.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-03-privacy-notice</div></div>
+<div class="meta-row"><div class="meta-label">Document lead</div><div class="meta-value">Privacy / data governance document lead</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Draft — not for external publication</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Purpose, scope and status of this notice</h2>
+<p class="lead">This notice records the personal-data processing that the Wumi platform is designed and built to perform. It describes the current engineering and design posture of an early-stage, pre-deployment product. It is written for the corporate due-diligence data room and is explicitly a draft.</p>
+<p><span class="tag">STATUS</span> Draft — not for external publication. This document has not been reviewed by counsel, has not been approved by a data-protection officer (none is appointed), and must not be issued to patients, clinicians, staff or regulators in its current form. It deliberately states where facts are unresolved rather than filling gaps with assumed answers.</p>
+<p>The platform is not in production use: the clinical workstation is not deployed, the marketing site is live on Vercel, and there are zero real clinics and zero paying customers. All demonstrated processing runs on seeded, fake data. Nothing in this notice should be read as a statement that processing of real patient data is currently occurring at scale. Sources: S7, S13, S28.</p>
+<p class="small">Every factual statement in this notice traces to the evidence appendix. Items with no supporting evidence are labelled TO BE CONFIRMED or OPEN and are not asserted as fact.</p>
+</section>
+
+<section>
+<h2>2. Who we are</h2>
+<p>The entity described in this notice is WUMI HEALTH (PRIVATE) LIMITED, a Pakistan private company limited by shares, incorporated 28 July 2025 under the Companies Act 2017. SECP Corporate Unique Identification No. 0302633; Registration No. H153884. Registered office: Office #B-101, Chiragh Din Arcade, Service Road East, Islamabad Expressway, Pakistan (the registered address on the tax/registration instrument, not a designated privacy contact point). Sources: LEG-01 to LEG-05; S17 p1; S18 p1.</p>
+<p>No data-protection officer has been appointed and no privacy contact channel has been verified. See section 16.</p>
+</section>
+
+<section>
+<h2>3. Categories of personal data</h2>
+<p class="lead">The platform uses a five-tier classification (C0–C4). The class drives the handling rule; it is an engineering control, not a legal classification.</p>
+<table>
+<thead><tr><th>Class</th><th>Examples</th><th>Implemented handling</th></tr></thead>
+<tbody>
+<tr><td>C4 · Clinical narrative</td><td>Encounter notes, assessment, result conclusions, reason narratives</td><td>Stored in `*_cipher` columns; decrypt only inside an authority-checking function; reads audited</td></tr>
+<tr><td>C3 · Identifiers</td><td>CNIC, phone, claim codes</td><td>`value_cipher` plus HMAC blind index for equality search; one vault-held pepper per identifier domain</td></tr>
+<tr><td>C2 · Demographics and schedule</td><td>Name, date of birth, gender, appointment times, practitioner identity</td><td>Plaintext in database; row-level-security scoped; masked in shared UI</td></tr>
+<tr><td>C2 · Financial</td><td>Invoice totals, payments, rail entries</td><td>Plaintext in database; RPC-only writes; audited</td></tr>
+<tr><td>C1 · Operational</td><td>Facility names, practitioner names, service catalog, reference catalogs</td><td>Plaintext; readable within the organisation</td></tr>
+<tr><td>C0 · Public</td><td>Marketing content</td><td>No special handling</td></tr>
+</tbody>
+</table>
+<p class="small">Important limitation: encryption is partial. Clinical narrative and national identifiers are encrypted; the demographic and scheduling envelope, financial amounts, numeric observations and much of the audit `old_data`/`new_data` are plaintext. The accurate statement is "clinical narrative and national identifiers are encrypted at rest with Vault-managed keys" — not "all PHI is encrypted". There is no AES-256 application-layer claim: the cipher in use is `pgp_sym_encrypt` with a single data key (E-06). Sources: PRIVACY.md §4; ENCRYPTION.md §§1–5; S2; S11; SEC-03; SEC-05; E-06.</p>
+</section>
+
+<section>
+<h2>4. Purposes of processing</h2>
+<p>Personal data is processed for the following purposes. The minimum-collection rule (P-06) states that a field with neither a care nor a billing purpose is not collected.</p>
+<ul>
+<li>Care — encounters, orders, e-prescribing, structured lab results published to the record, longitudinal patient timeline, PIN-gated patient vault.</li>
+<li>Billing — service catalog, invoices, invoice lines, payments; a 2.5% rails take accrues with each payment in the current build.</li>
+<li>Operations — scheduling and appointments, lab and pharmacy inboxes, facility administration, notifications, referral/routing tables.</li>
+<li>Safety — drug-interaction checking and contraindication hard-stop at dispense; break-glass access logging.</li>
+<li>Audit — an append-only audit log records create/update/delete and cross-patient read actions, who, when, and old-to-new values.</li>
+</ul>
+<p class="small">Safety and audit are purposes in their own right, but the contraindication policy is unsigned pending a named clinical safety officer (G-68/G-82), and append-only holds against application roles only — a database owner or superuser can disable a trigger. Sources: PRIVACY.md §2/§5; SYSTEM-INVENTORY.md; DATABASE-INVENTORY.md; S7; CLIN-01; CLIN-03; CLIN-04.</p>
+</section>
+
+<section>
+<h2>5. Data subjects</h2>
+<table>
+<thead><tr><th>Group</th><th>Role in the platform</th><th>Representative data</th></tr></thead>
+<tbody>
+<tr><td>Patients</td><td>Holder of the consent-governed, CNIC-anchored record</td><td>Identity, demographics, clinical record, vault items, consent and access history</td></tr>
+<tr><td>Clinicians and clinical staff</td><td>Doctor, nurse and related roles producing and reading the record</td><td>Practitioner identity, facility membership, encounters and orders authored, audit actor</td></tr>
+<tr><td>Other staff and administrators</td><td>Reception, facility admin, admin and super-admin roles</td><td>Account, role and permission overrides, billing actions, audit actor</td></tr>
+<tr><td>Lab and pharmacy actors</td><td>Lab and pharmacist roles claiming orders/prescriptions and writing results or dispenses</td><td>Inbox activity, results, dispense records, override reasons</td></tr>
+</tbody>
+</table>
+<p>Seven role shells exist (patient, doctor, nurse, lab, pharmacist, admin, super-admin). Staff authenticate with password plus TOTP multi-factor; patients are deliberately exempt from the MFA gate. Sources: S7; S8; brief §§4–5; PRIVACY.md §1.</p>
+</section>
+
+<section>
+<h2>6. Lawful-basis posture — explicitly unresolved</h2>
+<p class="lead">Pakistan data-protection law status is unresolved. This notice sets out a design posture and makes no claim of compliance with any law.</p>
+<p><span class="tag">PENDING LEGAL</span> The status and form of the Pakistan Personal Data Protection Bill, the operation of PECA 2016, data-localisation requirements, breach-notification duties and cross-border rules have not been determined by counsel. The record shows the PDPB as a 2023 draft, PECA 2016 as de facto, and no localisation requirement in force — but this is an internal, unverified assertion, not a legal opinion. No counsel opinion on PDPB, PECA, residency or breach duties exists in the evidence set.</p>
+<p>The product models PDPB-style, granular, revocable consent. That is an engineering design choice, not a determination that consent is the lawful basis, and not a compliance claim. There is no lawful-basis matrix per purpose or per data class. Whether a Wumi deployment would make the company a HIPAA covered entity or business associate is also undetermined; no HIPAA claim may appear in any material.</p>
+<p>No document, deck or website may state a compliance certification. The accurate position is: controls are built; legal determination and certification are not done. Sources: PRIVACY.md §3; LEG-09; REG-06; S4 #9; S6 §J; 00.6 gap register dd-01/dd-03; SEC-08 risk R-15.</p>
+</section>
+
+<section>
+<h2>7. Recipients</h2>
+<p class="lead">Recipients fall into in-product actors and external processors. The processor chain is not evidenced; unknown processors are marked TO BE CONFIRMED.</p>
+<table>
+<thead><tr><th>Recipient</th><th>What they receive</th><th>Status / control</th></tr></thead>
+<tbody>
+<tr><td>Treating clinics and clinicians</td><td>Consent-gated projections of the patient record scoped to the encounter and category</td><td>In-product; enforced by row-level security and consent checks</td></tr>
+<tr><td>Labs</td><td>Claimed service orders and relevant identifiers; publish structured results back to record</td><td>In-product; minimum necessary by design (P-11)</td></tr>
+<tr><td>Pharmacies</td><td>Claimed prescriptions and relevant identifiers; dispense records and interaction-override reason</td><td>In-product; drug-name masking before claim is NOT working — do not rely on it</td></tr>
+<tr><td>Supabase (Postgres, Auth, Storage, Vault)</td><td>Hosts the database, identity, private file buckets and key material</td><td>Evidenced as the technology stack; DPA/subprocessor status and contract terms TO BE CONFIRMED</td></tr>
+<tr><td>Hosting / cloud region</td><td>Infrastructure for any hosted deployment</td><td>Region undecided ([PENDING LEGAL]); hosted demo project exists; workstation not deployed — TO BE CONFIRMED</td></tr>
+<tr><td>AI / model providers</td><td>None. AI processing is not implemented.</td><td>None today; any future provider would be TO BE CONFIRMED and requires a PHI-permitted provider with signed terms</td></tr>
+<tr><td>Messaging / SMS providers</td><td>None. WhatsApp and SMS gateways are absent or blocked.</td><td>None today; signature algorithm for the WhatsApp flow is unverified — TO BE CONFIRMED</td></tr>
+<tr><td>All other processors and subprocessors</td><td>Unknown</td><td>TO BE CONFIRMED — no processor register exists (G-46); no DPA/subprocessor inventory evidenced</td></tr>
+</tbody>
+</table>
+<p>Design rule P-11 requires a third-party processor to receive the minimum data needed for its function, never a chart dump, and requires contractual controls as a prerequisite. That rule cannot currently be verified because the processor register does not exist. No clinical data is designed to leave the tenant for research, analytics or model training (P-10, G-47). Sources: PRIVACY.md §2/§6; ENCRYPTION.md; SYSTEM-INVENTORY.md; DATABASE-INVENTORY.md; G-46; G-47; S7; REMAINING.md §Walls; 00.6 dd-04.</p>
+</section>
+
+<section>
+<h2>8. Retention posture</h2>
+<p class="lead">There is no implemented retention schedule. This is an open item, not a period that can be stated.</p>
+<p>No retention period has been set for any data class — clinical, billing, audit or logs. The governing determination is marked PENDING LEGAL and PENDING FOUNDER, and the retention family of gaps (G-42 retention, G-44 deletion/anonymisation, G-50 legal hold, G-66 numeric observations in plaintext) is unresolved. In practice data is kept by default. The archive tier is explicitly not a retention mechanism.</p>
+<p>Deletion is a request-and-review process, not a cascading delete (P-12): a clinical record carries retention obligations that engineering must not unilaterally shorten. No deletion/anonymisation workflow exists; requests are handled manually (G-44). Sources: PRIVACY.md §2/§3/§6; REMAINING.md §Needs a person; G-42/G-44/G-50/G-66; 00.6 dd-05; SEC-06.</p>
+</section>
+
+<section>
+<h2>9. International transfers</h2>
+<p>No international transfer of personal data is knowingly performed: there is no deployed production clinical service and no clinical data is designed to leave the tenant. However, the cross-border position is unresolved.</p>
+<p><span class="tag">PENDING LEGAL</span> Cross-border transfer of PHI (AI providers and cloud region) is undetermined, which would govern whether any offshore provider may see PHI at all. No transfer map exists, and the hosted region decision is recorded as [PENDING LEGAL]. The hosted demo project's region and any future deployment region are TO BE CONFIRMED. Sources: PRIVACY.md §3; S13 DEPLOY.md [PENDING LEGAL]; 00.6 dd-07; missing-evidence list in 00.4 §6.</p>
+</section>
+
+<section>
+<h2>10. Data-subject rights and how to exercise them</h2>
+<p class="lead">Some rights are technically implemented; the mechanisms for exercising others do not yet exist. Each is stated at its true status.</p>
+<table>
+<thead><tr><th>Right</th><th>Current position</th><th>How it is exercised</th></tr></thead>
+<tbody>
+<tr><td>Access / know who accessed my record</td><td>Implemented in the read path</td><td>Patients can view their own access history via `api_get_my_access_history`, including why access occurred. Access without a recorded reason is treated as a defect (P-08). Staff cannot see who else viewed a chart by default — that is a separate capability.</td></tr>
+<tr><td>Withdraw consent</td><td>Implemented</td><td>Consent is scoped and revocable; revocation takes effect on the next read because the check lives inside the read path, not cached at login (P-07). Denial always wins over role defaults and grants.</td></tr>
+<tr><td>Portability / export of my record</td><td>Not implemented — OPEN</td><td>No general record-export path exists (G-43). Individual reports and prescriptions can be viewed/downloaded in the patient app, but this is not a full portability export. When exports do exist, P-09 requires the notice version in force to travel with the export.</td></tr>
+<tr><td>Erasure / deletion request</td><td>Request-and-review only — OPEN</td><td>No self-service deletion and no anonymisation workflow (G-44). A request would be handled manually under P-12, balanced against clinical retention. The correct shape of this right versus clinical retention is legally unresolved.</td></tr>
+<tr><td>Know which notice I accepted</td><td>Recorded but not surfaced — OPEN</td><td>`pdpb_consents` stores the notice version, timestamp and IP per acceptance, and version changes create a new row rather than editing the old one. The version history is not visible to the patient in the app (G-45).</td></tr>
+<tr><td>Object / complain / other statutory rights</td><td>TO BE CONFIRMED</td><td>No rights catalogue has been settled, because the applicable law and lawful basis are undetermined. No regulator or DPO contact is established — see section 16.</td></tr>
+</tbody>
+</table>
+<p class="small">Acceptance of the notice is itself recorded: `pdpb_consents` holds `privacy_notice_version`, `consented_at` and `ip_address` per user. Sources: PRIVACY.md §§1–2/§5/§6/§7; G-42–G-46; SEC-01; S7; DATABASE-INVENTORY.md.</p>
+</section>
+
+<section>
+<h2>11. Consent mechanics</h2>
+<p>Consent in Wumi is a gate evaluated at the moment of access, not a one-time checkbox.</p>
+<ul>
+<li>Scope: `consents` is scoped across the whole record, encounters, labs and prescriptions. `record_shares` and `vault_grants` add targeted sharing.</li>
+<li>Enforcement: every read is checked through authority helpers (`authz.has_patient_access`, `has_category_consent`, `has_open_posture_access`, `has_live_vault_grant`). Consent denial-always-wins is enforced in row-level security, not in the application, and per-user grants and denials sit over role defaults.</li>
+<li>Revocation: effective on the next read (P-07), because the check is in the read path and is not cached at login.</li>
+<li>Patient-held vault: `vault_items`, `vault_grants`, `vault_pin` with step-up re-authentication. A patient can hold a record item closed even from a treating clinician.</li>
+<li>Notice acceptance: versioned through `pdpb_consents`; a change to the notice creates a new row rather than overwriting prior acceptance.</li>
+</ul>
+<p class="small">Design note: consent is a product control modelled on PDPB-style rules. Whether consent is the legally correct lawful basis is undetermined (section 6). Family-level consent resolution in the clinician summary is deliberately absent pending a consent decision. Sources: PRIVACY.md §1/§2/§3; SEC-01; S2; S8; REMAINING.md §Needs a person.</p>
+</section>
+
+<section>
+<h2>12. Break-glass disclosure</h2>
+<p>Break-glass access exists for emergency situations and is governed by `break_glass_grants`: a reason of at least 10 characters is required, access is rate-limited to at most 3 per hour, it is audited, and it is visible to the patient. The design principle is that break-glass is visible to the patient by design — the deterrent is disclosure, not secrecy. Every read that decrypts C4 data writes an audit row, and access without a reason (break-glass) is treated as a defect (P-08).</p>
+<p><span class="tag">OPEN</span> The controls are designed and implemented, but the Break-Glass Procedure itself is not approved: there is no authorisation record or sign-off (G-65/G-07; dd-19). The governance procedure must be ratified before this section can describe an authorised process. Sources: PRIVACY.md §1/§5; S7; 00.6 dd-19.</p>
+</section>
+
+<section>
+<h2>13. Automated decision-making</h2>
+<p>There is no automated decision-making and no profiling. AI is not implemented: the AI constitution is "design in force · implementation absent", AI Phases 10–12 (encounter drafts, record summaries, interaction-checker support) are planned and unbuilt, and no model output enters the clinical record today. No model is trained on patient data, and no clinical data leaves the tenant for analytics or model training (P-10, G-47).</p>
+<p class="small">Do not describe "Ambient AI Scribe", analytics or data-licensing as current capabilities; legacy application text that does so is contradicted by the build evidence and is quarantined. Sources: S10; S2; CLIN-05; S12 P-10; G-47; SEC-06; canonical facts §5.</p>
+</section>
+
+<section>
+<h2>14. Security measures</h2>
+<p class="lead">The following are implemented controls. They are stated precisely, including their limits.</p>
+<ul>
+<li>Row-level security on every PHI table, with per-operation, authenticated-user-only policies and role defaults plus per-user grants and denials; denial always wins.</li>
+<li>Consent enforced in the database at read time, not in the client; the role in the login token selects only the UI shell, while every permission is resolved live against the database.</li>
+<li>Append-only audit log recording create, update, delete and cross-patient read with actor taken server-side from the session. Append-only holds against application roles; a database owner or superuser can disable a trigger, and cryptographic tamper-evidence is not built.</li>
+<li>Keys held in Supabase Vault, never in source, migrations, logs or fixtures; a missing key raises an error rather than returning plaintext or NULL. Decryption occurs only inside a `SECURITY DEFINER` function that has already checked authority.</li>
+<li>Partial field encryption: `pgp_sym_encrypt` for C4 clinical narrative and `value_cipher` for C3 identifiers, with HMAC blind indexes (separate peppers) for CNIC and claim-code equality search. The demographic, scheduling and financial envelope is not encrypted.</li>
+<li>Staff multi-factor authentication (password plus TOTP) is enforced before role routing; patients are exempt. Private storage buckets are reached via short-lived signed URLs.</li>
+</ul>
+<p><span class="tag">LIMITS</span> There is one data key for all PHI (E-06), the largest cryptographic gap: one key compromise exposes all tenants. Ciphertext binding to its row is fixed only for `patient_identifiers`; the other 17 cipher columns remain unbound (E-07). There is no key-rotation procedure or versioning (E-08), no KMS/HSM (E-09), and no automated check preventing a new clinical column from being stored in plaintext (E-12). Do not claim "AES-256", "all PHI encrypted", or cryptographic tamper-evidence. Sources: ENCRYPTION.md §§1–7; PRIVACY.md §5; SYSTEM-INVENTORY.md; S7; S11; SEC-01/03/05/08; E-06–E-12.</p>
+</section>
+
+<section>
+<h2>15. Children's data</h2>
+<p><span class="tag">OPEN</span> No evidence was found of a children's-data policy, an age threshold, a guardian-consent flow, or any special handling for minors. The classification and consent model is age-agnostic. Whether the platform will process children's data, and if so under what conditions and with what safeguards, is TO BE CONFIRMED. No statement about children's data should be published until this is settled. Sources: PRIVACY.md (no provision); DATABASE-INVENTORY.md (no age/guardian fields evidenced); 00.4 §6 missing-evidence list.</p>
+</section>
+
+<section>
+<h2>16. Contact channel</h2>
+<p><span class="tag">TO BE CONFIRMED</span> No privacy contact email, phone, form or postal address has been verified in the evidence set, and no data-protection officer has been appointed. Do not invent one.</p>
+<p>Placeholder for completion: privacy contact [TO BE CONFIRMED — no verified channel]; data-protection officer [NONE APPOINTED]; postal address for privacy enquiries [TO BE CONFIRMED]. The registered office of WUMI HEALTH (PRIVATE) LIMITED is recorded in section 2 but is a registration address, not a designated privacy contact point. Sources: LEG-05; absence of any contact channel across S1–S30; 00.4 §6; 00.6 dd-01/dd-03.</p>
+</section>
+
+<section>
+<h2>17. Maturity and limitations</h2>
+<p class="lead">This notice describes a pre-production design posture. Its evidential base is engineering documentation and repository measurement, not legal review or external audit.</p>
+<ul>
+<li>Pre-deployment: no real clinics, no paying customers, no production clinical processing; all demonstration data is seeded and fake.</li>
+<li>No legal determination: applicable data law, lawful basis, residency, breach-notification duty and cross-border rules are unresolved; no counsel opinion exists.</li>
+<li>No governance appointments: no DPO, no clinical safety officer, no registered privacy contact.</li>
+<li>No registers or schedules: no processor register, no retention schedule, no breach register, no transfer map, no completed DPIA, no de-identification method.</li>
+<li>Partial technical controls: partial field encryption, single data key, unsigned break-glass procedure, no export or deletion workflow, notice version not visible to patients.</li>
+<li>Evidence quality: build-census figures conflict across dated measurement sets; the latest baseline (18 November 2026) is 91 pgTAP files / 1,617 assertions, 55 Playwright tests (20 axe routes), Dart 1,002.</li>
+<li>Inherited diligence blockers: accountant restatement of the September 2025 audit and rotation of exposed credentials remain open and affect the whole data room.</li>
+</ul>
+<p>This document must not be used to assert compliance, to support a certification, or as an external-facing privacy notice until every item in section 18 is closed and the document is re-issued under legal review. Sources: S7; S13; S20; S25–S27; 00.4 §§1/5/6; 00.6 §§2–3.</p>
+</section>
+
+<section>
+<h2>18. Items to complete before external publication</h2>
+<table>
+<thead><tr><th>#</th><th>Item that must be completed</th><th>Current status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Counsel determination of applicable Pakistan data law, lawful basis per purpose, breach-notification duty and data-localisation status</td><td>OPEN — PENDING LEGAL; no opinion in evidence</td></tr>
+<tr><td>2</td><td>HIPAA covered-entity / business-associate determination for any US customers; BAA position</td><td>OPEN — PENDING LEGAL</td></tr>
+<tr><td>3</td><td>Appoint a data-protection officer and establish a verified privacy contact channel</td><td>OPEN — none appointed; placeholder only</td></tr>
+<tr><td>4</td><td>Processor and subprocessor register with DPA / contract status for each vendor, including the hosting provider</td><td>OPEN — G-46; no register evidenced</td></tr>
+<tr><td>5</td><td>Retention and deletion schedule per data class, enforced by a job; legal-hold rule</td><td>OPEN — G-42/G-44/G-50; PENDING LEGAL + FOUNDER</td></tr>
+<tr><td>6</td><td>Export / portability path for patients, carrying the notice version at export</td><td>OPEN — G-43; P-09 rule defined, path absent</td></tr>
+<tr><td>7</td><td>Breach register, incident runbook with a determined notification recipient and deadline, and a rehearsal record</td><td>OPEN — no breach register or drill</td></tr>
+<tr><td>8</td><td>Cross-border transfer map and a decided hosting region</td><td>OPEN — no map; region [PENDING LEGAL]</td></tr>
+<tr><td>9</td><td>Children's-data policy, age threshold and guardian-consent determination</td><td>OPEN — no provision</td></tr>
+<tr><td>10</td><td>Ratify the Break-Glass Procedure with authorisation record and sign-off</td><td>OPEN — G-65/G-07; dd-19</td></tr>
+<tr><td>11</td><td>Surface the accepted notice version to the patient in the app</td><td>OPEN — G-45</td></tr>
+<tr><td>12</td><td>Resolve the cryptographic gaps before making any strengthened security claim: single DEK, unbound cipher columns, no rotation, no KMS, no plaintext-column gate</td><td>OPEN — E-06/E-07/E-08/E-09/E-12</td></tr>
+<tr><td>13</td><td>Independent QA review of this notice at the QA gate; reconcile any conflicts with sibling data-governance documents</td><td>OPEN — not yet reviewed</td></tr>
+<tr><td>14</td><td>Clear inherited data-room blockers: audit restatement and credential rotation</td><td>OPEN — R-01/R-02; gates whole data room</td></tr>
+</tbody>
+</table>
+<p class="small">Publication rule: no external-facing privacy notice may be issued while any item above is open, and no compliance certification may be stated even after closure without explicit legal sign-off.</p>
+</section>
+
+<section>
+<h2>19. Evidence appendix</h2>
+<p class="lead">Sources inspected read-only for this notice. S-codes follow the master evidence register; internal document names are given where no S-code applies.</p>
+<table>
+<thead><tr><th>Reference</th><th>Source</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>S17 / S18</td><td>SECP incorporation letter; tax registration H153884</td><td>Company identity, incorporation, registration number, registered office (section 2)</td></tr>
+<tr><td>LEG-01–LEG-05</td><td>00.3 Evidence Register</td><td>Canonical corporate identity facts</td></tr>
+<tr><td>LEG-09 / REG-06</td><td>00.3 Evidence Register; S4/S6</td><td>Unresolved Pakistan data law, residency and breach duties (section 6)</td></tr>
+<tr><td>PRIVACY.md</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/PRIVACY.md · WUMI-SEC-006 v1.0</td><td>Consent mechanics, data subjects' rights, P-06–P-12, C0–C4 classes, legal-unresolved table, gaps G-42–G-47, break-glass, access transparency (sections 3, 5, 6, 7, 10, 11, 12, 13)</td></tr>
+<tr><td>ENCRYPTION.md</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/ENCRYPTION.md · WUMI-SEC-004 v1.0</td><td>Key hierarchy, 18 cipher columns, plaintext fields, E-01–E-17 weaknesses, no AES-256 claim (sections 3, 14)</td></tr>
+<tr><td>SYSTEM-INVENTORY.md</td><td>wumi-platform/docs/constitution/01-CURRENT-STATE/SYSTEM-INVENTORY.md · WUMI-CS-001 v1.0</td><td>Stack, components, verified end-to-end flows, absent capabilities, roles and MFA (sections 4, 5, 7, 14)</td></tr>
+<tr><td>DATABASE-INVENTORY.md</td><td>wumi-platform/docs/constitution/01-CURRENT-STATE/DATABASE-INVENTORY.md · WUMI-CS-002 v1.0</td><td>Schemas, 60 domain tables, consent/vault/audit tables, RLS and audit rules, known gaps (sections 4, 7, 10, 15)</td></tr>
+<tr><td>REMAINING.md</td><td>wumi-platform/docs/REMAINING.md · measured 2026-11-17/18</td><td>Retention family, G-41/G-82/G-85, external dependency walls, latest measurement baseline, claim restrictions (sections 7, 8, 13, 17)</td></tr>
+<tr><td>S2 / S7 / S8 / S10 / S11 / S12 / S13</td><td>BUILD_FACTS; REMAINING; SYSTEM-INVENTORY; AI-CONSTITUTION; ENCRYPTION; PRIVACY; DEPLOY</td><td>Build and security facts, AI-absent status, deployment status (sections 1, 6, 7, 11, 13, 14, 17)</td></tr>
+<tr><td>00.4 Canonical Facts</td><td>_control/html/00.4_Canonical_Facts.html</td><td>Admission rule, VERIFIED/MISSING sets, dead-number and wording constraints, missing-evidence list (sections 1, 6, 9, 15, 17)</td></tr>
+<tr><td>00.3 Evidence Register</td><td>_control/html/00.3_Evidence_Register.html</td><td>Claim IDs, source provenance, cross-source conflicts (throughout)</td></tr>
+<tr><td>00.6 Gaps and Risk Register</td><td>_control/html/00.6_Gaps_and_Risk_Register.html</td><td>Privacy gaps dd-03–dd-09, gating blockers, severity risks R-01/R-02/R-15 (sections 6, 7, 12, 17, 18)</td></tr>
+<tr><td>Briefing extract</td><td>vault/00_inbox/Wumi-Health-Stack-Briefing.extract.md</td><td>Architectural thesis, consent engine, roles, encryption correction (sections 4, 5, 14)</td></tr>
+</tbody>
+</table>
+<p class="small">Read-only sources: no source file was modified. No credential values are reproduced. No DPO, email, postal address, certification or compliance status has been invented.</p>
+</section>
+</body></html>

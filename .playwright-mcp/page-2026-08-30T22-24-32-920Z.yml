@@ -1,0 +1,161 @@
+- generic [ref=f1e2]:
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - link "Skip to content" [ref=f1e3] [cursor=pointer]:
+    - /url: "#main"
+  - main [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]:
+        - link "Wumi Health — home" [ref=f1e7] [cursor=pointer]:
+          - /url: /
+          - img "Wumi Health" [ref=f1e8]
+        - navigation "Primary" [ref=f1e9]:
+          - link "Product" [ref=f1e10] [cursor=pointer]:
+            - /url: /
+          - link "Security" [ref=f1e11] [cursor=pointer]:
+            - /url: /security
+          - link "About" [ref=f1e12] [cursor=pointer]:
+            - /url: /about
+          - link "Contact" [ref=f1e13] [cursor=pointer]:
+            - /url: /contact
+        - generic [ref=f1e14]:
+          - button "Switch to light theme" [ref=f1e15] [cursor=pointer]
+          - link [ref=f1e16] [cursor=pointer]:
+            - /url: /signin
+            - button "Sign In" [ref=f1e17]
+          - link [ref=f1e19] [cursor=pointer]:
+            - /url: /request-demo
+            - button "Request a demo" [ref=f1e20]
+      - generic [ref=f1e22]:
+        - heading [level=1] [ref=f1e23]:
+          - generic "Consent is" [ref=f1e24]:
+            - generic [ref=f1e25]: Consent
+            - generic [ref=f1e26]: is
+          - text: enforced in the database, not an app setting.
+        - paragraph [ref=f1e28]: 748 passing database security assertions guard who sees a record. Here is how the model works — and what we have not shipped.
+      - generic [ref=f1e30]:
+        - heading "Three rules the patient" [level=2] [ref=f1e31]:
+          - generic [ref=f1e32]: Three
+          - generic [ref=f1e33]: rules
+          - generic [ref=f1e34]: the
+          - generic [ref=f1e35]: patient
+        - generic [ref=f1e36]:
+          - generic [ref=f1e38]:
+            - heading "The patient grants access" [level=3] [ref=f1e40]
+            - generic [ref=f1e41]:
+              - paragraph [ref=f1e42]: Role defaults plus per-patient grants decide who sees a record. A clinician sees what their role allows — no more, and only while the patient keeps the grant open.
+              - paragraph [ref=f1e43]: Row-level security + per-patient grants
+          - generic [ref=f1e45]:
+            - heading "Denial always wins" [level=3] [ref=f1e47]
+            - generic [ref=f1e48]:
+              - paragraph [ref=f1e49]: A patient denial overrides any role default. There is no override path, no admin back door — the refusal is enforced where the data lives.
+              - paragraph [ref=f1e50]: Enforced in the database itself
+          - generic [ref=f1e52]:
+            - heading "Every read is audited" [level=3] [ref=f1e54]
+            - generic [ref=f1e55]:
+              - paragraph [ref=f1e56]: An append-only audit trail covers 26 tables. When someone reads a record, that read becomes an entry that cannot be edited or removed.
+              - paragraph [ref=f1e57]: 26 tables, append-only
+      - generic [ref=f1e61]:
+        - heading "Numbers you can test at the demo" [level=2] [ref=f1e62]:
+          - generic [ref=f1e63]: Numbers
+          - generic [ref=f1e64]: you
+          - generic [ref=f1e65]: can
+          - generic [ref=f1e66]: test
+          - generic [ref=f1e67]: at
+          - generic [ref=f1e68]: the
+          - generic [ref=f1e69]: demo
+        - paragraph [ref=f1e70]: These run against the live database on every deploy. Ask us to break a rule in front of you — we will.
+        - generic [ref=f1e71]:
+          - generic [ref=f1e72]:
+            - generic [ref=f1e77]:
+              - generic [ref=f1e78]: "7"
+              - generic [ref=f1e80]: "4"
+              - generic [ref=f1e82]: "8"
+            - paragraph [ref=f1e84]: passing database security assertions
+          - generic [ref=f1e85]:
+            - generic [ref=f1e90]:
+              - generic [ref=f1e91]: "4"
+              - generic [ref=f1e93]: "0"
+            - paragraph [ref=f1e95]: tables under row-level security
+          - generic [ref=f1e96]:
+            - generic [ref=f1e101]:
+              - generic [ref=f1e102]: "2"
+              - generic [ref=f1e104]: "6"
+            - paragraph [ref=f1e106]: tables with immutable audit
+          - generic [ref=f1e107]:
+            - generic [ref=f1e108]: PHI
+            - paragraph [ref=f1e109]: encrypted at rest — free-text fields
+      - generic [ref=f1e112]:
+        - generic [ref=f1e113]:
+          - heading "What we don’t claim yet" [level=2] [ref=f1e114]:
+            - generic [ref=f1e115]: What
+            - generic [ref=f1e116]: we
+            - generic [ref=f1e117]: don’t
+            - generic [ref=f1e118]: claim
+            - generic [ref=f1e119]: yet
+          - paragraph [ref=f1e121]: Five features sit on the roadmap. Each one is named here, and each one is not claimed until they ship.
+        - generic [ref=f1e122]:
+          - list [ref=f1e124]:
+            - listitem [ref=f1e125]: Billing
+            - listitem [ref=f1e126]: Messaging
+            - listitem [ref=f1e127]: Scheduling
+            - listitem [ref=f1e128]: Analytics
+            - listitem [ref=f1e129]: Patient app
+          - paragraph [ref=f1e131]: not claimed until they ship.
+      - generic [ref=f1e133]:
+        - heading "Ask us anything" [level=2] [ref=f1e134]:
+          - generic [ref=f1e135]: Ask
+          - generic [ref=f1e136]: us
+          - generic [ref=f1e137]: anything
+        - generic [ref=f1e139]:
+          - link [ref=f1e141] [cursor=pointer]:
+            - /url: /request-demo
+            - button "Request a demo" [ref=f1e142]
+          - paragraph [ref=f1e143]: Your patient data never touches this page — there’s no form storing it here.
+      - generic [ref=f1e144]:
+        - generic [ref=f1e146]:
+          - generic [ref=f1e147]:
+            - heading "Bring your clinic onto the record" [level=2] [ref=f1e148]
+            - paragraph [ref=f1e149]: See a live product and the security posture behind it — 20 minutes, your clinic's actual day.
+          - generic [ref=f1e150]:
+            - link "Request a demo" [ref=f1e151] [cursor=pointer]:
+              - /url: /request-demo
+            - link "Talk to the Team" [ref=f1e152] [cursor=pointer]:
+              - /url: /contact
+        - generic [ref=f1e155]:
+          - generic [ref=f1e156]:
+            - generic [ref=f1e157]:
+              - link "Wumi Health home" [ref=f1e158] [cursor=pointer]:
+                - /url: /
+                - img "Wumi Health" [ref=f1e159]
+              - paragraph [ref=f1e160]: One consent-governed health record for every Pakistani patient — with labs and pharmacies on the same rails.
+              - paragraph [ref=f1e161]: Pre-seed build · 6 of 13 phases closed · Pakistan first
+            - navigation "Product" [ref=f1e162]:
+              - heading "Product" [level=3] [ref=f1e163]
+              - list [ref=f1e164]:
+                - listitem [ref=f1e165]:
+                  - link "Product" [ref=f1e166] [cursor=pointer]:
+                    - /url: /
+                - listitem [ref=f1e167]:
+                  - link "Security" [ref=f1e168] [cursor=pointer]:
+                    - /url: /security
+                - listitem [ref=f1e169]:
+                  - link "Request a demo" [ref=f1e170] [cursor=pointer]:
+                    - /url: /request-demo
+            - navigation "Company" [ref=f1e171]:
+              - heading "Company" [level=3] [ref=f1e172]
+              - list [ref=f1e173]:
+                - listitem [ref=f1e174]:
+                  - link "About" [ref=f1e175] [cursor=pointer]:
+                    - /url: /about
+                - listitem [ref=f1e176]:
+                  - link "Contact" [ref=f1e177] [cursor=pointer]:
+                    - /url: /contact
+          - generic [ref=f1e178]:
+            - generic [ref=f1e179]:
+              - link "Wumi Health on X" [ref=f1e180] [cursor=pointer]:
+                - /url: https://x.com/WumiHealth
+                - text: "@WumiHealth"
+              - paragraph [ref=f1e183]: Made in Pakistan
+            - paragraph [ref=f1e184]: © 2026 Wumi Health. All rights reserved.

@@ -1,0 +1,67 @@
+# What remains
+
+**Last measured 2026-11-17, from a clean `db reset`:** 183 migrations · 87 pgTAP files / 1566 assertions
+· 42 Playwright tests / 20 axe routes · Dart 1002 tests (1 skipped) · 15 asserted demo screenshots.
+The authoritative gap status is `constitution/13-ROADMAP/ARCHITECTURAL-GAPS.md` §14. The one-line
+"how to see it" for every package is in `docs/operations/HOW-TO-SEE.md`.
+
+The backend-completion program's buildable packages have landed. What follows is **not** backend work
+that an agent can finish unaided: each item is a wall, a decision, or frontend/operational polish.
+
+## Needs a person, not more code
+
+- **G-85 — who may DENY a permission.** `api_admin_set_override` subset-checks grants but not denies,
+  and deny wins. A global admin can lock a facility's only admin out. Four options, a recommendation
+  and the six proving assertions are in `docs/decisions/G-85-deny-override.md`. Unsigned, no code changed.
+- **G-82 / P-13 — contraindication policy.** The database already hard-stops contraindicated dispenses
+  (`dispense_test.sql` assertion 15); the stale premise was that the RPC accepts an override. The live
+  defect is that `errors.ts` and `API-STANDARDS.md` promise an override path the RPC refuses. Needs a
+  named clinical safety officer (G-68) to sign one of the two options in
+  `docs/clinical/CONTRAINDICATION-POLICY.md`. Then enforce the chosen severity-specific refusal.
+- **G-41 — super-admin reach.** Measured, not narrowed: `docs/security/SUPER-ADMIN-REACH.md` lists the
+  30 RPCs a global membership reaches and 7 of 18 permissions it holds everywhere. Three proposals,
+  none implemented.
+- **G-63 — terminology reviewer.** Append-only review records and the `terminology.review` permission
+  ship; no named clinical reviewer has been granted it.
+- **Retention family.** G-42 retention, G-44 deletion/anonymisation, G-47 de-identification, G-50 legal
+  hold, G-66 numeric observations in plaintext, each with a one-page note in `docs/decisions/`. Legal
+  or product rulings, not code. The archive tier (G-48) is deliberately **not** retention.
+- **Family-level consent (G-06 tail).** The merge pointer, RPCs, family reads and `/merge` desk ship.
+  The resolver in the clinician summary/care thread is deliberately absent: a family-wide summary would
+  read a duplicate's rows under a consent never granted for them. Needs a consent decision.
+- **G-24 — Urdu/RTL on the workstation.** Mobile is localised; the web is English-only. Market decision.
+
+## Walls — no code here moves them
+
+- **G-07 NADRA.** `nadra.gov.pk` 403; `nishan.nadra.gov.pk` geo-fenced. Licence, sandbox, pricing,
+  N-3 sub-tenancy answer, consent wording, legal review. Adapter ships `disabled`; registration does
+  not depend on it (ADR-0010/0011).
+- **G-15 WhatsApp.** Meta business verification, phone registration, template approvals; signature
+  algorithm `[UNVERIFIED]`.
+- **G-69…G-74 AI.** PHI-permitted provider with signed terms, evaluation dataset, named reviewer.
+- **G-05 hosted PITR.** Local restore rehearsal PASS; hosted PITR unmeasured. A hosted project now
+  exists for the demo, but no PITR drill has been run against it.
+- **G-76 e2e required check.** Needs `WUMI_SCHEMA_TOKEN` + `WUMI_SCHEMA_REPO`.
+- **G-31 CI PHI gate.** The script now fails closed, but CI needs the secret `WUMI_SCHEMA_REPO_TOKEN`
+  to check out the sibling schema repo. Until it is created, CI fails rather than silently skipping SQL.
+- **Branch protection** is not applied — needs repo admin.
+
+## Frontend and operational polish (no backend rule change)
+
+- Outbox status has an RPC but no staff desk (`docs/operations/HOW-TO-SEE.md`, G-12).
+- Archive RPCs have no workstation screen; whole-graph archive and a scheduler are future work.
+- The `/reception` badge shows provider and date; the verified-card visual treatment is polish.
+- P-05: 6 production + 1 debug enqueue sites still pass `baseVersion = 0`; capturing a real version
+  and proving a two-device conflict end to end is device work, not a database change. The guard and
+  the dead-letter path are proven in isolation.
+- Revisit every rate-limit ceiling after real traffic; all current numbers are unmeasured judgements.
+- Replace the `[UNVERIFIED]` 30s inbox poll interval with a measured p95 (`docs/operations/PERFORMANCE.md`
+  is still to be written).
+- G-22: two deck slides still call billing and rails "future"; both ship. Regenerate those slides.
+
+## Claims this product may not make yet
+
+A ✅ anywhere in this repository means "works end to end on seeded data in one market, one currency,
+one language, one facility archetype". Zero real clinics, zero paying customers, zero usability
+sessions and zero screen-reader sessions. Accessibility has automated axe coverage, not a human
+session; performance has no measured p95; FHIR has structural validation, not external conformance.

@@ -1,0 +1,77 @@
+{
+ "09": {
+  "ok": true,
+  "info": "48477B",
+  "slug": "sandstone-editorial"
+ },
+ "08": {
+  "ok": true,
+  "info": "63794B",
+  "slug": "night-circuit"
+ },
+ "12": {
+  "ok": true,
+  "info": "40563B",
+  "slug": "acid-maximal"
+ },
+ "11": {
+  "ok": true,
+  "info": "60383B",
+  "slug": "hospital-blue"
+ },
+ "13": {
+  "ok": true,
+  "info": "41538B",
+  "slug": "material-matte"
+ },
+ "14": {
+  "ok": true,
+  "info": "49126B",
+  "slug": "shadcn-stone"
+ },
+ "15": {
+  "ok": true,
+  "info": "44360B",
+  "slug": "notion-paper"
+ },
+ "16": {
+  "ok": true,
+  "info": "49009B",
+  "slug": "supabase-forest"
+ },
+ "17": {
+  "ok": true,
+  "info": "52044B",
+  "slug": "stripe-spectrum"
+ },
+ "18": {
+  "ok": true,
+  "info": "49173B",
+  "slug": "vercel-eclipse"
+ },
+ "19": {
+  "ok": true,
+  "info": "58021B",
+  "slug": "intercom-blue"
+ },
+ "20": {
+  "ok": true,
+  "info": "61872B",
+  "slug": "raycast-violet"
+ },
+ "21": {
+  "ok": true,
+  "info": "50057B",
+  "slug": "framer-play"
+ },
+ "22": {
+  "ok": true,
+  "info": "50887B",
+  "slug": "glass-frost"
+ },
+ "23": {
+  "ok": true,
+  "info": "42225B",
+  "slug": "elegant-ivory"
+ }
+}

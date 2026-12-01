@@ -1,0 +1,208 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Clinical Safety</p>
+<h1>Break-Glass Access and Clinical Escalation Policy</h1>
+<p class="sub">A draft statement of the implemented emergency-access technical control and the proposed governance procedure around it, prepared for clinical, security and legal review. It is not an approved procedure, not an authorisation record, and not evidence of any test, approval or legal determination.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Document type</div><div class="meta-value">Draft policy · technical control implemented, governance procedure unsigned</div></div>
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-19-break-glass</div></div>
+<div class="meta-row"><div class="meta-label">Prepared for</div><div class="meta-value">Founders, nominated clinical safety officer, security function, qualified regulatory counsel</div></div>
+<div class="meta-row"><div class="meta-label">Prepared by</div><div class="meta-value">DD-HIVE document session dd-19 · AI-assisted research; not clinical, security or legal review</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Draft — technical control only, procedure unsigned</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Cover note, purpose, scope, method and limitations</h2>
+<p class="lead">This document separates two things that are easily conflated: a working database control that grants time-limited emergency read access to a patient record, and a governance procedure that would decide when that control may lawfully and clinically be used. The first exists. The second does not. Nothing here approves, ratifies or tests the procedure.</p>
+<p><span class="tag">HEADLINE</span> The technical mechanism is implemented: a reason of at least 10 characters, at most three grants per actor per rolling hour, an audit row, and visibility to the patient. But the Break-Glass Procedure is unsigned — there is no emergency-access authorisation record and no sign-off (G-65/G-07 as recorded in the diligence registers; dd-19). No named clinical safety officer has been appointed (G-68), so nobody currently holds the authority this policy proposes to assign.</p>
+<p><span class="tag">NO APPROVAL CLAIM</span> No clinical safety officer, counsel, quality reviewer or founder has reviewed, approved or accepted this document. It must not be described as an approved break-glass policy, a ratified emergency-access procedure, a clinical safety instrument, or evidence of compliance. No approval or sign-off block in section 9 has been completed.</p>
+<p><span class="tag">NO DEPLOYMENT CLAIM</span> There is no real clinical deployment. Zero real clinics, zero paying customers and zero real patient care runs on the platform; all demonstrated processing uses seeded data on a local and access-restricted hosted demonstration. No emergency has been handled through this mechanism in a clinical setting, and no drill or live invocation of the governance procedure has been performed.</p>
+<h3>Purpose</h3>
+<p>To give a future clinical safety officer, security reviewer and counsel a concrete, testable draft of (a) what the software actually enforces, (b) the circumstances in which emergency access ought to be permitted, (c) the request-and-approval workflow that would sit around the control, and (d) the escalation, transparency, review and legal questions that must be answered before the procedure can be signed. It deliberately records gaps rather than filling them by assertion.</p>
+<h3>Scope</h3>
+<p>The entity is WUMI HEALTH (PRIVATE) LIMITED, a Pakistan private company limited by shares incorporated 28 July 2025. Scope covers the break-glass grant primitive (`break_glass_grants`, `api_break_glass_access`) in the shared Supabase/Postgres database, its audit and patient-visibility paths, the clinical roles that may invoke it, and its interface with the clinical incident plan (dd-06) and privacy transparency. Scope excludes clinical emergency triage and care routing, which the product does not perform (dd-16), and the contraindication override decision (G-82), which is a separate unsigned policy.</p>
+<h3>Method</h3>
+<p>Read-only review of the controlling due-diligence registers (00.3 Evidence Register, 00.4 Canonical Facts, 00.6 Gaps and Risk Register), the sibling clinical documents (16 Intended Use, 17 Interaction Policy, 06 Breach Plan), the DPIA Template, the 03 Privacy Notice, the security and privacy constitution in `wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/` (ACCESS-CONTROL.md, SECURITY-CONSTITUTION.md, PRIVACY.md), the incident procedure in `docs/operations/INCIDENTS.md`, `docs/REMAINING.md`, the legal memorandum, and the database migration and tests that implement the control. Every factual assertion traces to the appendix in section 9. No source file was modified.</p>
+<h3>Limitations</h3>
+<p>Legal determinations are absent, not assumed: no counsel opinion, lawful-basis matrix or emergency-access ruling is in evidence, and all legal propositions here are issue-spotting only. Governance appointments are absent: no clinical safety officer, incident review board, data-protection officer, on-call roster or patient representatives exist. The control is verified against source code and named negative tests, not against a production incident. Build and gap facts are time-stamped and conflict across dated measurement sets and across repositories; where sources disagree, both are named rather than reconciled (see section 9.4).</p>
+<p class="small">This is internal diligence material. It is not for external publication, regulatory submission, clinical use, or use as a compliance artifact. Source keys and evidence IDs resolve to the master evidence register; see section 9.</p>
+</section>
+
+<section>
+<h2>2. What is implemented — the technical control</h2>
+<p class="lead">The enforcement is server-side and is real. This section states exactly what the code does, so that technical enforcement is never mistaken for governance approval.</p>
+<h3>2.1 The mechanism</h3>
+<p>The RPC `api_break_glass_access(p_patient_id, p_reason)` is defined in migration `20260618000027_audited_read_breakglass_api.sql` as `SECURITY DEFINER` with a locked `search_path`. It writes a short, expiring grant to `public.break_glass_grants` (migration `20260618000024_consent_tables.sql`); that table has no client `INSERT`, `UPDATE` or `DELETE` policy — writes are RPC-only. `authz.has_patient_access` resolves consent, break-glass or self on each read (TENANT-ISOLATION.md), so the grant is a time-boxed read capability. It does not write a clinical fact, sign a note, release a result or dispense a medicine.</p>
+<table>
+<thead><tr><th>Property</th><th>What the code enforces</th><th>Code locator / evidence</th></tr></thead>
+<tbody>
+<tr><td>Reason</td><td>Required; `p_reason` must be non-null and `length(trim(p_reason)) &gt;= 10`, else `reason_required` is raised. This is a length gate, not a semantic check: the content is not validated for truth or clinical appropriateness.</td><td>…0027 lines 221–223; SECURITY-TESTING.md ("&lt; 10 chars refused"); SYSTEM-TEST-MATRIX.md</td></tr>
+<tr><td>Rate cap</td><td>At most three grants per actor per rolling hour. The function counts grants with `actor_user_id = caller` and `started_at &gt; now() - interval '1 hour'`; a fourth raises `rate_limited`. The cap is per actor, not per patient and not per facility. This is code-enforced only: no negative test exercises the fourth call.</td><td>…0027 lines 225–233; SECURITY-TESTING.md §2 "rate limiting verification — absent (G-30)" and §3 item 6 lists the fourth call as a future must-test; HS-05; AC-07</td></tr>
+<tr><td>Actor</td><td>Taken from the authenticated session: `v_uid := (SELECT auth.uid())`, the server-set JWT claim, not a caller-supplied argument. A null actor raises `not_authenticated`.</td><td>…0027 lines 208–211; ACCESS-CONTROL.md §1/AC-02</td></tr>
+<tr><td>Authority</td><td>Caller must be active (`authz.is_active`) and hold `break_glass.access` (`authz.has_permission`). The permission is seeded to the `doctor` and `nurse` roles only.</td><td>…0027 lines 213–219; …0024 lines 194–201; ACCESS-CONTROL.md §2</td></tr>
+<tr><td>Duration</td><td>Each grant expires one hour after issue (`now() + interval '1 hour'`). Scope is the whole patient record — the RPC takes a patient id but no category or field allow-list.</td><td>…0027 lines 242–244; PRIVACY.md §5 (C4 narrative read)</td></tr>
+<tr><td>Audit</td><td>A `HIGH` severity row is written to `authz.audit_log` with `actor_uid` from session, `actor_role` from `current_role_at(NULL)`, patient id and supplied reason. Every read that decrypts C4 narrative also writes an audited row with a correlation id.</td><td>…0027 lines 246–255; PRIVACY.md §5; S-03; HS-05</td></tr>
+<tr><td>Patient visibility</td><td>A patient-notification security event is raised when the record has been claimed; unclaimed records still leave the HIGH audit row. Access history entries are flagged `is_break_glass = true` and are visible through `api_get_my_access_history`.</td><td>…0027 lines 257–269; P-08; access_history_test.sql (assertion 7); 03 Privacy Notice §12</td></tr>
+</tbody>
+</table>
+<p><span class="tag">TEST COVERAGE — PARTIAL</span> A sub-10-character reason is refused, asserted in `supabase/tests/consent_rls_test.sql` assertion 19 and in `integration_test/break_glass_test.dart` lines 109–117; `access_history_test.sql` asserts the break-glass entry is flagged for the patient. The fourth hourly call is refused in code but has NO negative test: SECURITY-TESTING.md §2 records rate-limit verification as absent (G-30) and §3 item 6 lists the fourth call among abuse cases to be tested before a paying facility. Older SECURITY-TESTING.md and SYSTEM-TEST-MATRIX.md citations to `vault_stepup_test.sql` are stale: that file tests the Vault PIN step-up gate, not break-glass reason length. None of these tests cover any approval workflow, escalation, notice, review or clinical decision, because none of those exist as code.</p>
+<h3>2.2 Technical enforcement is not governance</h3>
+<p>The control proves who accessed, when, with what reason and how often. It does not prove that the reason was true, that a second person approved, that the access was clinically necessary, that the minimum necessary data was read, that a clinician was notified, or that the event was reviewed. There is no field in the grant for an approver, no approval step in the RPC, no clinical-necessity classification, and no emergency-access authorisation record. The rate cap is a burst threshold, not an authorisation control: three unjustified accesses inside an hour are as permissible to the code as three justified ones.</p>
+<p class="small">Sources: …0027 and …0024 migrations; ACCESS-CONTROL.md §2/AC-07; SECURITY-CONSTITUTION.md HS-05/S-04 and verification table; PRIVACY.md §1/§5; SECURITY-TESTING.md; SYSTEM-TEST-MATRIX.md; DPIA Template §5.3 DPIA-R-04; 00.4 §1; 00.6 dd-19.</p>
+</section>
+
+<section>
+<h2>3. Permitted circumstances, prohibited use and exclusions</h2>
+<p class="lead">The permitted set below is a <span class="tag">PROPOSAL</span> for a future signed procedure. It is not in force. The only rule in force today is the code gate described in section 2.</p>
+<h3>3.1 Proposed permitted circumstances</h3>
+<ul>
+<li>Immediate access to a specific patient's record is judged necessary by an authorised clinician to prevent serious harm or death, and the patient cannot grant access through the normal consent path at that moment (for example, the patient is unconscious or otherwise unable to consent).</li>
+<li>The requesting actor holds `break_glass.access` (today: doctor or nurse), is active, acts within a real care relationship for that patient, and records a specific, truthful reason of at least 10 characters.</li>
+<li>The access is limited to the patient and the minimum necessary content, is time-boxed, and is followed by the notification, disclosure and review steps proposed in sections 5 and 6.</li>
+<li>The emergency and the justification are recorded contemporaneously, so that a later reviewer can reconstruct why the ordinary consent gate was not usable.</li>
+</ul>
+<h3>3.2 Explicit prohibition on convenience use</h3>
+<p><span class="tag">PROHIBITED</span> Break-glass must never be used because a consent grant is missing, slow or inconvenient; to bypass a patient's refusal; to save time in a routine clinic workflow; out of curiosity or for a patient the actor is not treating; for bulk, analytics, research or model-training reads; to inspect a colleague's work; to look up a celebrity or a known person; for demonstrations, tests or onboarding; or to work around a suspended or denied permission. A patient's denial taking effect on the next read is the designed behaviour (P-07, SEC-01, AC-04), not a malfunction to be routed around. Using an emergency mechanism for a non-emergency is the exact misuse the DPIA risk DPIA-R-04 names.</p>
+<h3>3.3 What this policy does not cover</h3>
+<ul>
+<li><span class="tag">NO EMERGENCY TRIAGE</span> The product does not triage, prioritise or route emergency care. Break-glass is a record-access mechanism, not a clinical emergency pathway (dd-16 §4).</li>
+<li><span class="tag">NO CONTRAINDICATION OVERRIDE</span> The contraindication hard stop and the G-82 override question are a separate unsigned clinical policy (dd-17). A break-glass grant does not relax a dispense safety check.</li>
+<li><span class="tag">NO WRITE OR CORRECTION AUTHORITY</span> The grant permits time-boxed reading. Signed facts remain immutable and corrections are addenda only (HS-03).</li>
+<li><span class="tag">NO FACILITY FREEZE</span> Containment of a care-affecting breach uses a separate mechanism that does not exist as a UI switch (G-52; dd-06 §5).</li>
+<li><span class="tag">NO LEGAL AUTHORISATION</span> Nothing here establishes a lawful basis for emergency access under GDPR, EHDS or any other regime (section 8).</li>
+<li><span class="tag">NO RESEARCH OR SECONDARY USE</span> De-identification does not exist (P-10/G-47), so no break-glass read may feed research, analytics or AI training.</li>
+</ul>
+<p class="small">Sources: 16 Intended Use §4 (no emergency triage); 17 Interaction Policy §3 (G-82); DPIA Template §5.3 DPIA-R-04; PRIVACY.md P-06/P-07/P-10; ACCESS-CONTROL.md AC-02/AC-04/AC-07; SECURITY-CONSTITUTION.md HS-03; 06 Breach Plan §5; …0027 migration.</p>
+</section>
+
+<section>
+<h2>4. Proposed request and approval workflow</h2>
+<p class="lead">The workflow below is a draft design for a signed procedure. The code implements steps 1 and 3–6 only in part; the authorisation step at the centre of it does not exist.</p>
+<table>
+<thead><tr><th>Step</th><th>Proposed control</th><th>Implemented today?</th><th>Current gap</th></tr></thead>
+<tbody>
+<tr><td>1 · Request and necessity statement</td><td>Authorised clinician identifies the patient, states the clinical necessity and the reason the ordinary consent path cannot be used, and records a specific reason of at least 10 characters.</td><td>Partial — reason length enforced by the RPC; necessity is not assessed by any code.</td><td>No structured necessity field, no clinical-necessity standard, no requirement stated in code beyond length.</td></tr>
+<tr><td>2 · Independent approval</td><td>A named clinical safety officer, or a designated deputy from a published roster, confirms the emergency and authorises the read before or immediately after invocation, and records the approver identity.</td><td>No.</td><td>No named officer (G-68), no deputy roster, no approval field in `break_glass_grants`, no approval record anywhere. This is the authorisation gap recorded as G-65/G-07; dd-19.</td></tr>
+<tr><td>3 · Invoke</td><td>Caller invokes `api_break_glass_access`; actor, reason, time and count are taken from the session and enforced server-side.</td><td>Yes — see section 2.1.</td><td>Rate cap cannot distinguish three justified from three unjustified uses.</td></tr>
+<tr><td>4 · Scope and time limit</td><td>Access limited to the named patient, minimum necessary content, one hour or less; expiry enforced.</td><td>Partial — patient-scoped and one-hour expiry; no category or field allow-list.</td><td>Whole-record read; no data-minimisation gate beyond the existing consent/RLS architecture.</td></tr>
+<tr><td>5 · Log and notify</td><td>HIGH audit row, patient access-history disclosure and patient notification event raised contemporaneously.</td><td>Partial — audit row and flagged history exist; notification is best-effort and only after the record is claimed; no alert consumes the data.</td><td>No monitoring or alerting (G-53), no pager, no on-call rotation.</td></tr>
+<tr><td>6 · Close-out and review</td><td>Clinician records the outcome; clinical safety officer reviews within the proposed cadence; exceptions go to the incident log.</td><td>No.</td><td>No review board, no cadence, no close-out record, no assigned reviewer.</td></tr>
+</tbody>
+</table>
+<p><span class="tag">AUTHORISATION GAP</span> Step 2 is the decisive control and it is entirely absent. The system will accept any well-formed reason from any active doctor or nurse up to three times an hour without any second-person authorisation. This document proposes that control; it does not supply it. The procedure cannot be described as authorised until an approver role is named, an authorisation record is defined and retained, and the workflow is signed.</p>
+<p class="small">Sources: …0027 and …0024 migrations; ACCESS-CONTROL.md §2/AC-07; 00.6 dd-19 (no authorisation record or sign-off); 00.4 §6 MISSING (named clinical safety officer); 03 Privacy Notice §12; DPIA Template §7 (ratification blocked); 01 Counsel Memorandum §5.3.</p>
+</section>
+
+<section>
+<h2>5. Clinical escalation and continuity of care</h2>
+<p class="lead">Escalation here means who learns about an emergency read and how patient care is protected. Most of this section is a proposal; the implemented channels are limited to an audit row and a best-effort notification event.</p>
+<h3>5.1 Who is notified</h3>
+<table>
+<thead><tr><th>Notification</th><th>Implemented channel</th><th>Proposed recipient</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Emergency-access event</td><td>HIGH severity row in `authz.audit_log` plus a flagged entry in the patient's own access history; a best-effort patient notification event if the record is claimed.</td><td>Named clinical safety officer or designated deputy; treating clinician of record.</td><td>Recipients proposed, not appointed. No names, contacts or escalation addresses are provided in any source and none are invented here.</td></tr>
+<tr><td>Suspected misuse or over-read</td><td>No alert; detection is manual and depends on a person noticing or a patient reporting an unrecognised access.</td><td>Incident owner, founder, security function; clinical safety officer where care may be affected.</td><td>No monitoring, no pager, no on-call rotation (G-53). Incident owner is designated at incident time, not from a standing roster.</td></tr>
+<tr><td>Care-affecting breach</td><td>Four-step incident procedure: freeze decision, `api_log_incident`, acknowledge, resolve; all transitions audited (`incidents` table).</td><td>Clinical safety officer holds pause authority; founder acts as interim decision-maker.</td><td>Clinical safety officer not appointed (G-68/G-82); no facility kill switch (G-52).</td></tr>
+</tbody>
+</table>
+<h3>5.2 Continuity of care</h3>
+<p>The design protects the record, not the pathway. A break-glass grant is time-boxed read access; it does not alter, overwrite or sign clinical content. Signed facts stay immutable and corrections are addenda (HS-03), so an emergency read leaves the chart intact for the treating clinician. The one-hour expiry limits the window of elevated access. Where a wrong-patient or care-affecting event is identified, the incident procedure requires preserving the encounter, distinguishing display-only from persisted harm, and correcting persisted harm by addendum and re-creation on the correct chart — never deletion (dd-06 §5). No clinical care pathway is routed through break-glass, so failure of this mechanism does not itself stop clinical work; conversely, a successful grant does not deliver care.</p>
+<h3>5.3 Relationship to the incident plan</h3>
+<p>This policy is a feeder to, not a substitute for, the Breach and Incident Response Plan (dd-06) and the incident procedure (`docs/operations/INCIDENTS.md`, G-54). A suspected improper break-glass access is an incident-class event: if clinical data was crossed between patients or exposed, the shape is `sev1`; if a capability is wrong for real work, `sev2`. Every `sev1` requires a recorded freeze decision and a five-why written where an operator will find it; "human error" is not an acceptable root cause. The incident plan records no paging, auto-escalation, sev1 timer or on-call rotation (G-53, G-68), and assigns care-affecting pause authority to a role that does not exist, with the founder as interim. Those limitations are inherited here unchanged.</p>
+<p class="small">Sources: 06 Breach Plan §3 (detection channels), §4 (six-phase sequence, decision table, owners), §5 (clinical-safety interaction, G-52/G-68/G-82); docs/operations/INCIDENTS.md §§1–4 and "What does not exist"; …0027 migration; SECURITY-CONSTITUTION.md HS-03; PRIVACY.md §5; G-53/G-68 in REMAINING.md and 00.6.</p>
+</section>
+
+<section>
+<h2>6. Patient transparency and post-event review</h2>
+<p class="lead">The deterrent designed into this product is disclosure, not secrecy. That design is implemented. The governance that would act on the disclosure is not.</p>
+<h3>6.1 Disclosure by design</h3>
+<p>PRIVACY.md P-08 and §5 state that a patient can see who accessed their record and why, and that break-glass is visible to the patient by design. The access-history test asserts a break-glass entry is flagged `is_break_glass = true` for a high-visibility banner; the RPC writes the patient id and the supplied reason into the HIGH audit row and raises a notification event to the patient's account when the record has been claimed. For an unclaimed record there is no account to notify, but the audit row still captures the access. No evidence shows that a patient has actually seen, understood or acted on a break-glass disclosure; there have been no usability or screen-reader sessions, and no patient representatives have been consulted.</p>
+<h3>6.2 Proposed post-event review</h3>
+<p><span class="tag">PROPOSAL — NOT APPOINTED</span> For a signed procedure: every break-glass event reviewed by the clinical safety officer or deputy within one business day; a monthly trend review of all events and rate-limit refusals for patterns of convenience use; a formal incident review for any `sev1` or suspected misuse using the incident plan's five-why template; and a quarterly report to governance on counts, reasons, outcomes and exceptions. No review board, review cadence, reviewer or reporting line exists today (G-68; DPIA Template §7). The 72-hour postmortem target appears in INCIDENT-RESPONSE.md as an internal target; the breach plan expresses severity as S1–S3, so `sev1` here maps to the highest internal severity class. It is not an achieved record.</p>
+<p class="small">Sources: PRIVACY.md P-08/§5; 03 Privacy Notice §12; …0027 migration; access_history_test.sql; 06 Breach Plan §4 phase 6; docs/operations/INCIDENTS.md §3; DPIA Template §7 "Clinical safety officer … [TO BE COMPLETED]"; 00.4 §1 zero usability/screen-reader sessions.</p>
+</section>
+
+<section>
+<h2>7. Audit, evidence and exception reporting</h2>
+<p class="lead">The data needed to investigate an emergency access is largely written. Turning that data into accountability is limited by gaps in integrity, retention and alerting.</p>
+<h3>7.1 What the log records</h3>
+<p>`authz.audit_log` is append-only for application roles. It records create, update, delete and cross-patient read with a server-side actor, and every read that decrypts C4 narrative writes a row with a correlation id. The break-glass RPC adds a `HIGH` severity row carrying the actor, role, patient id and supplied reason. The `incidents` table records the four audited incident transitions. These are the forensic surfaces a reviewer would use.</p>
+<h3>7.2 Limits of the append-only log</h3>
+<ul>
+<li><span class="tag">DEFEATABLE</span> Append-only holds against application roles only. A database owner or superuser can disable a trigger; there is no cryptographic tamper-evidence.</li>
+<li><span class="tag">NO RETENTION PERIOD</span> No retention period is set for the audit class (G-42); the retention schedule records break-glass grant rows as a candidate for supersession but the rule is unsigned and no review workflow exists.</li>
+<li><span class="tag">NO ALERTING</span> No alert consumes the audit log or the security-event data; detection is manual (G-53). Logged is not the same as seen.</li>
+<li><span class="tag">THROTTLED ATTEMPTS</span> The rate limit raises `rate_limited` before the grant and HIGH audit row are written. The reviewed sources show no separate audit row for a refused fourth attempt; whether refusals are otherwise recorded is not established here.</li>
+<li><span class="tag">REASON CONTENT</span> The supplied reason is written to the audit row as given; the reviewed sources impose a length gate but no rule constraining its content. Whether reason text should be constrained to avoid PHI in audit data is an open question, not a verified defect.</li>
+</ul>
+<h3>7.3 Exception reporting — proposed</h3>
+<p><span class="tag">PROPOSAL</span> Every event to the clinical safety officer; any use outside a care relationship, any patient complaint, any rate-limit refusal pattern, any wrong-patient event and any suspected convenience use to the incident log as a `sev1` or `sev2` as appropriate, with a freeze decision recorded. All four incident transitions are audited. No recipient, channel or cadence is appointed today, and no counsel has determined an external notification duty for an emergency-access event; any such duty remains PENDING LEGAL (dd-06 §6).</p>
+<p class="small">Sources: SECURITY-CONSTITUTION.md controls and verification table; PRIVACY.md §5; 06 Breach Plan §3.1/§3.2; 05 Retention Schedule (break_glass_grants row); …0027 migration lines 225–255; docs/operations/INCIDENTS.md §3; 01 Counsel Memorandum §5.3; 00.6 dd-19/R-09.</p>
+</section>
+
+<section>
+<h2>8. Legal interaction — counsel question, not resolved</h2>
+<p class="lead">This section flags a genuine product-law collision. It does not answer it.</p>
+<p>The product rule is absolute and deliberate: consent denial-always-wins, revocation takes effect on the next read, and per-user denials beat grants (SEC-01, P-07, AC-04, deny-wins in `authz.has_permission`). Break-glass is a narrow, loud exception written by the engineering architecture: reason at least 10 characters, at most three per actor per rolling hour, audited and visible to the patient (HS-05, AC-07). Statutory law may require access that this design refuses. The legal memorandum names GDPR Article 6(1)(d) and 9(2)(c) vital interests where the subject cannot consent, Article 9(2)(h) health care under professional secrecy, Article 9(2)(i) public health, and EHDS secondary-use duties from 2029. It records that no determination has been made of which rule prevails, what notice is owed to the patient, what the minimum necessary disclosure is, or whether an absolute patient veto is lawful in an emergency or for public-health reporting.</p>
+<p><span class="tag">COUNSEL QUESTION Q17</span> Can an absolute "denial always wins" rule coexist with GDPR Articles 9(2)(c)/(h)/(i) and EHDS Chapter IV, and what override, notice and audit are required? The memorandum calls this the central product-law collision; a lawful-override requirement would change the RLS rule, the break-glass design and the patient notice. Status: unresolved. No counsel opinion is in evidence.</p>
+<p><span class="tag">DO NOT RESOLVE IN CODE</span> No engineer or agent may silently patch this question. Any change to the denial rule, the break-glass gate or the patient notice must follow a written counsel answer. The break-glass design being "loud rather than silent" is a sound starting point, not a legal authorisation. No HIPAA, GDPR or EHDS compliance certification is claimed or implied anywhere in this document; EHDS entry-into-force and phase dates carry their own open counsel question (Q18) and one-day register discrepancy.</p>
+<p class="small">Sources: 01 Legal and Regulatory Counsel Memorandum §5.1 (Art 6/9 table), §5.2 (EHDS), §5.3 (the collision), §8.3 (public-health/emergency), Q17 and Q18; 07 Cross-Border Policy §3.2/§6 ("denial always wins may collide with vital-interests … Q17"); 00.4 §1 REG-01; ACCESS-CONTROL.md AC-04/AC-07; PRIVACY.md P-07; SECURITY-CONSTITUTION.md HS-05.</p>
+</section>
+
+<section>
+<h2>9. Evidence appendix, sign-off and open items</h2>
+<h3>9.1 Sources inspected</h3>
+<table>
+<thead><tr><th>Reference</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.4 Canonical Facts</td><td>Admission rule; security control facts (consent deny-wins, encrypted PHI, break-glass limit); zero real clinics, payers, usability or screen-reader sessions; MISSING set includes named clinical safety officer (§§1, 6).</td></tr>
+<tr><td>00.3 Evidence Register</td><td>SEC-01/SEC-06/SEC-08/SEC-10 and CLIN-01–CLIN-07; method and class keys; cross-source conflicts 3, 5, 6.</td></tr>
+<tr><td>00.6 Gaps and Risk Register</td><td>dd-19 "G-65/G-07 controls designed; no authorisation record or sign-off — procedure unapproved"; gating blocker "named clinical safety officer"; risk R-09; §2/§3. R-13 concerns super-admin reach and is not a break-glass risk.</td></tr>
+<tr><td>01 Counsel Memorandum</td><td>§5.1 Art 6/9 lawful-basis table; §5.2 EHDS; §5.3 "denial always wins" versus statutory emergency access; §8.3 emergency/public health; Q17/Q18; no opinion in evidence.</td></tr>
+<tr><td>03 Privacy Notice</td><td>§12 break-glass disclosure — reason ≥10 chars, ≤3/hour, audited, visible to patient; OPEN: no authorisation record or sign-off (G-65/G-07; dd-19).</td></tr>
+<tr><td>06 Breach Plan</td><td>§3 detection channels and their limits; §4 six-phase sequence, decision table and role owners; §5 clinical-safety interaction; no paging/on-call (G-53), no kill switch (G-52), no named officer (G-68).</td></tr>
+<tr><td>08 DPIA Template</td><td>§5.3 DPIA-R-04 break-glass misuse/over-read (residual: procedure unapproved; owner: clinical safety officer — none appointed); §7 ratification blocked; §7/§8 open sign-off.</td></tr>
+<tr><td>16 Intended Use / 17 Interaction Policy</td><td>No emergency triage; break-glass is a record-access mechanism, not a clinical pathway; G-82 contraindication policy unsigned; no named officer (G-68).</td></tr>
+<tr><td>ACCESS-CONTROL.md · WUMI-SEC-003</td><td>§2 roles (9) and permissions including `break_glass.access`; AC-02/AC-04/AC-07; evaluation order; honest least-privilege table (doctor and nurse may use break-glass).</td></tr>
+<tr><td>SECURITY-CONSTITUTION.md · WUMI-SEC-001</td><td>S-03/S-04; HS-01/HS-03/HS-05/HS-08/HS-12; verification table (break-glass limit = 3 per rolling hour, reason ≥ 10); append-only audit caveat.</td></tr>
+<tr><td>PRIVACY.md · WUMI-SEC-006</td><td>§1 break-glass primitive; P-06/P-07/P-08/P-10; §4 data classes; §5 access transparency; §6/§7 gaps.</td></tr>
+<tr><td>docs/operations/INCIDENTS.md · G-54</td><td>Severity taxonomy; four-step procedure (freeze, log, acknowledge, resolve); no PHI rule; no paging, auto-escalation, timer or on-call.</td></tr>
+<tr><td>docs/REMAINING.md</td><td>G-68/G-82 (clinical sign-off blocked on a named officer); G-52/G-53 walls; "Claims this product may not make yet" — zero real clinics.</td></tr>
+<tr><td>Migration …0027 and …0024</td><td>`api_break_glass_access` body — actor from `auth.uid()`, reason ≥ 10, 3 per rolling hour, one-hour grant, HIGH audit row, patient notification; `break_glass_grants` RPC-only writes; `break_glass.access` seeded to doctor/nurse.</td></tr>
+<tr><td>Test files</td><td>`consent_rls_test.sql` assertion 19 and `integration_test/break_glass_test.dart` lines 109–117 (short reason), `access_history_test.sql` (break-glass flag). SECURITY-TESTING.md §2 records rate-limit verification absent; §3 item 6 is a future requirement. Older `vault_stepup_test.sql` attributions in SECURITY-TESTING.md and SYSTEM-TEST-MATRIX.md are stale and not relied on here.</td></tr>
+<tr><td>Project memory</td><td>/Users/mac/Founder-OS/WUMI/MEMORY.md and SESSION_STATE.md — durable product and governance posture (read-only).</td></tr>
+</tbody>
+</table>
+<h3>9.2 Sign-off blocks — intentionally unsigned</h3>
+<table>
+<thead><tr><th>Role</th><th>Required decision</th><th>Name / signature</th><th>Date</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Named clinical safety officer</td><td>Confirm permitted circumstances (§3), approve the request workflow (§4), own escalation (§5) and the review cadence (§6), and sign the Break-Glass Procedure with an authorisation record.</td><td>[TO BE COMPLETED — no officer appointed, G-68]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Security function</td><td>Confirm the technical control in §2, close the throttled-attempt audit and reason-content questions in §7, and define the authorisation record field.</td><td>[TO BE COMPLETED — no signature]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Qualified regulatory counsel</td><td>Answer Q17 (and Q18 for dates); determine which rule prevails, the notice owed, minimum necessary disclosure and whether an absolute veto is lawful in an emergency.</td><td>[TO BE COMPLETED — no opinion]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Independent QA / clinical reviewer</td><td>Verify every statement against cited sources and confirm no approval, test or deployment claim has been made.</td><td>[TO BE COMPLETED — no signature]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+<tr><td>Accountable executive (founder)</td><td>Accept or reject the draft after clinical, security and counsel review; confirm it is not used as a compliance artifact.</td><td>[TO BE COMPLETED — no signature]</td><td>[TO BE COMPLETED]</td><td>OPEN</td></tr>
+</tbody>
+</table>
+<p class="small">No person has signed this document. Its status remains "Draft — technical control only, procedure unsigned". A signature block must not be filled on the strength of this document alone.</p>
+<h3>9.3 Open items</h3>
+<ul>
+<li>Appoint a named clinical safety officer (G-68) and a deputy roster; define and retain an emergency-access authorisation record; sign the Break-Glass Procedure (G-65/G-07 as recorded in the diligence registers; dd-19).</li>
+<li>Reconcile the gap-ID conflict in section 9.4: the diligence registers use G-65/G-07 for break-glass, while the platform gap register assigns those IDs to an encounter optimistic lock (G-65, closed) and NADRA verification (G-07).</li>
+<li>Add an approver identity and clinical-necessity field to the grant, or document the legal basis for proceeding without one.</li>
+<li>Decide whether refused (rate-limited) break-glass attempts must be audited, and whether reason text must be constrained to avoid PHI in audit data.</li>
+<li>Set an audit-retention period (G-42) and a review cadence and appoint a review board with nameable members.</li>
+<li>Establish alerting on break-glass and suspicious audit patterns; resolve G-53 (no paging, on-call or sev1 timer) and G-52 (no facility freeze switch).</li>
+<li>Obtain a written counsel answer to Q17 before changing the denial rule, the break-glass gate or the patient notice; do not resolve the collision in code.</li>
+<li>Perform usability and accessibility testing of the patient disclosure before claiming it is understood; no such session exists.</li>
+<li>Clear the inherited data-room blockers — September 2025 audit restatement and rotation of three exposed credential classes — before this document is shared as part of a data room.</li>
+</ul>
+<h3>9.4 Cross-repository conflict carried forward</h3>
+<p>The due-diligence documents 00.6, 03 Privacy Notice, 08 DPIA Template, 01 Counsel Memorandum and 07 Cross-Border Policy attribute the break-glass authorisation/sign-off gap to <span class="tag">G-65/G-07</span>. The platform's authoritative `ARCHITECTURAL-GAPS.md` instead defines G-65 as "no optimistic lock on encounters" (closed 13 November 2026) and G-07 as NADRA verification (substrate built, provider blocked). The 00.3 Evidence Register carries no break-glass gap row and no G-65/G-07 attribution, so the attribution is not universal even within the diligence set; 18_Clinical_Risk.html also uses G-65 for a different risk. The two uses of the same IDs are inconsistent. This document preserves the diligence-register citation because that is the reference used by the controlling documents; it does not resolve the conflict, and section 9.3 carries it forward as an open item.</p>
+<p class="small">Completion rule: this document becomes a Break-Glass Access and Clinical Escalation Policy only when a named clinical safety officer and qualified counsel have reviewed it, the open items above are closed with dated evidence, an emergency-access authorisation record exists, and the sign-off blocks in section 9.2 are completed. Until then it remains a draft describing an implemented technical control and an unsigned procedure. No claim of approval, ratification, testing or legal authorisation is made.</p>
+</section>
+</body></html>

@@ -1,0 +1,336 @@
+<html><head></head><body>
+<section class="cover">
+<div class="bar"></div>
+<p class="kicker">Wumi Health · Corporate Due Diligence Hive · Technical Architecture</p>
+<h1>System Data Dictionary</h1>
+<p class="sub">An evidence-derived inventory of the tables, evidenced fields and handling rules of the Wumi platform across its principal domains. Field-level detail is recorded only where a source states it; everything else is marked UNVERIFIED. No production data and no live database introspection were used.</p>
+<div class="meta">
+<div class="meta-row"><div class="meta-label">Document type</div><div class="meta-value">System data dictionary · derived inventory</div></div>
+<div class="meta-row"><div class="meta-label">Session ID</div><div class="meta-value">dd-26-data-dictionary</div></div>
+<div class="meta-row"><div class="meta-label">Agent</div><div class="meta-value">Architecture Lead (domain lead, session register dd-26)</div></div>
+<div class="meta-row"><div class="meta-label">Method</div><div class="meta-value">Read-only review of controlling diligence registers and measured platform documentation; no live introspection, no production data</div></div>
+<div class="meta-row"><div class="meta-label">Version</div><div class="meta-value">v1.0 · 18 November 2026</div></div>
+<div class="meta-row"><div class="meta-label">Status</div><div class="meta-value">Derived inventory — field detail partial</div></div>
+<div class="meta-row"><div class="meta-label">Classification</div><div class="meta-value">Confidential · internal diligence</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Purpose, scope, method and limitations</h2>
+<p class="lead">This dictionary maps the Wumi platform's principal data domains to the tables and fields that the sources actually name, states the classification and handling rule that applies, and marks every unevidenced detail UNVERIFIED. It is a derivation from measured documentation, not a schema dump, a data catalogue, or a claim of completeness.</p>
+<p><span class="tag">HEADLINE</span> Sixty domain tables are inventoried by name across eight areas of the public schema, plus twelve authz tables measured on 7 November 2026. Field-level detail exists in the sources for a minority of those tables — chiefly patients, patient_identifiers, consents, the vault and break-glass tables, observations, the money tables and the audit log. Column names, types and nullability not stated in a source are not supplied here.</p>
+<p><span class="tag">PROHIBITED INFERENCE</span> An absent column name in this document does not mean the column does not exist. It means the sources inspected did not name it. Nothing in this dictionary may be used as a create-table statement, an ORM schema, or a nullability contract.</p>
+<h3>Purpose</h3>
+<p>To give a technical diligence reviewer a single, source-traceable view of what data the platform holds, how it is classified, how sensitive fields are protected, how consent and audit are wired, which integrity rules are enforced, and which dictionary-relevant capabilities are absent. It is a current-state description of a pre-production system, not a designed end state and not a compliance artifact.</p>
+<h3>Scope</h3>
+<p>The entity is WUMI HEALTH (PRIVATE) LIMITED. Scope covers the schemas named in the database inventory — public (domain tables and the api_* RPC surface), authz (authority helpers, permission catalog, overrides and audit log), vault (key material), and the Supabase-managed auth and storage schemas — as measured on 7 November 2026 and as added to by migrations dated up to 17 November 2026. Nine domains are covered: identity, organization, patient, clinical, operations, financial, commercial, audit and governance, and AI and research. Two domains (commercial; AI and research) have no dedicated tables in the evidence and are recorded as such rather than filled with invented entities.</p>
+<h3>Method</h3>
+<p>Read-only review, in this order: the controlling registers 00.4 Canonical Facts, 00.3 Evidence Register, 00.6 Gaps and Risk Register, and 21 Encryption, together with 25 Architecture (present in the output repository) for the FHIR, identity, consent and export boundaries; then the platform constitution files <span class="nowrap">DATABASE-INVENTORY.md</span>, <span class="nowrap">SYSTEM-INVENTORY.md</span>, HEALTHCARE-DOMAIN-MODEL.md, CLINICAL-DATA-INTEGRITY.md, PATIENT-IDENTITY.md, ENCRYPTION.md and PRIVACY.md; then the migrations that define the principal tables, read for column names only. Migration and test filenames are reproduced to attribute evidence. No source file was modified, no database was queried, no seed or production data was read, and no build or test suite was run in this pass.</p>
+<h3>Limitations</h3>
+<p>The inventory is derived from a 7 November 2026 measurement and a set of dated migrations. It is not a live introspection. Field detail is partial: where a source names a column, its name and, where stated, its type or constraint are reproduced; where it does not, the cell says UNVERIFIED. No claim is made about a column's nullability unless a source states it. The measured state is pre-production: a hosted seeded demonstration exists, but there are zero real clinics, zero paying customers and zero real patient records. No per-class retention period exists, no deletion workflow exists, and no de-identification exists, so every retention-status cell is the same open gap.</p>
+<p><span class="tag">COUNT CONFLICT</span> The table count is not stable across sources: 60 domain tables (DATABASE-INVENTORY, 7 November), 63 public tables and 103 RLS policies (SYSTEM-INVENTORY, 7 November), 40 RLS tables and 110 policies (July source), and 26 audit tables (July) versus 29 tables carrying the audit trigger (CLINICAL-DATA-INTEGRITY). Twelve authz tables were measured separately. This dictionary uses the 60-table inventory as its enumeration and carries the counts as an unreconciled conflict; it does not derive a new total.</p>
+<p><span class="tag">COVERAGE NOTE</span> The architecture narrative 25 Architecture is present in the output repository and is used here for the FHIR, identity, consent and export boundaries. Eight inventory areas are enumerated below; the nine narrative domains in section 1 include two (commercial; AI and research) with no dedicated tables.</p>
+<p class="small">Internal diligence material. Not for external publication, regulatory submission or use as a compliance artifact. See section 8 for reference resolution.</p>
+</section>
+
+<section>
+<h2>2. Data classes and handling rules</h2>
+<p class="lead">The classification is the one in force in PRIVACY.md §4. It drives the encryption requirement: a C4 clinical-narrative column that is not *_cipher is a defect (<span class="nowrap">E-13</span>), while a C2 demographic or C2 numeric column is plaintext by design.</p>
+<table>
+<thead><tr><th>Class</th><th>Field examples named in sources</th><th>Handling rule in force</th><th>Status in measured state</th></tr></thead>
+<tbody>
+<tr><td>C4 · clinical narrative</td><td>Encounter notes, assessment, result conclusions, specimen notes, addenda, diagnoses, dispense and override reasons</td><td>*_cipher, authority-checked decrypt, audited reads; new narrative columns MUST be *_cipher (<span class="nowrap">E-13</span>)</td><td>Implemented for 17 C4 narrative cipher columns; the eighteenth cipher column, patient_identifiers.value_cipher, is C3 and is listed in the C3 row. Row binding is CLOSED for all 18 columns (<span class="nowrap">G-79</span>, <span class="nowrap">12-Nov-2026</span>; 32 of 32 rows bound)</td></tr>
+<tr><td>C3 · identifiers</td><td>CNIC, phone, claim codes, patient identifier values, PIN hash, blind-index values</td><td>value_cipher for display plus a deterministic HMAC blind index for search and uniqueness (<span class="nowrap">E-14</span>); separate peppers per domain</td><td>Implemented for CNIC (value_cipher + value_bidx) and claim codes (code_hash); other identifier types are not blind-indexed</td></tr>
+<tr><td>C2 · demographics and schedule</td><td>patients.given_name, family_name, birth_date, gender, appointments.start_time, practitioner_id</td><td>Plaintext in the database, RLS-scoped, masked in shared UI</td><td>Implemented as plaintext; a database leak identifies the person</td></tr>
+<tr><td>C2 · record tokens</td><td>patients.app_id (WMH-…), card_token</td><td>Plaintext, unique, rotatable card token; full token never rendered on a shared screen (<span class="nowrap">ID-04</span>)</td><td>Implemented as plaintext</td></tr>
+<tr><td>C2 · financial</td><td>Invoice totals, line amounts, payments, rail rates</td><td>Plaintext, RPC-only writes, audited; totals recomputed by authz.recompute_invoice_totals</td><td>Implemented; money tables have SELECT policies only, no client write policy</td></tr>
+<tr><td>C2 · numeric observations</td><td>observations.value_quantity, value_integer, value_boolean, typed value columns</td><td>No encryption rule in force; ADR decision required for column encryption or an encrypted volume</td><td>Plaintext; gap <span class="nowrap">E-10</span> / <span class="nowrap">G-66</span></td></tr>
+<tr><td>C1 · operational</td><td>Facility names, practitioner names, catalog and reference data, permission catalog</td><td>Plaintext, org-readable</td><td>Implemented</td></tr>
+<tr><td>C0 · public</td><td>Marketing content</td><td>None</td><td>Outside the platform schema</td></tr>
+<tr><td>Audit payload · mixed</td><td>authz.audit_log.old_data/new_data</td><td>Ciphertext for cipher columns, plaintext for the rest; log must not become a plaintext copy of the chart</td><td>Implemented (<span class="nowrap">E-05</span>); the plaintext remainder is acknowledged</td></tr>
+</tbody>
+</table>
+<p><span class="tag">BOUNDARY</span> Classification is about at-rest state and handling, not about who may read a row. RLS, consent resolution, permission checks and the vault deny are separate controls that sit on top of the column state. A C2 plaintext column can still be consent-gated; a C4 cipher column can still be returned without authority if a reader is mis-wired, which is why <span class="nowrap">E-15</span> forbids cipher columns in RPC return sets.</p>
+</section>
+
+<section>
+<h2>3. Domain-by-domain entity inventory</h2>
+<p class="lead">Each row names a table that appears in the measured inventory or in a migration read for this pass. "Key fields" lists only columns a source names; additional columns are UNVERIFIED by omission. Every retention-status cell carries <span class="nowrap">G-42</span> because no per-class retention period exists anywhere in the evidence.</p>
+<p class="small">Shared column note: id uuid PRIMARY KEY DEFAULT gen_random_uuid() and created_at/updated_at timestamptz are the common shape in the migrations read; they are repeated below only where the source states them explicitly for that table. Types and nullability not quoted from a source are UNVERIFIED.</p>
+
+<h3>3.1 Identity</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>patient_identifiers</td><td>FHIR Patient.identifier array; one active national id per patient, history retained</td><td>id, patient_id, type (cnic/bform/passport), system, value_cipher bytea, value_bidx bytea, created_at, updated_at; verification_status and verified_at added <span class="nowrap">11-Nov-2026</span></td><td>C3</td><td>Child of patients; FK patient_id</td><td>SELECT self via patients.user_id; no client write policy — RPC-only writes call encrypt_phi and cnic_blind_index server-side; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>patient_claim_codes</td><td>One-time code that links an unclaimed record to an auth user</td><td>code_hash bytea — authz.claim_code_hash with the separate claim-code pepper; other columns UNVERIFIED</td><td>C3</td><td>Links an unclaimed patients row to auth.users via api_claim_with_code</td><td>RPC-only; claim verifies the row is still unclaimed; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>identity_verifications</td><td>Verification event log; an event, not a flag; idempotent and org-attributed</td><td>Columns UNVERIFIED (event, provider, outcome, cost, consent, requesting facility named in the domain model)</td><td>C2/C3</td><td>Attributed to an identifier, a facility and a provider</td><td>RPC-only via api_start/record/list_identity_verification; verified_at truth corrected 17-Nov; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>identity_providers, identity_services</td><td>Provider/service registry; disabled by default — nadra_nishan ships disabled and returns verification_unavailable</td><td>Columns UNVERIFIED</td><td>C1</td><td>Standalone registry read by verification RPCs</td><td>Registry read through RPCs; no clinical data leaves the tenant (P-10, <span class="nowrap">G-47</span>)</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>probe_rate_limit</td><td>Rate-limit counter for identity/claim probes</td><td>Columns UNVERIFIED</td><td>C1</td><td>Platform counter</td><td>Server-side guard; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+
+<h3>3.2 Organization</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>facilities</td><td>Tenant/organization root; FK target for nearly every org-scoped table</td><td>id (FK target); other columns UNVERIFIED</td><td>C1</td><td>Parent of memberships, practitioners, patients.managing_organization, appointments, catalog, invoices and clinical org_id</td><td>Membership-gated via authz.has_facility_access; org-readable</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>facility_memberships</td><td>Binds a user to a facility with a role; active/inactive lifecycle</td><td>Columns UNVERIFIED (role, active state named in migration 151 membership_lifecycle)</td><td>C2</td><td>User ↔ facility ↔ role</td><td>RLS membership checks; RPC-managed; a NULL-facility grant hole was closed in migration 181</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>practitioners</td><td>Clinician registry; performer of observations and orders</td><td>id (FK target from observations.performer_id); other columns UNVERIFIED</td><td>C2</td><td>Belongs to a facility; referenced by clinical rows</td><td>Org-readable; schema fields UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>profiles</td><td>User-facing profile attached to auth.users</td><td>Columns UNVERIFIED</td><td>C2</td><td>User → profile</td><td>Self/org-scoped; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>specialties, practitioner_specialties</td><td>Reference taxonomy and practitioner-to-specialty mapping</td><td>Columns UNVERIFIED</td><td>C1</td><td>Practitioner ↔ specialty</td><td>Org-readable reference</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+
+<h3>3.3 Patient and patient-held record</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>patients</td><td>FHIR Patient core; the consent-governed record root; decoupled from auth.users</td><td>id uuid PK; user_id uuid UNIQUE NULLABLE; app_id text UNIQUE NOT NULL (WMH-…); card_token text UNIQUE NOT NULL; given_name text; family_name text; gender text; birth_date date; managing_organization uuid FK; fhir_extensions jsonb; created_at, updated_at timestamptz; plus merged_into, merged_at, merged_by, merge_reason (migration 146)</td><td>C2; record tokens C2</td><td>Parent of identifiers, relationships, encounters, observations, invoices, vault items, consents</td><td>SELECT self-only (user_id = auth.uid()) plus has_patient_access on the cross-actor path; UPDATE self demographics; NO INSERT or DELETE policy — rows created by DEFINER RPCs; audit trigger</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>patient_relationships</td><td>Proxy/guardian relationship; modeled now, UI later</td><td>id, patient_id, proxy_user_id, relationship text, status (active/inactive), created_at</td><td>C2</td><td>Patient ↔ proxy user</td><td>SELECT visible to patient and proxy; no client write policy; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>vault_items</td><td>What the patient has vaulted (membership of a resource)</td><td>id, patient_id, resource_type, resource_id, added_at; UNIQUE (patient_id, resource_type, resource_id)</td><td>C3</td><td>Points at one of seven vaultable clinical resource types</td><td>SELF RLS; no client write policy — api_add_to_vault / api_remove_from_vault re-verify a live grant; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>vault_grants</td><td>Short-lived unlock grant; the row appears only while a grant is live</td><td>id, patient_id, granted_at, expires_at; window 5 minutes</td><td>C3</td><td>Patient</td><td>Patient SELECT only; minted only by api_vault_unlock after step-up; re-locks on expiry, no explicit revoke; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>vault_pin</td><td>Server-side bcrypt PIN credential with lockout</td><td>id, user_id uuid UNIQUE, pin_hash text (bcrypt), attempt_count int, locked_until timestamptz, created_at, updated_at</td><td>C3 (credential)</td><td>One row per user</td><td>REVOKE ALL from anon and authenticated; accessed only through api_set_vault_pin / api_verify_vault_pin; 5 failed attempts → 15-minute lockout; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>consents</td><td>FHIR Consent; scoped, revocable grant or denial evaluated on every read</td><td>id, patient_id, grantee_type (provider/facility), grantee_user_id, grantee_facility_id, scope (whole/category), category (labs/prescriptions/encounters/imaging), status (draft/proposed/active/rejected/inactive/entered-in-error), expires_at, granted_by, created_at, fhir_extensions</td><td>C3</td><td>Patient ↔ provider or facility</td><td>SELECT by patient and by grantee; no client write policy — api_grant_consent / api_revoke_consent / api_request_consent; partial UNIQUE active grant; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>pdpb_consents</td><td>Versioned notice acceptance; a notice change is a new row, not an edit</td><td>id, user_id, privacy_notice_version text NOT NULL, consented_at timestamptz, ip_address inet</td><td>C3 (ip_address)</td><td>User</td><td>RLS by user; append-only by design; exact write path UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>record_shares</td><td>Per-item override over open posture and vault state; deny-wins</td><td>id, patient_id, resource_type, resource_id, share_state (hidden/revealed), created_at, updated_at; UNIQUE (patient_id, resource_type, resource_id)</td><td>C3</td><td>Points at a specific clinical resource of the patient</td><td>SELF RLS; no client write policy — owner-resolved DEFINER RPCs only; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>break_glass_grants</td><td>Time-boxed emergency access with a written reason, visible to the patient</td><td>id, patient_id, actor_user_id, facility_id, reason text NOT NULL, started_at, expires_at</td><td>C3</td><td>Patient, actor, facility</td><td>Patient SELECT only; minted by api_break_glass_access; reason ≥10 chars, ≤3/hour; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+
+<h3>3.4 Clinical</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>encounters</td><td>One visit; belongs to one patient, one facility, one practitioner</td><td>id, patient_id, organization_id, period_start, status, class_code, diagnosis_display, note_cipher, assessment_cipher, reason_narrative_cipher, updated_at (optimistic-lock token)</td><td>C4 narrative / C2 metadata</td><td>Patient → encounter → diagnoses, observations, requests, addenda</td><td>Self-or-bypass plus vault deny; writes through authority-checked RPCs; audit trigger; optimistic lock via caller-supplied updated_at (<span class="nowrap">G-65</span>)</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>encounter_addenda</td><td>Immutable corrections; original is never rewritten</td><td>note_cipher; other columns UNVERIFIED</td><td>C4</td><td>Child of encounters</td><td>Author-only reads after migration 181; append-only; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>encounter_diagnoses</td><td>Diagnosis on an encounter; ICD-10 coded where possible, free text marked</td><td>note_cipher; other columns UNVERIFIED</td><td>C4</td><td>Encounter ↔ condition/reference code</td><td>Patient-access checked; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>conditions</td><td>Longitudinal problem list spanning encounters</td><td>note_cipher; other columns UNVERIFIED</td><td>C4</td><td>Patient-scoped</td><td>Self-or-bypass plus vault deny; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>observations</td><td>Vitals and results; polymorphic typed value[x] with a discriminator</td><td>id, patient_id, organization_id, encounter_id, performer_id, status, code_system/code_code/code_display, value_type, value_quantity numeric, value_unit, value_string, value_boolean, value_integer, value_codeable_system/code/display, value_codeable jsonb, note_cipher bytea, effective_time, fhir_extensions, created_at, updated_at</td><td>C2 numeric / C4 note</td><td>Patient, encounter, performer, codes</td><td>SELECT self-or-bypass plus vault deny; INSERT/UPDATE/DELETE require observation.write and has_patient_access(patient_id,'labs'); composite FKs to codes; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>allergy_intolerances</td><td>Patient allergies; checked before every medication order and dispense</td><td>note_cipher; other columns UNVERIFIED</td><td>C4</td><td>Patient-scoped</td><td>Self-or-bypass plus vault deny; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>service_requests</td><td>Lab or imaging order</td><td>note_cipher, reason_narrative_cipher; other columns UNVERIFIED</td><td>C4</td><td>Patient → order → targets → report</td><td>Consent- and permission-gated RPC writes; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>service_request_targets</td><td>Routes a service request to a lab or imaging provider</td><td>Columns UNVERIFIED</td><td>C1/C2</td><td>Child of service_requests</td><td>Inbox-scoped read; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>medication_requests</td><td>E-prescription; created → claimed → dispensed or refused</td><td>note_cipher, dosage_instruction_narrative_cipher, decline_reason_cipher, prescribe_interaction_override_cipher; other columns UNVERIFIED</td><td>C4</td><td>Patient → prescription → targets → dispense</td><td>Self-or-bypass plus vault deny; refusal requires a reason; override requires actor, time and reason; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>medication_request_targets</td><td>Routes a prescription to a pharmacy</td><td>Columns UNVERIFIED</td><td>C1/C2</td><td>Child of medication_requests</td><td>Pharmacy inbox-scoped read; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>medication_dispenses</td><td>What the pharmacy actually handed over</td><td>interaction_override_reason_cipher; other columns UNVERIFIED</td><td>C4</td><td>Child of medication_requests</td><td>Step-up authenticated; DB hard-stops on failed interaction check unless a recorded override; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>diagnostic_reports</td><td>Report; draft → signed, only signed results are clinically final</td><td>conclusion_cipher, specimen_note_cipher; other columns UNVERIFIED</td><td>C4</td><td>Patient, service request, observations</td><td>Self-or-bypass plus vault deny; publish-to-record gated; provenance written on release (migration 145); audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>episode_of_care</td><td>Groups encounters across time for continuity</td><td>Columns UNVERIFIED</td><td>C2</td><td>Patient → episodes → encounters</td><td>Patient-scoped; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>attachments</td><td>Files attached to the chart; stored in private Storage buckets</td><td>Columns UNVERIFIED; short-lived signed URLs evidenced for object access</td><td>C4/C3</td><td>Patient-scoped; referenced by clinical rows</td><td>Self-or-bypass plus vault deny; photo-folder-scoped cross-actor view; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>provenance</td><td>Who or what created a clinical row: human, import or AI</td><td>Columns UNVERIFIED (source system and request id for imports; model, prompt version, approving actor for AI drafts)</td><td>C2</td><td>Links a clinical row to its origin</td><td>Append-only; workstation writes were added in migration 145; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>upload_reservations</td><td>Pre-upload reservation for an attachment</td><td>Columns UNVERIFIED</td><td>C2</td><td>Precedes attachments</td><td>RPC-managed; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>codes, code_systems</td><td>Reference terminology; ICD-10, LOINC, RxNorm families</td><td>codes has composite key (system, code) — FK target from observations; other columns UNVERIFIED</td><td>C0/C1</td><td>Referenced by coded clinical fields</td><td>Reference read; a code is validated against its system before storage (HC-09)</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>reference_ranges, panel_components, analyte_reference_catalog, analyte_value_sets</td><td>Lab reference ranges, panel membership and analyte catalog</td><td>Columns UNVERIFIED</td><td>C1</td><td>Referenced by observations and service requests</td><td>Reference read; analyte must belong to the order panel (<span class="nowrap"><span class="nowrap">G-67</span></span>)</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>drug_interactions, allergen_cross_map, formulary_ingredients, rxnorm_atc_class</td><td>Interaction checking, cross-allergy mapping and formulary reference</td><td>Columns UNVERIFIED</td><td>C1</td><td>Referenced at order and dispense time</td><td>Reference read; dispense fails closed unless an override is recorded</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+
+<h3>3.5 Operations</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>appointments</td><td>Booking and front-desk queue; start time and practitioner are plaintext</td><td>start_time, practitioner_id; other columns UNVERIFIED</td><td>C2</td><td>Patient, practitioner, facility; can bootstrap an encounter on arrival</td><td>RLS/org-scoped; api_book_appointment and queue RPCs; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>practitioner_availability, practitioner_availability_overrides, availability_delegates</td><td>Slot generation, exceptions and delegated availability</td><td>Columns UNVERIFIED</td><td>C2</td><td>Practitioner → slots</td><td>Org-scoped; slot-conflict alternatives added 17-Nov; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>appointment_reminders, reminder_preferences</td><td>Reminder scheduling and patient preferences</td><td>Columns UNVERIFIED</td><td>C2</td><td>Appointment/patient</td><td>Org/patient-scoped; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>pharmacy_inbox_feed, provider_notification_ledger, notifications</td><td>Lab and pharmacy work queues and notification ledger</td><td>Columns UNVERIFIED</td><td>C2/C1</td><td>Routed from service requests and medication requests</td><td>Inbox-scoped by role and facility; exact policy UNVERIFIED</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>outbox_entries</td><td>Offline sync queue; only four safe, idempotent non-clinical operations are eligible</td><td>Columns UNVERIFIED (eligible ops and version token named in migration 187 and <span class="nowrap">ADR-0017</span>)</td><td>C2</td><td>Device/user → server replay</td><td>Server-side compare-and-set on patients.updated_at; clinical writes are never queued; stale eligible writes refused and preserved, never auto-retried</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+
+<h3>3.6 Financial</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>service_catalog</td><td>Facility price list</td><td>id, organization_id, code, display, category (consultation/lab/pharmacy/procedure/other), unit_price numeric(12,2), currency char(3) default PKR, active boolean, created_at, updated_at; UNIQUE (organization_id, code)</td><td>C2</td><td>Facility → catalog</td><td>SELECT policy only (facility access or billing.manage); no INSERT/UPDATE/DELETE policy — RPC writes</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>invoices</td><td>Bill header; draft → issued → paid or void</td><td>id, organization_id, patient_id, encounter_id, appointment_id, number, status (draft/issued/partially_paid/paid/void), currency, subtotal numeric(12,2), total numeric(12,2), amount_paid numeric(12,2), issued_at, voided_at, void_reason, created_by, created_at, updated_at; CHECK amount_paid &lt;= total</td><td>C2 (amounts plaintext)</td><td>Facility, patient, encounter, appointment</td><td>SELECT policy only; all writes by RPC; totals recomputed by authz.recompute_invoice_totals; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>invoice_lines</td><td>Line items; amounts cannot drift from the header</td><td>id, invoice_id, service_id, description, quantity numeric(10,2), unit_price numeric(12,2), amount numeric(12,2), created_at</td><td>C2</td><td>Child of invoices; optional service_catalog reference</td><td>SELECT policy only; RPC writes; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>payments</td><td>Recorded payment against an invoice</td><td>id, invoice_id, organization_id, amount numeric(12,2), method (cash/card/bank_transfer/wallet/other), reference, received_by, received_at</td><td>C2</td><td>Invoice and facility</td><td>SELECT policy only; api_record_payment RPC; idempotency guard added 11-Nov; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>rail_rates, rails_entries</td><td>Rail rate card and per-payment ledger of the 2.5% take</td><td>Columns UNVERIFIED (2.5% accrual per payment evidenced)</td><td>C2</td><td>Accrues from payments</td><td>Ledger rows are unwritable after insert — no UPDATE/DELETE path; audited</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+
+<h3>3.7 Commercial</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>No dedicated commercial tables</td><td>Pricing tiers, LOIs, verbal commitments, willingness-to-pay and pipeline are not modeled as tables in the evidence</td><td>Not applicable — figures live in canonical facts and the evidence register (FIN-07, FIN-08, GTM-01), not in the schema</td><td>Not applicable</td><td>Rail monetization is represented indirectly by rail_rates and rails_entries in the financial domain</td><td>Not applicable</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+<p><span class="tag">GAP</span> No pricing, contract, LOI or customer-pipeline table is named in the inventory or the migrations read. This is a schema absence, not a claim that commercial data does not exist outside the platform.</p>
+
+<h3>3.8 Audit and governance</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>authz.audit_log (schema authz)</td><td>Append-only, JSONB-based record of INSERT/UPDATE/DELETE/READ on audited tables</td><td>id uuid PK, ts timestamptz, actor_uid uuid, actor_role text, table_name text NOT NULL, row_pk uuid, action text CHECK (INSERT/UPDATE/DELETE/READ), old_data jsonb, new_data jsonb; BRIN(ts) and BTREE(table_name,row_pk) indexes</td><td>Mixed C4/C2</td><td>References any audited row by (table_name, row_pk)</td><td>RLS enabled with no client policy; REVOKE ALL from anon, authenticated, service_role; triggers block UPDATE, DELETE and TRUNCATE; append-only for app roles only, not for a table owner or superuser; no hash chain (Phase 9)</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>authz.security_events (schema authz)</td><td>Security event ledger: step-up, biometric, MFA, vault, break-glass, claim review</td><td>event_type CHECK includes step_up_requested/granted/denied, biometric_unlock/failure, mfa_enrolled/challenge_passed/failed, vault_accessed, vault_locked, break_glass_access, claim_admin_review, vault_grant_issued, vault_pin_reset; other columns UNVERIFIED</td><td>C3</td><td>Actor/target user; optional target user id and inet address evidenced in helper calls</td><td>REVOKE'd from client roles; written by DEFINER RPCs; append-only</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>authz.permissions, authz.role_permissions, permission overrides (schema authz)</td><td>Permission catalog and role defaults with per-user/per-facility overrides; denial wins</td><td>permission text, role text evidenced; full column set UNVERIFIED; 18 permissions and 9 roles named in sources</td><td>C1</td><td>Roles ↔ permissions ↔ memberships</td><td>Resolved server-side through authz.has_permission and the resolver; catalog reads are charged (<span class="nowrap">G-85</span> unmeasured); <span class="nowrap">G-41</span> super-admin reach 30 RPCs / 7 of 18 permissions, unsigned</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+<tr><td>consents, pdpb_consents, record_shares, vault_grants, break_glass_grants</td><td>Consent and access-control substrate — see section 5</td><td>Fields listed in section 3.3</td><td>C3</td><td>Patient, grantee, actor, resource</td><td>RPC-only writes; evaluated on every read through authz.has_patient_access and its companion helpers</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+<p class="small">Twelve authz tables were measured on 7 November 2026; the names of those not listed above are UNVERIFIED in the sources inspected for this pass.</p>
+
+<h3>3.9 AI and research</h3>
+<table>
+<thead><tr><th>Entity</th><th>Purpose</th><th>Key fields (evidenced)</th><th>Sensitivity</th><th>Relationship</th><th>Access rule</th><th>Retention status</th></tr></thead>
+<tbody>
+<tr><td>No dedicated AI or research tables</td><td>No AI runs, prompt versions, evaluation results, research consent or de-identification tables are present</td><td>Not applicable — AI implementation is absent and AI Phases 10–12 are planned only</td><td>Not applicable</td><td>AI drafts enter the chart as a draft with a provenance row and cannot be signed without a named clinician (HC-08, <span class="nowrap">DI-03</span>)</td><td>P-10 is a hard rule: no clinical data leaves the tenant for research, analytics or model training; <span class="nowrap">G-47</span> blocks the research engine</td><td>No per-class retention (<span class="nowrap">G-42</span>)</td></tr>
+</tbody>
+</table>
+<p><span class="tag">STATUS</span> <span class="nowrap">G-14</span> is CLOSED in the authoritative register: api_export_fhir_bundle emits all eight FHIR resources behind the chart gate, with fhir_export_test.sql (12 assertions) comparing 27 seeded resources to the golden-bundle fixture. The 7-Nov "absent" inventory row is superseded. Structural validation only; no external conformance result exists.</p>
+</section>
+
+<section>
+<h2>4. Sensitive-field register</h2>
+<p class="lead">This section answers three questions separately: what is encrypted, what is blind-indexed, and what remains plaintext. The accurate claim is that clinical narrative and national identifiers are encrypted; the demographic, scheduling, financial and numeric envelope is not.</p>
+<h3>4.1 Encrypted fields — the 18 *_cipher columns</h3>
+<p><span class="tag">MEASURED</span> The following eighteen columns were measured on 7 November 2026. A July 2026 source records thirteen; the conflict is carried, and the later count is used as the measured current state. All are bytea and are written through authz.encrypt_phi with the single DEK phi_dek_v1; decryption occurs only inside an authority-checking function.</p>
+<table>
+<thead><tr><th>Table</th><th>Encrypted column(s)</th><th>Content</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>allergy_intolerances</td><td>note_cipher</td><td>Allergy narrative</td><td>ENCRYPTION §2</td></tr>
+<tr><td>conditions</td><td>note_cipher</td><td>Problem-list narrative</td><td>ENCRYPTION §2</td></tr>
+<tr><td>diagnostic_reports</td><td>conclusion_cipher; specimen_note_cipher</td><td>Result conclusion, specimen note</td><td>ENCRYPTION §2</td></tr>
+<tr><td>encounter_addenda</td><td>note_cipher</td><td>Addendum narrative</td><td>ENCRYPTION §2</td></tr>
+<tr><td>encounter_diagnoses</td><td>note_cipher</td><td>Diagnosis free text</td><td>ENCRYPTION §2</td></tr>
+<tr><td>encounters</td><td>assessment_cipher; note_cipher; reason_narrative_cipher</td><td>Assessment, note, reason for visit</td><td>ENCRYPTION §2</td></tr>
+<tr><td>medication_dispenses</td><td>interaction_override_reason_cipher</td><td>Override reason</td><td>ENCRYPTION §2</td></tr>
+<tr><td>medication_requests</td><td>decline_reason_cipher; dosage_instruction_narrative_cipher; note_cipher; prescribe_interaction_override_cipher</td><td>Refusal reason, dosage narrative, note, override reason</td><td>ENCRYPTION §2</td></tr>
+<tr><td>observations</td><td>note_cipher</td><td>Observation narrative — see 4.3 for the numeric value fields</td><td>ENCRYPTION §2; MIG-033</td></tr>
+<tr><td>patient_identifiers</td><td>value_cipher</td><td>National identifier value for display</td><td>ENCRYPTION §2; MIG-021</td></tr>
+<tr><td>service_requests</td><td>note_cipher; reason_narrative_cipher</td><td>Order note and reason</td><td>ENCRYPTION §2</td></tr>
+</tbody>
+</table>
+<p class="small">Eleven tables hold the eighteen columns. Row binding: the v1.0 encryption source recorded binding applied to patient_identifiers only and the other seventeen columns unbound; that figure is superseded. The controlling register records E-07 CLOSED for all 18 columns and G-79 CLOSED 12-Nov-2026 with 32 of 32 rows bound, zero unbound.</p>
+<h3>4.2 Blind indexes</h3>
+<table>
+<thead><tr><th>Column</th><th>Helper and pepper</th><th>Properties</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>patient_identifiers.value_bidx (bytea)</td><td>authz.cnic_blind_index — HMAC keyed with cnic_hmac_pepper_v1</td><td>Deterministic, so it supports equality and uniqueness without revealing the CNIC; partial UNIQUE index scoped to type = 'cnic' and value_bidx IS NOT NULL; only CNIC-type rows populate it — B-Form and Passport values are not blind-indexed</td><td>ENCRYPTION §§1–2, <span class="nowrap">E-02</span>; MIG-021</td></tr>
+<tr><td>patient_claim_codes.code_hash (bytea NOT NULL)</td><td>authz.claim_code_hash — HMAC keyed with the separate claim_code_hmac_pepper_v1</td><td>Domain separation: compromise of the CNIC pepper gives nothing for claim codes; equality lookup on the one-time claim code</td><td>ENCRYPTION §1, <span class="nowrap">E-06</span>; MIG-041</td></tr>
+</tbody>
+</table>
+<p><span class="tag">BOUNDARY</span> A blind index is deterministic by design. Whoever holds the pepper can enumerate candidate values offline. It is not encryption and must not be described as such.</p>
+<h3>4.3 Plaintext fields and why</h3>
+<table>
+<thead><tr><th>Field / family</th><th>At-rest state</th><th>Why it is plaintext</th><th>Consequence if the database leaks</th></tr></thead>
+<tbody>
+<tr><td>patients.given_name, family_name, birth_date, gender</td><td>Plaintext</td><td>C2 demographics; deliberately outside the narrative-encryption scope; RLS-scoped and masked in shared UI</td><td>The person is identifiable</td></tr>
+<tr><td>patients.app_id, card_token</td><td>Plaintext, both UNIQUE</td><td>C2 record tokens; a presentable identifier, not clinical narrative; card token is rotatable</td><td>A token that can be presented at a desk</td></tr>
+<tr><td>appointments.start_time, practitioner_id</td><td>Plaintext</td><td>C2 scheduling; no encryption requirement in force</td><td>Who saw which doctor, when</td></tr>
+<tr><td>invoices.subtotal/total/amount_paid, invoice_lines.amount, payments.amount</td><td>Plaintext numeric(12,2)</td><td>C2 financial; RPC-only writes and audited transitions, not encrypted columns</td><td>Financial profile</td></tr>
+<tr><td>observations.value_quantity, value_integer, value_boolean, value_string, value_codeable*</td><td>Plaintext</td><td>C2 typed observation values; only note_cipher is encrypted; no ADR decision on encrypting numeric results (<span class="nowrap">E-10</span>, <span class="nowrap">G-66</span>)</td><td>Lab results in the clear</td></tr>
+<tr><td>authz.audit_log.old_data / new_data</td><td>Ciphertext for cipher columns, plaintext for the rest</td><td><span class="nowrap">E-05</span>: the audit trail must not become a plaintext copy of the chart; the plaintext remainder is acknowledged</td><td>The audit trail can carry demographic and numeric values in the clear</td></tr>
+<tr><td>vault_pin.pin_hash</td><td>bcrypt hash, not PHI encryption</td><td>Credential handling: hashed server-side, never plaintext, never sent to the client</td><td>A hash, not a PIN; brute-force resistance depends on bcrypt</td></tr>
+</tbody>
+</table>
+<p><span class="tag">PROHIBITED WORDING</span> Do not state "all PHI encrypted", "AES-256 application-layer encryption", or "AES-GCM-256". The required wording is: "Free-text PHI is encrypted at rest in the database with Vault-managed keys." The Flutter AES-GCM-256 component is unit-tested but unwired to database fields.</p>
+</section>
+
+<section>
+<h2>5. Consent and audit fields — mechanics and status</h2>
+<p class="lead">Consent is a gate evaluated on every read, not a checkbox set at login. The five tables below carry the mechanics; supporting vault and break-glass tables are included where they change what a reader can see.</p>
+<table>
+<thead><tr><th>Table</th><th>Fields named in sources</th><th>Mechanics</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>consents</td><td>patient_id, grantee_type, grantee_user_id, grantee_facility_id, scope, category, status, expires_at, granted_by, created_at, fhir_extensions</td><td>Scope is whole record or category (labs, prescriptions, encounters, imaging); status mirrors FHIR Consent.status; one active row per (patient, grantee, scope, category) via a partial UNIQUE index; denial wins; revocation takes effect on the next read through authz.has_patient_access and has_category_consent</td><td>Implemented; RPC-only writes; audited; no client write policy</td></tr>
+<tr><td>pdpb_consents</td><td>user_id, privacy_notice_version, consented_at, ip_address</td><td>Versioned notice acceptance: a notice change creates a new row rather than editing an existing one; records which version was accepted and when</td><td>Implemented in schema; no notice-version history surfaced in the app (<span class="nowrap">G-45</span>)</td></tr>
+<tr><td>record_shares</td><td>patient_id, resource_type, resource_id, share_state (hidden/revealed), created_at, updated_at</td><td>Per-item override on open posture and vault state: 'hidden' is a per-item blocklist that denies providers; 'revealed' exposes a specific vaulted item; UNIQUE per resource; read through authz.is_provider_hidden</td><td>Implemented; owner-resolved DEFINER RPCs only; audited</td></tr>
+<tr><td>vault_grants</td><td>patient_id, granted_at, expires_at</td><td>Short grant minted by api_vault_unlock after a successful PIN or biometric step-up; five-minute window; authz.has_live_vault_grant is checked in RLS on seven vaultable tables; the row re-locks on expiry with no explicit revoke</td><td>Implemented; patient can see their own grants; no client write policy; audited</td></tr>
+<tr><td>authz.audit_log</td><td>ts, actor_uid, actor_role, table_name, row_pk, action, old_data, new_data</td><td>Writer authz.audit_row captures actor server-side from auth.uid(); action constrained to INSERT/UPDATE/DELETE/READ; BEFORE triggers block UPDATE, DELETE and TRUNCATE; ciphertext stored for cipher columns</td><td>Append-only for anon, authenticated and service_role; NOT immutable against a table owner or superuser; no hash chain — Phase 9 tamper-evidence is not built</td></tr>
+<tr><td>vault_items, vault_pin, break_glass_grants</td><td>See section 3.3</td><td>Vault membership, bcrypt PIN with lockout, and time-boxed emergency access with a written reason visible to the patient; break-glass is rate-limited to three per hour</td><td>Implemented; all three audited; no client write policies</td></tr>
+</tbody>
+</table>
+<p><span class="tag">ACCESS TRANSPARENCY</span> A patient can see who accessed their record and why through api_get_my_access_history (P-08); staff do not see who else viewed a chart by default. An access without a reason is a defect. Every read that decrypts C4 data writes an audit row, which is why audited read RPCs are VOLATILE (DB-14, S-03).</p>
+</section>
+
+<section>
+<h2>6. Data-quality and integrity rules</h2>
+<p class="lead">The rules below are those in force in the constitution and the migrations read. Where a source records a weakness and a later migration closes it, both are named rather than silently picking one.</p>
+<table>
+<thead><tr><th>Rule / mechanism</th><th>What it enforces</th><th>Evidence and status</th></tr></thead>
+<tbody>
+<tr><td>Signed fact never rewritten (HC-01, <span class="nowrap">DI-05</span>)</td><td>Corrections are appended to encounter_addenda with a reason; deletion of a clinical fact is not a supported operation</td><td>CLINICAL-DATA-INTEGRITY §1 guarantee 1; addenda author-only reads after migration 181</td></tr>
+<tr><td>Append-only audit (AUDIT-01/03)</td><td>authz.audit_row writes INSERT/UPDATE/DELETE/READ rows; BEFORE UPDATE/DELETE/TRUNCATE triggers raise an exception; action CHECK constrains the verb</td><td>MIG-018; append-only for app roles, not for a table owner or superuser; no hash chain</td></tr>
+<tr><td>Attribution and provenance (<span class="nowrap">DI-02</span>/03/04)</td><td>Imported results carry source system and request id; AI drafts carry model, prompt version and approving actor</td><td>CLINICAL-DATA-INTEGRITY §3; provenance written on release and visit create by migration 145; earlier source recorded the workstation as not writing provenance (<span class="nowrap">G-25</span>)</td></tr>
+<tr><td>Patient association re-check (HC-05)</td><td>Every write taking a patient id re-checks caller access via has_patient_access inside the RPC</td><td>CLINICAL-DATA-INTEGRITY §1 guarantee 4; consent_rls test</td></tr>
+<tr><td>Code and unit validation (HC-06, HC-09, <span class="nowrap"><span class="nowrap">G-67</span></span>)</td><td>Codes validated against code_systems; a codeable observation value must carry a validated typed code; a result's analyte must belong to the order panel; dispense units matched</td><td>MIG-033 composite FKs and CHECK; migration 142 adds the analyte-in-panel check; earlier integrity source listed <span class="nowrap"><span class="nowrap">G-67</span></span> as open</td></tr>
+<tr><td>Totals and ledger immutability (guarantees 6 and 7)</td><td>authz.recompute_invoice_totals keeps header totals aligned with lines; rails ledger rows have no UPDATE/DELETE path</td><td>CLINICAL-DATA-INTEGRITY §1; billing_core and rails_ledger migrations</td></tr>
+<tr><td>Result lifecycle (HC-02/03)</td><td>Lab order ordered → claimed → resulted → signed; unsigned results are provisional everywhere; prescription created → claimed → dispensed or refused with a reason</td><td>Domain model §3; status fields on observations, diagnostic_reports and medication_requests</td></tr>
+<tr><td>Optimistic lock (<span class="nowrap">G-65</span>)</td><td>Caller sends the updated_at it read; the encounter UPDATE only matches that version; a miss raises encounter_conflict. No new version column was added</td><td>MIG-143; integrity source listed <span class="nowrap">G-65</span> as an open weakness — source conflict, both carried</td></tr>
+<tr><td>Merge relationship (<span class="nowrap">ADR-0012</span>, <span class="nowrap">DI-07</span>, <span class="nowrap">ID-07</span>)</td><td>A merge records a pointer (merged_into, merged_at, merged_by, merge_reason) with a shape CHECK; no row moves or is deleted; unmerge is one column set back to NULL; reads must resolve the pointer and writes to a merged row are refused</td><td>MIG-146 schema and two RPCs; game resolver wiring landed in migrations 183/184. PATIENT-IDENTITY v1.1 still describes merge as absent (<span class="nowrap">ID-07</span>, <span class="nowrap"><span class="nowrap">G-06</span></span>) — source conflict, both carried</td></tr>
+<tr><td>Ciphertext row binding (<span class="nowrap">E-07</span>, <span class="nowrap">G-79</span>)</td><td>A context-tag envelope and a write-boundary trigger refuse a foreign tag; decrypt_phi strips the tag; authz.phi_binding_report measures remaining unbound rows</td><td>MIG-135, MIG-137 and a backfill. Controlling status: <span class="nowrap">E-07</span> CLOSED for all 18 columns and <span class="nowrap">G-79</span> CLOSED <span class="nowrap">12-Nov-2026</span> with 32 of 32 rows bound, zero unbound. The v1.0 "17 of 18" figure is superseded (it counted NULL ciphers as unbound).</td></tr>
+<tr><td>Timestamps (<span class="nowrap">DI-01</span>, HC-07)</td><td>created_at and updated_at are set by the database; offline writes carry device time plus received time; a timestamp is never silently replaced by sync time</td><td>CLINICAL-DATA-INTEGRITY §2; <span class="nowrap">DI-01</span> recorded as untested</td></tr>
+<tr><td>Export as audited read (<span class="nowrap">DI-08</span>, P-09)</td><td>An export is a read and is audited as a read; every export carries the notice version in force at export time</td><td>CLINICAL-DATA-INTEGRITY §5; PRIVACY P-09; patient record export migration 154 and FHIR export migration 169 both audited</td></tr>
+</tbody>
+</table>
+<p><span class="tag">BOUNDARY</span> A constraint or trigger proves a rule at the database boundary only for the roles it is enforced against. The audit log is immutable against application roles, not against a database owner; a hash chain would make owner tampering evident after the fact, and that is explicitly not built (Phase 9).</p>
+</section>
+
+<section>
+<h2>7. Gaps with gap identifiers</h2>
+<p class="lead">These are dictionary-relevant absences and conflicts. Gap IDs are local to dd-26; where a platform gap ID exists it is named alongside. Nothing here asserts that a capability will never exist.</p>
+<table>
+<thead><tr><th>Gap ID</th><th>Absence or conflict</th><th>Consequence for this dictionary</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td><span class="nowrap">DD26-G-01</span></td><td>No retention policy per data class (platform <span class="nowrap">G-42</span>)</td><td>Every entity carries the same "no per-class retention" status; no field-level retention can be stated</td><td>PRIVACY §6 <span class="nowrap">G-42</span>; 00.6 dd-05</td></tr>
+<tr><td><span class="nowrap">DD26-G-02</span></td><td>No deletion or anonymisation workflow (<span class="nowrap">G-44</span>; P-12 is a request-and-review process)</td><td>No deletion column, trigger or lifecycle can be documented; clinical retention obligations are unresolved</td><td>PRIVACY P-12 and <span class="nowrap">G-44</span>; 00.6 dd-05</td></tr>
+<tr><td><span class="nowrap">DD26-G-03</span></td><td>No de-identification capability (P-10, <span class="nowrap">G-47</span>)</td><td>No de-identification fields or research consent can be documented; research, analytics and model training are blocked by a hard rule</td><td>PRIVACY P-10/G-47; 00.4 MISSING; 00.6 gating blocker 7</td></tr>
+<tr><td><span class="nowrap">DD26-G-04</span> — RESOLVED</td><td><span class="nowrap">G-14</span> CLOSED: api_export_fhir_bundle emits all eight resources; fhir_export_test.sql (12 assertions) against 27 seeded resources and golden-bundle.json</td><td>The 7-Nov "absent" row is superseded. Structural validation only; no external FHIR conformance exists</td><td><span class="nowrap">ARCHITECTURAL-GAPS.md</span> §14; 25 Architecture; MIG-169; CLIN-07</td></tr>
+<tr><td><span class="nowrap">DD26-G-05</span></td><td>No research consent table</td><td>No research-purpose opt-in fields exist; the thesis is design-only</td><td>DATABASE-INVENTORY known gaps; HEALTHCARE-DOMAIN-MODEL §4</td></tr>
+<tr><td><span class="nowrap">DD26-<span class="nowrap">G-06</span></span></td><td>No payouts or settlement-period table</td><td>Rails revenue accrues but no settlement ledger can be described</td><td>DATABASE-INVENTORY known gaps; HEALTHCARE-DOMAIN-MODEL §4</td></tr>
+<tr><td><span class="nowrap">DD26-G-07</span></td><td>No receipts table — a payment has no printable document</td><td>No receipt fields, numbering or retention can be documented</td><td>DATABASE-INVENTORY known gaps; HEALTHCARE-DOMAIN-MODEL §4</td></tr>
+<tr><td><span class="nowrap">DD26-G-08</span></td><td>No frozen dictionary; table counts conflict (60 vs 63 vs 40) and audit-table counts conflict (26 vs 29)</td><td>The enumeration is a 7-Nov snapshot, not a controlled baseline; schema claims are not reconcilable</td><td>00.6 dd-26; DATABASE-INVENTORY; SYSTEM-INVENTORY; 00.3 TECH-05/06</td></tr>
+<tr><td><span class="nowrap">DD26-G-09</span></td><td>Field-level detail is partial; most column names, types and nullability are not stated in the sources inspected</td><td>Those cells are marked UNVERIFIED; no type or nullability has been guessed</td><td>Method and limitations, section 1</td></tr>
+<tr><td><span class="nowrap">DD26-G-10</span></td><td>No live introspection and no production data</td><td>The document cannot confirm the current schema, row counts, live constraints or that any cited migration is applied in any hosted environment</td><td>Method, section 1; 00.4 deployment fact S13</td></tr>
+<tr><td><span class="nowrap">DD26-G-11</span> — PARTLY RESOLVED</td><td>Cipher-column count conflict (13 July, 18 November) remains dated; row-binding conflict resolved by the authoritative register (<span class="nowrap">E-07</span>/G-79 CLOSED, all 18 bound)</td><td>The sensitive-field register uses 18; binding status is a single controlled value: CLOSED for all 18 columns</td><td>00.3 SEC-04; 00.4; ENCRYPTION <span class="nowrap">E-07</span> (superseded); ARCHITECTURAL-GAPS §14</td></tr>
+<tr><td><span class="nowrap">DD26-G-12</span> — RESOLVED</td><td>25 Architecture is present and used as a controlling source for FHIR, identity, consent and export boundaries</td><td>No absence remains; item retained as a closed record only</td><td>25 Architecture; section 1 Method and section 8 appendix</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>8. Evidence appendix</h2>
+<p class="lead">Every assertion in this dictionary resolves to a source below. Where sources conflict, both sides are named in sections 1, 3.9 and 7; nothing has been reconciled by this agent.</p>
+<table>
+<thead><tr><th>Reference</th><th>Source</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td>00.3</td><td>_control/html/00.3_Evidence_Register.html</td><td>TECH-05, TECH-06, SEC-03, SEC-04, SEC-05, SEC-06, CLIN-07; 20 cross-source conflicts</td></tr>
+<tr><td>00.4</td><td>_control/html/00.4_Canonical_Facts.html</td><td>Admission rule; 60-table vs 40/63 count history; 13 vs 18 cipher columns; de-identification absent; FHIR structural validation only; deployment status</td></tr>
+<tr><td>00.6</td><td>_control/html/00.6_Gaps_and_Risk_Register.html</td><td>dd-26 data-dictionary gap; dd-05 retention/deletion; dd-09 deidentification; dd-28 external FHIR; gating blockers; R-11</td></tr>
+<tr><td>21</td><td>_control/html/21_Encryption.html</td><td>18 cipher columns; blind indexes; plaintext envelope; <span class="nowrap">E-06</span> single DEK; <span class="nowrap">E-07</span> superseded by <span class="nowrap">G-79</span> CLOSED (all 18 bound); prohibited wording</td></tr>
+<tr><td>SESSION REGISTER</td><td>_control/html/Session_Register.html</td><td>dd-26-data-dictionary domain lead Architecture Lead, output path and dependency dd-00-canonical-facts</td></tr>
+<tr><td><span class="nowrap">WUMI-CS-002</span></td><td>wumi-platform/docs/constitution/01-CURRENT-STATE/DATABASE-INVENTORY.md</td><td>Schemas; 60 domain tables by eight areas; 102 RLS policies; money tables SELECT-only; audit action check; absent-table list</td></tr>
+<tr><td>25 Architecture</td><td>_control/html/25_Architecture.html</td><td>FHIR G-14 CLOSED, identity, consent and export boundaries used in this dictionary</td></tr>
+<tr><td><span class="nowrap">WUMI-CS-001</span></td><td>wumi-platform/docs/constitution/01-CURRENT-STATE/SYSTEM-INVENTORY.md</td><td>63 public tables / 103 policies; 12 authz tables; 130 api_* RPCs; measured working flows; absent capabilities including FHIR export/import</td></tr>
+<tr><td>WUMI-HC-001</td><td>wumi-platform/docs/constitution/05-HEALTHCARE/HEALTHCARE-DOMAIN-MODEL.md</td><td>Clinical spine; 16 entities and invariants; lifecycle rules HC-01…HC-10; absent-table list including receipts, payouts, research consent</td></tr>
+<tr><td>WUMI-HC-005</td><td>wumi-platform/docs/constitution/05-HEALTHCARE/CLINICAL-DATA-INTEGRITY.md</td><td>Seven integrity guarantees; timestamps; provenance <span class="nowrap">DI-02</span>…<span class="nowrap">DI-04</span>; weaknesses <span class="nowrap">E-07</span>/G-65/G-66/<span class="nowrap">G-67</span>/G-25; rules <span class="nowrap">DI-05</span>…<span class="nowrap">DI-08</span></td></tr>
+<tr><td>WUMI-HC-002</td><td>wumi-platform/docs/constitution/05-HEALTHCARE/PATIENT-IDENTITY.md</td><td>Identity rules <span class="nowrap">ID-01</span>…<span class="nowrap">ID-13</span>; merge absent (<span class="nowrap">ID-07</span>/<span class="nowrap">G-06</span>); verification as event; consent as part of identity</td></tr>
+<tr><td>WUMI-SEC-004</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/ENCRYPTION.md</td><td>Key hierarchy; 18 cipher columns; plaintext table; <span class="nowrap">E-01</span>…<span class="nowrap">E-17</span>; rules for new clinical columns and blind indexes</td></tr>
+<tr><td>WUMI-SEC-006</td><td>wumi-platform/docs/constitution/08-SECURITY-AND-PRIVACY/PRIVACY.md</td><td>C0–C4 classes; three implemented privacy mechanisms; P-06…P-12; legal-unresolved table; <span class="nowrap">G-42</span>…<span class="nowrap">G-47</span></td></tr>
+<tr><td>MIG-017 / MIG-021 / MIG-041</td><td>wumi-health/supabase/migrations/20260618000017_phi_crypto_helpers.sql; …0021_patient_identifiers.sql; …0041_claim_codes.sql</td><td>Three Vault secrets; encrypt/decrypt helpers; value_cipher and value_bidx; partial UNIQUE CNIC index; code_hash with separate pepper</td></tr>
+<tr><td>MIG-018 / MIG-020 / MIG-024</td><td>wumi-health/supabase/migrations/20260618000018_audit_log.sql; …0020_patients.sql; …0024_consent_tables.sql</td><td>Audit_log columns, triggers and immutability boundary; patients columns and RLS; consents, break_glass_grants and patient_relationships columns</td></tr>
+<tr><td>MIG-033 / MIG-055 / MI<span class="nowrap">G-06</span>5</td><td>wumi-health/supabase/migrations/20260618000033_observation.sql; 20260705000055_vault_boundary.sql; 20260707000065_consent_posture.sql</td><td>observations columns and constraints; vault_items/vault_grants/vault_pin columns and step-up helpers; record_shares columns and share_state</td></tr>
+<tr><td>MIG-131 / MIG-143 / MIG-145 / MIG-146 / MIG-169</td><td>wumi-health/supabase/migrations/20261106000131_billing_core.sql; 20261112000143_encounter_optimistic_lock.sql; 20261113000145_provenance_on_release_and_create.sql; …0146_patient_merge.sql; 20261117000169_fhir_export.sql</td><td>Money-table columns and constraints; optimistic lock using updated_at; provenance writes; merge pointer columns and shape CHECK; FHIR R4 Bundle export boundaries</td></tr>
+<tr><td>MIG-005</td><td>wumi-health/supabase/migrations/20260618000005_create_permission_overrides.sql</td><td>pdpb_consents columns — privacy_notice_version, consented_at, ip_address</td></tr>
+</tbody>
+</table>
+<p class="small">Migration numbers are reproduced as evidence attribution. They are not a claim that a migration is applied in any hosted environment, nor that any test suite passed in this session.</p>
+</section>
+
+<section>
+<h2>9. Open items and status statement</h2>
+<h3>Open items</h3>
+<ul>
+<li>Reconcile the table and audit-table counts (<span class="nowrap">DD26-G-08</span>) against one dated, frozen schema baseline before this dictionary can be called a controlled document.</li>
+<li>Maintain the dated G-14 CLOSED statement (DD26-G-04 resolved); obtain external conformance only if FHIR interchange is claimed.</li>
+<li>Retain the dated cipher-count conflict (<span class="nowrap">DD26-G-11</span>) and keep the binding report with the closed <span class="nowrap">G-79</span> measurement; no further binding measurement is outstanding.</li>
+<li>Name columns, types and nullability for the UNVERIFIED fields (<span class="nowrap">DD26-G-09</span>) from a live introspection taken against a named environment.</li>
+<li>Close the absent-table set — research consent, payouts, receipts — or reframe the corresponding Sections 3.7 and 3.9 as permanent absences (<span class="nowrap">DD26-G-05</span>…07).</li>
+<li>Resolve retention, deletion and de-identification at the legal and product level (<span class="nowrap">DD26-G-01</span>…03) before any schedule can be attached to an entity.</li>
+</ul>
+<h3>Status statement</h3>
+<p><span class="tag">DERIVED, NOT MEASURED LIVE</span> This is a derived inventory of a pre-production platform running seeded demonstration data. It describes no production row, no hosted deployment state and no live constraint. It asserts no compliance certification. Legal determinations remain PENDING LEGAL and no counsel opinion exists in the evidence set.</p>
+<p><span class="tag">FIELD DETAIL PARTIAL</span> Column names are reproduced only where a source states them. The majority of the sixty tables are documented here at the entity-and-purpose level because the sources do not go further. Types and nullability are given only where a migration states them explicitly; every other instance is UNVERIFIED by omission.</p>
+<p class="small">Session dd-26-data-dictionary · v1.0 · 18 November 2026 · Confidential · internal diligence. No source file was modified in the preparation of this document.</p>
+</section>
+</body></html>

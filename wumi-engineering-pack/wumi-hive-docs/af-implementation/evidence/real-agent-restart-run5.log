@@ -1,0 +1,1 @@
+{"out":"docs/af-implementation/evidence/real-agent-restart-mwx8xlk5.json","failed":[{"invariant":"A: report resumed once","ok":false},{"invariant":"A: artifact not repeated","ok":false},{"invariant":"B: no duplicate report","ok":false},{"invariant":"B: event → Founder decision","ok":false},{"invariant":"C: wake recovered once","ok":false}],"fatal":null,"trace_count":10}

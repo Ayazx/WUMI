@@ -1,0 +1,61 @@
+- generic [active] [ref=f4e1]:
+  - main [ref=f4e54]:
+    - navigation [ref=f4e55]:
+      - generic [ref=f4e56]: Wumi
+      - link "Overview" [ref=f4e57] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f4e58] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f4e59] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f4e60] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f4e61] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f4e62] [cursor=pointer]:
+        - /url: /billing
+      - button "Sign out" [ref=f4e64]
+    - generic [ref=f4e65]:
+      - generic [ref=f4e66]:
+        - paragraph [ref=f4e67]: INV-20261106-00003
+        - heading "PKR 0 · draft" [level=1] [ref=f4e68]:
+          - text: PKR 0
+          - generic [ref=f4e69]: · draft
+        - paragraph [ref=f4e70]: paid PKR 0 · outstanding PKR 0
+      - link "Patient record →" [ref=f4e71] [cursor=pointer]:
+        - /url: /patients/e0000000-0000-0000-0000-0000000000d1
+    - table [ref=f4e73]:
+      - rowgroup [ref=f4e74]:
+        - row [ref=f4e75]:
+          - columnheader "Description" [ref=f4e76]
+          - columnheader "Qty" [ref=f4e77]
+          - columnheader "Unit" [ref=f4e78]
+          - columnheader "Amount" [ref=f4e79]
+      - rowgroup [ref=f4e80]:
+        - row [ref=f4e81]:
+          - cell "No lines yet — add one below." [ref=f4e82]
+    - generic [ref=f4e83]:
+      - generic [ref=f4e84]:
+        - heading "Add a line" [level=2] [ref=f4e85]
+        - generic [ref=f4e86]:
+          - generic [ref=f4e87]:
+            - text: Service
+            - combobox "Service" [ref=f4e88]:
+              - option "Outpatient consultation — PKR 1,500 (consultation)" [selected]
+              - option "Complete blood count — PKR 800 (lab)"
+              - option "HbA1c — PKR 1,200 (lab)"
+              - option "Metformin 500mg (30 tablets) — PKR 350 (pharmacy)"
+              - option "Electrocardiogram — PKR 1,000 (procedure)"
+          - generic [ref=f4e89]:
+            - text: Quantity
+            - spinbutton "Quantity" [ref=f4e90]: "1"
+          - button "Add line" [ref=f4e91]
+      - generic [ref=f4e92]:
+        - heading "Issue" [level=2] [ref=f4e93]
+        - paragraph [ref=f4e94]: Issuing freezes the lines. Nothing can be added or edited afterwards — a mistake is fixed with a void and a fresh invoice.
+        - button "Issue invoice" [ref=f4e95]
+    - generic [ref=f4e96]:
+      - heading "Payments · 0" [level=2] [ref=f4e97]
+      - list [ref=f4e98]:
+        - listitem [ref=f4e99]: Nothing received yet.
+  - alert [ref=f4e53]: PKR 0 · DRAFT

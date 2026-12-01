@@ -1,0 +1,44 @@
+session_id,domain_lead,status,evidence_coverage,qa_reviewer,blockers,last_activity
+dd-00-source-discovery,Chief,RESEARCH COMPLETE · PDF BUILT,HIGH,QA PENDING,,2026-11-18
+dd-00-deck-v5-audit,Chief,RESEARCH COMPLETE · PDF BUILT,HIGH,QA PENDING,,2026-11-18
+dd-00-evidence-registry,Chief,RESEARCH COMPLETE · PDF BUILT,HIGH,QA PENDING,,2026-11-18
+dd-00-canonical-facts,Chief,RESEARCH COMPLETE · PDF BUILT,HIGH,QA PENDING,,2026-11-18
+dd-00-reconciliation,Chief,RESEARCH COMPLETE · PDF BUILT,HIGH,QA PENDING,,2026-11-18
+dd-00-gap-register,Chief,RESEARCH COMPLETE · PDF BUILT,HIGH,QA PENDING,,2026-11-18
+dd-00-final-qa,Chief,ACTIVE · FINAL AUDIT,0%,TBA,,2026-11-18
+dd-01-legal-memorandum,Legal Lead,QA ACCEPTED (with conditions),HIGH,legal-reviewer-01,,2026-11-18
+dd-02-investor-faq,Investor Documentation Lead,QA ACCEPTED (with conditions),HIGH,investor-qa-01,,2026-11-18
+dd-03-privacy-notice,Privacy Lead,QA ACCEPTED (with conditions),HIGH,privacy-reviewer-01,,2026-11-18
+dd-04-processor-register,Privacy Lead,QA ACCEPTED (with conditions),HIGH,processor-reviewer-01,,2026-11-18
+dd-05-retention-schedule,Privacy Lead,QA ACCEPTED (with conditions),HIGH,retention-reviewer-01,,2026-11-18
+dd-06-breach-plan,Privacy Lead,QA ACCEPTED (with conditions),HIGH,breach-reviewer-01,,2026-11-18
+dd-07-cross-border-policy,Privacy Lead,QA ACCEPTED (with conditions),HIGH,xborder-reviewer-01,,2026-11-18
+dd-08-dpia,Privacy Lead,QA ACCEPTED (with conditions),HIGH,dpia-reviewer-01,,2026-11-18
+dd-09-deidentification,Privacy Lead,QA ACCEPTED (with conditions),HIGH,deid-reviewer-01,,2026-11-18
+dd-10-corporate-audit,Corporate Lead,QA ACCEPTED (with conditions),0%,corporate-qa-01,,2026-11-18
+dd-11-cap-table,Corporate Lead,QA ACCEPTED (with conditions),0%,captable-reviewer-01,,2026-11-18
+dd-12-esop,Corporate Lead,QA ACCEPTED (with conditions),0%,esop-reviewer-01,,2026-11-18
+dd-13-ip-assignment,Corporate Lead,QA ACCEPTED (with conditions),0%,ip-reviewer-01,,2026-11-18
+dd-14-board-consents,Corporate Lead,QA ACCEPTED (with conditions),0%,consents-reviewer-01,,2026-11-18
+dd-15-data-room-index,Corporate Lead,QA ACCEPTED (with conditions),0%,TBA,,2026-11-18
+dd-16-intended-use,Clinical Lead,QA ACCEPTED (with conditions),0%,intended-use-reviewer-01,,2026-11-18
+dd-17-interaction-policy,Clinical Lead,QA ACCEPTED (with conditions),0%,interaction-reviewer-01,,2026-11-18
+dd-18-clinical-risk,Clinical Lead,QA ACCEPTED (with conditions),0%,clinical-risk-reviewer-01,,2026-11-18
+dd-19-break-glass,Clinical Lead,QA ACCEPTED (with conditions),0%,breakglass-reviewer-01,,2026-11-18
+dd-20-threat-model,Security Lead,QA ACCEPTED (with conditions),0%,threat-reviewer-01,,2026-11-18
+dd-21-encryption,Security Lead,QA ACCEPTED (with conditions),0%,TBA,,2026-11-18
+dd-22-access-control,Security Lead,QA ACCEPTED (with conditions),0%,TBA,,2026-11-18
+dd-23-security-incident,Security Lead,QA ACCEPTED (with conditions),0%,incident-reviewer-01,,2026-11-18
+dd-24-security-testing,Security Lead,QA ACCEPTED (with conditions),0%,testing-reviewer-01,,2026-11-18
+dd-25-architecture,Architecture Lead,QA ACCEPTED (with conditions),0%,architecture-reviewer-01,,2026-11-18
+dd-26-data-dictionary,Architecture Lead,QA ACCEPTED (with conditions),0%,datadict-reviewer-01,,2026-11-18
+dd-27-api-catalogue,Architecture Lead,QA ACCEPTED (with conditions),0%,TBA,,2026-11-18
+dd-28-quality-report,Quality Lead,QA ACCEPTED (with conditions),0%,TBA,,2026-11-18
+dd-29-ip-memorandum,IP Lead,QA ACCEPTED (with conditions),0%,ip-qa-01,,2026-11-18
+dd-30-gtm-evidence,Commercial Lead,QA ACCEPTED (with conditions),0%,gtm-reviewer-01,,2026-11-18
+dd-31-competitive-battlecard,Commercial Lead,QA ACCEPTED (with conditions),0%,competitive-reviewer-01,,2026-11-18
+dd-32-financial-model,Financial Controller,QA ACCEPTED (with conditions),0%,financial-qa-01,,2026-11-18
+dd-33-use-of-funds,Financial Controller,QA ACCEPTED (with conditions),0%,useoffunds-reviewer-01,,2026-11-18
+dd-34-research-ethics,Future Governance Lead,QA ACCEPTED (with conditions),0%,researchethics-reviewer-01,,2026-11-18
+dd-35-advisory-board,Future Governance Lead,QA ACCEPTED (with conditions),0%,advisory-reviewer-01,,2026-11-18
+dd-36-humanitarian-protocol,Future Governance Lead,QA ACCEPTED (with conditions),0%,humanitarian-reviewer-01,,2026-11-18

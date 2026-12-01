@@ -1,0 +1,6 @@
+- main [ref=f18e2]:
+  - paragraph [ref=f18e3]: Reception · js off
+  - heading "Patient lookup" [level=1] [ref=f18e4]
+  - generic [ref=f18e5]:
+    - textbox "CNIC 33300-1234567-8 or card WMH-XXXXXXXX" [ref=f18e6]
+    - button "Search" [ref=f18e7]

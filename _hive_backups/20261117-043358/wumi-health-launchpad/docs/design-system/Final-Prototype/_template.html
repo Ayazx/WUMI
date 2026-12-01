@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- ============================================================
+     WUMI HEALTH — PAGE TEMPLATE (Living Ledger DS v3)
+     Copy this file, rename, then edit only the marked zones:
+     [PAGE META] · [PAGE SECTIONS] · [PAGE SCRIPT]
+     Never edit tokens/nav/footer/closing — they are shared chrome.
+     ============================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- [PAGE META] title · description · canonical · og:image (1200×630) -->
+<title>PAGE TITLE — Wumi Health</title>
+<meta name="description" content="One sentence, mechanisms over outcomes.">
+<link rel="canonical" href="https://wumihealth.com/ROUTE">
+<meta name="theme-color" content="#0b0d0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PAGE TITLE — Wumi Health">
+<meta property="og:description" content="One sentence.">
+<meta property="og:image" content="https://wumihealth.com/og-ROUTE.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.ico" sizes="64x64">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="assets/theme.js"></script>
+<link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+
+<style>
+/* ================= TOKENS — verbatim, never edited per page ================= */
+:root {
+  --guilloche: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,.075) 6px 7px);
+  --s0:#0b0d0e; --s1:#121517; --s2:#181c1f; --s3:#1f2429; --s4:#292f35;
+  --line: rgba(255,255,255,.10); --line-strong: rgba(255,255,255,.16); --line-soft: rgba(255,255,255,.07);
+  --fg:#f4f8f5; --fg-2:#d2e0d9; --muted:#93a8a0; --meta:#84988f;
+  --acid:#c7ff2e; --acid-on:#0a0c05; --acid-hover:#d6ff5c; --acid-active:#a8e01f; --acid-soft: rgba(199,255,46,.12);
+  --tide:#00cec9; --tide-soft: rgba(0,206,201,.12);
+  --deny:#e5484d; --deny-ink:#ff6b70; --deny-soft: rgba(229,72,77,.12);
+  --scrim-nav: rgba(11,13,14,.72); --scrim-menu: rgba(11,13,14,.9);
+  --font-display:"Geist","Inter",system-ui,sans-serif;
+  --font-ui:"Geist","Inter",system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --container:1200px; --gutter:24px; --section-y:120px;
+  --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:14px; --r-btn:10px; --r-pill:9999px;
+  --ease-out-expo: cubic-bezier(0.22,1,0.36,1); --ease-standard: cubic-bezier(0.2,0,0,1);
+  --t-press:120ms; --t-ui:180ms; --t-reveal:320ms;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --guilloche: repeating-linear-gradient(135deg, transparent 0 6px, rgba(13,20,16,.07) 6px 7px);
+  --s0:#f1f4ef; --s1:#ffffff; --s2:#e7eee7; --s3:#d9e2d8; --s4:#c9d4c8;
+  --line:rgba(13,20,16,.12); --line-strong:rgba(13,20,16,.22); --line-soft:rgba(13,20,16,.08);
+  --fg:#0d120f; --fg-2:#222b25; --muted:#3f4a42; --meta:#4e5a51;
+  --acid-soft:rgba(96,138,0,.20);
+  --tide:#006b66; --tide-soft:rgba(0,107,102,.12);
+  --deny:#b8121a; --deny-ink:#b8121a; --deny-soft:rgba(184,18,26,.08);
+  --scrim-nav:rgba(241,244,239,.8); --scrim-menu:rgba(241,244,239,.92);
+}
+/* ================= BASE ================= */
+* { box-sizing: border-box; }
+body { margin:0; background:var(--s0); color:var(--fg); font-family:var(--font-ui); font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img, svg, canvas { display:block; max-width:100%; }
+a { color:inherit; } button { font-family:inherit; }
+:focus-visible { outline:none; box-shadow:0 0 0 2px var(--s0), 0 0 0 4px var(--tide); border-radius:var(--r-sm); }
+::selection { background:var(--tide-soft); }
+.d1 { font-family:var(--font-display); font-weight:550; font-size:clamp(40px,7.4vw,80px); line-height:1.02; letter-spacing:-.031em; margin:0; }
+.d2 { font-family:var(--font-display); font-weight:550; font-size:clamp(28px,4.6vw,52px); line-height:1.01; letter-spacing:-.027em; margin:0; }
+.d3 { font-family:var(--font-display); font-weight:500; font-size:clamp(22px,2.6vw,30px); line-height:1.08; letter-spacing:-.022em; margin:0; }
+.lead { font-size:clamp(16px,1.35vw,18px); line-height:1.62; color:var(--fg-2); max-width:62ch; margin:0; }
+.body-copy { font-size:15px; line-height:1.62; color:var(--muted); max-width:52ch; margin:0; }
+.mono-label { font-family:var(--font-mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--meta); display:flex; align-items:center; gap:10px; }
+.mono-label::before { content:""; width:22px; height:1px; background:var(--tide); flex:0 0 auto; }
+.container { width:min(var(--container), calc(100% - var(--gutter)*2)); margin:0 auto; }
+.container--narrow { width:min(720px, calc(100% - var(--gutter)*2)); }
+.section { padding:var(--section-y) 0; position:relative; }
+/* reveals — content is never gated: JS-off/reduced-motion shows everything */
+.rv-line { display:block; overflow:hidden; } .rv-line > span { display:block; transform:translateY(105%); transition:transform .6s var(--ease-out-expo); }
+.rise { opacity:0; transform:translateY(2px); transition:opacity .32s var(--ease-out-expo), transform .32s var(--ease-out-expo); }
+.in .rv-line > span, .rv-line.in > span { transform:none; } .in .rise, .rise.in { opacity:1; transform:none; }
+.no-js .rv-line > span, .reduced .rv-line > span, .no-js .rise, .reduced .rise { transform:none; opacity:1; }
+/* ================= CHROME: nav ================= */
+#nav { position:fixed; top:0; left:0; right:0; z-index:100; border-bottom:1px solid transparent; transition:background-color .18s, border-color .18s, backdrop-filter .18s; }
+#nav.scrolled { background:var(--scrim-nav); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--line); }
+.nav-inner { display:flex; align-items:center; justify-content:space-between; height:64px; gap:20px; }
+.brand { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.brand img { height:24px; width:auto; filter:brightness(0) invert(1); }
+:root[data-theme="light"] .brand img { filter:brightness(0); }
+.nav-links { display:flex; align-items:center; gap:4px; }
+.nav-links a { text-decoration:none; font-size:13.5px; font-weight:500; color:var(--muted); padding:10px 13px; position:relative; transition:color .18s var(--ease-standard); }
+.nav-links a::after { content:""; position:absolute; left:13px; right:13px; bottom:4px; height:1px; background:var(--fg); transform:scaleX(0); transform-origin:left; transition:transform .18s var(--ease-out-expo); }
+.nav-links a:hover { color:var(--fg); } .nav-links a:hover::after { transform:scaleX(1); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.btn { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:9px; border:0; cursor:pointer; text-decoration:none; white-space:nowrap; font-weight:500; border-radius:var(--r-md); transition:transform var(--t-press) var(--ease-standard), background-color var(--t-ui), box-shadow var(--t-ui), color var(--t-ui); }
+.btn:active { transform:scale(.98); }
+.btn-acid { background:var(--acid); color:var(--acid-on); height:40px; padding:0 20px; font-size:13.5px; }
+.btn-acid:hover { background:var(--acid-hover); }
+.btn-ghost { background:transparent; color:var(--fg-2); height:40px; padding:0 20px; font-size:13.5px; box-shadow:inset 0 0 0 1px var(--line-strong); }
+.btn-ghost:hover { box-shadow:inset 0 0 0 1px var(--tide); color:var(--fg); }
+.btn.big { height:52px; padding:0 28px; font-size:15px; border-radius:var(--r-btn); }
+.skip { position:fixed; top:-60px; left:16px; z-index:200; background:var(--s2); color:var(--fg); padding:10px 16px; border-radius:var(--r-md); font-size:13px; text-decoration:none; }
+.skip:focus { top:12px; }
+/* ================= CLOSING + FOOTER (shared) ================= */
+.closing-inner { position:relative; z-index:1; text-align:center; display:grid; justify-items:center; gap:24px; padding-bottom:72px; }
+.ffield input { width:100%; height:52px; background:transparent; border:0; border-bottom:1px solid var(--line-strong); color:var(--fg); font:inherit; font-size:15px; padding:18px 2px 6px; outline:none; border-radius:0; transition:border-color .2s, box-shadow .2s; }
+.ffield label { position:absolute; left:2px; top:16px; font-size:15px; color:var(--meta); pointer-events:none; transition:transform .18s var(--ease-out-expo), font-size .18s var(--ease-out-expo), color .18s; }
+.ffield input:focus, .ffield input:not(:placeholder-shown) { border-bottom-color:var(--tide); }
+.ffield input:focus + label, .ffield input:not(:placeholder-shown) + label { transform:translateY(-14px); font-size:10.5px; font-family:var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--tide); }
+footer { border-top:1px solid var(--line); padding:40px 0 48px; position:relative; z-index:1; }
+.foot-grid { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+.foot-links { display:flex; gap:22px; flex-wrap:wrap; }
+.foot-links a { font-size:13px; color:var(--muted); text-decoration:none; transition:color .18s; }
+.foot-links a:hover { color:var(--fg); }
+.foot-right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--meta); font-family:var(--font-mono); }
+@media (max-width:1023px){ :root { --section-y:80px; } }
+@media (max-width:767px){ :root { --section-y:56px; } .nav-links { display:none; } .foot-grid { flex-direction:column; align-items:flex-start; } }
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after { animation-duration:1ms !important; transition-duration:1ms !important; } }
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= CHROME: NAV (edit link hrefs only) ================= -->
+<header id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img src="assets/logo-header.png" alt="Wumi Health"></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/">Product</a>
+      <a href="/security">Security</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-ghost" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false" style="width:34px;height:34px;border:0;background:transparent;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <a class="btn btn-ghost" id="navCta" href="/request-demo">Request a demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= [PAGE SECTIONS] — build here ================= -->
+<section class="section" aria-label="Introduction">
+  <div class="container">
+    <h1 class="d1" data-masklines><span class="rv-line"><span>PAGE STATEMENT</span></span></h1>
+    <p class="lead rise" data-rise style="margin-top:22px;">Page lead — one sentence, mechanisms over outcomes.</p>
+    <div class="rise" data-rise style="margin-top:26px; display:flex; gap:14px; flex-wrap:wrap;">
+      <a class="btn btn-acid big" href="/request-demo">Request a demo</a>
+      <a class="btn btn-ghost big" href="/security">See what's live</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="Content">
+  <div class="container container--narrow">
+    <h2 class="d2" data-masklines><span class="rv-line"><span>Section heading</span></span></h2>
+    <p class="body-copy" style="margin-top:16px;">Body copy — mechanisms, provenance for any number.</p>
+    <!-- PAGE-UNIQUE COMPONENTS GO HERE (windows, registry components ported to themed DOM) -->
+  </div>
+</section>
+
+<!-- ================= SHARED: CLOSING CTA (copy per SITE_SPEC) ================= -->
+<section class="section" aria-label="Request access" style="padding-bottom:0;">
+  <div class="container closing-inner">
+    <h2 class="d2" data-masklines><span class="rv-line"><span>Run one clinic on Wumi.</span></span></h2>
+    <a class="btn btn-acid big" href="/request-demo">Request a demo</a>
+    <button class="btn btn-ghost" style="height:44px;">Or write to the founders</button>
+  </div>
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <a class="brand" href="/"><img src="assets/logo-header.png" alt="Wumi Health"></a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="/">Product</a><a href="/security">Security</a><a href="/about">About</a><a href="/contact">Contact</a>
+        </nav>
+        <div class="foot-right"><span>© <span id="yr">2026</span> Wumi Health</span><span>Pre-seed build · Built in Pakistan</span></div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/ScrollToPlugin.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script>
+/* ================= [PAGE SCRIPT] — nav state, reveals, theme ================= */
+'use strict';
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.remove('no-js');
+if (REDUCED) document.body.classList.remove('no-js'), document.body.classList.add('reduced');
+
+/* theme toggle — shared localStorage with the landing page */
+(function () {
+  const btn = document.getElementById('themeToggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const apply = (light) => {
+    light ? document.documentElement.setAttribute('data-theme', 'light') : document.documentElement.removeAttribute('data-theme');
+    btn.setAttribute('aria-pressed', String(light));
+    if (meta) meta.setAttribute('content', light ? '#f1f4ef' : '#0b0d0e');
+  };
+  apply(document.documentElement.getAttribute('data-theme') === 'light');
+  btn.addEventListener('click', () => {
+    const light = document.documentElement.getAttribute('data-theme') !== 'light';
+    apply(light);
+    try { localStorage.setItem('wumi-theme', light ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+
+/* nav scrim */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* reveals — IO batch, once; safety net for missed elements */
+(function () {
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), REDUCED ? 0 : Math.min(i, 4) * 90); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
+  document.querySelectorAll('[data-masklines], [data-rise]').forEach(el => io.observe(el));
+  addEventListener('load', () => setTimeout(() => {
+    document.querySelectorAll('.rv-line, .rise').forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  }, 1200));
+})();
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

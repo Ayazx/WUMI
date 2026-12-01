@@ -1,0 +1,24 @@
+CRITICAL EXECUTION RULE: Your FIRST action must be invoking your file-write tool to create "variant-T-kimi-test.html". Do not reply with plans, descriptions, or meta text. Do not ask questions. Write the complete HTML file, then reply with a one-line confirmation only.
+
+Build ONE full design-system showcase page as a single self-contained HTML file: "variant-T · kimi-test" for Wumi Health (Pakistan digital health: clinic OS + CNIC-anchored consent-governed patient records). Design system: hud — navy/cyan HUD.
+
+MANDATORY SECTIONS (every one required, in order):
+1. Masthead: "Wumi Health — Design System", variant label "variant-T · kimi-test", generated-in-OpenDesign tag
+2. Principles: 4 design principles rows
+3. Palette: full swatch grid with hex codes
+4. Type scale: display/h1/h2/body/small/mono specimens with px values
+5. Spacing, radii, elevation tokens
+6. Buttons: primary/secondary/ghost/pill/small/icon/disabled — all states
+7. Inputs: text/email/select/textarea/search/checkbox/radio/toggle + CNIC format mask 42201-1234567-1
+8. Badges: Live (green), In flight (amber), Alert (red)
+9. Progress, spinner, pulse, skeleton loaders
+10. Data: stat "748" mono (security assertions passing), patient-queue table with rows A. Raza/S. Malik/M. Iqbal, masked CNICs, avatar initials
+11. Nav: pill navbar, tabs, breadcrumbs, pagination
+12. Feedback: alert banner, toast, modal, empty state, tooltip
+13. Marketing: hero panel, editorial row, 6-module bento (Live + In flight modules only), stats band, marquee "One record · CNIC-anchored · Consent-governed · Immutable audit · Patient-owned", footer
+14. Product frame: dashboard mock — chrome + sidebar + patient queue
+15. Wumi-specific: consent-ledger entry "Consent granted — clinician access" + QR health-card chip
+16. Do/Don't rules: 6 pairs
+17. Footer meta: "variant-T · kimi-test · generated in OpenDesign"
+
+Self-contained: inline CSS only, system/web-safe fonts only, no external requests, no JS frameworks. Status vocabulary: exactly two labels — "Live" / "In flight". No fabricated numbers: 748 security assertions, 40 tables RLS, 26 immutable audit tables only.

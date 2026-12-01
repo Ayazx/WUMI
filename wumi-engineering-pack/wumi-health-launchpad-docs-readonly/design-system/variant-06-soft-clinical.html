@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wumi Health Variant 06 - Soft Clinical Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f2f9f5;
+      --card: #ffffff;
+      --ink: #0b3d33;
+      --muted: #5b7a73;
+      --hairline: rgba(11,61,51,.12);
+      --teal: #0d9488;
+      --teal-soft: rgba(13,148,136,.08);
+      --success: #25c77a;
+      --success-soft: rgba(37,199,122,.12);
+      --alert-soft: rgba(13,148,136,.13);
+      --shadow-soft: 0 8px 24px rgba(11,61,51,.06);
+      --shadow-raised: 0 18px 46px rgba(11,61,51,.10);
+      --focus-ring: 0 0 0 4px rgba(13,148,136,.18);
+      --font-display: "Nunito", "Inter", system-ui, sans-serif;
+      --font-body: "Inter", "Nunito", system-ui, sans-serif;
+      --font-mono: "SFMono-Regular", "SF Mono", Consolas, "Liberation Mono", monospace;
+      --radius-card: 20px;
+      --radius-button: 12px;
+      --radius-pill: 999px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --max: 1180px;
+      --ease: cubic-bezier(.2, 0, 0, 1);
+      --fast: 160ms;
+      --base: 240ms;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      text-rendering: geometricPrecision;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    svg {
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .page {
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      width: min(100% - 48px, var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: var(--space-16) 0;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(220px, .55fr);
+      gap: var(--space-8);
+      align-items: end;
+      margin-bottom: var(--space-8);
+    }
+
+    .eyebrow {
+      margin: 0 0 var(--space-2);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-display);
+      letter-spacing: 0;
+      line-height: 1.08;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: var(--space-5);
+      font-size: 64px;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: 38px;
+      font-weight: 800;
+    }
+
+    h3 {
+      margin-bottom: var(--space-3);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    h4 {
+      margin-bottom: var(--space-2);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .lead {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.55;
+    }
+
+    .meta-copy {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .chip,
+    .badge {
+      display: inline-flex;
+      min-height: 28px;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .badge-live {
+      border-color: color-mix(in oklch, var(--success), white 62%);
+      background: var(--success-soft);
+      color: var(--ink);
+    }
+
+    .badge-flight {
+      border-color: color-mix(in oklch, var(--teal), white 60%);
+      background: var(--teal-soft);
+      color: var(--ink);
+    }
+
+    .badge-alert {
+      border-color: color-mix(in oklch, var(--ink), white 78%);
+      background: var(--alert-soft);
+      color: var(--ink);
+    }
+
+    .card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .soft-card {
+      padding: var(--space-6);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .auto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .masthead {
+      padding: var(--space-6) 0 var(--space-16);
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 64px;
+      margin-bottom: var(--space-12);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .wordmark-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--teal);
+      color: var(--card);
+      box-shadow: var(--shadow-soft);
+      font-weight: 800;
+    }
+
+    .top-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, .75fr);
+      gap: var(--space-8);
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      padding: var(--space-8) 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      border: 1px solid transparent;
+      border-radius: var(--radius-button);
+      padding: 0 18px;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1;
+      transition: transform var(--fast) var(--ease), border-color var(--fast) var(--ease), background var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible,
+    .input:focus,
+    select:focus,
+    textarea:focus,
+    .toggle input:focus-visible + .toggle-track,
+    .check input:focus-visible + span,
+    .radio input:focus-visible + span,
+    a:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in oklch, var(--teal), black 8%);
+      color: var(--card);
+    }
+
+    .btn-secondary {
+      border-color: var(--hairline);
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover,
+    .btn-ghost:hover {
+      border-color: color-mix(in oklch, var(--teal), white 45%);
+      background: var(--teal-soft);
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-pill {
+      border-radius: var(--radius-pill);
+      background: var(--teal-soft);
+      color: var(--ink);
+    }
+
+    .btn-small {
+      min-height: 36px;
+      padding: 0 14px;
+      font-size: 14px;
+    }
+
+    .btn-icon {
+      width: 44px;
+      padding: 0;
+    }
+
+    .btn:disabled,
+    .btn-disabled {
+      border-color: var(--hairline);
+      background: color-mix(in oklch, var(--card), var(--canvas) 46%);
+      color: color-mix(in oklch, var(--muted), white 22%);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .spec-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 460px;
+      padding: var(--space-6);
+    }
+
+    .spec-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-10);
+    }
+
+    .system-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      border-radius: var(--radius-pill);
+      padding: 8px 12px;
+      background: var(--teal-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .fact-stack {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-5);
+      border-top: 1px solid var(--hairline);
+      padding-top: var(--space-4);
+    }
+
+    .fact strong {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .fact span {
+      max-width: 170px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .principle-card {
+      min-height: 210px;
+      padding: var(--space-6);
+      transition: transform var(--base) var(--ease), box-shadow var(--base) var(--ease);
+    }
+
+    .principle-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-raised);
+    }
+
+    .principle-number {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 14px;
+      margin-bottom: var(--space-6);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .swatch {
+      overflow: hidden;
+    }
+
+    .swatch-sample {
+      height: 108px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--swatch);
+    }
+
+    .swatch-body {
+      padding: var(--space-4);
+    }
+
+    .swatch-body strong {
+      display: block;
+      margin-bottom: var(--space-1);
+    }
+
+    .swatch-body code,
+    .token-row code,
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .swatch-body code {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .type-list {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: baseline;
+      border-bottom: 1px solid var(--hairline);
+      padding: var(--space-4) 0;
+    }
+
+    .type-meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .type-sample {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.12;
+      overflow-wrap: anywhere;
+    }
+
+    .foundation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-5);
+    }
+
+    .spacing-item,
+    .token-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .spacing-bar {
+      height: 16px;
+      width: var(--bar);
+      max-width: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--teal-soft);
+      outline: 1px solid color-mix(in oklch, var(--teal), white 55%);
+    }
+
+    .radius-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .radius-chip {
+      display: grid;
+      width: 92px;
+      height: 58px;
+      place-items: center;
+      border: 1px solid var(--hairline);
+      background: var(--teal-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .elevation-sample {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .elev-card {
+      min-height: 96px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: var(--space-4);
+      background: var(--card);
+    }
+
+    .component-shell {
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    .button-rack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .field {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    label,
+    .field-label {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 0 14px;
+      background: var(--card);
+      color: var(--ink);
+      transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background var(--fast) var(--ease);
+    }
+
+    textarea {
+      min-height: 118px;
+      padding: 12px 14px;
+      resize: vertical;
+    }
+
+    .input::placeholder,
+    textarea::placeholder {
+      color: color-mix(in oklch, var(--muted), white 16%);
+    }
+
+    .input:focus,
+    select:focus,
+    textarea:focus,
+    .input.focus-demo {
+      border-color: var(--teal);
+      background: color-mix(in oklch, var(--card), var(--teal-soft) 28%);
+    }
+
+    .input.focus-demo {
+      box-shadow: var(--focus-ring);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .search-wrap .input {
+      padding-left: 42px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .check,
+    .radio,
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 44px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .check input,
+    .radio input,
+    .toggle input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .check span,
+    .radio span {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border: 1px solid var(--hairline);
+      background: var(--card);
+      color: var(--card);
+      transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+    }
+
+    .check span {
+      border-radius: 8px;
+    }
+
+    .radio span {
+      border-radius: var(--radius-pill);
+    }
+
+    .check input:checked + span,
+    .radio input:checked + span {
+      border-color: var(--teal);
+      background: var(--teal);
+    }
+
+    .radio input:checked + span::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+    }
+
+    .toggle-track {
+      position: relative;
+      width: 54px;
+      height: 30px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      background: color-mix(in oklch, var(--canvas), var(--card) 55%);
+      transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+    }
+
+    .toggle-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      box-shadow: 0 2px 8px rgba(11,61,51,.12);
+      transition: transform var(--fast) var(--ease);
+    }
+
+    .toggle input:checked + .toggle-track {
+      border-color: var(--teal);
+      background: var(--teal);
+    }
+
+    .toggle input:checked + .toggle-track::after {
+      transform: translateX(24px);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: .8fr 1fr 1fr;
+      gap: var(--space-5);
+      align-items: stretch;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      overflow: hidden;
+      border-radius: var(--radius-pill);
+      background: var(--teal-soft);
+    }
+
+    .progress-bar {
+      width: 46.15%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--teal);
+    }
+
+    .motion-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--teal-soft);
+      border-top-color: var(--teal);
+      border-radius: var(--radius-pill);
+      animation: spin 1s linear infinite;
+    }
+
+    .pulse-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--radius-pill);
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(37,199,122,.38);
+      animation: pulse 1.8s var(--ease) infinite;
+    }
+
+    .skeleton {
+      display: grid;
+      gap: var(--space-3);
+      width: min(260px, 100%);
+    }
+
+    .skeleton-line {
+      height: 14px;
+      overflow: hidden;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--teal-soft), color-mix(in oklch, var(--teal-soft), var(--card) 55%), var(--teal-soft));
+      background-size: 220% 100%;
+      animation: shimmer 1.8s ease-in-out infinite;
+    }
+
+    .skeleton-line:nth-child(2) {
+      width: 82%;
+    }
+
+    .skeleton-line:nth-child(3) {
+      width: 58%;
+    }
+
+    .stat-block {
+      display: grid;
+      gap: var(--space-1);
+      border-radius: var(--radius-card);
+      padding: var(--space-6);
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    .stat-block strong {
+      font-family: var(--font-mono);
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    .stat-block span {
+      color: color-mix(in oklch, var(--card), var(--canvas) 24%);
+    }
+
+    .table-wrap {
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      background: var(--card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--hairline);
+      padding: 16px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .patient-cell {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .avatar {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .nav-mock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      padding: 8px;
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .nav-links,
+    .tabs,
+    .breadcrumbs,
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .nav-link,
+    .tab,
+    .page-btn,
+    .crumb {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 0 13px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+    }
+
+    .nav-link:hover,
+    .tab:hover,
+    .page-btn:hover {
+      border-color: var(--hairline);
+      background: var(--teal-soft);
+      color: var(--ink);
+    }
+
+    .nav-link.active,
+    .tab.active,
+    .page-btn.active {
+      background: var(--teal);
+      color: var(--card);
+    }
+
+    .crumb {
+      min-height: 30px;
+      padding: 0;
+      color: var(--muted);
+    }
+
+    .crumb.current {
+      color: var(--ink);
+    }
+
+    .crumb + .crumb::before {
+      content: "/";
+      margin-right: var(--space-2);
+      color: var(--muted);
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: var(--space-5);
+    }
+
+    .alert-banner,
+    .toast,
+    .modal-box,
+    .empty-state {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .alert-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      padding: var(--space-5);
+      background: color-mix(in oklch, var(--card), var(--teal-soft) 38%);
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      max-width: 360px;
+      padding: var(--space-4);
+    }
+
+    .modal-box {
+      max-width: 420px;
+      padding: var(--space-6);
+    }
+
+    .empty-state {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      padding: var(--space-8);
+      text-align: center;
+    }
+
+    .tooltip-demo {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .tooltip-bubble {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      width: 218px;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: var(--space-3);
+      background: var(--ink);
+      color: var(--card);
+      font-size: 12px;
+      line-height: 1.35;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 6px);
+      transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease);
+      box-shadow: var(--shadow-raised);
+    }
+
+    .tooltip-demo:hover .tooltip-bubble,
+    .tooltip-demo:focus-within .tooltip-bubble {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .marketing-hero {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: var(--space-8);
+      align-items: center;
+      padding: var(--space-8);
+    }
+
+    .hero-panel-copy h3 {
+      font-size: 42px;
+    }
+
+    .metric-stack {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .metric-card {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: var(--space-5);
+      background: var(--canvas);
+    }
+
+    .metric-card strong {
+      font-family: var(--font-mono);
+      font-size: 26px;
+    }
+
+    .editorial-row {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-4);
+    }
+
+    .bento-card {
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      justify-content: space-between;
+      grid-column: span 2;
+      padding: var(--space-5);
+      transition: transform var(--base) var(--ease), box-shadow var(--base) var(--ease);
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-raised);
+    }
+
+    .bento-card.wide {
+      grid-column: span 3;
+    }
+
+    .stats-band {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-3);
+      border-radius: var(--radius-card);
+      padding: var(--space-5);
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    .stats-band div {
+      min-width: 0;
+      border-right: 1px solid rgba(255,255,255,.16);
+      padding-right: var(--space-3);
+    }
+
+    .stats-band div:last-child {
+      border-right: 0;
+    }
+
+    .stats-band strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .stats-band span {
+      display: block;
+      color: color-mix(in oklch, var(--card), var(--canvas) 22%);
+      font-size: 12px;
+    }
+
+    .marquee {
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      background: var(--card);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: var(--space-6);
+      padding: 13px 0;
+      color: var(--teal);
+      font-weight: 800;
+      animation: marquee 24s linear infinite;
+    }
+
+    .marquee-track span {
+      white-space: nowrap;
+    }
+
+    .product-frame {
+      overflow: hidden;
+    }
+
+    .product-chrome {
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+      min-height: 640px;
+      background: var(--card);
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--hairline);
+      padding: var(--space-5);
+      background: color-mix(in oklch, var(--canvas), var(--card) 34%);
+    }
+
+    .side-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+      font-family: var(--font-display);
+      font-weight: 800;
+    }
+
+    .side-nav {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .side-link {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      border-radius: 14px;
+      padding: 0 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .side-link.active,
+    .side-link:hover {
+      background: var(--teal-soft);
+      color: var(--ink);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-width: 0;
+    }
+
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      border-bottom: 1px solid var(--hairline);
+      padding: var(--space-5) var(--space-6);
+    }
+
+    .dash-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-5);
+      padding: var(--space-6);
+      background: var(--canvas);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .ledger-card {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .ledger-entry {
+      display: flex;
+      gap: var(--space-4);
+      align-items: flex-start;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: var(--space-5);
+      background: var(--card);
+    }
+
+    .icon-disc {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .qr-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: var(--space-4);
+      background: var(--card);
+    }
+
+    .qr-code {
+      width: 54px;
+      height: 54px;
+      border: 6px solid var(--card);
+      border-radius: 10px;
+      background:
+        linear-gradient(var(--ink), var(--ink)) 0 0 / 14px 14px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) 100% 0 / 14px 14px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) 0 100% / 14px 14px no-repeat,
+        linear-gradient(var(--teal), var(--teal)) 62% 62% / 14px 14px no-repeat,
+        repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(0deg, transparent 0 5px, var(--ink) 5px 9px);
+      background-color: var(--canvas);
+      box-shadow: 0 0 0 1px var(--hairline);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .rule-list {
+      display: grid;
+      gap: var(--space-3);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rule-list li {
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+      border-top: 1px solid var(--hairline);
+      padding-top: var(--space-3);
+      color: var(--muted);
+    }
+
+    .rule-list strong {
+      color: var(--ink);
+    }
+
+    .footer {
+      padding: var(--space-8) 0 var(--space-12);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      70% {
+        box-shadow: 0 0 0 14px rgba(37,199,122,0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37,199,122,0);
+      }
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -220% 0;
+      }
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .section-head,
+      .hero-grid,
+      .marketing-hero,
+      .editorial-row,
+      .feedback-grid,
+      .dash-content {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .foundation-grid,
+      .status-grid,
+      .stats-band {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .swatch-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .product-chrome {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .side-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 32px, var(--max));
+      }
+
+      .section {
+        padding: var(--space-12) 0;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      h2 {
+        font-size: 31px;
+      }
+
+      .lead {
+        font-size: 18px;
+      }
+
+      .topline,
+      .nav-mock,
+      .alert-banner,
+      .metric-card,
+      .dash-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .top-pills,
+      .hero-actions,
+      .button-rack {
+        justify-content: flex-start;
+      }
+
+      .grid-3,
+      .grid-2,
+      .foundation-grid,
+      .status-grid,
+      .form-grid,
+      .choice-grid,
+      .swatch-grid,
+      .rules-grid,
+      .stats-band {
+        grid-template-columns: 1fr;
+      }
+
+      .marketing-hero,
+      .soft-card {
+        padding: var(--space-5);
+      }
+
+      .hero-panel-copy h3 {
+        font-size: 32px;
+      }
+
+      .bento {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-card,
+      .bento-card.wide {
+        grid-column: span 1;
+      }
+
+      .stats-band div {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.16);
+        padding: 0 0 var(--space-3);
+      }
+
+      .stats-band div:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        border-bottom: 1px solid var(--hairline);
+        padding: var(--space-3) 0;
+      }
+
+      tr:last-child {
+        border-bottom: 0;
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+        border: 0;
+        padding: 10px 16px;
+        text-align: right;
+      }
+
+      td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      td .patient-cell {
+        justify-content: flex-end;
+        text-align: left;
+      }
+
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
+      }
+
+      .elevation-sample {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .container {
+        width: min(100% - 24px, var(--max));
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .masthead {
+        padding-bottom: var(--space-12);
+      }
+
+      .spec-panel {
+        min-height: 0;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .btn-icon,
+      .btn-small {
+        width: auto;
+      }
+
+      .side-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .fact {
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+
+      .fact span {
+        max-width: none;
+        text-align: left;
+      }
+
+      .swatch-sample {
+        height: 92px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" data-od-id="page-soft-clinical">
+    <header class="masthead" data-od-id="masthead">
+      <div class="container">
+        <div class="topline" data-od-id="masthead-topline">
+          <a class="wordmark" href="#" data-od-id="wordmark-wumi-health" aria-label="Wumi Health">
+            <span class="wordmark-mark">W</span>
+            <span>Wumi Health</span>
+          </a>
+          <div class="top-pills" data-od-id="masthead-meta-pills">
+            <span class="chip">Variant 06</span>
+            <span class="chip">Soft Clinical</span>
+            <span class="chip">Pakistan-first infrastructure</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy" data-od-id="masthead-copy">
+            <p class="eyebrow" data-od-id="masthead-eyebrow">Design system showcase</p>
+            <h1 data-od-id="masthead-title">Wumi Health - Variant 06: Soft Clinical</h1>
+            <p class="lead" data-od-id="masthead-tagline">A calm healthcare interface system for clinic OS workflows, CNIC-anchored consent-governed patient records, and labs and pharmacy rails.</p>
+            <div class="hero-actions" data-od-id="masthead-ctas">
+              <a class="btn btn-primary" href="#components" data-od-id="cta-view-components">View components</a>
+              <a class="btn btn-secondary" href="#product-frame" data-od-id="cta-open-product-frame">Open product frame</a>
+            </div>
+          </div>
+
+          <aside class="card spec-panel" data-od-id="masthead-spec-panel">
+            <div>
+              <div class="spec-panel-top">
+                <span class="system-chip" data-od-id="soft-clinical-chip">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  Soft Clinical
+                </span>
+                <span class="badge badge-live">Live</span>
+              </div>
+              <h2 data-od-id="spec-panel-title">Rounded, quiet, auditable.</h2>
+              <p>Mint canvas, white patient-facing surfaces, teal-ink copy, soft teal action states, and restrained infrastructure language.</p>
+            </div>
+            <div class="fact-stack" data-od-id="masthead-facts">
+              <div class="fact"><strong>6/13</strong><span>phases closed</span></div>
+              <div class="fact"><strong>748</strong><span>security assertions</span></div>
+              <div class="fact"><strong>40</strong><span>RLS tables</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" data-od-id="principles">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">01 Principles</p>
+              <h2 data-od-id="principles-title">Calm enough for patients, explicit enough for infrastructure.</h2>
+            </div>
+            <p class="meta-copy">The system favors trust, consent clarity, and operational scanability over visual noise.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card principle-card" data-od-id="principle-card-consent">
+              <span class="principle-number">01</span>
+              <h3>Consent before access</h3>
+              <p>Access states are visible, named plainly, and tied to a CNIC-anchored patient record.</p>
+            </article>
+            <article class="card principle-card" data-od-id="principle-card-clinical">
+              <span class="principle-number">02</span>
+              <h3>Clinical clarity</h3>
+              <p>Clinic queues, encounters, lab inboxes, and pharmacy rails use the same calm hierarchy.</p>
+            </article>
+            <article class="card principle-card" data-od-id="principle-card-audit">
+              <span class="principle-number">03</span>
+              <h3>Soft auditability</h3>
+              <p>Security and ledger details are present, but expressed with rounded, patient-facing restraint.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-od-id="color-palette">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">02 Color</p>
+              <h2 data-od-id="color-title">Soft clinical palette.</h2>
+            </div>
+            <p class="meta-copy">One accent family, a pale mint canvas, and teal-ink contrast carry the brand.</p>
+          </div>
+          <div class="swatch-grid" data-od-id="swatch-grid">
+            <article class="card swatch" style="--swatch: var(--canvas)" data-od-id="swatch-canvas"><div class="swatch-sample"></div><div class="swatch-body"><strong>Canvas</strong><code>#f2f9f5</code><p class="meta-copy">Page background</p></div></article>
+            <article class="card swatch" style="--swatch: var(--card)" data-od-id="swatch-card"><div class="swatch-sample"></div><div class="swatch-body"><strong>Card</strong><code>#ffffff</code><p class="meta-copy">Primary surface</p></div></article>
+            <article class="card swatch" style="--swatch: var(--ink)" data-od-id="swatch-teal-ink"><div class="swatch-sample"></div><div class="swatch-body"><strong>Teal ink</strong><code>#0b3d33</code><p class="meta-copy">Headings and copy</p></div></article>
+            <article class="card swatch" style="--swatch: var(--muted)" data-od-id="swatch-muted"><div class="swatch-sample"></div><div class="swatch-body"><strong>Muted</strong><code>#5b7a73</code><p class="meta-copy">Secondary text</p></div></article>
+            <article class="card swatch" style="--swatch: var(--hairline)" data-od-id="swatch-hairline"><div class="swatch-sample"></div><div class="swatch-body"><strong>Hairline</strong><code>rgba(11,61,51,.12)</code><p class="meta-copy">Borders and dividers</p></div></article>
+            <article class="card swatch" style="--swatch: var(--teal)" data-od-id="swatch-primary-teal"><div class="swatch-sample"></div><div class="swatch-body"><strong>Primary teal</strong><code>#0d9488</code><p class="meta-copy">Actions and links</p></div></article>
+            <article class="card swatch" style="--swatch: var(--teal-soft)" data-od-id="swatch-soft-teal"><div class="swatch-sample"></div><div class="swatch-body"><strong>Soft teal fill</strong><code>rgba(13,148,136,.08)</code><p class="meta-copy">Pills and selected states</p></div></article>
+            <article class="card swatch" style="--swatch: var(--success)" data-od-id="swatch-success"><div class="swatch-sample"></div><div class="swatch-body"><strong>Success</strong><code>#25c77a</code><p class="meta-copy">Positive confirmation</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-od-id="type-scale">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">03 Typography</p>
+              <h2 data-od-id="type-title">Rounded sans, soft weights.</h2>
+            </div>
+            <p class="meta-copy">Nunito leads display moments; Inter carries dense UI text with 400 and 600 weights.</p>
+          </div>
+          <div class="card soft-card type-list" data-od-id="type-scale-list">
+            <div class="type-row" data-od-id="type-row-12"><span class="type-meta">12px / label</span><span class="type-sample" style="font-size:12px">Consent scope label</span></div>
+            <div class="type-row" data-od-id="type-row-14"><span class="type-meta">14px / UI</span><span class="type-sample" style="font-size:14px">Patient queue filter</span></div>
+            <div class="type-row" data-od-id="type-row-16"><span class="type-meta">16px / body</span><span class="type-sample" style="font-size:16px">PHI encrypted at rest across record surfaces.</span></div>
+            <div class="type-row" data-od-id="type-row-20"><span class="type-meta">20px / lead</span><span class="type-sample" style="font-size:20px">Clinic OS and patient record infrastructure.</span></div>
+            <div class="type-row" data-od-id="type-row-24"><span class="type-meta">24px / section</span><span class="type-sample" style="font-size:24px">Consent-governed record access</span></div>
+            <div class="type-row" data-od-id="type-row-32"><span class="type-meta">32px / panel</span><span class="type-sample" style="font-size:32px">CNIC-anchored health record</span></div>
+            <div class="type-row" data-od-id="type-row-44"><span class="type-meta">44px / hero</span><span class="type-sample" style="font-size:44px">Patient-owned infrastructure</span></div>
+            <div class="type-row" data-od-id="type-row-60"><span class="type-meta">60px / display</span><span class="type-sample" style="font-size:60px">Soft Clinical</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-od-id="foundations">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">04 Foundations</p>
+              <h2 data-od-id="foundations-title">Spacing, radii, and elevation.</h2>
+            </div>
+            <p class="meta-copy">Generous whitespace, 20px cards, 12px buttons, pills, and diffused shadows define the tactile layer.</p>
+          </div>
+          <div class="foundation-grid">
+            <div class="card soft-card" data-od-id="spacing-ladder">
+              <h3>Spacing ladder</h3>
+              <div class="spacing-item"><code>4</code><span class="spacing-bar" style="--bar:4px"></span></div>
+              <div class="spacing-item"><code>8</code><span class="spacing-bar" style="--bar:8px"></span></div>
+              <div class="spacing-item"><code>12</code><span class="spacing-bar" style="--bar:12px"></span></div>
+              <div class="spacing-item"><code>16</code><span class="spacing-bar" style="--bar:16px"></span></div>
+              <div class="spacing-item"><code>24</code><span class="spacing-bar" style="--bar:24px"></span></div>
+              <div class="spacing-item"><code>32</code><span class="spacing-bar" style="--bar:32px"></span></div>
+              <div class="spacing-item"><code>48</code><span class="spacing-bar" style="--bar:48px"></span></div>
+              <div class="spacing-item"><code>64</code><span class="spacing-bar" style="--bar:64px"></span></div>
+            </div>
+            <div class="card soft-card" data-od-id="radius-chips">
+              <h3>Radius chips</h3>
+              <div class="radius-row">
+                <span class="radius-chip" style="border-radius:8px">8px</span>
+                <span class="radius-chip" style="border-radius:12px">12px</span>
+                <span class="radius-chip" style="border-radius:20px">20px</span>
+                <span class="radius-chip" style="border-radius:999px">Pill</span>
+              </div>
+            </div>
+            <div class="card soft-card" data-od-id="elevation-system">
+              <h3>Elevation</h3>
+              <div class="elevation-sample">
+                <div class="elev-card" data-od-id="elevation-flat">Flat</div>
+                <div class="elev-card" style="box-shadow: var(--shadow-soft)" data-od-id="elevation-soft">Soft</div>
+                <div class="elev-card" style="box-shadow: var(--shadow-raised)" data-od-id="elevation-raised">Raised</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="components" data-od-id="components">
+        <div class="container component-shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">05 Components</p>
+              <h2 data-od-id="components-title">Controls and states.</h2>
+            </div>
+            <p class="meta-copy">Every control maintains teal-ink contrast across hover, focus, selected, disabled, and loading states.</p>
+          </div>
+
+          <div class="card soft-card" data-od-id="buttons">
+            <h3 data-od-id="buttons-title">Buttons</h3>
+            <div class="button-rack">
+              <button class="btn btn-primary" data-od-id="button-primary">Primary</button>
+              <button class="btn btn-secondary" data-od-id="button-secondary">Secondary</button>
+              <button class="btn btn-ghost" data-od-id="button-ghost">Ghost</button>
+              <button class="btn btn-pill" data-od-id="button-pill">Pill action</button>
+              <button class="btn btn-primary btn-small" data-od-id="button-small">Small</button>
+              <button class="btn btn-secondary btn-icon" data-od-id="button-icon" aria-label="Search records">
+                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 18.2a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-1.4 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+              <button class="btn btn-disabled" disabled data-od-id="button-disabled">Disabled</button>
+            </div>
+          </div>
+
+          <div class="card soft-card" data-od-id="inputs">
+            <h3 data-od-id="inputs-title">Inputs</h3>
+            <div class="form-grid">
+              <label class="field" data-od-id="input-text">
+                <span>Patient name</span>
+                <input class="input" type="text" value="A. Raza">
+              </label>
+              <label class="field" data-od-id="input-email">
+                <span>Email</span>
+                <input class="input" type="email" value="clinic@example.pk">
+              </label>
+              <label class="field" data-od-id="input-select">
+                <span>Record module</span>
+                <select>
+                  <option>Patient Record</option>
+                  <option>Clinical Core</option>
+                  <option>Lab Inbox</option>
+                </select>
+              </label>
+              <label class="field" data-od-id="input-search">
+                <span>Search</span>
+                <span class="search-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 18.2a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-1.4 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  <input class="input" type="search" value="CNIC consent">
+                </span>
+              </label>
+              <label class="field" data-od-id="input-cnic">
+                <span>CNIC</span>
+                <input class="input focus-demo" type="text" inputmode="numeric" value="42201-1234567-1" aria-describedby="cnic-help">
+                <span class="meta-copy" id="cnic-help">Focus state shown.</span>
+              </label>
+              <label class="field" data-od-id="input-textarea">
+                <span>Clinical note</span>
+                <textarea>Consent reviewed before clinician access.</textarea>
+              </label>
+            </div>
+            <div class="choice-grid" style="margin-top: var(--space-5)">
+              <label class="check" data-od-id="checkbox-consent"><input type="checkbox" checked><span aria-hidden="true"><svg width="13" height="10" viewBox="0 0 13 10"><path d="M1.2 5.1 4.7 8.4 11.8 1.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Consent reviewed</label>
+              <label class="radio" data-od-id="radio-live"><input type="radio" name="status" checked><span aria-hidden="true"></span>Live</label>
+              <label class="toggle" data-od-id="toggle-phi"><input type="checkbox" checked><span class="toggle-track" aria-hidden="true"></span>PHI encrypted</label>
+            </div>
+          </div>
+
+          <div class="card soft-card" data-od-id="status">
+            <h3 data-od-id="status-title">Status</h3>
+            <div class="status-grid">
+              <div>
+                <h4>Badges</h4>
+                <div class="button-rack" data-od-id="status-badges">
+                  <span class="badge badge-live" data-od-id="badge-live">Live</span>
+                  <span class="badge badge-flight" data-od-id="badge-in-flight">In flight</span>
+                  <span class="badge badge-alert" data-od-id="badge-alert">Alert</span>
+                </div>
+              </div>
+              <div>
+                <h4>Progress</h4>
+                <p class="meta-copy">6 of 13 phases closed</p>
+                <div class="progress-track" data-od-id="progress-phases"><div class="progress-bar"></div></div>
+              </div>
+              <div>
+                <h4>Motion states</h4>
+                <div class="motion-row" data-od-id="status-motion">
+                  <div class="spinner" aria-label="Loading"></div>
+                  <div class="pulse-dot" aria-label="Live pulse"></div>
+                  <div class="skeleton" aria-label="Loading skeleton">
+                    <span class="skeleton-line"></span>
+                    <span class="skeleton-line"></span>
+                    <span class="skeleton-line"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" data-od-id="data">
+            <div class="stat-block" data-od-id="stat-security-assertions">
+              <strong>748</strong>
+              <span>security assertions</span>
+            </div>
+            <div class="card soft-card" data-od-id="avatar-initials">
+              <h3>Avatar initials</h3>
+              <div class="button-rack">
+                <span class="avatar">AR</span>
+                <span class="avatar">SM</span>
+                <span class="avatar">MI</span>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap" data-od-id="patient-queue-table">
+            <table>
+              <thead>
+                <tr><th>Patient</th><th>Masked CNIC</th><th>Module</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Patient"><span class="patient-cell"><span class="avatar">AR</span><strong>A. Raza</strong></span></td>
+                  <td data-label="Masked CNIC"><span class="mono">42201-***4567-1</span></td>
+                  <td data-label="Module">Patient Record</td>
+                  <td data-label="Status"><span class="badge badge-live">Live</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Patient"><span class="patient-cell"><span class="avatar">SM</span><strong>S. Malik</strong></span></td>
+                  <td data-label="Masked CNIC"><span class="mono">61101-***2390-4</span></td>
+                  <td data-label="Module">Clinical Core</td>
+                  <td data-label="Status"><span class="badge badge-flight">In flight</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Patient"><span class="patient-cell"><span class="avatar">MI</span><strong>M. Iqbal</strong></span></td>
+                  <td data-label="Masked CNIC"><span class="mono">35202-***8751-2</span></td>
+                  <td data-label="Module">Lab Inbox</td>
+                  <td data-label="Status"><span class="badge badge-live">Live</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-od-id="navigation">
+        <div class="container component-shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">06 Navigation</p>
+              <h2 data-od-id="navigation-title">Pills, tabs, breadcrumbs, pagination.</h2>
+            </div>
+            <p class="meta-copy">Navigation stays rounded and sparse so clinical content remains dominant.</p>
+          </div>
+          <div class="nav-mock" data-od-id="pill-navbar">
+            <span class="wordmark"><span class="wordmark-mark">W</span> Wumi</span>
+            <nav class="nav-links" aria-label="Product navigation">
+              <a class="nav-link active" href="#" data-od-id="nav-patient-queue">Patient queue</a>
+              <a class="nav-link" href="#" data-od-id="nav-encounters">Encounters</a>
+              <a class="nav-link" href="#" data-od-id="nav-labs">Labs</a>
+              <a class="nav-link" href="#" data-od-id="nav-consent-ledger">Consent ledger</a>
+            </nav>
+          </div>
+          <div class="grid-3">
+            <div class="card soft-card" data-od-id="tabs">
+              <h3>Tabs</h3>
+              <div class="tabs" role="tablist">
+                <button class="tab active" role="tab" data-od-id="tab-overview">Overview</button>
+                <button class="tab" role="tab" data-od-id="tab-components">Components</button>
+                <button class="tab" role="tab" data-od-id="tab-product-frame">Product frame</button>
+              </div>
+            </div>
+            <div class="card soft-card" data-od-id="breadcrumbs">
+              <h3>Breadcrumbs</h3>
+              <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <a class="crumb" href="#">Infrastructure</a>
+                <a class="crumb" href="#">Variant 06</a>
+                <span class="crumb current">Soft Clinical</span>
+              </nav>
+            </div>
+            <div class="card soft-card" data-od-id="pagination">
+              <h3>Pagination</h3>
+              <nav class="pagination" aria-label="Pagination">
+                <button class="page-btn" data-od-id="pagination-back">Back</button>
+                <button class="page-btn active" data-od-id="pagination-1">1</button>
+                <button class="page-btn" data-od-id="pagination-2">2</button>
+                <button class="page-btn" data-od-id="pagination-3">3</button>
+                <button class="page-btn" data-od-id="pagination-next">Next</button>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-od-id="feedback">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">07 Feedback</p>
+              <h2 data-od-id="feedback-title">Banners, toast, modal, empty state, tooltip.</h2>
+            </div>
+            <p class="meta-copy">Feedback is explicit, quiet, and legible against white clinical surfaces.</p>
+          </div>
+          <div class="feedback-grid">
+            <div class="component-shell">
+              <div class="alert-banner" data-od-id="alert-banner">
+                <div>
+                  <strong>PHI encrypted at rest</strong>
+                  <p class="meta-copy" style="margin-bottom:0">Record surfaces keep protected health information encrypted at rest.</p>
+                </div>
+                <span class="badge badge-live">Live</span>
+              </div>
+              <div class="empty-state" data-od-id="empty-state">
+                <div>
+                  <div class="icon-disc" style="margin: 0 auto var(--space-4)">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </div>
+                  <h3>No record selected</h3>
+                  <p>Select a patient record from the queue to review consent scope.</p>
+                </div>
+              </div>
+            </div>
+            <div class="component-shell">
+              <div class="toast" data-od-id="toast">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Consent ledger updated</strong>
+                  <p class="meta-copy" style="margin-bottom:0">Clinician access state is visible.</p>
+                </div>
+              </div>
+              <div class="modal-box" data-od-id="modal">
+                <h3>Grant clinician access?</h3>
+                <p>This modal pattern keeps consent copy short, specific, and close to the confirming action.</p>
+                <div class="button-rack">
+                  <button class="btn btn-primary" data-od-id="modal-confirm">Confirm</button>
+                  <button class="btn btn-secondary" data-od-id="modal-cancel">Cancel</button>
+                </div>
+              </div>
+              <div class="tooltip-demo" data-od-id="tooltip">
+                <button class="btn btn-secondary btn-icon" aria-label="Consent help">
+                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17h.01M9.7 9.2a2.5 2.5 0 1 1 4.6 1.4c-.8 1.1-1.9 1.4-2.2 2.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+                </button>
+                <span>Hover for tooltip</span>
+                <span class="tooltip-bubble" role="tooltip">Consent state explains who can access a patient record and why.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-od-id="marketing">
+        <div class="container component-shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">08 Marketing system</p>
+              <h2 data-od-id="marketing-title">Patient-facing calm, infrastructure voice.</h2>
+            </div>
+            <p class="meta-copy">This specimen uses only supplied product facts and avoids testimonial or traction claims.</p>
+          </div>
+          <article class="card marketing-hero" data-od-id="marketing-hero-panel">
+            <div class="hero-panel-copy">
+              <span class="badge badge-flight">In flight</span>
+              <h3>Pakistan-first health-records infrastructure.</h3>
+              <p>Clinic OS workflows, CNIC-anchored patient records, consent governance, and labs and pharmacy rails in one system language.</p>
+              <a class="btn btn-secondary" href="#product-frame" data-od-id="marketing-secondary-link">Review dashboard specimen</a>
+            </div>
+            <div class="metric-stack" data-od-id="marketing-hero-facts">
+              <div class="metric-card"><span>Closed phases</span><strong>6/13</strong></div>
+              <div class="metric-card"><span>RLS tables</span><strong>40</strong></div>
+              <div class="metric-card"><span>Audit tables</span><strong>26</strong></div>
+            </div>
+          </article>
+          <div class="editorial-row" data-od-id="editorial-row">
+            <h3>Built around identity, consent, and clinical continuity.</h3>
+            <p>Soft Clinical is designed for records infrastructure that clinicians can scan quickly and patients can understand. Teal-led states, rounded containers, and plain labels make access, audit, and care workflows visible without turning the product into a marketing surface.</p>
+          </div>
+          <div class="bento" data-od-id="module-bento">
+            <article class="card bento-card wide" data-od-id="bento-identity"><span class="badge badge-live">Live</span><div><h3>Identity</h3><p>CNIC-anchored record lookup and patient identity surfaces.</p></div></article>
+            <article class="card bento-card wide" data-od-id="bento-clinical-core"><span class="badge badge-live">Live</span><div><h3>Clinical Core</h3><p>Clinic OS foundation for encounters and record access.</p></div></article>
+            <article class="card bento-card" data-od-id="bento-patient-record"><span class="badge badge-live">Live</span><div><h3>Patient Record</h3><p>Consent-governed patient record surface.</p></div></article>
+            <article class="card bento-card" data-od-id="bento-clinician-workflow"><span class="badge badge-flight">In flight</span><div><h3>Clinician Workflow</h3><p>Queue, encounter, and access review patterns.</p></div></article>
+            <article class="card bento-card" data-od-id="bento-labs"><span class="badge badge-flight">In flight</span><div><h3>Labs</h3><p>Lab inbox rails within the clinical workflow.</p></div></article>
+            <article class="card bento-card" data-od-id="bento-pharmacy"><span class="badge badge-flight">In flight</span><div><h3>Pharmacy</h3><p>Pharmacy rails connected to the patient record.</p></div></article>
+          </div>
+          <div class="stats-band" data-od-id="stats-band">
+            <div><strong>6/13</strong><span>phases closed</span></div>
+            <div><strong>748</strong><span>security assertions</span></div>
+            <div><strong>40</strong><span>RLS tables</span></div>
+            <div><strong>26</strong><span>audit tables</span></div>
+            <div><strong>PHI</strong><span>encrypted at rest</span></div>
+          </div>
+          <div class="marquee" data-od-id="marquee">
+            <div class="marquee-track" aria-label="Wumi Health principles">
+              <span>One record · CNIC-anchored · Consent-governed · Immutable audit · Patient-owned</span>
+              <span>One record · CNIC-anchored · Consent-governed · Immutable audit · Patient-owned</span>
+              <span>One record · CNIC-anchored · Consent-governed · Immutable audit · Patient-owned</span>
+            </div>
+          </div>
+          <footer class="card soft-card" data-od-id="marketing-footer">
+            <strong>Wumi Health</strong>
+            <p style="margin-bottom:0">Clinic OS + CNIC-anchored consent-governed patient records + labs and pharmacy rails.</p>
+          </footer>
+        </div>
+      </section>
+
+      <section class="section" id="product-frame" data-od-id="product-frame">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">09 Product frame</p>
+              <h2 data-od-id="product-frame-title">Dashboard mock.</h2>
+            </div>
+            <p class="meta-copy">Chrome, sidebar, patient queue, and ledger side panel shown in the Soft Clinical language.</p>
+          </div>
+          <div class="card product-frame" data-od-id="dashboard-mock">
+            <div class="product-chrome">
+              <aside class="sidebar" data-od-id="dashboard-sidebar">
+                <div class="side-logo"><span class="wordmark-mark">W</span><span>Wumi Clinic OS</span></div>
+                <nav class="side-nav">
+                  <a class="side-link active" href="#" data-od-id="sidebar-patient-queue">Patient queue</a>
+                  <a class="side-link" href="#" data-od-id="sidebar-encounters">Encounters</a>
+                  <a class="side-link" href="#" data-od-id="sidebar-lab-inbox">Lab inbox</a>
+                  <a class="side-link" href="#" data-od-id="sidebar-pharmacy">Pharmacy</a>
+                  <a class="side-link" href="#" data-od-id="sidebar-consent-ledger">Consent ledger</a>
+                </nav>
+              </aside>
+              <div class="dashboard" data-od-id="dashboard-content">
+                <div class="dash-topbar" data-od-id="dashboard-topbar">
+                  <div>
+                    <h3 style="margin-bottom:4px">Patient queue</h3>
+                    <p class="meta-copy" style="margin-bottom:0">Consent-governed record access</p>
+                  </div>
+                  <div class="search-wrap" style="width:min(320px,100%)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 18.2a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.5-1.4 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                    <input class="input" type="search" value="A. Raza">
+                  </div>
+                </div>
+                <div class="dash-content">
+                  <div class="table-wrap" data-od-id="dashboard-queue-table">
+                    <table>
+                      <thead><tr><th>Patient</th><th>Masked CNIC</th><th>Consent</th><th>Status</th></tr></thead>
+                      <tbody>
+                        <tr>
+                          <td data-label="Patient"><span class="patient-cell"><span class="avatar">AR</span><strong>A. Raza</strong></span></td>
+                          <td data-label="Masked CNIC"><span class="mono">42201-***4567-1</span></td>
+                          <td data-label="Consent">Clinician access</td>
+                          <td data-label="Status"><span class="badge badge-live">Live</span></td>
+                        </tr>
+                        <tr>
+                          <td data-label="Patient"><span class="patient-cell"><span class="avatar">SM</span><strong>S. Malik</strong></span></td>
+                          <td data-label="Masked CNIC"><span class="mono">61101-***2390-4</span></td>
+                          <td data-label="Consent">Review pending</td>
+                          <td data-label="Status"><span class="badge badge-flight">In flight</span></td>
+                        </tr>
+                        <tr>
+                          <td data-label="Patient"><span class="patient-cell"><span class="avatar">MI</span><strong>M. Iqbal</strong></span></td>
+                          <td data-label="Masked CNIC"><span class="mono">35202-***8751-2</span></td>
+                          <td data-label="Consent">Clinician access</td>
+                          <td data-label="Status"><span class="badge badge-live">Live</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <aside class="ledger-card" data-od-id="dashboard-ledger-panel">
+                    <div class="card soft-card">
+                      <div class="panel-title">
+                        <h3>Consent ledger</h3>
+                        <span class="badge badge-live">Live</span>
+                      </div>
+                      <div class="ledger-entry" data-od-id="consent-ledger-entry">
+                        <span class="icon-disc">
+                          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 8.1-7 10-4.2-1.9-7-5.5-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="m8.8 12.1 2.1 2.1 4.5-4.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <div>
+                          <strong>Consent granted — clinician access</strong>
+                          <p class="meta-copy" style="margin-bottom:0"><time datetime="2026-09-02T09:30:00+05:00">2026-09-02 · 09:30 PKT</time></p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="qr-chip" data-od-id="qr-health-card-chip">
+                      <span class="qr-code" aria-hidden="true"></span>
+                      <div>
+                        <strong>QR health-card chip</strong>
+                        <p class="meta-copy" style="margin-bottom:0">Patient-owned access handoff</p>
+                      </div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-od-id="wumi-specific">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">10 Wumi-specific components</p>
+              <h2 data-od-id="wumi-specific-title">Consent and card identity.</h2>
+            </div>
+            <p class="meta-copy">The ledger entry and QR health-card chip are the product-specific trust primitives.</p>
+          </div>
+          <div class="grid-2">
+            <div class="ledger-entry" data-od-id="standalone-consent-ledger-entry">
+              <span class="icon-disc">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 8.1-7 10-4.2-1.9-7-5.5-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="m8.8 12.1 2.1 2.1 4.5-4.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <strong>Consent granted — clinician access</strong>
+                <p class="meta-copy" style="margin-bottom:0"><time datetime="2026-09-02T09:30:00+05:00">2026-09-02 · 09:30 PKT</time></p>
+              </div>
+            </div>
+            <div class="qr-chip" data-od-id="standalone-qr-health-card-chip">
+              <span class="qr-code" aria-hidden="true"></span>
+              <div>
+                <strong>QR health-card chip</strong>
+                <p class="meta-copy" style="margin-bottom:0">CNIC-anchored record handoff</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-od-id="rules">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">11 Rules</p>
+              <h2 data-od-id="rules-title">Do and don’t.</h2>
+            </div>
+            <p class="meta-copy">Keep every surface calm, explicit, and grounded in infrastructure facts.</p>
+          </div>
+          <div class="rules-grid">
+            <div class="card soft-card" data-od-id="rules-do">
+              <h3>Do</h3>
+              <ul class="rule-list">
+                <li><strong>Do</strong> use pale mint canvas behind white cards.</li>
+                <li><strong>Do</strong> keep consent state close to patient identity.</li>
+                <li><strong>Do</strong> use teal for the primary action and selected state.</li>
+                <li><strong>Do</strong> write CNIC, PHI, RLS, and audit terms plainly.</li>
+                <li><strong>Do</strong> show masked CNICs in patient queues.</li>
+                <li><strong>Do</strong> use diffused shadows only for raised clinical surfaces.</li>
+              </ul>
+            </div>
+            <div class="card soft-card" data-od-id="rules-dont">
+              <h3>Don’t</h3>
+              <ul class="rule-list">
+                <li><strong>Don’t</strong> invent traction, testimonials, or clinic counts.</li>
+                <li><strong>Don’t</strong> use sharp, high-pressure visual treatments.</li>
+                <li><strong>Don’t</strong> hide consent language behind icons alone.</li>
+                <li><strong>Don’t</strong> expose full CNICs in queue tables.</li>
+                <li><strong>Don’t</strong> add extra accent colors for routine states.</li>
+                <li><strong>Don’t</strong> replace infrastructure labels with hype copy.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" data-od-id="footer-meta">
+      <div class="container">variant-06 · soft-clinical · generated in OpenDesign</div>
+    </footer>
+  </div>
+</body>
+</html>

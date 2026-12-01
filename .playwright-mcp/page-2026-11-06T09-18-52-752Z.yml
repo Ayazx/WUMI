@@ -1,0 +1,126 @@
+- generic [active] [ref=f19e1]:
+  - main [ref=f19e2]:
+    - navigation [ref=f19e3]:
+      - generic [ref=f19e4]: Wumi
+      - link "Overview" [ref=f19e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f19e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Queue" [ref=f19e7] [cursor=pointer]:
+        - /url: /queue
+      - link "Schedule" [ref=f19e8] [cursor=pointer]:
+        - /url: /schedule
+      - link "Worklist" [ref=f19e9] [cursor=pointer]:
+        - /url: /worklist
+      - link "Billing" [ref=f19e10] [cursor=pointer]:
+        - /url: /billing
+      - link "Rails" [ref=f19e11] [cursor=pointer]:
+        - /url: /rails
+      - link "Lab" [ref=f19e12] [cursor=pointer]:
+        - /url: /lab
+      - link "Pharmacy" [ref=f19e13] [cursor=pointer]:
+        - /url: /pharmacy
+      - button "Sign out" [ref=f19e15]
+    - heading "Pharmacy inbox" [level=1] [ref=f19e16]
+    - paragraph [ref=f19e17]: 12 waiting to be claimed · 13 in the inbox
+    - table [ref=f19e19]:
+      - rowgroup [ref=f19e20]:
+        - row [ref=f19e21]:
+          - columnheader "Patient" [ref=f19e22]
+          - columnheader "Category" [ref=f19e23]
+          - columnheader "Priority" [ref=f19e24]
+          - columnheader "Status" [ref=f19e25]
+          - columnheader [ref=f19e26]
+      - rowgroup [ref=f19e27]:
+        - row [ref=f19e28]:
+          - cell "WMH-QK3WGSN7" [ref=f19e29]
+          - cell "Blood / clotting" [ref=f19e30]
+          - cell "urgent" [ref=f19e31]
+          - cell "active" [ref=f19e32]
+          - cell [ref=f19e33]:
+            - button "Accept" [ref=f19e36]
+        - row [ref=f19e37]:
+          - cell "WMH-QK3WGSN7" [ref=f19e38]
+          - cell "Anti-infective" [ref=f19e39]
+          - cell "urgent" [ref=f19e40]
+          - cell "active" [ref=f19e41]
+          - cell [ref=f19e42]:
+            - button "Accept" [ref=f19e45]
+        - row [ref=f19e46]:
+          - cell "WMH-QK3WGSN7" [ref=f19e47]
+          - cell "Gastro / metabolic" [ref=f19e48]
+          - cell "routine" [ref=f19e49]
+          - cell "active" [ref=f19e50]
+          - cell [ref=f19e51]:
+            - button "Accept" [ref=f19e54]
+        - row [ref=f19e55]:
+          - cell "WMH-QK3WGSN7" [ref=f19e56]
+          - cell "Cardiovascular" [ref=f19e57]
+          - cell "routine" [ref=f19e58]
+          - cell "active" [ref=f19e59]
+          - cell [ref=f19e60]:
+            - button "Accept" [ref=f19e63]
+        - row [ref=f19e64]:
+          - cell "WMH-QK3WGSN7" [ref=f19e65]
+          - cell "Nervous system" [ref=f19e66]
+          - cell "routine" [ref=f19e67]
+          - cell "active" [ref=f19e68]
+          - cell [ref=f19e69]:
+            - button "Accept" [ref=f19e72]
+        - row [ref=f19e73]:
+          - cell "WMH-QK3WGSN7" [ref=f19e74]
+          - cell "Cardiovascular" [ref=f19e75]
+          - cell "routine" [ref=f19e76]
+          - cell "claimed" [ref=f19e77]
+          - cell [ref=f19e78]:
+            - button "Dispense" [ref=f19e81]
+        - row [ref=f19e82]:
+          - cell "WMH-QK3WGSN7" [ref=f19e83]
+          - cell "Anti-infective" [ref=f19e84]
+          - cell "routine" [ref=f19e85]
+          - cell "active" [ref=f19e86]
+          - cell [ref=f19e87]:
+            - button "Accept" [ref=f19e90]
+        - row [ref=f19e91]:
+          - cell "WMH-QK3WGSN7" [ref=f19e92]
+          - cell "Anti-infective" [ref=f19e93]
+          - cell "routine" [ref=f19e94]
+          - cell "active" [ref=f19e95]
+          - cell [ref=f19e96]:
+            - button "Accept" [ref=f19e99]
+        - row [ref=f19e100]:
+          - cell "WMH-QK3WGSN7" [ref=f19e101]
+          - cell "Cardiovascular" [ref=f19e102]
+          - cell "routine" [ref=f19e103]
+          - cell "active" [ref=f19e104]
+          - cell [ref=f19e105]:
+            - button "Accept" [ref=f19e108]
+        - row [ref=f19e109]:
+          - cell "WMH-QK3WGSN7" [ref=f19e110]
+          - cell "Gastro / metabolic" [ref=f19e111]
+          - cell "routine" [ref=f19e112]
+          - cell "active" [ref=f19e113]
+          - cell [ref=f19e114]:
+            - button "Accept" [ref=f19e117]
+        - row [ref=f19e118]:
+          - cell "WMH-QK3WGSN7" [ref=f19e119]
+          - cell "Gastro / metabolic" [ref=f19e120]
+          - cell "routine" [ref=f19e121]
+          - cell "active" [ref=f19e122]
+          - cell [ref=f19e123]:
+            - button "Accept" [ref=f19e126]
+        - row [ref=f19e127]:
+          - cell "WMH-QK3WGSN7" [ref=f19e128]
+          - cell "Cardiovascular" [ref=f19e129]
+          - cell "routine" [ref=f19e130]
+          - cell "active" [ref=f19e131]
+          - cell [ref=f19e132]:
+            - button "Accept" [ref=f19e135]
+        - row [ref=f19e136]:
+          - cell "WMH-QK3WGSN7" [ref=f19e137]
+          - cell "Anti-infective" [ref=f19e138]
+          - cell "routine" [ref=f19e139]
+          - cell "active" [ref=f19e140]
+          - cell [ref=f19e141]:
+            - button "Accept" [ref=f19e144]
+  - alert [ref=f19e145]

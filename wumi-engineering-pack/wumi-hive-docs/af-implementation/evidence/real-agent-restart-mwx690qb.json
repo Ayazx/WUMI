@@ -1,0 +1,48 @@
+{
+  "run": "mwx690qb",
+  "clone": "postgresql://postgres:postgres@127.0.0.1:64330/wumi_hive_af_recovery_20261126",
+  "fatal": "Error: simulated wake delivery failure\n    at Object.send (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/real-agent-restart.probe.mjs:92:27)\n    at wakeFounder (file:///Users/mac/Founder-OS/WUMI/wumi-hive/modules/conductor.mjs:30:30)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async reconcileMissedWakes (file:///Users/mac/Founder-OS/WUMI/wumi-hive/modules/conductor.mjs:44:41)\n    at async tick (file:///Users/mac/Founder-OS/WUMI/wumi-hive/modules/af-controller.mjs:72:19)\n    at async startAFController (file:///Users/mac/Founder-OS/WUMI/wumi-hive/modules/af-controller.mjs:111:3)\n    at async start (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/real-agent-restart.probe.mjs:80:13)\n    at async run (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/real-agent-restart.probe.mjs:224:7)\n    at async file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/real-agent-restart.probe.mjs:250:7",
+  "trace": [
+    {
+      "boundary": "cleanup",
+      "role": "founder",
+      "session_id": "ses_de9752985ffezf8i09aoIJoUM5",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "chief",
+      "session_id": "ses_de975287cffeVz5SFzb0f6Wgt0",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "specialist",
+      "session_id": "ses_de9752842ffeqU1XheQXUwktsD",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "assertResults": [
+    {
+      "invariant": "A: report resumed once",
+      "ok": false
+    },
+    {
+      "invariant": "A: artifact not repeated",
+      "ok": false
+    },
+    {
+      "invariant": "B: no duplicate report",
+      "ok": true
+    },
+    {
+      "invariant": "B: event → Founder decision",
+      "ok": false
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_stubs": false
+}

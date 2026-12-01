@@ -1,0 +1,88 @@
+- generic [active] [ref=f30e1]:
+  - main [ref=f30e2]:
+    - navigation [ref=f30e3]:
+      - generic [ref=f30e4]: Wumi
+      - link "Overview" [ref=f30e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f30e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Worklist" [ref=f30e7] [cursor=pointer]:
+        - /url: /worklist
+      - button "Sign out" [ref=f30e9]
+    - generic [ref=f30e10]:
+      - heading "Dev Patient" [level=1] [ref=f30e11]
+      - paragraph [ref=f30e12]: WMH-SH36G8PD · male · born 1990-04-12
+    - paragraph [ref=f30e13]: "consent posture: private · encounters not granted · labs not granted · prescriptions not granted"
+    - generic [ref=f30e14]:
+      - generic [ref=f30e15]:
+        - heading "Active problems · 2" [level=2] [ref=f30e16]
+        - list [ref=f30e17]:
+          - listitem [ref=f30e18]: Type 2 diabetes mellitus without complications
+          - listitem [ref=f30e19]: Essential (primary) hypertension
+      - generic [ref=f30e20]:
+        - heading "Allergies · 2" [level=2] [ref=f30e21]
+        - list [ref=f30e22]:
+          - listitem [ref=f30e23]: House dust mite
+          - listitem [ref=f30e24]: Penicillin
+      - generic [ref=f30e25]:
+        - heading "Current medications · 9" [level=2] [ref=f30e26]
+        - list [ref=f30e27]:
+          - listitem [ref=f30e28]: Metformin 500mg tablet
+          - listitem [ref=f30e29]: Atorvastatin 20mg tablet
+          - listitem [ref=f30e30]: Ciprofloxacin 500mg tablet
+          - listitem [ref=f30e31]: Clarithromycin 500mg tablet
+          - listitem [ref=f30e32]: Warfarin 5mg tablet
+          - listitem [ref=f30e33]: Amoxicillin 500mg capsule
+      - generic [ref=f30e34]:
+        - heading "Recent results · 8" [level=2] [ref=f30e35]
+        - list [ref=f30e36]:
+          - listitem [ref=f30e37]: Systolic blood pressure
+          - listitem [ref=f30e38]: Body temperature
+          - listitem [ref=f30e39]: Lipid panel — resulted
+          - listitem [ref=f30e40]: Heart rate
+          - listitem [ref=f30e41]: Systolic blood pressure
+          - listitem [ref=f30e42]: Fasting glucose
+    - generic [ref=f30e43]:
+      - heading "Encounter history · 6" [level=2] [ref=f30e44]
+      - list [ref=f30e45]:
+        - listitem [ref=f30e46]:
+          - generic [ref=f30e47]:
+            - generic [ref=f30e48]: in-progress
+            - generic [ref=f30e49]: "Follow-up: diabetes review"
+            - generic [ref=f30e50]: 2026-11-05 15:46
+          - paragraph [ref=f30e51]: Patient reports improved adherence. BP 138/86. No hypoglycaemia.
+        - listitem [ref=f30e52]:
+          - generic [ref=f30e53]:
+            - generic [ref=f30e54]: in-progress
+            - generic [ref=f30e55]: —
+            - generic [ref=f30e56]: 2026-11-05 09:42
+        - listitem [ref=f30e57]:
+          - generic [ref=f30e58]:
+            - generic [ref=f30e59]: finished
+            - generic [ref=f30e60]: —
+            - generic [ref=f30e61]: 2026-11-05 06:47
+        - listitem [ref=f30e62]:
+          - generic [ref=f30e63]:
+            - generic [ref=f30e64]: finished
+            - generic [ref=f30e65]: Presented with sore throat and low-grade fever.
+            - generic [ref=f30e66]: 2026-10-29 09:47
+          - paragraph [ref=f30e67]: Sore throat and mild fever x3 days. Throat mildly injected, no exudate. Advised rest, fluids, symptomatic care; review if not settling.
+        - listitem [ref=f30e68]:
+          - generic [ref=f30e69]:
+            - generic [ref=f30e70]: finished
+            - generic [ref=f30e71]: Follow-up for blood pressure and glucose review.
+            - generic [ref=f30e72]: 2026-10-06 09:47
+          - paragraph [ref=f30e73]: Follow-up. Fasting glucose improved on metformin. Continue current plan.
+        - listitem [ref=f30e74]:
+          - generic [ref=f30e75]:
+            - generic [ref=f30e76]: finished
+            - generic [ref=f30e77]: —
+            - generic [ref=f30e78]: 2026-07-08 09:47
+    - generic [ref=f30e79]:
+      - heading "New encounter" [level=2] [ref=f30e80]
+      - generic [ref=f30e81]:
+        - textbox "Reason for visit" [ref=f30e82]
+        - textbox "Clinical note" [ref=f30e83]
+        - textbox "Assessment" [ref=f30e84]
+        - button "Save encounter" [ref=f30e85]
+  - alert [ref=f30e86]

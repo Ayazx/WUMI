@@ -1,0 +1,32 @@
+✔ points 1-3: instruction survives pre-send, post-send and post-ack interruptions (322.195662ms)
+✔ points 4-5: no invented report; persisted report wakes Founder exactly once (252.474588ms)
+✔ points 6-7: wake-before-review and review-before-next-instruction do not duplicate (199.915865ms)
+✔ point 8: lease expiry allows new leader and rejects stale owner (81.854677ms)
+✖ point 9: provider-quota error turn is never recorded as completed (69.84568ms)
+
+Interrupted while running:
+
+⚠ tests/recovery.test.mjs (tests/recovery.test.mjs:1:1)
+✖ tests/recovery.test.mjs (126766269.037759ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126766285.774585
+
+✖ failing tests:
+
+test at tests/recovery.test.mjs:116:1
+✖ point 9: provider-quota error turn is never recorded as completed (69.84568ms)
+  TypeError: Cannot read properties of undefined (reading 'status')
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/recovery.test.mjs:124:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/recovery.test.mjs:1:1
+✖ tests/recovery.test.mjs (126766269.037759ms)
+  'Promise resolution is still pending but the event loop has already resolved'

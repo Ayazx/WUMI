@@ -1,0 +1,88 @@
+(node:94213) Warning: node:test run() is being called recursively within a test file. skipping running files.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 15-step synthetic Founder–Chief cycle on disposable sessions (28724.879502ms)
+✔ gateway delivers exactly once by idempotency key (183.733728ms)
+✔ stale fencing token is refused at the gateway (7.934683ms)
+✔ report.ready wakes Founder once and survives restart reconciliation (94.307932ms)
+✔ failed provider turn is not recorded as completed (49.579934ms)
+✔ report with open criteria is rejected at write time (39.096089ms)
+✔ valid report progresses SUBMITTED -> VERIFYING -> VERIFIED -> ACCEPTED (57.739043ms)
+✔ invalid transitions and unverified evidence are rejected (33.932872ms)
+✔ revision and escalation paths are explicit (50.374931ms)
+✔ migrations apply and replay idempotently (67.477496ms)
+✔ backfill maps legacy statuses without overwriting backfilled rows (13.538121ms)
+✔ report insert emits exactly one report.ready signal (11.529404ms)
+✔ one in-flight turn per agent is enforced (31.132882ms)
+✔ failure classification separates quota, auth, missing, busy and success (30.02168ms)
+✔ lease fencing rejects stale owner after takeover (219.90187ms)
+✔ governor denies unknown tools and escalates class C/D (22.625889ms)
+✔ event bus advances cursor once and tolerates replay (112.13755ms)
+✔ watchdog emits one stuck signal for an old CREATED instruction (18.145683ms)
+✔ allowed Founder operations remain allowed (1.798419ms)
+✔ unauthorized filesystem and production targets are denied by ruleset and Governor (0.540081ms)
+✔ approval-required operations escalate, never auto-proceed (0.383346ms)
+✔ Chief cannot message a session outside its allow-list; scope is enforced (0.349036ms)
+✔ proposed ruleset matches Permission.Ruleset schema shape (2.738536ms)
+✔ proposed ruleset denies writes and protected paths (0.375963ms)
+✔ capability matrix is deny-by-default for Founder (0.812935ms)
+✔ points 1-3: instruction survives pre-send, post-send and post-ack interruptions (437.776028ms)
+✔ points 4-5: no invented report; persisted report wakes Founder exactly once (228.140418ms)
+✔ points 6-7: wake-before-review and review-before-next-instruction do not duplicat
+Interrupted while running:
+
+⚠ tests/recovery.test.mjs (tests/recovery.test.mjs:1:1)
+✖ tests/recovery.test.mjs (78379178.53341ms)
+✖ tests/supervisor-integration.test.mjs
+ℹ tests 32
+ℹ suites 0
+ℹ pass 28
+ℹ fail 2
+ℹ cancelled 2
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78382362.709066
+
+✖ failing tests:
+
+test at tests/e2e-synthetic.test.mjs:85:1
+✖ 15-step synthetic Founder–Chief cycle on disposable sessions (181.521123ms)
+  error: syntax error at or near "["
+      at /Users/mac/Founder-OS/WUMI/wumi-hive/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/e2e-synthetic.test.mjs:88:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 91,
+    severity: 'ERROR',
+    code: '42601',
+    detail: undefined,
+    hint: undefined,
+    position: '186',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'scan.l',
+    line: '1244',
+    routine: 'scanner_yyerror'
+  }
+
+test at tests/recovery.test.mjs:116:1
+✖ point 9: provider-quota error turn is never recorded as completed (90.312011ms)
+  TypeError: Cannot read properties of undefined (reading 'status')
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/recovery.test.mjs:124:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests/recovery.test.mjs:1:1
+✖ tests/recovery.test.mjs (78379178.53341ms)
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/supervisor-integration.test.mjs:1:1
+✖ tests/supervisor-integration.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'

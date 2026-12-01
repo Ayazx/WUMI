@@ -1,0 +1,197 @@
+{
+  "at": "2026-11-25T11:48:42.330Z",
+  "database": "hive-registry",
+  "source": "hive-registry:postgres@port-5432:read-only",
+  "af_ready": false,
+  "counts": {
+    "instructions": 3,
+    "reports": 7,
+    "escalations": 1,
+    "tasks": 11,
+    "events": 68,
+    "active_cycle": 1
+  },
+  "sessions": [
+    {
+      "id": "00-founder:ses_e125f68d0ffe87djV0Men74Pth",
+      "team": "00-founder",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "01-chief:ses_e1935522fffegHFE3OaFjT0AQj",
+      "team": "01-chief",
+      "status": "active",
+      "model": "beam-free"
+    },
+    {
+      "id": "02-architecture:ses_e19359973ffeQC57LPRtUKVQR5",
+      "team": "02-architecture",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "03-backend:ses_e19359730ffeBcr5pUSXTItd0Z",
+      "team": "03-backend",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "04-database:ses_e193594f6ffegWyKB3TR2lsR4X",
+      "team": "04-database",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "05-frontend:ses_e193592c7ffeQGTOPrC3P70kPt",
+      "team": "05-frontend",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "06-ai:ses_e1935904cffeleS3D7j3onaBBg",
+      "team": "06-ai",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "07-clinical:ses_e19358e16ffevtS8d5vyX1J1z1",
+      "team": "07-clinical",
+      "status": "active",
+      "model": "hy4-flash-free"
+    },
+    {
+      "id": "08-security:ses_e19358bf8ffefr3yiqaXn51nkj",
+      "team": "08-security",
+      "status": "active",
+      "model": "beam-free"
+    },
+    {
+      "id": "09-qa:ses_e19358989ffeTzp7pB1ItLDgHC",
+      "team": "09-qa",
+      "status": "active",
+      "model": "beam-free"
+    },
+    {
+      "id": "10-infra:ses_e1935873dffehC1opWH7Y6rEkv",
+      "team": "10-infra",
+      "status": "active",
+      "model": "beam-free"
+    },
+    {
+      "id": "lane-contracts-migrations:ses_df286a2deffeePzzBV2kRRBAev",
+      "team": "lane-contracts-migrations",
+      "status": "active",
+      "model": "hy4-flash"
+    },
+    {
+      "id": "lane-pharmacy-db:ses_df286ab81ffejQcU7XF4tWNT8Y",
+      "team": "lane-pharmacy-db",
+      "status": "active",
+      "model": "hy4-flash"
+    },
+    {
+      "id": "lane-pharmacy-web:ses_df286b4b0ffe5NbGE50R26NOQm",
+      "team": "lane-pharmacy-web",
+      "status": "active",
+      "model": "hy4-flash"
+    },
+    {
+      "id": "lane-rails-web:ses_df2869a50ffe3ILZFpjeuy4Hdm",
+      "team": "lane-rails-web",
+      "status": "active",
+      "model": "hy4-flash"
+    }
+  ],
+  "cycle_heartbeat_age_ms": {
+    "seconds": 1,
+    "milliseconds": 564.344
+  },
+  "af": {
+    "status": "AF_MIGRATIONS_NOT_APPLIED"
+  },
+  "fields": {
+    "instructions": {
+      "value": 3,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "reports": {
+      "value": 7,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "escalations": {
+      "value": 1,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "tasks": {
+      "value": 11,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "events": {
+      "value": 68,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "active_cycle": {
+      "value": 1,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "sessions": {
+      "value": [
+        "00-founder:ses_e125f68d0ffe87djV0Men74Pth",
+        "01-chief:ses_e1935522fffegHFE3OaFjT0AQj",
+        "02-architecture:ses_e19359973ffeQC57LPRtUKVQR5",
+        "03-backend:ses_e19359730ffeBcr5pUSXTItd0Z",
+        "04-database:ses_e193594f6ffegWyKB3TR2lsR4X",
+        "05-frontend:ses_e193592c7ffeQGTOPrC3P70kPt",
+        "06-ai:ses_e1935904cffeleS3D7j3onaBBg",
+        "07-clinical:ses_e19358e16ffevtS8d5vyX1J1z1",
+        "08-security:ses_e19358bf8ffefr3yiqaXn51nkj",
+        "09-qa:ses_e19358989ffeTzp7pB1ItLDgHC",
+        "10-infra:ses_e1935873dffehC1opWH7Y6rEkv",
+        "lane-contracts-migrations:ses_df286a2deffeePzzBV2kRRBAev",
+        "lane-pharmacy-db:ses_df286ab81ffejQcU7XF4tWNT8Y",
+        "lane-pharmacy-web:ses_df286b4b0ffe5NbGE50R26NOQm",
+        "lane-rails-web:ses_df2869a50ffe3ILZFpjeuy4Hdm"
+      ],
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "cycle_heartbeat_age_ms": {
+      "value": {
+        "seconds": 1,
+        "milliseconds": 564.344
+      },
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "QUERY_VERIFIED"
+    },
+    "af_ready": {
+      "value": false,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "AF_MIGRATIONS_NOT_APPLIED"
+    },
+    "af": {
+      "value": null,
+      "source": "hive-registry:postgres@port-5432:read-only",
+      "at": "2026-11-25T11:48:42.330Z",
+      "verification": "AF_MIGRATIONS_NOT_APPLIED"
+    }
+  },
+  "control_room": {
+    "status": "AF_MIGRATIONS_NOT_APPLIED"
+  }
+}

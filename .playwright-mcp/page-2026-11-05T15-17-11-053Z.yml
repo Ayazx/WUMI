@@ -1,0 +1,14 @@
+- generic [active] [ref=f25e1]:
+  - main [ref=f25e2]:
+    - navigation [ref=f25e3]:
+      - generic [ref=f25e4]: Wumi
+      - link "Overview" [ref=f25e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f25e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Worklist" [ref=f25e7] [cursor=pointer]:
+        - /url: /worklist
+      - button "Sign out" [ref=f25e9]
+    - heading "Clinician worklist" [level=1] [ref=f25e10]
+    - paragraph [ref=f25e11]: undefined item(s) in scope
+  - alert [ref=f25e12]

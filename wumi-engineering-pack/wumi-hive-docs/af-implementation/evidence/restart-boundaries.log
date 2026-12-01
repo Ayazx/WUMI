@@ -1,0 +1,60 @@
+✔ boundary 1: artifact exists but report not written — restart does not duplicate or lose work (2226.625212ms)
+✖ boundary 2: report persisted but event unconsumed — restart consumes once (1464.167111ms)
+✔ boundary 3: event exists but Founder decision missing — restart records one decision (938.841347ms)
+✔ boundary 4: decision persisted before dispatch — restart does not re-dispatch same task (1050.644506ms)
+✖ duplicate report.ready events never produce duplicate Founder wake (748.869519ms)
+
+Interrupted while running:
+
+⚠ tests/restart-boundaries.test.mjs (tests/restart-boundaries.test.mjs:1:1)
+✖ tests/restart-boundaries.test.mjs (1114521.27395ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1114550.10109
+
+✖ failing tests:
+
+test at tests/restart-boundaries.test.mjs:56:1
+✖ boundary 2: report persisted but event unconsumed — restart consumes once (1464.167111ms)
+  AssertionError [ERR_ASSERTION]: one wake per report
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/restart-boundaries.test.mjs:75:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/restart-boundaries.test.mjs:107:1
+✖ duplicate report.ready events never produce duplicate Founder wake (748.869519ms)
+  AssertionError [ERR_ASSERTION]: two identical events produced exactly one Founder wake
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/restart-boundaries.test.mjs:123:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/restart-boundaries.test.mjs:1:1
+✖ tests/restart-boundaries.test.mjs (1114521.27395ms)
+  'Promise resolution is still pending but the event loop has already resolved'

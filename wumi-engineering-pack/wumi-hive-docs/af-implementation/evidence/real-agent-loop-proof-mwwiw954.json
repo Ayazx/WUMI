@@ -1,0 +1,36 @@
+{
+  "run": "mwwiw954",
+  "trace": [
+    {
+      "cycle": 1,
+      "selected": "CAND-AGENT-LOOP-mwwiw954-1",
+      "reports": 0
+    },
+    {
+      "cycle": 2,
+      "selected": "CAND-AGENT-LOOP-mwwiw954-2",
+      "reports": 0,
+      "wakes": "consumed"
+    },
+    {
+      "cycle": 3,
+      "selected": "CAND-AGENT-LOOP-mwwiw954-3",
+      "reports": 0,
+      "wakes": "consumed"
+    },
+    {
+      "cycle": 4,
+      "selected": null,
+      "reports": 0,
+      "wakes": "consumed"
+    }
+  ],
+  "specialist_tool_calls": 0,
+  "chief_reports_persisted": 0,
+  "new_report_rows": 0,
+  "wake_prompts_accepted": 69,
+  "founder_turn": null,
+  "trace_rows": [],
+  "real_llm_agents": true,
+  "deterministic_executor": false
+}

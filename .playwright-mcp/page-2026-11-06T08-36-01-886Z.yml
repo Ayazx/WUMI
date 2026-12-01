@@ -1,0 +1,6 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e142]:
+    - heading "This page couldn’t load" [level=1] [ref=f7e145]
+    - paragraph [ref=f7e146]: A server error occurred. Reload to try again.
+    - button "Reload" [ref=f7e149] [cursor=pointer]
+  - paragraph [ref=f7e150]: ERROR 1757017049

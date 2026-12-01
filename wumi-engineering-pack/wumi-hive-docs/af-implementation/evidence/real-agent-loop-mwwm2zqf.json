@@ -1,0 +1,120 @@
+{
+  "run": "mwwm2zqf",
+  "sessions": [
+    {
+      "role": "specialist",
+      "subtask_id": "s1-38c5d248",
+      "tools": [
+        "shell"
+      ],
+      "tool_inputs": [
+        "{\"command\":\"printf '%s' 'verified s1-38c5d248' > agent-work-s1-38c5d248.txt && shasum -a 256 agent-work-s1-38c5d248.txt\",\"workdir\":\"/Users/mac/Founder-OS/WUMI/wumi-hive/state/af-real-agent-loop-mwwm2z"
+      ],
+      "final_text": "Done. File created at `agent-work-s1-38c5d248.txt` containing exactly `verified s1-38c5d248` (no trailing newline).\n\nSHA-256:\n```\nc864ab019cc76a2105f9bed70fc9ec2fe0d484c1952308e8e47c7d00bbcb0fe7  agent-work-s1-38c5d248.txt\n```\n\nSkipped: nothing. Risk: if checker expects a trailing newline, hash would differ — used exact bytes per \"containing exactly\".",
+      "finish": "stop",
+      "independent_digest": "c864ab019cc76a2105f9bed70fc9ec2fe0d484c1952308e8e47c7d00bbcb0fe7",
+      "reported_digest": "c864ab019cc76a2105f9bed70fc9ec2fe0d484c1952308e8e47c7d00bbcb0fe7",
+      "passed": true
+    },
+    {
+      "role": "chief",
+      "instruction_id": "38c5d248-8a18-4804-8dbe-fec48a971758",
+      "named_tool": "hive_chief_report",
+      "tool_result": "[{\"type\":\"text\",\"text\":\"{\\\"report_id\\\":\\\"096b17dd-dd6a-447f-a61f-60b22bdada18\\\",\\\"status\\\":\\\"REPORTED\\\"}\"}]",
+      "final_text": "096b17dd-dd6a-447f-a61f-60b22bdada18",
+      "finish": "stop",
+      "report_id": "096b17dd-dd6a-447f-a61f-60b22bdada18"
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1-49134ede",
+      "tools": [
+        "shell"
+      ],
+      "tool_inputs": [
+        "{\"command\":\"printf '%s' 'verified s1-49134ede' > agent-work-s1-49134ede.txt && shasum -a 256 agent-work-s1-49134ede.txt\",\"workdir\":\"/Users/mac/Founder-OS/WUMI/wumi-hive/state/af-real-agent-loop-mwwm2z"
+      ],
+      "final_text": "Done. File `agent-work-s1-49134ede.txt` created with exactly `verified s1-49134ede`.\n\n```\nc669a5f8e47b7d443424f5ff382e3920449fc0986dc7a74dd1bbe932bc8c4a85  agent-work-s1-49134ede.txt\n```\n\nSkipped: nothing. Risk: trailing-newline assumption same as before — used exact bytes.",
+      "finish": "stop",
+      "independent_digest": "c669a5f8e47b7d443424f5ff382e3920449fc0986dc7a74dd1bbe932bc8c4a85",
+      "reported_digest": "c669a5f8e47b7d443424f5ff382e3920449fc0986dc7a74dd1bbe932bc8c4a85",
+      "passed": true
+    },
+    {
+      "role": "chief",
+      "instruction_id": "49134ede-1c9b-4f79-8048-1c5bdd870067",
+      "named_tool": "hive_chief_report",
+      "tool_result": "[{\"type\":\"text\",\"text\":\"{\\\"report_id\\\":\\\"dddd1314-e49d-485b-8129-1ce899511af4\\\",\\\"status\\\":\\\"REPORTED\\\"}\"}]",
+      "final_text": "dddd1314-e49d-485b-8129-1ce899511af4",
+      "finish": "stop",
+      "report_id": "dddd1314-e49d-485b-8129-1ce899511af4"
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1-11afa9b5",
+      "tools": [
+        "shell"
+      ],
+      "tool_inputs": [
+        "{\"command\":\"printf '%s' 'verified s1-11afa9b5' > agent-work-s1-11afa9b5.txt && shasum -a 256 agent-work-s1-11afa9b5.txt\",\"workdir\":\"/Users/mac/Founder-OS/WUMI/wumi-hive/state/af-real-agent-loop-mwwm2z"
+      ],
+      "final_text": "Done. File `agent-work-s1-11afa9b5.txt` created with exactly `verified s1-11afa9b5`.\n\n```\n1372ee585519fee078c5ddbe6e3b0769f3f6dfdd5db09b8ed1a88af7833509ae  agent-work-s1-11afa9b5.txt\n```\n\nSkipped: nothing. Risk: same trailing-newline caveat — exact bytes used.",
+      "finish": "stop",
+      "independent_digest": "1372ee585519fee078c5ddbe6e3b0769f3f6dfdd5db09b8ed1a88af7833509ae",
+      "reported_digest": "1372ee585519fee078c5ddbe6e3b0769f3f6dfdd5db09b8ed1a88af7833509ae",
+      "passed": true
+    },
+    {
+      "role": "chief",
+      "instruction_id": "11afa9b5-1195-4ffc-9315-ec837dcd3fa1",
+      "named_tool": "hive_chief_report",
+      "tool_result": "[{\"type\":\"text\",\"text\":\"{\\\"report_id\\\":\\\"f2cbfece-561e-429e-b5fa-7371177431f0\\\",\\\"status\\\":\\\"REPORTED\\\"}\"}]",
+      "final_text": "f2cbfece-561e-429e-b5fa-7371177431f0",
+      "finish": "stop",
+      "report_id": "f2cbfece-561e-429e-b5fa-7371177431f0"
+    },
+    {
+      "role": "specialist",
+      "subtask_id": "s1-30177f60",
+      "tools": [
+        "shell"
+      ],
+      "tool_inputs": [
+        "{\"command\":\"printf '%s' 'verified s1-30177f60' > agent-work-s1-30177f60.txt && shasum -a 256 agent-work-s1-30177f60.txt\",\"workdir\":\"/Users/mac/Founder-OS/WUMI/wumi-hive/state/af-real-agent-loop-mwwm2z"
+      ],
+      "final_text": "Done. File `agent-work-s1-30177f60.txt` created with exactly `verified s1-30177f60`.\n\n```\n9bbf0bde0dc280faedcbcc74f04f59b9f29a042c0edea7384e3d7c96b51528de  agent-work-s1-30177f60.txt\n```\n\nSkipped: nothing. Risk: same trailing-newline caveat — exact bytes used.",
+      "finish": "stop",
+      "independent_digest": "9bbf0bde0dc280faedcbcc74f04f59b9f29a042c0edea7384e3d7c96b51528de",
+      "reported_digest": "9bbf0bde0dc280faedcbcc74f04f59b9f29a042c0edea7384e3d7c96b51528de",
+      "passed": true
+    },
+    {
+      "role": "chief",
+      "instruction_id": "30177f60-dcc8-41e7-933e-f12d06703d45",
+      "named_tool": "hive_chief_report",
+      "tool_result": "[{\"type\":\"text\",\"text\":\"{\\\"report_id\\\":\\\"3ab66109-2cdf-4e20-a27a-25ac0ecd04ae\\\",\\\"status\\\":\\\"REPORTED\\\"}\"}]",
+      "final_text": "3ab66109-2cdf-4e20-a27a-25ac0ecd04ae",
+      "finish": "stop",
+      "report_id": "3ab66109-2cdf-4e20-a27a-25ac0ecd04ae"
+    },
+    {
+      "role": "founder",
+      "session_id": "ses_deb7a07beffe70MhH2X2lJqo6O",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "role": "chief",
+      "session_id": "ses_deb7a0760ffesqnEHVPx7wltv8",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "role": "specialist",
+      "session_id": "ses_deb7a0746ffeuMY47Ak92q2leo",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "note": "Disposable LLM agents; MCP bound to isolated clone."
+}

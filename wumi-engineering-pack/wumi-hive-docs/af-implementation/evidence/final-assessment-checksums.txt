@@ -1,0 +1,5 @@
+4fe23cd19e9ed0ee59f33dcb9fb55a42d2563057d4469b82eb86be3cb42a3b7a  tests/real-agent-loop.probe.mjs
+f90304926397b8a2029625a6eebe54d4b8acea28f8f6b663d2f0f31e951afae6  tests/governance-runtime.test.mjs
+c7c402393430d14fdddd72d0a13cb4969d943e04032bb8cc600fb8d2c6e96226  docs/af-implementation/evidence/final-suite-20261126.log
+f7cdd50161f0c68b38736751f8174f6a95c45ff8f7a8bc1ecbdbff0b7fc7fe25  docs/af-implementation/evidence/final-live-status-20261126.json
+ecdc0d3bf5a1695f357297c680f8f53b0a9e6de098306b4e2c18a95afca97f8f  docs/af-implementation/evidence/real-agent-loop-proof-mwwjrbx7.json

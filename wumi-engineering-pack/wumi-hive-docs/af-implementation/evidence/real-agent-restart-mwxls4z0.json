@@ -1,0 +1,166 @@
+{
+  "run": "mwxls4z0",
+  "clone": "postgresql://postgres:postgres@127.0.0.1:64330/wumi_hive_af_recovery10_20261126",
+  "server_version": "2.3.2",
+  "cli_version": "2.4.1 (not used by disposable sessions)",
+  "fatal": null,
+  "trace": [
+    {
+      "boundary": "specialist",
+      "tag": "s1-2167127b",
+      "turn_id": "msg_218191de9001zxVqALWrZL0uxu",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "b9640a5a089566e8a6ff05e6765e04e1224bff9b6b0b40a084f5fb3b26a7f11b",
+      "evd_id": "EVD-RSTAG-mwxls4z0-s1-2167127b"
+    },
+    {
+      "boundary": "specialist_reuse",
+      "tag": "s1-2167127b",
+      "reused": true,
+      "digest": "b9640a5a089566e8a6ff05e6765e04e1224bff9b6b0b40a084f5fb3b26a7f11b",
+      "evd_id": "EVD-RSTAG-mwxls4z0-s1-2167127b"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-f08a8bcb",
+      "turn_id": "msg_2181b553e0012Ha6xSPDD5hA5z",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "f0f7e4d9f1287dd3ddbdb89f77fee61e6711d201cac4be6347f9db1b22b98fb7",
+      "evd_id": "EVD-RSTAG-mwxls4z0-s1-f08a8bcb"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "f08a8bcb-0b2e-431e-a968-feb6233ec401",
+      "report_id": "7ccf334e-f792-41e4-9643-c83d3d580d5e",
+      "turn_id": "msg_2181d01460018x5wiYoPfhlEID",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-ac8cd5bf",
+      "turn_id": "msg_2181d31430016P1s7HNdeSZWMR",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "83bd1c6dda1af3af5e4da9e0c1157226db71568ff78e9aad8f90014d6f361139",
+      "evd_id": "EVD-RSTAG-mwxls4z0-s1-ac8cd5bf"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "ac8cd5bf-dffc-43d0-a474-5506729a2ab9",
+      "report_id": "852e8378-a260-41fc-b5f1-3fd2c6e249a6",
+      "turn_id": "msg_2181d605b001RDcVqaIowl7YAN",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-56ee8ff4",
+      "turn_id": "msg_2181d8e77001f5obu6szOPrJSU",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "dda2f1d8f43e7e13374809965f3b475e240b3826d8765820b0bfb8d1801b459f",
+      "evd_id": "EVD-RSTAG-mwxls4z0-s1-56ee8ff4"
+    },
+    {
+      "boundary": "chief_report",
+      "instruction_id": "56ee8ff4-3eee-4b8b-9e4a-bf620a7e85d7",
+      "report_id": "92133cda-17a3-474c-969e-ca17987021a5",
+      "turn_id": "msg_2181dc1e50018E1xZUEVD5CfZT",
+      "tool": "hive_chief_report"
+    },
+    {
+      "boundary": "cleanup",
+      "role": "founder",
+      "session_id": "ses_de7e71e58ffeUlRol1GRZ4rWxG",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "chief",
+      "session_id": "ses_de7e71da8ffebjKy3eL0G3g36D",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "specialist",
+      "session_id": "ses_de7e71d9bffex6V0DCK1uRXfso",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "assertResults": [
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "A: report resumed once",
+      "ok": false
+    },
+    {
+      "invariant": "A: artifact not repeated",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "B: no duplicate report",
+      "ok": true
+    },
+    {
+      "invariant": "B: event → Founder decision",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "C: wake failure recorded",
+      "ok": true
+    },
+    {
+      "invariant": "C: wake recovered once",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "chief report persisted",
+      "ok": true
+    },
+    {
+      "invariant": "D: no duplicate proposal",
+      "ok": true
+    },
+    {
+      "invariant": "D: runtime resumed",
+      "ok": true
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_stubs": false
+}

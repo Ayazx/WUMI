@@ -1,0 +1,179 @@
+ plan  
+-------
+ 1..17
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+              set_config              
+--------------------------------------
+ ae600f49-3e03-4778-a8cd-dbc7e3e0a7d0
+(1 row)
+
+    api_upsert_result_observation     
+--------------------------------------
+ e249bf1b-da7c-4923-a713-ae18b27349d9
+(1 row)
+
+              set_config              
+--------------------------------------
+ 28cfb101-ebf5-4c51-8fa8-ea0ebfad4c8e
+(1 row)
+
+                                       is                                       
+--------------------------------------------------------------------------------
+ ok 1 - (1) PRE: the lab draft report starts in status 'registered' (not final)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                              throws_ok                                               
+------------------------------------------------------------------------------------------------------
+ ok 2 - (2) C10 DENY: publish with an ABSENT step-up proof → reauth_required (server always verifies)
+(1 row)
+
+                                               throws_ok                                                
+--------------------------------------------------------------------------------------------------------
+ ok 3 - (3) C10 DENY: publish with a WRONG step-up proof → reauth_required (AUTH-07 earned server-side)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000002","role":"authenticated"}
+(1 row)
+
+                                                 throws_ok                                                 
+-----------------------------------------------------------------------------------------------------------
+ ok 4 - (4) AUTHORITY DENY: a lab NOT holding the order is refused even with its OWN valid re-auth (D5-34)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                             throws_ok                                              
+----------------------------------------------------------------------------------------------------
+ ok 5 - (5) C8 DENY: a report with 0 typed-value obs + 0 current attachments → empty_report (D5-20)
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                             throws_ok                                              
+----------------------------------------------------------------------------------------------------
+ ok 6 - (6) C8 DENY: a report whose only observation is BLANK (no typed value) still → empty_report
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                                 throws_ok                                                  
+------------------------------------------------------------------------------------------------------------
+ ok 7 - (7) C8 DENY: a report whose only attachment is soft-removed (entered-in-error) still → empty_report
+(1 row)
+
+                                                                                             set_config                                                                                             
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"kind": "result_ready", "critical": false, "published": true, "report_id": "ae600f49-3e03-4778-a8cd-dbc7e3e0a7d0", "recipients": 2, "service_request_id": "55000000-0000-0000-0000-0000000000a1"}
+(1 row)
+
+                                                    is                                                     
+-----------------------------------------------------------------------------------------------------------
+ ok 8 - (8) ALLOW: a values-only report published by the holding lab with a valid re-auth → published:true
+(1 row)
+
+                                ok                                 
+-------------------------------------------------------------------
+ ok 9 - (9) the DiagnosticReport flips to final with issued_at set
+(1 row)
+
+                         is                         
+----------------------------------------------------
+ ok 10 - (10) the ServiceRequest flips to completed
+(1 row)
+
+                          is                          
+------------------------------------------------------
+ ok 11 - (11) the report's observations flip to final
+(1 row)
+
+                                              is                                              
+----------------------------------------------------------------------------------------------
+ ok 12 - (12) D5-19: the published report auto-links to the order's part_of encounter/episode
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+              set_config              
+--------------------------------------
+ c5694056-5ce9-426c-affd-cf779962319e
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                                                                                             set_config                                                                                             
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"kind": "result_ready", "critical": false, "published": true, "report_id": "c5694056-5ce9-426c-affd-cf779962319e", "recipients": 2, "service_request_id": "55000000-0000-0000-0000-0000000000a2"}
+(1 row)
+
+                                                     ok                                                     
+------------------------------------------------------------------------------------------------------------
+ ok 13 - (13) ALLOW: a file-only report (one current attachment, no observations) publishes → final (D5-20)
+(1 row)
+
+ set_config 
+------------
+ 2
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"5a000000-0000-0000-0000-000000000001","role":"authenticated"}
+(1 row)
+
+                   set_config                    
+-------------------------------------------------
+ {"reason": "already_final", "published": false}
+(1 row)
+
+                                                              ok                                                               
+-------------------------------------------------------------------------------------------------------------------------------
+ ok 14 - (14) C9 idempotent: a second publish on an already-final report RETURNS published:false / already_final (never RAISE)
+(1 row)
+
+                                                    is                                                    
+----------------------------------------------------------------------------------------------------------
+ ok 15 - (15) C9 idempotent: the second publish did NOT re-fan-out (patient notification count unchanged)
+(1 row)
+
+                                                   is                                                   
+--------------------------------------------------------------------------------------------------------
+ ok 16 - (16) G-25: releasing a report writes ONE Provenance row, naming the technician who released it
+(1 row)
+
+                                         is                                         
+------------------------------------------------------------------------------------
+ ok 17 - (17) G-25: the already-final second publish added no second Provenance row
+(1 row)
+
+ finish 
+--------
+(0 rows)
+

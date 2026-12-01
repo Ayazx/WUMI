@@ -1,0 +1,28 @@
+✔ eligibility rejects unmet criteria and missing evidence (37.690771ms)
+✔ existing failed wake key does not suppress re-delivery (root cause) (95.77004ms)
+✔ persisted decision prevents any further wake (18.880688ms)
+✔ prompt accepted without decision is not re-prompted; timeout never becomes acceptance (59.600454ms)
+✔ failed dispatch is bounded, observable and retried by reconciliation (114.604855ms)
+✔ report ledger adopts a report persisted before an interrupted writer returned (20.350547ms)
+✔ Governor explicitly authorizes Founder decision tool and denies unknown callers (25.565368ms)
+✖ next task cannot be selected before a terminal Founder decision (68.28697ms)
+✔ report ledger reuses same payload, quarantines conflicts (30.730623ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 748.583215
+
+✖ failing tests:
+
+test at tests/wake-lifecycle.test.mjs:126:1
+✖ next task cannot be selected before a terminal Founder decision (68.28697ms)
+  ReferenceError: Cannot access 'out' before initialization
+      at planNext (file:///Users/mac/Founder-OS/WUMI/wumi-hive/modules/autonomy.mjs:77:103)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/mac/Founder-OS/WUMI/wumi-hive/tests/wake-lifecycle.test.mjs:142:19)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

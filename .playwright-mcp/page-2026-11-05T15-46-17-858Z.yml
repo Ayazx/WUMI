@@ -1,0 +1,52 @@
+- generic [ref=f29e1]:
+  - main [ref=f29e2]:
+    - navigation [ref=f29e3]:
+      - generic [ref=f29e4]: Wumi
+      - link "Overview" [ref=f29e5] [cursor=pointer]:
+        - /url: /
+      - link "Reception" [ref=f29e6] [cursor=pointer]:
+        - /url: /reception
+      - link "Worklist" [ref=f29e7] [cursor=pointer]:
+        - /url: /worklist
+      - button "Sign out" [ref=f29e9]
+    - generic [ref=f29e10]:
+      - heading "Dev Patient" [level=1] [ref=f29e11]
+      - paragraph [ref=f29e12]: WMH-SH36G8PD · male · born 1990-04-12
+    - paragraph [ref=f29e13]: "consent posture: private · encounters not granted · labs not granted · prescriptions not granted"
+    - generic [ref=f29e14]:
+      - generic [ref=f29e15]:
+        - heading "Active problems · 2" [level=2] [ref=f29e16]
+        - list [ref=f29e17]:
+          - listitem [ref=f29e18]: Type 2 diabetes mellitus without complications
+          - listitem [ref=f29e19]: Essential (primary) hypertension
+      - generic [ref=f29e20]:
+        - heading "Allergies · 2" [level=2] [ref=f29e21]
+        - list [ref=f29e22]:
+          - listitem [ref=f29e23]: House dust mite
+          - listitem [ref=f29e24]: Penicillin
+      - generic [ref=f29e25]:
+        - heading "Current medications · 9" [level=2] [ref=f29e26]
+        - list [ref=f29e27]:
+          - listitem [ref=f29e28]: Metformin 500mg tablet
+          - listitem [ref=f29e29]: Atorvastatin 20mg tablet
+          - listitem [ref=f29e30]: Ciprofloxacin 500mg tablet
+          - listitem [ref=f29e31]: Clarithromycin 500mg tablet
+          - listitem [ref=f29e32]: Warfarin 5mg tablet
+          - listitem [ref=f29e33]: Amoxicillin 500mg capsule
+      - generic [ref=f29e34]:
+        - heading "Recent results · 8" [level=2] [ref=f29e35]
+        - list [ref=f29e36]:
+          - listitem [ref=f29e37]: Systolic blood pressure
+          - listitem [ref=f29e38]: Body temperature
+          - listitem [ref=f29e39]: Lipid panel — resulted
+          - listitem [ref=f29e40]: Heart rate
+          - listitem [ref=f29e41]: Systolic blood pressure
+          - listitem [ref=f29e42]: Fasting glucose
+    - generic [ref=f29e43]:
+      - heading "New encounter" [level=2] [ref=f29e44]
+      - generic [ref=f29e45]:
+        - textbox "Reason for visit" [ref=f29e46]
+        - textbox "Clinical note" [ref=f29e47]
+        - textbox "Assessment" [ref=f29e48]
+        - button "Save encounter" [active] [ref=f29e49]
+  - alert [ref=f29e50]

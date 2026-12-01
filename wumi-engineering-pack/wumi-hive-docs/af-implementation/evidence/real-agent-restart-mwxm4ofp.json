@@ -1,0 +1,133 @@
+{
+  "run": "mwxm4ofp",
+  "clone": "postgresql://postgres:postgres@127.0.0.1:64330/wumi_hive_af_recovery11_20261126",
+  "server_version": "2.3.2",
+  "cli_version": "2.4.1 (not used by disposable sessions)",
+  "fatal": null,
+  "trace": [
+    {
+      "boundary": "specialist",
+      "tag": "s1-c8184b7a",
+      "turn_id": "msg_21821fd93001ddfZQFbl1ViEBm",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "4d99fbcf6c161403664834f808d81adefcdf263b9c9b76e79ae20ce8abede533",
+      "evd_id": "EVD-RSTAG-mwxm4ofp-s1-c8184b7a"
+    },
+    {
+      "boundary": "specialist_reuse",
+      "tag": "s1-c8184b7a",
+      "reused": true,
+      "digest": "4d99fbcf6c161403664834f808d81adefcdf263b9c9b76e79ae20ce8abede533",
+      "evd_id": "EVD-RSTAG-mwxm4ofp-s1-c8184b7a"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-06b2ffbd",
+      "turn_id": "msg_218241663001vkqNrXd2aaOuyy",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "47028d1dc6c95c7b53241ec23628bbafd637604cafdc162bd858e9044b7701df",
+      "evd_id": "EVD-RSTAG-mwxm4ofp-s1-06b2ffbd"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-7d93a576",
+      "turn_id": "msg_218251ef6001zrbHjzWYTpMzrc",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "3eabb393ef8b4d10d680ac8c199d68273794853ff73317ae0988b75c3984531f",
+      "evd_id": "EVD-RSTAG-mwxm4ofp-s1-7d93a576"
+    },
+    {
+      "boundary": "specialist",
+      "tag": "s1-be1d5ef3",
+      "turn_id": "msg_21825de35001uRvn2QogVwL59a",
+      "tools": [
+        "shell"
+      ],
+      "passed": true,
+      "digest": "cfc9024ecfef0214ab7147149d69ee265d25fdb4227e06e059299a3a3acddcd7",
+      "evd_id": "EVD-RSTAG-mwxm4ofp-s1-be1d5ef3"
+    },
+    {
+      "boundary": "cleanup",
+      "role": "founder",
+      "session_id": "ses_de7de30f6ffePyLeTWMy1vrGJf",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "chief",
+      "session_id": "ses_de7de30b3ffeMgDXocTttEu66D",
+      "delete": 204,
+      "verify_gone": 404
+    },
+    {
+      "boundary": "cleanup",
+      "role": "specialist",
+      "session_id": "ses_de7de309effeppf6ZbhG4MVMdf",
+      "delete": 204,
+      "verify_gone": 404
+    }
+  ],
+  "assertResults": [
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "A: report resumed once",
+      "ok": false
+    },
+    {
+      "invariant": "A: artifact not repeated",
+      "ok": true
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "B: no duplicate report",
+      "ok": true
+    },
+    {
+      "invariant": "B: event → Founder decision",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "C: wake failure recorded",
+      "ok": false
+    },
+    {
+      "invariant": "C: wake recovered once",
+      "ok": false
+    },
+    {
+      "invariant": "specialist artifact verified",
+      "ok": true
+    },
+    {
+      "invariant": "D: no duplicate proposal",
+      "ok": true
+    },
+    {
+      "invariant": "D: runtime resumed",
+      "ok": true
+    }
+  ],
+  "real_llm_agents": true,
+  "deterministic_stubs": false
+}
