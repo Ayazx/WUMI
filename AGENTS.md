@@ -14,6 +14,10 @@
    website-deep state — read it too, and keep it in sync when you update root state.
 4. Never fabricate: numbers must trace to `vault/02_verification/VERIFIED_FACTS.md`
    or `wumi-health-launchpad/docs/BUILD_FACTS.md`.
+5. **UI, Brand, Motion & Cross-Platform Parity Constitution:** Every change to
+   `wumi-health-launchpad/` (`wumihealth.com`), `wumi-platform/apps/hospital-web/`
+   (`app.wumihealth.com`), `wumi-health/` (Flutter), or `vault/04_decks/` MUST obey
+   `wumi-engineering-docs/02-engineering-constitution/07-UI-UX-BRAND-MOTION-AND-PARITY-RULES.md`.
 
 ---
 

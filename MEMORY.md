@@ -75,10 +75,8 @@ corridors to solve the global medical AI and pharmacogenomic data bottleneck.
 - **52-component library** (grammar authority): `wumi-health-launchpad/docs/design-system/components/` + index.html. Lagoon Ink dark default (canvas #09181b, acid #c7ff2e ≤5% one block, tide #00cec9) + Clinic Paper light; The Seasons serif + Satoshi + JetBrains Mono; outExpo cubic-bezier(0.22,1,0.36,1) 120/180/320/700ms, press .98, radii 10/14/18/pill; exactly two status labels "Live"/"In flight".
 - **Variant program (superseded)**: 27 design-system showcase pages; batch driver `.od_batch/od_batch_v2.py`. Working model: `opencode/ling-3.0-flash-fin-free` via OpenDesign MCP (kimi-k3/z-ai-free/codex/claude all dead — reasons in LOGS 09-04).
 - **OpenDesign**: app 0.21.1, daemon random port per launch (parse `namespaces/release-stable-intel/logs/daemon/latest.log`); never npm-install inside app (ENOENT tarballs); sqlite shadow-install recipe in SESSION_STATE. OD runs take 5–30 min; poll open-design_get_run every 30–60s; never cancel out of impatience; never write files into the OD project.
-- Website: Vercel project `prj_EltNoSdWCAfpLEKtXJ5UbREzqPat`, team `mcorpltc`
-  (`team_6wW1DXj7t6qbHtbLeIUygwlM`). Vercel CLI authed (token in
-  `~/Library/Application Support/com.vercel.cli/auth.json`). Domain wumihealth.com +
-  www both attached, DNS at GoDaddy → Vercel IPs.
+- Website: Vercel project `prj_EltNoSdWCAfpLEKtXJ5UbREzqPat` (`wumihealth.com`), Clinic OS & Patient Web Portal: Vercel project `mcorpltc/wumi-workstation` (`app.wumihealth.com`), team `mcorpltc` (`team_6wW1DXj7t6qbHtbLeIUygwlM`). DNS for `wumihealth.com` is on Cloudflare (`bjorn.ns.cloudflare.com`, `nova.ns.cloudflare.com`).
+- Permanent UI/UX/Brand/Motion & Parity Constitution: `wumi-engineering-docs/02-engineering-constitution/07-UI-UX-BRAND-MOTION-AND-PARITY-RULES.md` (enforced via `check-brand-and-ui-rules.mjs` and `wumi-health/scripts/check_ui_rules.sh`).
 - Instatic CMS: `/Users/mac/instatic-founder-os` (Bun; `bun run dev` → admin
   localhost:5173/admin, site :3001). MCP endpoint `localhost:3001/_instatic/mcp`,
   write PAT `<REDACTED — rotate Instatic PAT and store in local env only>`.
