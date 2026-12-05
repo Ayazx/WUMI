@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 10 PillNavbar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+  --spring: var(--ease);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 72px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── pill navbar: ink thumb slides between links ── */
+.nav-row { display: grid; gap: 40px; }
+.navcard { padding: 18px; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-tight); display: grid; gap: 18px; justify-items: start; }
+.navcard-title { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-left: 8px; }
+
+.pill-nav {
+  position: relative; display: inline-flex; padding: 5px;
+  background: color-mix(in oklab, var(--paper) 72%, var(--editorial) 28%);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px rgba(10,10,10,.10), inset 0 1px 2px rgba(10,10,10,.05), inset 0 -1px 0 rgba(255,255,255,.65);
+}
+.pill-thumb {
+  position: absolute; top: 5px; bottom: 5px; left: 0; width: 0;
+  background: var(--ink); border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(10,10,10,.30), 0 4px 10px rgba(10,10,10,.14);
+  transition: transform .34s var(--ease), width .34s var(--ease);
+  z-index: 0;
+}
+.pill-nav a {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 38px; padding: 8px 17px; border-radius: var(--radius-pill);
+  color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500;
+  transition: color .3s var(--ease);
+}
+.pill-nav a[aria-current="page"] { color: var(--paper); }
+.pill-nav a .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); opacity: 0; transition: opacity .3s; }
+.pill-nav a[aria-current="page"] .dot { opacity: 1; }
+
+/* sticky variant demo */
+.sticky-demo { position: relative; border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-tight); background: var(--card); }
+.sticky-inner { height: 300px; overflow-y: auto; border-radius: inherit; }
+.sticky-nav-wrap { position: sticky; top: 0; z-index: 5; padding: 12px 18px; background: color-mix(in oklch, var(--card), transparent 12%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--hairline-soft); display: flex; justify-content: center; }
+.sticky-inner .fill { padding: 30px 34px; display: grid; gap: 26px; }
+.sticky-inner .fill p { margin: 0; color: var(--muted); font-size: 15px; max-width: 520px; }
+.sticky-inner .fill h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; }
+
+@media (prefers-reduced-motion: reduce) { .pill-thumb { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 10 · pill navbar</p>
+    <h1>Wayfinding with an <em>ink thumb</em>.</h1>
+    <p class="lead">The active section is a sliding ink pill — it moves between links with a spring, never teleports. A leaf dot marks consent-bearing surfaces. Scroll the sticky demo to see it hold the top.</p>
+  </header>
+
+  <div class="nav-row">
+    <div class="navcard">
+      <span class="navcard-title">product surface</span>
+      <nav class="pill-nav" id="nav1">
+        <span class="pill-thumb" aria-hidden="true"></span>
+        <a href="#" aria-current="page"><span class="dot"></span>Patients</a>
+        <a href="#">Encounters</a>
+        <a href="#">Labs</a>
+        <a href="#">Pharmacy</a>
+        <a href="#">Ledger</a>
+      </nav>
+    </div>
+
+    <div class="sticky-demo">
+      <div class="sticky-inner" id="stickyInner">
+        <div class="sticky-nav-wrap">
+          <nav class="pill-nav" id="nav2">
+            <span class="pill-thumb" aria-hidden="true"></span>
+            <a href="#" aria-current="page"><span class="dot"></span>Record</a>
+            <a href="#">Timeline</a>
+            <a href="#">Consent</a>
+          </nav>
+        </div>
+        <div class="fill">
+          <h3>Patient record — A. Raza</h3>
+          <p>Scroll inside this frame. The navbar holds the top edge with a paper blur — the ink thumb keeps its place while the record moves underneath.</p>
+          <p>Every access to this record is consent-scoped. The ledger below the surface records who opened what, when, and under which grant. Denial always wins.</p>
+          <p>PHI encrypted at rest. 40 tables under row-level security. 26 immutable audit tables chain every event.</p>
+          <p>748 security assertions run against this surface in CI — schema, policy, and access paths all pinned.</p>
+          <p style="opacity:.6">…</p>
+          <p style="opacity:.4">…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  document.querySelectorAll('.pill-nav').forEach((nav) => {
+    const thumb = nav.querySelector('.pill-thumb');
+    const links = [...nav.querySelectorAll('a')];
+    const move = (link) => {
+      links.forEach(a => a.setAttribute('aria-current', a === link ? 'page' : 'false'));
+      thumb.style.width = link.offsetWidth + 'px';
+      thumb.style.transform = `translateX(${link.offsetLeft}px)`;
+    };
+    links.forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); move(a); }));
+    const initial = nav.querySelector('[aria-current="page"]') || links[0];
+    thumb.style.transition = 'none';
+    move(initial);
+    requestAnimationFrame(() => thumb.style.transition = '');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wumi Health — Design System · variant-22 · glass-frost</title>
+<style>
+/* design-systems/glassmorphism/tokens.css */
+:root {
+  --bg: #eef6ff;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-warm: rgba(238, 246, 255, 0.72);
+  --fg: #102033;
+  --fg-2: #34465f;
+  --muted: #60708a;
+  --meta: #4f8cff;
+  --border: rgba(255, 255, 255, 0.64);
+  --border-soft: rgba(255, 255, 255, 0.38);
+  --accent: #4f8cff;
+  --accent-on: #ffffff;
+  --accent-hover: #3d7ce6;
+  --accent-active: #2c6fd6;
+  --success: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --font-display: Inter, system-ui, -apple-system, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --text-2xl: 36px;
+  --text-3xl: 54px;
+  --text-4xl: 76px;
+  --leading-body: 1.55;
+  --leading-tight: 1.04;
+  --tracking-display: -0.025em;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --section-y-desktop: 104px; --section-y-tablet: 72px; --section-y-phone: 52px;
+  --radius-sm: 16px; --radius-md: 24px; --radius-lg: 36px; --radius-pill: 9999px;
+  --elev-flat: none; --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 24px 80px rgba(79, 140, 255, 0.18);
+  --focus-ring: 0 0 0 4px rgba(79, 140, 255, 0.28);
+  --motion-fast: 180ms; --motion-base: 280ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1180px;
+  --container-gutter-desktop: 36px; --container-gutter-tablet: 24px; --container-gutter-phone: 16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font-body);background:var(--bg);color:var(--fg);line-height:var(--leading-body);min-height:100vh}
+::selection{background:rgba(79,140,255,0.2);color:var(--fg)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+.container{max-width:var(--container-max);margin:0 auto;padding:0 var(--container-gutter-desktop)}
+section{padding:var(--section-y-desktop) 0}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:var(--leading-tight)}
+.eyebrow{font-size:var(--text-xs);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:var(--text-lg);color:var(--fg-2);line-height:1.6}
+
+/* Glass panels */
+.glass{background:var(--surface);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--elev-raised)}
+.glass-sm{background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border-soft);border-radius:var(--radius-sm)}
+.glass-dark{background:rgba(16,32,51,0.85);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-md)}
+
+/* Masthead */
+.masthead{text-align:center;padding:80px 0 60px;background:linear-gradient(180deg,rgba(79,140,255,0.06) 0%,transparent 100%)}
+.masthead h1{font-size:var(--text-3xl);font-weight:800;letter-spacing:var(--tracking-display);color:var(--fg)}
+.masthead .variant{font-size:var(--text-lg);font-weight:500;color:var(--accent);margin-top:var(--space-2)}
+.masthead .od-tag{font-size:var(--text-xs);color:var(--muted);margin-top:var(--space-3);opacity:0.7}
+
+/* Principles */
+.principles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-6)}
+.principle-card{background:var(--surface);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-8) var(--space-6)}
+.principle-card .num{font-size:var(--text-2xl);font-weight:800;color:var(--accent);opacity:0.5}
+.principle-card h3{font-size:var(--text-base);font-weight:600;margin-top:var(--space-2);color:var(--fg)}
+.principle-card p{font-size:var(--text-sm);color:var(--fg-2);margin-top:var(--space-2);line-height:1.6}
+
+/* Palette */
+.palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--space-4)}
+.swatch{display:flex;flex-direction:column;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border)}
+.swatch-color{height:72px;width:100%}
+.swatch-info{padding:var(--space-3) var(--space-4);background:var(--surface)}
+.swatch-info .name{font-size:var(--text-sm);font-weight:600;color:var(--fg)}
+.swatch-info .hex{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--fg-2)}
+
+/* Type scale */
+.type-specimens{display:flex;flex-direction:column;gap:var(--space-6)}
+.type-row{display:grid;grid-template-columns:180px 1fr;align-items:baseline;gap:var(--space-4);padding:var(--space-4);border-radius:var(--radius-sm);background:var(--surface)}
+.type-row .label{font-size:var(--text-xs);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+.type-row .sample{font-family:var(--font-display)}
+.type-row .px{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--muted)}
+.mono-spec{font-family:var(--font-mono)}
+
+/* Spacing, radii, elevation */
+.token-table{width:100%;border-collapse:collapse}
+.token-table th,.token-table td{text-align:left;padding:var(--space-3) var(--space-4);font-size:var(--text-sm);border-bottom:1px solid var(--border)}
+.token-table th{font-size:var(--text-xs);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+.token-table td{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--fg-2)}
+.radius-demo{display:flex;gap:var(--space-4);align-items:flex-end;flex-wrap:wrap}
+.radius-box{background:var(--accent);height:48px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:var(--text-xs);font-weight:600}
+.elevation-demo{display:flex;gap:var(--space-6);align-items:flex-end;flex-wrap:wrap}
+.elev-box{background:var(--surface);border:1px solid var(--border);padding:var(--space-4);text-align:center}
+
+/* Buttons */
+.btn-grid{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);font-family:var(--font-body);font-weight:500;cursor:pointer;border:none;outline:none;transition:all var(--motion-fast) var(--ease-standard)}
+.btn:focus-visible{box-shadow:var(--focus-ring)}
+.btn-primary{background:var(--accent);color:var(--accent-on);padding:10px 24px;border-radius:var(--radius-md);font-size:var(--text-sm)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:active{background:var(--accent-active)}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed}
+.btn-secondary{background:transparent;color:var(--accent);padding:10px 24px;border-radius:var(--radius-md);font-size:var(--text-sm);border:1px solid var(--accent)}
+.btn-secondary:hover{background:rgba(79,140,255,0.06)}
+.btn-secondary:active{background:rgba(79,140,255,0.1)}
+.btn-ghost{background:transparent;color:var(--fg);padding:10px 24px;border-radius:var(--radius-md);font-size:var(--text-sm)}
+.btn-ghost:hover{background:rgba(16,32,51,0.04)}
+.btn-pill{padding:10px 28px;border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:600}
+.btn-small{padding:6px 14px;font-size:var(--text-xs);border-radius:var(--radius-sm)}
+.btn-icon{width:40px;height:40px;padding:0;border-radius:50%;background:var(--accent);color:var(--accent-on)}
+.btn-icon:disabled{opacity:0.4}
+.btn-outline{background:transparent;color:var(--accent);border:1px solid var(--border);padding:10px 24px;border-radius:var(--radius-md)}
+.btn-outline:hover{border-color:var(--accent)}
+
+/* Inputs */
+.input-group{display:flex;flex-direction:column;gap:var(--space-6);max-width:480px}
+.field{display:flex;flex-direction:column;gap:var(--space-2)}
+.field label{font-size:var(--text-sm);font-weight:600;color:var(--fg)}
+.field input,.field select,.field textarea{font-family:var(--font-body);font-size:var(--text-base);padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--fg);transition:border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:var(--focus-ring);outline:none}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+.field textarea{resize:vertical;min-height:80px}
+.field .hint{font-size:var(--text-xs);color:var(--muted)}
+.field .cnic-mask{font-family:var(--font-mono);letter-spacing:1px}
+.checkbox-group,.radio-group,.toggle-group{display:flex;align-items:center;gap:var(--space-2)}
+.checkbox-group input,.radio-group input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.toggle{position:relative;width:44px;height:24px;background:rgba(16,32,51,0.15);border-radius:var(--radius-pill);cursor:pointer;transition:background var(--motion-fast)}
+.toggle.on{background:var(--accent)}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform var(--motion-fast)}
+.toggle.on::after{transform:translateX(20px)}
+
+/* Badges */
+.badge-grid{display:flex;gap:var(--space-3);flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:600;letter-spacing:0.02em}
+.badge-dot{width:8px;height:8px;border-radius:50%}
+.badge-live{background:rgba(34,197,94,0.12);color:#15803d}
+.badge-live .badge-dot{background:#22c55e}
+.badge-flight{background:rgba(245,158,11,0.12);color:#b45309}
+.badge-flight .badge-dot{background:#f59e0b}
+.badge-alert{background:rgba(239,68,68,0.12);color:#b91c1c}
+.badge-alert .badge-dot{background:#ef4444}
+
+/* Loaders */
+.loaders-grid{display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:center}
+.progress-bar{width:200px;height:8px;background:rgba(16,32,51,0.08);border-radius:var(--radius-pill);overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:var(--radius-pill);width:72%;transition:width var(--motion-base) var(--ease-standard)}
+.spinner{width:32px;height:32px;border:3px solid rgba(79,140,255,0.15);border-top-color:var(--accent);border-radius:50%;animation:spin 0.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse-dot{width:12px;height:12px;background:var(--success);border-radius:50%;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.skeleton{background:linear-gradient(90deg,rgba(16,32,51,0.06) 25%,rgba(16,32,51,0.1) 50%,rgba(16,32,51,0.06) 75%);background-size:200% 100%;animation:shimmer 1.5s ease infinite;border-radius:var(--radius-sm)}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skeleton-line{height:16px;width:80%;margin-bottom:var(--space-2)}
+.skeleton-block{height:120px;width:100%}
+
+/* Data */
+.stat-big{font-size:var(--text-4xl);font-weight:800;color:var(--accent);font-family:var(--font-mono);line-height:1}
+.stat-label{font-size:var(--text-sm);color:var(--fg-2);margin-top:var(--space-2)}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border)}
+.data-table th{text-align:left;padding:var(--space-3) var(--space-4);font-size:var(--text-xs);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;background:rgba(16,32,51,0.03)}
+.data-table td{padding:var(--space-3) var(--space-4);font-size:var(--text-sm);border-bottom:1px solid var(--border-soft)}
+.data-table tr:last-child td{border-bottom:none}
+.avatar-initials{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:var(--text-xs);font-weight:700;flex-shrink:0}
+.masked-cnic{font-family:var(--font-mono);font-size:var(--text-sm);letter-spacing:1px;color:var(--fg-2)}
+
+/* Nav */
+.pill-nav{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.pill-nav a{display:inline-flex;align-items:center;padding:8px 20px;border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:500;color:var(--fg-2);text-decoration:none;transition:all var(--motion-fast)}
+.pill-nav a:hover{background:rgba(79,140,255,0.06);color:var(--accent)}
+.pill-nav a.active{background:var(--accent);color:#fff}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border)}
+.tab{padding:var(--space-3) var(--space-4);font-size:var(--text-sm);font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all var(--motion-fast)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--fg)}
+.breadcrumb{display:flex;gap:var(--space-2);align-items:center;font-size:var(--text-sm);color:var(--muted)}
+.breadcrumb a{color:var(--accent);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--border-soft)}
+.pagination{display:flex;gap:var(--space-2);align-items:center}
+.pagination button{width:36px;height:36px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--fg);font-size:var(--text-sm);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pagination button:hover{border-color:var(--accent);color:var(--accent)}
+.pagination button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pagination button:disabled{opacity:0.3;cursor:not-allowed}
+
+/* Feedback */
+.alert-banner{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-6);border-radius:var(--radius-md);border-left:4px solid var(--accent);background:rgba(79,140,255,0.08)}
+.alert-banner .alert-title{font-weight:600;font-size:var(--text-sm);color:var(--fg)}
+.alert-banner .alert-desc{font-size:var(--text-sm);color:var(--fg-2)}
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:1000;display:flex;flex-direction:column;gap:var(--space-2)}
+.toast{background:var(--fg);color:#fff;padding:var(--space-3) var(--space-5);border-radius:var(--radius-sm);font-size:var(--text-sm);display:flex;align-items:center;gap:var(--space-2);box-shadow:0 8px 32px rgba(0,0,0,0.18);animation:slideIn 0.3s var(--ease-standard)}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.modal-overlay{position:fixed;inset:0;background:rgba(16,32,51,0.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:999}
+.modal-box{background:#fff;border-radius:var(--radius-lg);padding:var(--space-8);max-width:420px;width:90%;box-shadow:0 24px 80px rgba(0,0,0,0.2)}
+.modal-box h3{font-size:var(--text-xl);margin-bottom:var(--space-3)}
+.modal-box p{color:var(--fg-2);font-size:var(--text-sm);line-height:1.6;margin-bottom:var(--space-6)}
+.empty-state{text-align:center;padding:var(--space-12) var(--space-8)}
+.empty-state .icon{width:64px;height:64px;margin:0 auto var(--space-4);background:rgba(79,140,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--accent)}
+.empty-state h4{font-size:var(--text-lg);color:var(--fg);margin-bottom:var(--space-2)}
+.empty-state p{color:var(--muted);font-size:var(--text-sm)}
+.tooltip{position:relative;display:inline-flex}
+.tooltip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:6px 12px;border-radius:6px;font-size:var(--text-xs);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--motion-fast)}
+.tooltip:hover::after{opacity:1}
+
+/* Marketing */
+.hero-panel{background:linear-gradient(135deg,rgba(79,140,255,0.12) 0%,rgba(79,140,255,0.04) 100%);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-12) var(--space-8);text-align:center}
+.hero-panel h2{font-size:var(--text-3xl);font-weight:800;letter-spacing:var(--tracking-display);margin-bottom:var(--space-4)}
+.hero-panel p{font-size:var(--text-lg);color:var(--fg-2);max-width:600px;margin:0 auto var(--space-6)}
+.editorial-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);align-items:center}
+.bento-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:var(--space-4);min-height:280px}
+.bento-module{background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-6);display:flex;flex-direction:column;justify-content:center}
+.bento-module h4{font-size:var(--text-base);font-weight:600;color:var(--fg);margin-bottom:var(--space-2)}
+.bento-module p{font-size:var(--text-sm);color:var(--fg-2);line-height:1.5}
+.stats-band{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-6);text-align:center}
+.stat-item .num{font-size:var(--text-2xl);font-weight:800;color:var(--accent);font-family:var(--font-mono)}
+.stat-item .lbl{font-size:var(--text-xs);color:var(--muted);margin-top:var(--space-1);text-transform:uppercase;letter-spacing:0.04em}
+.marquee{background:rgba(16,32,51,0.04);border:1px solid var(--border-soft);border-radius:var(--radius-pill);padding:var(--space-4) var(--space-8);text-align:center;font-size:var(--text-sm);font-weight:500;color:var(--fg-2)}
+.marquee strong{color:var(--accent)}
+
+/* Product frame */
+.product-frame{display:grid;grid-template-columns:220px 1fr;min-height:400px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.sidebar{background:rgba(16,32,51,0.04);border-right:1px solid var(--border);padding:var(--space-6) var(--space-4)}
+.sidebar .logo{font-weight:800;font-size:var(--text-base);color:var(--fg);margin-bottom:var(--space-6)}
+.sidebar nav{display:flex;flex-direction:column;gap:var(--space-1)}
+.sidebar nav a{display:block;padding:8px 12px;font-size:var(--text-sm);color:var(--fg-2);text-decoration:none;border-radius:var(--radius-sm)}
+.sidebar nav a:hover{background:rgba(79,140,255,0.06);color:var(--accent)}
+.sidebar nav a.active{background:rgba(79,140,255,0.1);color:var(--accent);font-weight:600}
+.main-area{padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4)}
+.main-area .topbar{display:flex;align-items:center;justify-content:space-between}
+.main-area .topbar h3{font-size:var(--text-lg);font-weight:700}
+
+/* Wumi-specific */
+.consent-entry{background:var(--surface);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-6)}
+.consent-entry .consent-title{font-weight:600;font-size:var(--text-base);color:var(--fg);display:flex;align-items:center;gap:var(--space-2)}
+.consent-entry .consent-meta{font-size:var(--text-sm);color:var(--fg-2);margin-top:var(--space-2)}
+.qr-chip{display:inline-flex;align-items:center;gap:var(--space-2);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4)}
+.qr-chip .qr-box{width:40px;height:40px;background:var(--fg);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:800}
+.qr-chip .qr-info{font-size:var(--text-xs);color:var(--fg-2)}
+.qr-chip .qr-info strong{display:block;color:var(--fg);font-size:var(--text-sm)}
+
+/* Do/Don't */
+dorule{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+.do-don{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border)}
+.do-don .icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--text-sm);font-weight:700;flex-shrink:0}
+.do-don.do .icon{background:rgba(34,197,94,0.12);color:#15803d}
+.do-don.dont .icon{background:rgba(239,68,68,0.12);color:#b91c1c}
+.do-don .text{font-size:var(--text-sm);color:var(--fg-2);line-height:1.5}
+.do-don .text strong{color:var(--fg);display:block;margin-bottom:2px}
+
+/* Footer */
+.footer{padding:var(--space-8) 0;border-top:1px solid var(--border);text-align:center;font-size:var(--text-sm);color:var(--muted)}
+
+/* Responsive */
+@media(max-width:768px){
+  .principles-grid{grid-template-columns:repeat(2,1fr)}
+  .editorial-row{grid-template-columns:1fr}
+  .bento-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .stats-band{grid-template-columns:repeat(2,1fr)}
+  .product-frame{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .palette-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+}
+@media(max-width:480px){
+  .principles-grid{grid-template-columns:1fr}
+  .stats-band{grid-template-columns:1fr}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Masthead -->
+<header class="masthead" data-od-id="masthead">
+  <div class="container">
+    <div class="eyebrow">Wumi Health — Pakistan Digital Health</div>
+    <h1>Wumi Health — Design System</h1>
+    <div class="variant">variant-22 · glass-frost</div>
+    <div class="od-tag">generated in OpenDesign</div>
+  </div>
+</header>
+
+<!-- 2. Principles -->
+<section data-od-id="principles">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Principles</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Four foundational principles</h2>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="num">01</div>
+        <h3>CNIC-Anchored Identity</h3>
+        <p>Every patient record is anchored to a verified CNIC. Identity is the root of trust, not an afterthought.</p>
+      </div>
+      <div class="principle-card">
+        <div class="num">02</div>
+        <h3>Consent-Governed Access</h3>
+        <p>No data is visible without explicit, recorded consent. The consent ledger is the source of truth.</p>
+      </div>
+      <div class="principle-card">
+        <div class="num">03</div>
+        <h3>Immutable Audit</h3>
+        <p>40 RLS tables and 26 immutable audit tables ensure every access is provably recorded and unchangeable.</p>
+      </div>
+      <div class="principle-card">
+        <div class="num">04</div>
+        <h3>Patient-Owned Records</h3>
+        <p>The patient controls their data. Consent can be revoked at any time, and the audit reflects it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Palette -->
+<section data-od-id="palette">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Palette</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Color swatches</h2>
+    <div class="palette-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#eef6ff"></div><div class="swatch-info"><div class="name">--bg</div><div class="hex">#eef6ff</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:rgba(255,255,255,0.74)"></div><div class="swatch-info"><div class="name">--surface</div><div class="hex">rgba(255,255,255,0.74)</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#102033"></div><div class="swatch-info"><div class="name">--fg</div><div class="hex">#102033</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#34465f"></div><div class="swatch-info"><div class="name">--fg-2</div><div class="hex">#34465f</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#60708a"></div><div class="swatch-info"><div class="name">--muted</div><div class="hex">#60708a</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#4f8cff"></div><div class="swatch-info"><div class="name">--accent</div><div class="hex">#4f8cff</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#ffffff"></div><div class="swatch-info"><div class="name">--accent-on</div><div class="hex">#ffffff</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#22c55e"></div><div class="swatch-info"><div class="name">--success</div><div class="hex">#22c55e</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#f59e0b"></div><div class="swatch-info"><div class="name">--warn</div><div class="hex">#f59e0b</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#ef4444"></div><div class="swatch-info"><div class="name">--danger</div><div class="hex">#ef4444</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1856FF"></div><div class="swatch-info"><div class="name">Primary</div><div class="hex">#1856FF</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#3A344E"></div><div class="swatch-info"><div class="name">Secondary</div><div class="hex">#3A344E</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Type scale -->
+<section data-od-id="type-scale">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Type Scale</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Typography specimens</h2>
+    <div class="type-specimens">
+      <div class="type-row"><span class="label">display</span><span class="sample" style="font-size:var(--text-4xl);font-weight:800;letter-spacing:var(--tracking-display)">Display</span><span class="px">76px / 80px</span></div>
+      <div class="type-row"><span class="label">h1</span><span class="sample" style="font-size:var(--text-3xl);font-weight:800">Heading 1</span><span class="px">54px / 58px</span></div>
+      <div class="type-row"><span class="label">h2</span><span class="sample" style="font-size:var(--text-2xl);font-weight:700">Heading 2</span><span class="px">36px / 40px</span></div>
+      <div class="type-row"><span class="label">body</span><span class="sample" style="font-size:var(--text-base)">Body text at base size with comfortable leading for readability across the interface.</span><span class="px">16px / 24px</span></div>
+      <div class="type-row"><span class="label">small</span><span class="sample" style="font-size:var(--text-sm)">Small text for captions, hints, and secondary information.</span><span class="px">14px / 20px</span></div>
+      <div class="type-row"><span class="label">mono</span><span class="sample mono-spec" style="font-size:var(--text-base)">const CNIC = "42201-1234567-1";</span><span class="px">16px / 24px</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Spacing, radii, elevation -->
+<section data-od-id="tokens">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Tokens</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Spacing, radii, elevation</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)">
+      <div>
+        <h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-4)">Spacing</h3>
+        <table class="token-table"><tbody>
+          <tr><td>--space-1</td><td>4px</td></tr>
+          <tr><td>--space-2</td><td>8px</td></tr>
+          <tr><td>--space-3</td><td>12px</td></tr>
+          <tr><td>--space-4</td><td>16px</td></tr>
+          <tr><td>--space-5</td><td>20px</td></tr>
+          <tr><td>--space-6</td><td>24px</td></tr>
+          <tr><td>--space-8</td><td>32px</td></tr>
+          <tr><td>--space-12</td><td>48px</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-4)">Radii</h3>
+        <div class="radius-demo">
+          <div class="radius-box" style="width:64px;border-radius:var(--radius-sm)">sm</div>
+          <div class="radius-box" style="width:80px;border-radius:var(--radius-md)">md</div>
+          <div class="radius-box" style="width:96px;border-radius:var(--radius-lg)">lg</div>
+          <div class="radius-box" style="width:120px;height:32px;border-radius:var(--radius-pill)">pill</div>
+        </div>
+        <h3 style="font-size:var(--text-lg);font-weight:700;margin:var(--space-8) 0 var(--space-4)">Elevation</h3>
+        <div class="elevation-demo">
+          <div class="elev-box" style="box-shadow:none">flat</div>
+          <div class="elev-box" style="box-shadow:0 0 0 1px rgba(255,255,255,0.64)">ring</div>
+          <div class="elev-box" style="box-shadow:0 24px 80px rgba(79,140,255,0.18)">raised</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Buttons -->
+<section data-od-id="buttons">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Buttons</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">All button variants</h2>
+    <div style="display:flex;flex-direction:column;gap:var(--space-8)">
+      <div>
+        <div class="eyebrow" style="margin-bottom:var(--space-3)">Primary / Secondary / Ghost</div>
+        <div class="btn-grid">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-ghost">Ghost</button>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:var(--space-3)">Pill / Small / Icon / Disabled</div>
+        <div class="btn-grid">
+          <button class="btn btn-primary btn-pill">Pill</button>
+          <button class="btn btn-primary btn-small">Small</button>
+          <button class="btn btn-icon" aria-label="Add">+</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+          <button class="btn btn-icon" disabled>+</button>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:var(--space-3)">Outline</div>
+        <div class="btn-grid">
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-primary btn-outline">Primary Outline</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Inputs -->
+<section data-od-id="inputs">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Inputs</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Form fields</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)">
+      <div class="input-group">
+        <div class="field">
+          <label>Text input</label>
+          <input type="text" placeholder="Enter text">
+        </div>
+        <div class="field">
+          <label>Email input</label>
+          <input type="email" placeholder="patient@example.com">
+        </div>
+        <div class="field">
+          <label>Select</label>
+          <select><option>Select option</option><option>Option A</option><option>Option B</option></select>
+        </div>
+        <div class="field">
+          <label>Textarea</label>
+          <textarea placeholder="Write a note…"></textarea>
+        </div>
+        <div class="field">
+          <label>Search</label>
+          <input type="search" placeholder="Search patients…">
+        </div>
+        <div class="field">
+          <label>CNIC format mask</label>
+          <input type="text" class="cnic-mask" value="42201-1234567-1" readonly>
+          <span class="hint">Format: 42201-1234567-1</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="checkbox-group"><input type="checkbox" id="c1"><label for="c1" style="font-size:var(--text-sm)">Checkbox</label></div>
+        <div class="radio-group"><input type="radio" id="r1" name="r"><label for="r1" style="font-size:var(--text-sm)">Radio</label></div>
+        <div class="radio-group"><input type="radio" id="r2" name="r" checked><label for="r2" style="font-size:var(--text-sm)">Radio selected</label></div>
+        <div class="toggle-group">
+          <div class="toggle on" role="switch" aria-checked="true" tabindex="0"></div>
+          <span style="font-size:var(--text-sm)">Toggle on</span>
+        </div>
+        <div class="toggle-group">
+          <div class="toggle" role="switch" aria-checked="false" tabindex="0"></div>
+          <span style="font-size:var(--text-sm)">Toggle off</span>
+        </div>
+        <div class="field" style="margin-top:var(--space-4)">
+          <label>Field with focus</label>
+          <input type="text" value="Focused state">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Badges -->
+<section data-od-id="badges">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Badges</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Status badges — exactly two labels: Live / In flight</h2>
+    <div class="badge-grid">
+      <span class="badge badge-live"><span class="badge-dot"></span>Live</span>
+      <span class="badge badge-flight"><span class="badge-dot"></span>In flight</span>
+      <span class="badge badge-alert"><span class="badge-dot"></span>Alert</span>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Progress, spinner, pulse, skeleton -->
+<section data-od-id="loaders">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Loaders</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Progress, spinner, pulse, skeleton</h2>
+    <div class="loaders-grid">
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <div class="eyebrow">Progress</div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);align-items:center">
+        <div class="eyebrow">Spinner</div>
+        <div class="spinner"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);align-items:center">
+        <div class="eyebrow">Pulse</div>
+        <div class="pulse-dot"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <div class="eyebrow">Skeleton</div>
+        <div class="skeleton skeleton-line" style="width:100%"></div>
+        <div class="skeleton skeleton-line" style="width:75%"></div>
+        <div class="skeleton skeleton-block"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Data -->
+<section data-od-id="data">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Data</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Stats and patient queue</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)">
+      <div class="glass-sm" style="padding:var(--space-8);text-align:center">
+        <div class="stat-big">748</div>
+        <div class="stat-label">Security assertions passing</div>
+        <div style="margin-top:var(--space-6);display:flex;gap:var(--space-8);justify-content:center">
+          <div><div style="font-size:var(--text-xl);font-weight:700;font-family:var(--font-mono)">40</div><div style="font-size:var(--text-xs);color:var(--muted)">RLS tables</div></div>
+          <div><div style="font-size:var(--text-xl);font-weight:700;font-family:var(--font-mono)">26</div><div style="font-size:var(--text-xs);color:var(--muted)">Immutable audit tables</div></div>
+        </div>
+      </div>
+      <div class="glass-sm" style="padding:var(--space-6);overflow:hidden">
+        <div class="eyebrow" style="margin-bottom:var(--space-4)">Patient Queue</div>
+        <table class="data-table">
+          <thead><tr><th>Patient</th><th>CNIC</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><div style="display:flex;align-items:center;gap:var(--space-2)"><div class="avatar-initials">AR</div>A. Raza</div></td><td><span class="masked-cnic">42201-*******1</span></td><td><span class="badge badge-live" style="font-size:var(--text-xs)"><span class="badge-dot"></span>Live</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:var(--space-2)"><div class="avatar-initials" style="background:#3A344E">SM</div>S. Malik</div></td><td><span class="masked-cnic">42201-*******1</span></td><td><span class="badge badge-flight" style="font-size:var(--text-xs)"><span class="badge-dot"></span>In flight</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:var(--space-2)"><div class="avatar-initials" style="background:#22c55e">MI</div>M. Iqbal</div></td><td><span class="masked-cnic">42201-*******1</span></td><td><span class="badge badge-live" style="font-size:var(--text-xs)"><span class="badge-dot"></span>Live</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Nav -->
+<section data-od-id="nav">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Navigation</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Pill navbar, tabs, breadcrumbs, pagination</h2>
+    <div style="display:flex;flex-direction:column;gap:var(--space-8)">
+      <div class="pill-nav">
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Patients</a>
+        <a href="#">Records</a>
+        <a href="#">Consent</a>
+        <a href="#">Audit</a>
+        <a href="#">Settings</a>
+      </div>
+      <div class="tabs">
+        <span class="tab active">Overview</span>
+        <span class="tab">Records</span>
+        <span class="tab">Audit Log</span>
+        <span class="tab">Settings</span>
+      </div>
+      <div class="breadcrumb">
+        <a href="#">Home</a><span class="sep">/</span><a href="#">Patients</a><span class="sep">/</span><span style="color:var(--fg)">A. Raza</span>
+      </div>
+      <div class="pagination">
+        <button disabled>←</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Feedback -->
+<section data-od-id="feedback">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Feedback</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Alert banner, toast, modal, empty state, tooltip</h2>
+    <div style="display:flex;flex-direction:column;gap:var(--space-6)">
+      <div class="alert-banner">
+        <div><div class="alert-title">Security update applied</div><div class="alert-desc">748 assertions now passing across 40 RLS tables.</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)">
+        <div class="glass-sm" style="padding:var(--space-6)"><div style="font-weight:600;font-size:var(--text-sm);margin-bottom:var(--space-2)">Modal trigger</div><button class="btn btn-primary btn-small" onclick="document.getElementById('modal').style.display='flex'">Open modal</button></div>
+        <div class="glass-sm" style="padding:var(--space-6)"><div style="font-weight:600;font-size:var(--text-sm);margin-bottom:var(--space-2)">Empty state</div><div class="empty-state" style="padding:var(--space-6)"><div class="icon">📋</div><h4>No records yet</h4><p>Patient records appear here once consent is granted.</p></div></div>
+      </div>
+      <div class="tooltip" data-tip="This is a tooltip">
+        <span style="color:var(--accent);cursor:pointer;font-size:var(--text-sm);font-weight:500">Hover for tooltip →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="modal" class="modal-overlay" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-box" role="dialog">
+    <h3>Consent Record</h3>
+    <p>Consent granted for clinician access. This action is logged in the immutable audit trail with a timestamp and CNIC reference.</p>
+    <button class="btn btn-primary" onclick="document.getElementById('modal').style.display='none'">Confirm</button>
+  </div>
+</div>
+
+<!-- 13. Marketing -->
+<section data-od-id="marketing">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Marketing</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Hero, editorial, bento, stats, marquee, footer</h2>
+
+    <!-- Hero -->
+    <div class="hero-panel" style="margin-bottom:var(--space-8)">
+      <div class="eyebrow" style="margin-bottom:var(--space-4)">Wumi Health</div>
+      <h2>One record. One truth.</h2>
+      <p>CNIC-anchored consent-governed patient records built for Pakistan's digital health infrastructure. Immutable audit. Patient-owned.</p>
+      <div class="btn-grid" style="justify-content:center">
+        <button class="btn btn-primary btn-pill">Get Started</button>
+        <button class="btn btn-secondary btn-pill">Learn More</button>
+      </div>
+    </div>
+
+    <!-- Editorial row -->
+    <div class="editorial-row" style="margin-bottom:var(--space-8)">
+      <div class="glass-sm" style="padding:var(--space-8)">
+        <div class="eyebrow">Clinic OS</div>
+        <h3 style="font-size:var(--text-xl);font-weight:700;margin:var(--space-2) 0 var(--space-3)">Built for clinics, not just hospitals</h3>
+        <p class="lead">Designed for Pakistan's clinic ecosystem — lightweight, consent-first, and CNIC-anchored from day one.</p>
+      </div>
+      <div class="glass-sm" style="padding:var(--space-8)">
+        <div class="eyebrow">Audit Trail</div>
+        <h3 style="font-size:var(--text-xl);font-weight:700;margin:var(--space-2) 0 var(--space-3)">Every access provable</h3>
+        <p class="lead">26 immutable audit tables and 40 RLS tables ensure every patient interaction is recorded and tamper-proof.</p>
+      </div>
+    </div>
+
+    <!-- Bento (Live + In flight only) -->
+    <div class="bento-grid" style="margin-bottom:var(--space-8)">
+      <div class="bento-module">
+        <span class="badge badge-live" style="margin-bottom:var(--space-2)"><span class="badge-dot"></span>Live</span>
+        <h4>Active Patients</h4>
+        <p>Currently connected and verified patients on the network right now.</p>
+      </div>
+      <div class="bento-module">
+        <span class="badge badge-flight" style="margin-bottom:var(--space-2)"><span class="badge-dot"></span>In flight</span>
+        <h4>Records In Transit</h4>
+        <p>Patient records being processed through the consent pipeline.</p>
+      </div>
+      <div class="bento-module">
+        <span class="badge badge-live" style="margin-bottom:var(--space-2)"><span class="badge-dot"></span>Live</span>
+        <h4>Consent Verified</h4>
+        <p>All active consent grants are verified and immutably logged.</p>
+      </div>
+      <div class="bento-module">
+        <span class="badge badge-flight" style="margin-bottom:var(--space-2)"><span class="badge-dot"></span>In flight</span>
+        <h4>Sync in Progress</h4>
+        <p>Data synchronisation across clinic nodes in real time.</p>
+      </div>
+      <div class="bento-module">
+        <span class="badge badge-live" style="margin-bottom:var(--space-2)"><span class="badge-dot"></span>Live</span>
+        <h4>Audit Active</h4>
+        <p>Immutable audit trails updating with every access event.</p>
+      </div>
+      <div class="bento-module">
+        <span class="badge badge-flight" style="margin-bottom:var(--space-2)"><span class="badge-dot"></span>In flight</span>
+        <h4>Verification Pending</h4>
+        <p>CNIC verifications awaiting completion for new registrations.</p>
+      </div>
+    </div>
+
+    <!-- Stats band -->
+    <div class="stats-band" style="margin-bottom:var(--space-8)">
+      <div class="stat-item"><div class="num">748</div><div class="lbl">Assertions</div></div>
+      <div class="stat-item"><div class="num">40</div><div class="lbl">RLS Tables</div></div>
+      <div class="stat-item"><div class="num">26</div><div class="lbl">Audit Tables</div></div>
+      <div class="stat-item"><div class="num">3</div><div class="lbl">Core Principles</div></div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee" style="margin-bottom:var(--space-8)">
+      <strong>One record</strong> · <strong>CNIC-anchored</strong> · <strong>Consent-governed</strong> · <strong>Immutable audit</strong> · <strong>Patient-owned</strong>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>variant-22 · glass-frost · generated in OpenDesign</p>
+      <p style="margin-top:var(--space-2);font-size:var(--text-xs)">Wumi Health — Pakistan Digital Health · Clinic OS + CNIC-anchored consent-governed patient records</p>
+    </footer>
+  </div>
+</section>
+
+<!-- 14. Product frame -->
+<section data-od-id="product-frame">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Product Frame</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Dashboard mock</h2>
+    <div class="product-frame">
+      <div class="sidebar">
+        <div class="logo">Wumi</div>
+        <nav>
+          <a href="#" class="active">Dashboard</a>
+          <a href="#">Patients</a>
+          <a href="#">Queue</a>
+          <a href="#">Consent</a>
+          <a href="#">Audit</a>
+          <a href="#">Settings</a>
+        </nav>
+      </div>
+      <div class="main-area">
+        <div class="topbar">
+          <h3>Patient Queue</h3>
+          <div class="btn-grid">
+            <button class="btn btn-primary btn-small">+ New</button>
+            <button class="btn btn-ghost btn-small">Filter</button>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Patient</th><th>CNIC</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><div style="display:flex;align-items:center;gap:var(--space-2)"><div class="avatar-initials">AR</div>A. Raza</div></td><td><span class="masked-cnic">42201-*******1</span></td><td><span class="badge badge-live" style="font-size:var(--text-xs)"><span class="badge-dot"></span>Live</span></td><td><button class="btn btn-ghost btn-small">View</button></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:var(--space-2)"><div class="avatar-initials" style="background:#3A344E">SM</div>S. Malik</div></td><td><span class="masked-cnic">42201-*******1</span></td><td><span class="badge badge-flight" style="font-size:var(--text-xs)"><span class="badge-dot"></span>In flight</span></td><td><button class="btn btn-ghost btn-small">View</button></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:var(--space-2)"><div class="avatar-initials" style="background:#22c55e">MI</div>M. Iqbal</div></td><td><span class="masked-cnic">42201-*******1</span></td><td><span class="badge badge-live" style="font-size:var(--text-xs)"><span class="badge-dot"></span>Live</span></td><td><button class="btn btn-ghost btn-small">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15. Wumi-specific -->
+<section data-od-id="wumi-specific">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Wumi-Specific</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Consent ledger & QR health card</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)">
+      <div class="consent-entry">
+        <div class="consent-title"><span style="color:#22c55e">●</span> Consent granted — clinician access</div>
+        <div class="consent-meta">
+          <div>Patient: A. Raza · CNIC: 42201-1234567-1</div>
+          <div>Clinician: Dr. S. Ahmed · Role: Primary Physician</div>
+          <div>Timestamp: 2026-09-04T10:32:00Z · Audit ID: audit-0x4f8cff</div>
+          <div style="margin-top:var(--space-2);color:#22c55e;font-weight:600">Status: Active — consent verified on immutable ledger</div>
+        </div>
+      </div>
+      <div class="qr-chip">
+        <div class="qr-box">QR</div>
+        <div class="qr-info">
+          <strong>Health Card</strong>
+          Wumi Health · CNIC-anchored · Verified
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16. Do/Don't -->
+<section data-od-id="do-dont">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:var(--space-4)">Do / Don't</div>
+    <h2 style="font-size:var(--text-2xl);font-weight:700;margin-bottom:var(--space-6)">Six rules for the design system</h2>
+    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <div class="do-don do"><div class="icon">✓</div><div class="text"><strong>Use the consent ledger as the source of truth</strong>All access decisions flow from recorded consent, never from client-side state alone.</div></div>
+      <div class="do-don dont"><div class="icon">✗</div><div class="text"><strong>Don't expose raw CNICs in the UI</strong>Always mask CNICs. Only the last digit should be visible.</div></div>
+      <div class="do-don do"><div class="icon">✓</div><div class="text"><strong>Maintain immutable audit entries</strong>26 audit tables must never be updated — only appended.</div></div>
+      <div class="do-don dont"><div class="icon">✗</div><div class="text"><strong>Don't mix status vocabulary</strong>Use exactly "Live" or "In flight" — never custom labels.</div></div>
+      <div class="do-don do"><div class="icon">✓</div><div class="text"><strong>Keep the glass surface consistent</strong>Every panel uses the same backdrop-filter and backdrop opacity.</div></div>
+      <div class="do-don dont"><div class="icon">✗</div><div class="text"><strong>Don't fabricate data</strong>748 assertions, 40 RLS tables, 26 audit tables — never invent numbers.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17. Footer meta -->
+<footer class="footer" style="border-top:2px solid var(--border)">
+  <p>variant-22 · glass-frost · generated in OpenDesign</p>
+  <p style="margin-top:var(--space-2);font-size:var(--text-xs)">Wumi Health · Pakistan Digital Health · Clinic OS + CNIC-anchored consent-governed patient records</p>
+</footer>
+
+<script>
+/* Minimal interactivity for toggles — no frameworks */
+document.querySelectorAll('.toggle').forEach(function(t){
+  t.addEventListener('click',function(){
+    t.classList.toggle('on');
+    t.setAttribute('aria-checked',t.classList.contains('on'));
+  });
+  t.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click()}
+  });
+});
+</script>
+</body>
+</html>

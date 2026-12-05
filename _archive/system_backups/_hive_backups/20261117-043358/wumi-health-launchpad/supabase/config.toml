@@ -1,0 +1,13 @@
+project_id = "gqztkqgqqcboykoimwqv"
+
+[functions.submit-demo-request]
+verify_jwt = false
+
+[functions.grant-demo-access]
+verify_jwt = true
+
+[functions.get-access-state]
+verify_jwt = true
+
+[functions.admin-create-user]
+verify_jwt = true

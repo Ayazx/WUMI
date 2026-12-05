@@ -1,0 +1,137 @@
+:root {
+  --wumi-ground:#0b0d0e;
+  --wumi-surface:#121517;
+  --wumi-band:#0b272a;
+  --wumi-flow-ground:#0c1517;
+  --wumi-flow-edge:clamp(76px,10vw,144px);
+  --wumi-flow-edges:linear-gradient(180deg,var(--wumi-flow-ground),transparent var(--wumi-flow-edge),transparent calc(100% - var(--wumi-flow-edge)),var(--wumi-flow-ground));
+  --wumi-ink:#f4f8f5;
+  --wumi-body:#d2e0d9;
+  --wumi-muted:#93a8a0;
+  --wumi-soft:#b9d8d5;
+  --wumi-line:rgba(211,238,234,.17);
+  --wumi-line-strong:rgba(205,242,241,.31);
+  --wumi-action:#c7ff2e;
+  --wumi-action-hover:#d6ff5c;
+  --wumi-action-active:#a8e01f;
+  --wumi-action-ink:#0a0c05;
+  --wumi-accent:#00cec9;
+  --wumi-focus:#00cec9;
+  --wumi-accent-soft:rgba(0,206,201,.12);
+  --wumi-glow:rgba(156,224,40,.24);
+  --wumi-header-glass:rgba(11,13,14,.92);
+  --wumi-ease:cubic-bezier(.22,1,.36,1);
+  --wumi-mark-filter:brightness(0) invert(1);
+  --wumi-header-height:72px;
+  --wumi-wrap:min(1280px,calc(100% - clamp(64px,11vw,160px)));
+  --wumi-d-weight:550;
+  --wumi-d1-size:clamp(40px,4.9vw,72px);
+  --wumi-d1-track:-.031em;
+  --wumi-d2-size:clamp(30px,4vw,54px);
+  --wumi-d2-track:-.027em;
+  --wumi-d3-size:clamp(20px,1.9vw,26px);
+  --wumi-d3-track:-.022em;
+  --wumi-lead-size:clamp(16px,1.3vw,19px);
+  color-scheme:dark;
+}
+:root[data-theme="light"] {
+  --wumi-ground:#f2fafc;
+  --wumi-surface:#fff;
+  --wumi-band:#e1f6f7;
+  --wumi-flow-ground:#f0f8fa;
+  --wumi-ink:#12313a;
+  --wumi-body:#244852;
+  --wumi-muted:#48656c;
+  --wumi-soft:#286169;
+  --wumi-line:rgba(18,49,58,.17);
+  --wumi-line-strong:rgba(18,49,58,.32);
+  --wumi-accent:#0a6f6d;
+  --wumi-focus:#0d5c70;
+  --wumi-accent-soft:rgba(10,111,109,.1);
+  --wumi-glow:rgba(67,100,10,.24);
+  --wumi-header-glass:rgba(242,250,252,.94);
+  --wumi-mark-filter:brightness(0);
+  color-scheme:light;
+}
+:where([id]) {scroll-margin-top:calc(var(--wumi-header-height) + 16px)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {outline:2px solid var(--wumi-focus);outline-offset:4px}
+::selection {background:var(--wumi-action);color:var(--wumi-action-ink)}
+[data-wumi-header],[data-wumi-footer] {font-family:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--wumi-ink)}
+[data-wumi-header] *,[data-wumi-footer] * {box-sizing:border-box}
+[data-wumi-header] {position:sticky;inset-block-start:0;z-index:40;min-height:calc(var(--wumi-header-height) + 1px);border-bottom:1px solid var(--wumi-line);background:var(--wumi-header-glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+[data-wumi-header] [hidden] {display:none!important}
+:root[data-wumi-js] [data-wumi-header]:not([data-shell-ready]) .wumi-theme[hidden] {display:grid!important;visibility:hidden}
+[data-wumi-header] a,[data-wumi-footer] a {color:inherit;text-decoration:none}
+/* One content grid: header, every page and the footer share their left and right edges. */
+.wumi-nav-wrap,.wumi-foot-wrap {width:var(--wumi-wrap);margin-inline:auto}
+.wumi-nav-wrap {min-height:var(--wumi-header-height);display:flex;gap:28px;align-items:center}
+.wumi-wordmark {display:inline-flex;align-items:center;min-height:44px;margin-inline-end:auto;flex-shrink:0}
+.wumi-wordmark img {display:block;width:72px;height:auto;filter:var(--wumi-mark-filter)}
+/* High-contrast modes replace the page colours, so the mark follows the system palette, not the site theme. */
+@media (forced-colors: active) and (prefers-color-scheme: light) {.wumi-wordmark img {filter:brightness(0)}}
+@media (forced-colors: active) and (prefers-color-scheme: dark) {.wumi-wordmark img {filter:brightness(0) invert(1)}}
+.wumi-pages,.wumi-actions,.wumi-foot-wrap nav {display:flex;align-items:center}
+.wumi-pages {min-width:0;flex-wrap:wrap;gap:0 26px}
+.wumi-pages a,.wumi-foot-wrap nav a,.wumi-foot-contact a,.wumi-actions a {display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:1.3;font-weight:520}
+.wumi-pages a,.wumi-foot-wrap nav a {color:var(--wumi-muted)}
+.wumi-pages a,.wumi-foot-wrap nav a,.wumi-foot-contact a {position:relative;transition:color 160ms ease}
+.wumi-pages a::after,.wumi-foot-wrap nav a::after,.wumi-foot-contact a::after {content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:var(--wumi-accent);transform-origin:left;transform:scaleX(0);transition:transform 220ms var(--wumi-ease)}
+.wumi-pages a:is(:hover,:focus-visible,[aria-current]),.wumi-foot-wrap a:is(:hover,:focus-visible) {color:var(--wumi-ink)}
+.wumi-pages a:is(:hover,:focus-visible,[aria-current])::after,.wumi-foot-wrap a:is(:hover,:focus-visible)::after {transform:scaleX(1)}
+.wumi-actions {gap:12px}
+.wumi-actions button {display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--wumi-ink);cursor:pointer}
+.wumi-actions :is(button,a) {transition:background-color 160ms,box-shadow 160ms,border-color 160ms,color 160ms}
+.wumi-actions button:is(:hover,:focus-visible) {background:var(--wumi-accent-soft);color:var(--wumi-accent)}
+.wumi-actions svg {fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wumi-moon,.wumi-close-icon,[data-menu-open] .wumi-open-icon,:root[data-theme="light"] .wumi-sun {display:none}
+[data-menu-open] .wumi-close-icon,:root[data-theme="light"] .wumi-moon {display:block}
+.wumi-actions .wumi-signin {padding:0 16px;border:1px solid var(--wumi-line-strong);border-radius:999px}
+.wumi-actions .wumi-request {padding:0 20px;background:var(--wumi-action);color:var(--wumi-action-ink);border-radius:999px;font-weight:650}
+.wumi-actions .wumi-signin:is(:hover,:focus-visible) {background:var(--wumi-accent-soft);border-color:var(--wumi-accent);box-shadow:inset 0 0 0 1px var(--wumi-accent-soft)}
+.wumi-actions .wumi-request:is(:hover,:focus-visible) {background:var(--wumi-action-hover);box-shadow:0 0 0 4px var(--wumi-glow)}
+.wumi-actions .wumi-request:active {background:var(--wumi-action-active);box-shadow:none}
+.wumi-actions :is(a,button):active {box-shadow:none}
+/* One lime action per viewport (Offline): the header button stays an outline while the page's own primary action is visible. */
+.wumi-actions .wumi-request[data-quiet] {background:transparent;color:var(--wumi-ink);box-shadow:inset 0 0 0 1px var(--wumi-line-strong)}
+.wumi-actions .wumi-request[data-quiet]:is(:hover,:focus-visible) {background:var(--wumi-accent-soft);box-shadow:inset 0 0 0 1px var(--wumi-accent)}
+.wumi-wordmark img {transition:opacity 150ms}
+.wumi-wordmark:hover img {opacity:.8}
+.wumi-pages .wumi-mobile-signin {display:none}
+.wumi-skip {position:absolute;top:8px;left:20px;transform:translateY(-160%);background:var(--wumi-ink);color:var(--wumi-ground)!important;padding:13px 18px;border-radius:9px;z-index:1}
+.wumi-skip:focus {transform:none}
+[data-wumi-footer] {background:linear-gradient(115deg,var(--wumi-band),var(--wumi-ground) 76%);border-top:1px solid var(--wumi-line);position:relative}
+.hp + [data-wumi-footer] {border-top:0;background:linear-gradient(180deg,var(--wumi-flow-ground),var(--wumi-ground))}
+.wumi-foot-wrap {display:flex;gap:32px;align-items:center;justify-content:space-between;padding-block:24px}
+.wumi-foot-wrap nav {gap:18px;flex-wrap:wrap}
+.wumi-foot-wrap .wumi-wordmark {margin:0}
+.wumi-foot-wrap .wumi-wordmark img {width:clamp(96px,8.4vw,124px)}
+.wumi-foot-contact {display:grid;min-width:0;justify-items:end;overflow-wrap:anywhere}
+.wumi-foot-contact small {color:var(--wumi-muted);font-size:12px}
+@media(max-width:1040px){:root {--wumi-wrap:calc(100% - 64px)}}
+@media(max-width:800px){:root {--wumi-wrap:calc(100% - 40px)}}
+@media(max-width:900px){
+  .wumi-nav-wrap {gap:16px}
+  .wumi-pages {gap:0 16px}
+  .wumi-actions {gap:6px}
+  .wumi-foot-wrap {flex-wrap:wrap}
+}
+@media(max-width:760px){
+  :root {--wumi-header-height:64px}
+  .wumi-nav-wrap {gap:0;flex-wrap:wrap}
+  .wumi-wordmark img {width:60px}
+  .wumi-actions {gap:3px}
+  .wumi-actions .wumi-signin {display:none}
+  .wumi-actions .wumi-request {padding-inline:14px;font-size:13px}
+  .wumi-pages {width:100%;order:3;gap:0;flex-direction:column;align-items:stretch;border-top:1px solid var(--wumi-line);padding-block:6px 12px}
+  .wumi-pages a {min-height:48px;font-size:16px}
+  .wumi-pages .wumi-mobile-signin {display:flex;gap:6px}
+  :root[data-wumi-js] [data-wumi-header]:not([data-shell-ready]) .wumi-menu-toggle[hidden] {display:grid!important;visibility:hidden}
+  :root[data-wumi-js] .wumi-nav-wrap,[data-shell-ready] .wumi-nav-wrap {flex-wrap:nowrap}
+  :root[data-wumi-js] .wumi-pages,[data-shell-ready] .wumi-pages {position:absolute;top:100%;left:0;background:var(--wumi-surface);border-bottom:1px solid var(--wumi-line);padding:8px 20px 16px;max-height:calc(100dvh - var(--wumi-header-height));overflow:auto}
+  :root[data-wumi-js] [data-wumi-header]:not([data-menu-open]) .wumi-pages,[data-shell-ready]:not([data-menu-open]) .wumi-pages {display:none}
+  :root:not([data-wumi-js]) [data-wumi-header]:not([data-shell-ready]) {position:relative}
+  .wumi-foot-wrap {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px 24px;padding-block:20px}
+  .wumi-foot-wrap nav {gap:0 16px;align-items:baseline}
+  .wumi-foot-contact {grid-column:1/-1;justify-items:start}
+}
+@media(prefers-reduced-motion:reduce){:root {scroll-behavior:auto!important}[data-wumi-header] *,[data-wumi-footer] *,[data-wumi-header] *::after,[data-wumi-footer] *::after {transition:none!important}}

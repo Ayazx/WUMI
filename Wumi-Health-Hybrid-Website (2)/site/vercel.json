@@ -1,0 +1,28 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/product", "destination": "/#product", "permanent": false },
+    { "source": "/demo", "destination": "/request-demo", "permanent": false },
+    { "source": "/signin", "destination": "https://app.wumihealth.com/login", "permanent": false },
+    { "source": "/signup", "destination": "https://app.wumihealth.com/register", "permanent": false },
+    { "source": "/login", "destination": "https://app.wumihealth.com/login", "permanent": false },
+    { "source": "/app", "destination": "https://app.wumihealth.com/", "permanent": false },
+    { "source": "/app/:path*", "destination": "https://app.wumihealth.com/:path*", "permanent": false },
+    { "source": "/portal", "destination": "https://app.wumihealth.com/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/auth/callback", "destination": "/app.html" },
+    { "source": "/admin/access-requests", "destination": "/app.html" }
+  ]
+}

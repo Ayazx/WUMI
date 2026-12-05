@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 23 Accordion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 72px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── accordion ────────────────────────────────────
+   hairline rows; serif question; the plus sign rotates
+   to minus; answer grid-template-rows eases open. */
+.acc { border-top: 1px solid var(--hairline); }
+.item { border-bottom: 1px solid var(--hairline); }
+.q {
+  width: 100%; border: 0; background: transparent; cursor: pointer; font: inherit;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  padding: 22px 4px; text-align: left; color: var(--ink);
+  transition: color .2s var(--ease);
+}
+.q:hover { color: color-mix(in oklch, var(--ink), var(--emerald) 24%); }
+.q:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--leaf), transparent 60%); border-radius: var(--radius-1); }
+.q h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.12; }
+.q .pm { position: relative; width: 20px; height: 20px; flex: 0 0 auto; }
+.q .pm::before, .q .pm::after { content: ""; position: absolute; background: var(--ink); border-radius: 2px; transition: transform .35s var(--ease); }
+.q .pm::before { left: 2px; right: 2px; top: 9px; height: 2px; }
+.q .pm::after { top: 2px; bottom: 2px; left: 9px; width: 2px; }
+.item.open .q .pm::after { transform: scaleY(0); }
+.a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+.item.open .a { grid-template-rows: 1fr; }
+.a > div { overflow: hidden; }
+.a p { margin: 0; padding: 0 4px 24px; color: var(--muted); font-size: 15.5px; max-width: 560px; }
+.a p b { color: var(--ink); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .a, .q .pm::before, .q .pm::after { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 23 · accordion</p>
+    <h1>Long answers, <em>folded</em>.</h1>
+    <p class="lead">Security and consent policy questions in hairline rows — serif question, plus sign rotating to minus, answer easing open on the row's own grid. One open at a time.</p>
+  </header>
+
+  <div class="acc" id="acc">
+    <div class="item open">
+      <button class="q" aria-expanded="true"><h3>What does "consent-governed" actually mean?</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="a"><div><p>Nothing in a patient record opens without a recorded grant. Every access is scoped — by clinician, by data type, by time. Revocation is immediate, and <b>denial always wins</b> over any standing grant. The full history lives in the append-only consent ledger.</p></div></div>
+    </div>
+    <div class="item">
+      <button class="q" aria-expanded="false"><h3>Is patient data encrypted?</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="a"><div><p>Yes — <b>PHI is encrypted at rest</b>, and access runs through 40 tables governed by row-level security. The database proves itself with <b>748 passing security assertions</b> in CI, not marketing claims.</p></div></div>
+    </div>
+    <div class="item">
+      <button class="q" aria-expanded="false"><h3>Can records be deleted or edited?</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="a"><div><p>Audit evidence can't be. <b>26 immutable audit tables</b> are append-only and hash-chained — every grant, denial, and access is permanent record. Clinical records follow clinician workflows; the evidence trail never changes.</p></div></div>
+    </div>
+    <div class="item">
+      <button class="q" aria-expanded="false"><h3>How does the CNIC anchor work?</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="a"><div><p>The national ID number is used exactly once — at record creation — to anchor identity. It is never displayed in full on overview screens; you'll see masked forms like <b>42201-******7-1</b> and a scannable QR health card instead.</p></div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const items = [...document.querySelectorAll('#acc .item')];
+  items.forEach(item => {
+    const q = item.querySelector('.q');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      items.forEach(i => { i.classList.remove('open'); i.querySelector('.q').setAttribute('aria-expanded', 'false'); });
+      if (!isOpen) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,948 @@
+The checker passes on the baseline, but it only catches syntax and banned tokens. Before I edit, I'm verifying the exact kit paths and the motion rule wording so the blueprint doesn't cite invented files.
+
+The kit confirms several blueprint targets and shows that `ink-4`, `warn`, `danger` and the radius tokens are mapped. Next I'm reading the motion and accessibility rule text and the four theme token blocks so I can check the control-border contrast numerically.
+
+The rule text settles two things. M-02 says to animate only transform, opacity, clip-path and stroke-dashoffset, so colour transitions break it. T-02 names tokens (`--bg-canvas`, `--surface-1`, `--accent-primary`) that the kit's `globals.css` does not define. I also computed contrast for the control borders across the four themes. Next I'm counting how widely the kit uses these patterns, and reading the primitives so I can apply fixes.
+
+The batch confirms the kit uses `transition-colors` in six places and `border-line-strong` in four, and that `--bg-canvas`, `--surface-1` and `--accent-primary` are not defined anywhere in the kit. Now I'm applying the fixes: control borders move to `border-ink-4`, colour transitions come out to match M-02, focus rings go to full strength, and the section nav keeps Next's history state. I'm also adding checker rules for these, so the check catches them next time.
+
+The checker edits are in. I still need to run the checker, and I'm looking for any local copy of `@types/react` so I can typecheck the components semantically rather than only parse them.
+
+The checker caught one real hit: my own comment contains the literal `border-line-strong`. I'm also tightening two things in the dialog. A double-submit guard, because a fast second click could fire `onConfirm` twice on a clinical action, and focus moving to the first invalid field. I'm rewriting the file whole so the output I print matches it exactly.
+
+The checker passes all four files and catches all seven planted violations, so it's working. There's no local `@types/react` or `lucide-react`, so I can't run a full semantic typecheck here, and I'll say so in the checked-list. Before writing the blueprint, I'm confirming the exact route and component paths I plan to cite, since the brief requires exact files.
+
+The path list is exact, and it corrects one of my earlier claims. `src/components/command-palette.tsx` exists, so the kit does have a palette, and my earlier "no ⌘K" statement was wrong because I searched for the wrong strings. I need to check how it's bound before the blueprint says anything about keyboard shortcuts.
+
+The only keydown handler in the kit excerpt is the referral modal's Escape key, so keyboard shortcuts are unverified rather than confirmed missing. I'm also mapping the kit's colour-transition and control-border lines to their source files, so the blueprint names the right owners.
+
+The golden reference modal the kit tells engineers to copy is `src/components/clinical-referral-modal.tsx`, and it contains the same failing patterns I just removed. Last check before writing: confirm the lucide icon names I used appear in the kit, since I can't install lucide here to verify them.
+
+## Verdict
+
+The biggest problems are safety and consent, not styling. Cancels and record exports fire in one click, a critical potassium sits in a note, the pharmacy block has no escalation path, and a consent change looks like a settings toggle. The visual system is sound, but its control borders fail WCAG 1.4.11 in all four themes, including the golden modal the kit tells engineers to copy. Four primitives follow. They pass a syntax and Constitution 07 scan, and the contrast figures are computed from the kit's tokens, not sampled from pixels.
+
+## Scores
+
+| Dimension | Score | Evidence |
+|---|---|---|
+| Visual hierarchy | 6/10 | Page titles and KPI rows read quickly. Every module uses the same bordered card, so a critical referral and a settings panel carry equal weight. |
+| Typography rhythm | 6/10 | Geist and Geist Mono are applied and most figures are tabular. Lot numbers wrap ("WUMI-DEMO-HB-" / "03"). Timestamps use two formats: "2026-12-01 08:10" in the chart, "02 Dec, 14:30" in the worklist. |
+| Whitespace vs clinical density | 5/10 | The worklist density suits triage. The chart stacks long sections with no navigation. "Protected items 3" on consents is a count with no list behind it. |
+| Contrast, captured themes | 4/10 | Every text and status pair I computed passes 4.5:1; the lowest is 4.7:1. Control boundaries fail 3:1 in all four themes (details below). Navy was not captured. |
+| Card and border fatigue | 4/10 | Each section is a bordered card. KPI tiles use mixed coloured top borders. |
+| Cognitive load, `/patients/[id]` | 4/10 | Chart header, vitals, SOAP composer, allergies, medications, immunizations, messages and certificates share one scroll. Print summary, Consent & Access and Download record have equal weight. |
+| Clinical speed | 5/10 | Routine loops are short. The same interface makes destructive actions one click and gives safety escalation no path. |
+| Mobile 390px (predicted) | 3/10 | Not captured. |
+| Tablet 768px (predicted) | 4/10 | Not captured. |
+
+**What works:** the semantic token system is clean, and `@theme inline` maps utilities to the variables, so one palette governs the app. The rails arithmetic is right: 2.5% of 145,000 is 3,625, and an 11,000 batch yields a 275 fee and 10,725 net. The golden modal restores focus. The pharmacy "Live · 30s" indicator shows data age.
+
+## Clinic OS (staff)
+
+- **Worklist** (`src/app/(shell)/worklist/page.tsx`): Cancel is a red one-click action on every active order. A pending cardiology referral offers Complete before it has been accepted. Rows show "Dev Patient WMH-6B81Z84H" with no DOB or age, so two-identifier matching is impossible from the row.
+- **Critical result:** "Serum potassium 6.4 mmol/L flagged today" appears in the cardiology notes with no critical banner. A critical value should not depend on how a clinician words a note.
+- **Chart** (`src/app/(shell)/patients/[id]/page.tsx`): SOAP labels are placeholders only, and O is blank although vitals are on screen. Temperature reads "No readings yet" with no action.
+- **Pharmacy** (`src/app/(shell)/pharmacy/page.tsx`): The banner says "use Hold or Decline to escalate". A blocked row says only "Blocked — contact prescriber". "Accept" claims an item here, while the rest of the app uses "Claim".
+- **Dashboard** (`src/app/(shell)/dashboard/page.tsx`): "Revenue collected PKR 145,000.00" appears twice. "Governance status: Nominal" sits beside "2 unreviewed break-glass", which contradicts itself. The 14-day chart has an unlabelled dashed reference line at "6". In Sky Clinical, the two series are teal and dark teal, which are hard to tell apart.
+- **Rails** (`src/app/(shell)/rails/page.tsx`): One fee has three names: "Take", "Wumi Rails fee", "Platform fee".
+- **Reception** (`src/app/(shell)/reception/page.tsx`, `src/components/qr-card-scanner.tsx`): The scanner does not start itself. "Look up patient" looks disabled with no reason shown. One field takes token, App ID or CNIC, which mixes identifier types. The "Zero-PHI lookup · never placed in URLs" footer is correct and should stay.
+- **Login and MFA** (`src/app/login/page.tsx`, `src/app/login/mfa/page.tsx`): The left panel offers "Staff & clinicians" or "Patients", but the form asks for "Staff email", so routing is unclear. The MFA screen shows a live demo code with "Fill & Verify". "Use a different account" appears twice.
+
+## Patient portal
+
+- **Health Insights** (`src/app/(patient)/patient/page.tsx`): Systolic 124 mmHg has neutral styling, but the reference band reads 90–120 mmHg. A break-glass banner can be dismissed with a red ×. A notice about data access should be acknowledged, not dismissed.
+- **Family** (`src/app/(patient)/patient/family/page.tsx`): "Remove link" is red and one-click. "Dev UnclaimedPatient" is tagged Child with birth date 1990-01-01, so the tag and the date disagree. Consent controls appear for only one dependent.
+- **Medications** (`src/app/(patient)/patient/medications/page.tsx`): Request refill is enabled on Ciprofloxacin, Clarithromycin and Amoxicillin, which all show 0 refills allowed. "Skipped 0" is in red. Medications appear twice, once at check-in and again under refills.
+- **Consents** (`src/app/(patient)/patient/consents/page.tsx`): "Switch to Open sharing" is a black primary button that asks only for a password and says nothing about consequences. There is no list of active grants and no revoke. "Private Vault" looks clickable but is not.
+
+## Cross-cutting
+
+- **Control borders fail WCAG 1.4.11 in all four themes.** `border-line-strong` measures 1.45:1 to 1.95:1 against the raised panel. `border-ink-4` measures 5.1:1 to 5.6:1. The golden modal uses the failing border on its field (line 979), panel (1111) and Cancel button (1293). The kit has four uses in total. axe-core's colour-contrast rule checks text, so a clean axe run will not prove this criterion.
+- **The kit contradicts M-02.** The rule says to "Animate ONLY `transform`, `opacity`, `clip-path`, and `stroke-dashoffset`". The kit transitions colours in six places: `clinical-referral-modal.tsx` (lines 979, 1090, 1134, 1293, 1300) and `ui/status-badge.tsx` (line 930). Either amend the rule or remove the transitions, but decide.
+- **T-02 names tokens that do not exist.** The rules cite `var(--bg-canvas)`, `var(--surface-1)` and `var(--accent-primary)`. The kit defines none of them. It uses `--surface-base`, `--surface-raised` and `--accent`.
+- **Print:** B-05 requires `PrintButton` and an A4 stylesheet. `PrintButton` exists, but no `@page` or `@media print` rule appears in the kit text.
+- **Loading:** the kit has no skeleton component and no `loading.tsx` in its route list. `ClinicalSkeleton` fills that gap.
+- **Empty:** `ui/empty-state.tsx` exists, but the chart's empty values ("No readings yet", "No data yet") do not use it and offer no next action.
+- **Error:** no `error.tsx` or `not-found.tsx` appears in the route list.
+- **Optimistic UI:** none (no `useOptimistic` in the kit). Destructive actions should wait for the server. Triage actions such as claim or accept should show pending state on the row.
+- **Micro-interactions:** the only motion I could confirm is `wumi-popover-in` on the referral modal. Its keyframes are not in the excerpt.
+- **Keyboard:** the kit lists `src/components/command-palette.tsx` and `src/components/shortcuts-help.tsx`, but neither's code is in the excerpt, and no capture shows a palette trigger. Treat shortcuts as unverified rather than present. The only keydown handler in the excerpt is the referral modal's Escape.
+
+## Tabs or sticky rail on `/patients/[id]`
+
+Neither, as built. Use a sticky horizontal section navigator (`ClinicalSectionNav`) under a persistent safety strip. The strip holds allergies, the critical-result flag and the open visit, and stays visible in every section. Tabs would hide allergies and medications behind a click, which is unsafe while someone writes a prescription. A side rail takes width from the SOAP composer, which needs it most.
+
+## Clinical speed audit
+
+| Loop | Today (captured path) | Cut | Target |
+|---|---|---|---|
+| Reception check-in | Open scanner, start camera, scan, Look up, select, Check in | −2 clicks | Camera starts itself; Enter submits the scan; match card shows DOB and age with Check in focused |
+| Doctor SOAP and Rx | Continue open visit, retype vitals into O, fill S/A/P, Save, go to next patient | −2 clicks and one re-key | O prefilled from latest vitals; reason from appointment; Save & next |
+| Lab release | Not captured. Potassium 6.4 sits in a note | Not measurable | Structured critical result, acknowledged in the banner (P0-3) |
+| Pharmacy dispense | Claim, open detail, run safety check, dispense | −1 click | Claim opens detail with the safety check already run |
+| Portal medication check-in | Mark each medication taken, one at a time | −3 taps | "Mark all taken" per time slot |
+| Portal refill request | Refill enabled on three zero-refill medications | One dead-end tap removed | Disabled with reason (P1-6) |
+
+## Mobile and tablet (predicted, not measured)
+
+- **390px worklist:** the referral action row (Accept, Complete, Decline, Cancel, Chart) wraps at roughly 32px tall, which puts Cancel next to Complete. Predicted mis-tap risk. Fix with P0-2 and P1-13.
+- **390px chart:** the four header actions wrap. With no navigator, users lose their place in a long scroll. Fix with P1-3.
+- **390px pharmacy and rails:** five-column tables need horizontal scroll, which pushes money columns off screen. Fix with P1-13.
+- **390px patient portal:** top navigation only, with no thumb-reach actions. Fix with a bottom tab bar (P1-13).
+- **390px modals:** `ConfirmActionModal` fits (`max-w-md`, `p-4`), and its buttons are 40px tall.
+- **768px:** the two-column worklist compresses the referral block. The chart header holds. Rails still needs horizontal scroll.
+
+## Prioritized blueprint
+
+P0 items affect patient safety, consent or compliance, and should ship first. Where I inferred a file rather than reading it from the kit, the entry says "(confirm)".
+
+### P0
+
+**P0-1 · Lab order cancel is one click**
+- **File:** `src/app/(shell)/worklist/page.tsx`. Row actions are probably in `src/components/workspaces/doctor-workspace.tsx` (confirm).
+- **Problem:** The red Cancel on every active order fires immediately, with no reason and no consequence text.
+- **Fix:** `ConfirmActionModal` with `tone="danger"`, a reason of at least 10 characters, and text saying the patient is not notified.
+- **Impact:** Prevents accidental cancellations and gives every cancel an audit reason.
+
+**P0-2 · Referral buttons break the state machine**
+- **File:** `src/app/(shell)/worklist/page.tsx` (Specialist Referrals block). New `src/lib/referral-transitions.ts`, mirroring the Flutter `referral_models.dart`.
+- **Problem:** A pending cardiology referral offers Complete before acceptance. An accepted endocrinology referral still offers Decline, which the rules appear to allow only while pending (confirm against `canRespondFrom`).
+- **Fix:** One transition map shared by web and Flutter. Render only allowed actions. The RPC returns `invalid_transition` for anything else.
+- **Impact:** Impossible transitions never reach the server, and web and mobile agree on what a referral can do (P-01).
+
+**P0-3 · Critical potassium sits in free text**
+- **File:** `src/components/critical-ack-banner.tsx`, `src/app/(shell)/lab/[orderId]/page.tsx`, and the notes rendering on the worklist (confirm).
+- **Problem:** "Serum potassium 6.4 mmol/L flagged today" appears in cardiology notes with no critical banner.
+- **Fix:** The lab RPC returns a structured critical flag. The banner requires acknowledgement with a reason. Confirm the 6.4 threshold against lab policy before shipping.
+- **Impact:** Critical values cannot be buried in narrative text, and acknowledgement time is recorded against the TAT SLA.
+
+**P0-4 · Abnormal vitals are not flagged**
+- **File:** `src/components/patient/vitals-switcher.tsx`, `src/components/vitals-trend-strip.tsx`, `src/app/(shell)/patients/[id]/page.tsx`, `src/app/(patient)/patient/page.tsx`.
+- **Problem:** Systolic 124 mmHg is neutral while the reference band reads 90–120 mmHg.
+- **Fix:** Flags come from the reference range the RPC returns. Show them as text with an arrow ("High 124"), matching the Flutter chart-marker token.
+- **Impact:** Abnormal values are readable without colour, on both staff and patient screens.
+
+**P0-5 · Pharmacy block has no escalation path**
+- **File:** `src/app/(shell)/pharmacy/page.tsx`, `src/components/workspaces/pharmacist-workspace.tsx`, `src/components/prescription-safety-preview.tsx`, `src/lib/prescription-safety.ts`.
+- **Problem:** The banner says to use Hold or Decline. A blocked row says only "Blocked — contact prescriber".
+- **Fix:** A row menu with Hold and Decline, each requiring a reason through `ConfirmActionModal`. Add the step-up override that the P-01 parity list names.
+- **Impact:** The escalation the banner promises exists in the row.
+
+**P0-6 · Consent change styled as routine**
+- **File:** `src/app/(patient)/patient/consents/page.tsx`.
+- **Problem:** "Switch to Open sharing" is a black primary button that asks only for a password. "Protected items 3" has no list, and there is no revoke.
+- **Fix:** `ConfirmActionModal` with `tone="consent"`, consequence text from the policy engine, and a list of active grants with revoke.
+- **Impact:** Patients see and undo what they have shared, which is the Privacy Vault the parity list requires.
+
+**P0-7 · Full-record export is one click**
+- **File:** `src/app/(shell)/patients/[id]/page.tsx` (header), `src/app/api/patients/[id]/export/route.ts`.
+- **Problem:** Download record has the same weight as Print and Consent & Access. There is no reason and no prompt.
+- **Fix:** Move export into a menu. Require a reason. Write the audit row before the file streams. Leave `src/app/api/patients/me/export/route.ts` alone.
+- **Impact:** Every staff export carries a reason and an audit row.
+
+**P0-8 · Family unlink is one click, and the age tag contradicts the DOB**
+- **File:** `src/app/(patient)/patient/family/page.tsx`, `src/components/patient/family-care-panel.tsx`, `src/components/patient/dependent-modal.tsx`.
+- **Problem:** "Remove link" is red and one-click. "Dev UnclaimedPatient" is tagged Child with a 1990 birth date.
+- **Fix:** Remove goes through `ConfirmActionModal` with `tone="danger"`. Derive the Child tag from the DOB and block saves where they disagree. Show consent controls for every dependent.
+- **Impact:** An irreversible access change is no longer one click, and age-gated consent errors are blocked.
+
+**P0-9 · Demo login gating cannot be verified**
+- **File:** `src/app/login/page.tsx` with `src/components/demo-login-helper.tsx`. `src/app/login/mfa/page.tsx` with `src/lib/demo-totp.ts` and `src/app/api/demo/totp/route.ts`.
+- **Problem:** The MFA capture shows a live demo code and "Fill & Verify". The sign-in page shows "Demo accounts". Screenshots cannot show whether the server gates either one.
+- **Fix:** The TOTP route returns 404 unless `WUMI_DEMO_MODE=true` and the email ends with `@wumihealth.dev`. The UI renders demo panels only when the server reports demo mode. Add a test that a real staff account never receives a code.
+- **Impact:** Meets B-04. No real clinician can receive a code or auto-fill.
+
+**P0-10 · Certificate private notes and one-click revoke**
+- **File:** `src/components/certificate-modal.tsx`, `src/components/print-button.tsx`, `src/components/certificates-panel.tsx`.
+- **Problem:** The private-notes block says "not printed on the patient copy", but nothing I can see enforces it. Revoke is one click.
+- **Fix:** `print:hidden` on the private block, checked in the A4 print test. Revoke goes through `ConfirmActionModal` with `tone="danger"` and a reason.
+- **Impact:** Clinician-only notes never reach a patient's paper copy.
+
+**P0-11 · Control borders fail WCAG 1.4.11 in all four themes**
+- **File:** `src/components/clinical-referral-modal.tsx` (lines 979, 1111, 1293), `src/app/globals.css` (`@theme inline`), `src/components/ui/password-input.tsx`, `src/app/login/page.tsx`.
+- **Problem:** `border-line-strong` measures 1.45:1 to 1.95:1 against the panel. The golden modal and the kit's inputs inherit it.
+- **Fix:** Add a control colour to `@theme inline` that maps to the ink-4 values, about 5:1 in every theme, and use it on inputs and secondary buttons. Keep `border-line-strong` for decorative dividers only.
+- **Impact:** Passes 1.4.11 for low-vision users. Add a manual contrast check, since axe does not test this criterion.
+
+### P1
+
+| ID | File | Problem seen | Fix | Impact |
+|---|---|---|---|---|
+| P1-1 | `src/app/(shell)/worklist/page.tsx`, `src/app/(shell)/queue/page.tsx` | Rows show a MRN-style name with no DOB or age | Show name, DOB/age and MRN together on every row | Lower wrong-patient risk |
+| P1-2 | `src/components/workspaces/doctor-workspace.tsx`, `src/components/soap-quick-fill.tsx` | SOAP labels are placeholders only; O is blank | Visible S/O/A/P labels; prefill O from latest vitals; add Save & next | Fewer re-keyed numbers; labels pass WCAG 3.3.2 |
+| P1-3 | `src/app/(shell)/patients/[id]/page.tsx`; new `src/components/ui/clinical-section-nav.tsx` | Eight equal sections in one scroll | Sticky navigator with counts and due/critical flags | Predicted cognitive load drop from 4 to 7 |
+| P1-4 | `src/components/patient/vitals-switcher.tsx` | "No readings yet" for temperature, with no action | "Record temperature" action in the empty state | Reading gets recorded in one step |
+| P1-5 | `src/components/charts/area-line-chart.tsx`, `src/app/(patient)/patient/page.tsx` | Y-axis ticks read 150.5 and 117 | Round ticks at sensible intervals | Trend is scannable |
+| P1-6 | `src/app/(patient)/patient/medications/page.tsx` | Refill enabled on three zero-refill items; "Skipped 0" in red; medications listed twice | Disable refill with "0 refills allowed — contact prescriber"; neutral zero; one list | Removes a dead-end request; stops false alarms |
+| P1-7 | `src/app/(shell)/pharmacy/page.tsx`, `src/components/workspaces/pharmacist-workspace.tsx` | "Accept" for claim; live refresh can move rows under the cursor | One verb, "Claim"; freeze the row while a user acts on it | Fewer mis-clicks on a live queue |
+| P1-8 | `src/app/(shell)/worklist/page.tsx`, `src/components/shortcuts-help.tsx` | No single-key triage | J/K to move, A/C to act, off while typing; breadcrumb back to the queue | Faster triage; the shortcut sheet documents it |
+| P1-9 | `src/components/command-palette.tsx`, `src/components/shell.tsx` (confirm mount point) | Palette in the file list, no trigger in any capture | Verify the binding; show a visible ⌘K / Ctrl K trigger in the header | Faster navigation for power users |
+| P1-10 | `src/app/(shell)/reception/page.tsx`, `src/components/qr-card-scanner.tsx` | Camera does not start; scan needs a click; match card lacks DOB/age | Auto-start camera; Enter submits the scan; match card shows DOB/age with Check in | Two fewer clicks per check-in |
+| P1-11 | `src/app/login/page.tsx` | "Staff & clinicians" / "Patients" on the left, "Staff email" form on the right | Route by intent before the form; one path per audience | Fewer misrouted sign-ins |
+| P1-12 | `src/components/consent-breakglass-modal.tsx`, `src/app/(patient)/patient/page.tsx` (confirm which component renders the banner) | Break-glass banner dismissed with × | Acknowledge with a recorded reason | Break-glass notices are acted on, not dismissed |
+| P1-13 | `src/app/(shell)/worklist/page.tsx`, `src/app/(shell)/pharmacy/page.tsx`, `src/app/(shell)/rails/page.tsx`, `src/components/patient-shell.tsx` | Tables do not reflow at 390px (predicted); no patient bottom bar | Card layouts under 640px; patient bottom tab bar | Phone use becomes workable |
+| P1-14 | New `src/lib/format-clinical-datetime.ts`, used by worklist, rails and chart pages | "2026-12-01 08:10" and "02 Dec, 14:30" side by side | One formatter, timezone shown | Fewer date misreads at shift handover |
+| P1-15 | `src/app/(shell)/rails/page.tsx`, `src/app/(shell)/dashboard/page.tsx` | One fee, three names; "Nominal" beside 2 unreviewed break-glass | One fee name; governance status derived from unreviewed counts | Finance and clinical staff read the same figures |
+| P1-16 | `src/components/clinical-referral-modal.tsx` (lines 979, 1090, 1134, 1293, 1300); `src/components/ui/status-badge.tsx` (line 930); rules file M-02 | Six colour transitions against M-02 | Amend M-02 to allow 140–200 ms colour transitions, or remove them | Rule and code agree |
+| P1-17 | Master rules T-02; `src/app/globals.css` | Rules name three undefined tokens | Correct the rules, or alias the names in `@theme inline` | Engineers stop writing dead references |
+| P1-18 | `src/app/globals.css`, `src/components/print-button.tsx` | No `@page` or `@media print` in the kit text | Add an A4 `@page` and print rules; verify in the print test | B-05 becomes testable |
+| P1-19 | Flutter feature modules under `wumi-health/lib/` | P0-2, P0-6 and P1-6 change flows that also exist in the app | Mirror the same rules in Flutter, using the referral models | Keeps P-01 parity |
+
+### P2
+
+| ID | File | Problem seen | Fix | Impact |
+|---|---|---|---|---|
+| P2-1 | `src/app/(shell)/dashboard/page.tsx` | "Revenue collected PKR 145,000.00" appears twice | Show it once, using `MetricKpiCard` | Less noise |
+| P2-2 | `src/components/charts/area-line-chart.tsx` (confirm) | Unlabelled dashed reference line at "6" | Label the line, or remove it | Chart reads without a legend hunt |
+| P2-3 | `src/components/charts/grouped-bar-chart.tsx` or `area-line-chart.tsx` (confirm which draws the Sky series) | Two series in teal and dark teal | Add a pattern or direct label; check all four themes | Series can be told apart in Sky |
+| P2-4 | `src/components/ui/stat-card.tsx` | Coloured top borders on KPI tiles | Migrate to `MetricKpiCard` after checking the props | One KPI language |
+| P2-5 | `src/components/care-messages-thread.tsx` | Message chips and a native select | Use the kit's chip and select components | Consistent controls |
+| P2-6 | `src/components/ui/page-header.tsx` | Header rhythm differs by page | Standardise title, meta and action slots | Calmer movement between pages |
+| P2-7 | `src/components/workspaces/lab-workspace.tsx`, `src/app/(shell)/lab/page.tsx` | Full LOINC names such as "Comprehensive metabolic 2000 panel - Serum or Plasma" | Short name in the list; full name in the detail view | Faster scanning of lab lists |
+| P2-8 | `src/components/certificates-panel.tsx` | ISSUED and Expired badges shown together | One status per certificate, derived from dates | Clear validity |
+| P2-9 | `src/components/live-clock.tsx` | Clock has no timezone label | Show the timezone abbreviation | Less confusion at handover |
+| P2-10 | `src/components/immunizations-panel.tsx` | Lot numbers wrap ("WUMI-DEMO-HB-" / "03") | `whitespace-nowrap` on lot numbers | Lot numbers copy correctly |
+| P2-11 | `src/app/(patient)/patient/consents/page.tsx` | "Private Vault" pill looks clickable but is not | Plain label, or a real link | Fewer dead clicks |
+
+## Primitives
+
+The brief's example name was `ClinicalSectionTabs`. I named it `ClinicalSectionNav`. It renders anchor links with `aria-current`, not a tablist, and every section stays on the page. Tab roles would promise arrow-key behaviour it does not have.
+
+Notes on the four files:
+
+- **Tokens:** The brief asks for `var(--*)` only. Classes such as `bg-accent` resolve to `var(--accent)` through the kit's `@theme inline` block, which is how the kit's own components are written. `shadow-[var(--lift-md)]` and `rounded-[var(--radius-lg)]` use `var()` directly because the block has no utility for them.
+- **`ConfirmActionModal`:** Focus starts on the first field, or on Cancel, so Enter cannot confirm a destructive action by accident. A ref guards against double submission. Submit uses `aria-disabled` rather than `disabled`, so focus stays in the dialog during saving. Escape is blocked while saving. An invalid submit moves focus to the field that needs attention. The server must enforce the same rules; this is a confirmation gate, not an authorisation check.
+- **`ClinicalSectionNav`:** The scroll-spy marks the first visible section in DOM order. Reduced motion is respected. It keeps Next's history state when updating the hash. Targets are 40px tall.
+- **`MetricKpiCard`:** Status is a labelled chip, not a coloured border alone. Deltas carry an arrow and a sign. Loading keeps the loaded footprint. It does not replace `ui/stat-card.tsx` until that file's props are checked, since they were not in the excerpt.
+- **`ClinicalSkeleton`:** One status announcement for the region. Bar heights are fixed, so server and client render identically. The pulse uses Tailwind's default 2s duration, which sits outside the M-01 bands; define a 650ms keyframe if you want it strict.
+
+=== FILE: wumi-platform/apps/hospital-web/src/components/ui/confirm-action-modal.tsx ===
+
+```text
+"use client";
+
+// ConfirmActionModal: the one confirmation dialog for irreversible or
+// consequential actions (cancel, decline, revoke, remove link, open sharing,
+// full-record export). Portal-mounted, focus-trapped, restores focus to the
+// trigger on close. Can require an audited reason and a typed confirmation.
+//
+// Focus starts on the first field, or on Cancel, so a stray Enter key press
+// cannot confirm a destructive action. This component is a confirmation gate,
+// not an authorization check: the server RPC must enforce the same rules.
+//
+//   <ConfirmActionModal
+//     open={open}
+//     onClose={() => setOpen(false)}
+//     title="Cancel this lab order?"
+//     description="The order leaves the lab queue. The patient is not notified."
+//     confirmLabel="Cancel order"
+//     tone="danger"
+//     reason={{ label: "Reason for cancelling" }}
+//     onConfirm={async (reason) => cancelOrder(orderId, reason ?? "")}
+//   />
+
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useTransition,
+  type FormEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+import { ShieldAlert, X } from "lucide-react";
+
+export type ConfirmActionResult = { ok: boolean; error?: string };
+
+export type ConfirmActionTone = "default" | "danger" | "consent";
+
+export type ConfirmActionModalProps = {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  /** Plain-language consequence: what changes, who is affected, whether it can be undone. */
+  description: ReactNode;
+  confirmLabel: string;
+  cancelLabel?: string;
+  /** default = accent · danger = destructive · consent = deliberate move to a riskier state. */
+  tone?: ConfirmActionTone;
+  /** Adds a required audit reason. minLength defaults to 10, matching the referral rule. */
+  reason?: { label: string; minLength?: number; placeholder?: string };
+  /** Adds a typed confirmation for irreversible actions. */
+  typedConfirmation?: { label: string; expected: string };
+  /** Receives the trimmed reason, or null when none is required. Return { ok: false, error } to keep the dialog open. */
+  onConfirm: (reason: string | null) => Promise<ConfirmActionResult>;
+};
+
+const FALLBACK_ERROR = "This action could not be completed. Try again.";
+
+const FOCUSABLE = [
+  "button:not([disabled])",
+  "[href]",
+  "input:not([disabled]):not([type='hidden'])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "[tabindex]:not([tabindex='-1'])",
+].join(",");
+
+const TONE: Record<ConfirmActionTone, { icon: string; confirm: string }> = {
+  default: {
+    icon: "bg-accent-surface text-accent-ink",
+    confirm: "bg-accent text-accent-fg hover:bg-accent-hover",
+  },
+  danger: {
+    icon: "bg-danger-surface text-danger",
+    confirm: "bg-danger text-accent-fg hover:opacity-90",
+  },
+  consent: {
+    icon: "bg-warn-surface text-warn",
+    confirm: "bg-warn text-accent-fg hover:opacity-90",
+  },
+};
+
+// Control boundaries use ink-4: about 5:1 against the raised panel in all four
+// themes, above the 3:1 that WCAG 1.4.11 requires. The strong line token
+// measures about 1.5:1 to 2:1, so controls never use it.
+const FIELD =
+  "min-h-10 w-full rounded-[var(--radius-sm)] border border-ink-4 bg-sunken px-3 py-2 text-sm text-ink placeholder:text-ink-4 outline-none focus-visible:border-accent-ink focus-visible:ring-2 focus-visible:ring-accent-ink";
+
+const CONTROL =
+  "min-h-10 rounded-[var(--radius-sm)] border border-ink-4 bg-sunken px-4 py-2 text-xs font-medium text-ink-2 hover:bg-hover hover:text-ink disabled:opacity-60";
+
+export function ConfirmActionModal({ open, ...dialogProps }: ConfirmActionModalProps) {
+  if (!open || typeof document === "undefined") return null;
+  return createPortal(<ConfirmDialog {...dialogProps} />, document.body);
+}
+
+function ConfirmDialog({
+  onClose,
+  title,
+  description,
+  confirmLabel,
+  cancelLabel = "Cancel",
+  tone = "default",
+  reason,
+  typedConfirmation,
+  onConfirm,
+}: Omit<ConfirmActionModalProps, "open">) {
+  const titleId = useId();
+  const descId = useId();
+  const reasonId = useId();
+  const reasonHintId = useId();
+  const reasonErrorId = useId();
+  const typedId = useId();
+  const typedErrorId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const reasonFieldRef = useRef<HTMLTextAreaElement>(null);
+  const typedFieldRef = useRef<HTMLInputElement>(null);
+  const inFlight = useRef(false);
+
+  const [reasonText, setReasonText] = useState("");
+  const [typed, setTyped] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  const minReason = reason?.minLength ?? 10;
+  const trimmedReason = reasonText.trim();
+  const reasonInvalid = reason !== undefined && trimmedReason.length < minReason;
+  const typedInvalid =
+    typedConfirmation !== undefined && typed.trim() !== typedConfirmation.expected;
+  const invalid = reasonInvalid || typedInvalid;
+
+  // Remember the trigger, move focus inside, lock scroll. Undo all three on unmount.
+  useEffect(() => {
+    const returnTarget =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const firstField = panelRef.current?.querySelector<HTMLElement>("textarea, input");
+    (firstField ?? cancelRef.current)?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      returnTarget?.focus();
+    };
+  }, []);
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape" && !pending) {
+      event.preventDefault();
+      onClose();
+      return;
+    }
+    if (event.key !== "Tab" || !panelRef.current) return;
+    const nodes = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+    if (nodes.length === 0) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending || inFlight.current) return;
+    setSubmitted(true);
+    setError(null);
+    if (invalid) {
+      // Move focus to the first field that needs attention (WCAG 3.3.1).
+      (reasonInvalid ? reasonFieldRef : typedFieldRef).current?.focus();
+      return;
+    }
+    inFlight.current = true;
+    startTransition(async () => {
+      try {
+        const result = await onConfirm(reason ? trimmedReason : null);
+        if (result.ok) {
+          onClose();
+          return;
+        }
+        setError(result.error ?? FALLBACK_ERROR);
+      } catch {
+        setError(FALLBACK_ERROR);
+      } finally {
+        inFlight.current = false;
+      }
+    });
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-sunken/80 p-4 backdrop-blur-sm"
+      onKeyDown={handleKeyDown}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !pending) onClose();
+      }}
+    >
+      <div
+        ref={panelRef}
+        role={tone === "default" ? "dialog" : "alertdialog"}
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descId}
+        aria-busy={pending || undefined}
+        className="wumi-popover-in w-full max-w-md overflow-hidden rounded-[var(--radius-lg)] border border-line bg-raised shadow-[var(--lift-md)]"
+      >
+        <div className="flex items-start gap-3 border-b border-line bg-band/70 px-5 py-4">
+          <span
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] ${TONE[tone].icon}`}
+          >
+            <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id={titleId} className="text-sm font-semibold text-ink">
+              {title}
+            </h2>
+            <div id={descId} className="mt-1 text-xs leading-relaxed text-ink-2">
+              {description}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={pending}
+            aria-label="Close without changes"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-ink-4 bg-surface text-ink-2 hover:bg-hover hover:text-ink disabled:opacity-50"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 p-5">
+          {error && (
+            <p
+              role="alert"
+              className="rounded-[var(--radius-sm)] border border-danger/45 bg-danger-surface px-3.5 py-2.5 text-xs font-medium text-danger"
+            >
+              {error}
+            </p>
+          )}
+
+          {reason && (
+            <div>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <label htmlFor={reasonId} className="text-xs font-semibold text-ink-2">
+                  {reason.label}
+                </label>
+                <span
+                  id={reasonHintId}
+                  className={`font-mono text-[11px] tabular-nums ${
+                    reasonInvalid ? "text-ink-3" : "text-success"
+                  }`}
+                >
+                  {trimmedReason.length} / {minReason} characters
+                </span>
+              </div>
+              <textarea
+                ref={reasonFieldRef}
+                id={reasonId}
+                rows={3}
+                value={reasonText}
+                onChange={(event) => setReasonText(event.target.value)}
+                placeholder={reason.placeholder}
+                aria-describedby={
+                  submitted && reasonInvalid ? `${reasonHintId} ${reasonErrorId}` : reasonHintId
+                }
+                aria-invalid={submitted && reasonInvalid ? true : undefined}
+                className={`${FIELD} resize-y`}
+              />
+              {submitted && reasonInvalid && (
+                <p id={reasonErrorId} className="mt-1 text-xs text-danger">
+                  Add at least {minReason} characters so the audit trail records why.
+                </p>
+              )}
+            </div>
+          )}
+
+          {typedConfirmation && (
+            <div>
+              <label htmlFor={typedId} className="mb-1 block text-xs font-semibold text-ink-2">
+                {typedConfirmation.label}
+              </label>
+              <input
+                ref={typedFieldRef}
+                id={typedId}
+                type="text"
+                value={typed}
+                onChange={(event) => setTyped(event.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+                aria-invalid={submitted && typedInvalid ? true : undefined}
+                aria-describedby={submitted && typedInvalid ? typedErrorId : undefined}
+                className={FIELD}
+              />
+              {submitted && typedInvalid && (
+                <p id={typedErrorId} className="mt-1 text-xs text-danger">
+                  Type {typedConfirmation.expected} exactly to continue.
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-2 border-t border-line pt-4">
+            <button ref={cancelRef} type="button" onClick={onClose} disabled={pending} className={CONTROL}>
+              {cancelLabel}
+            </button>
+            {/* aria-disabled, not disabled: a disabled button drops focus mid-submit. */}
+            <button
+              type="submit"
+              aria-disabled={pending || undefined}
+              className={`inline-flex min-h-10 items-center rounded-[var(--radius-sm)] px-4 py-2 text-xs font-semibold shadow-[var(--lift-sm)] aria-disabled:opacity-60 ${TONE[tone].confirm}`}
+            >
+              {pending ? "Working…" : confirmLabel}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+```
+
+=== END FILE ===
+
+=== FILE: wumi-platform/apps/hospital-web/src/components/ui/clinical-section-nav.tsx ===
+
+```text
+"use client";
+
+// ClinicalSectionNav: sticky jump-navigator for long, single-page clinical
+// views such as /patients/[id]. It is a navigation landmark (anchors with
+// aria-current), not a tablist, because every section stays on the page.
+//
+// Consumer contract:
+//   - each target has the matching id and clears the sticky header, e.g.
+//     <section id="vitals" className="scroll-mt-32"> ... </section>
+//   - `sections` lists the same ids in DOM order.
+
+import { useEffect, useState, type MouseEvent } from "react";
+import { Clock, ShieldAlert, type LucideIcon } from "lucide-react";
+
+export type ClinicalSection = {
+  id: string;
+  label: string;
+  /** Countable items in the section. Omit when there is nothing to count. */
+  count?: number;
+  /** Visible flag: icon plus word, never colour alone. */
+  flag?: { kind: "due" | "critical"; text: string };
+};
+
+export type ClinicalSectionNavProps = {
+  sections: ClinicalSection[];
+  /** Accessible name for the landmark, e.g. "Patient chart sections". */
+  label: string;
+  /** Sticky position class, e.g. "top-14" under a 56px app header. */
+  stickyTopClassName?: string;
+  /** Pixels at the top of the viewport that the scroll-spy ignores (app header + this nav). */
+  topOffsetPx?: number;
+  className?: string;
+};
+
+const FLAG: Record<"due" | "critical", { Icon: LucideIcon; tone: string }> = {
+  due: { Icon: Clock, tone: "text-warn" },
+  critical: { Icon: ShieldAlert, tone: "text-danger" },
+};
+
+export function ClinicalSectionNav({
+  sections,
+  label,
+  stickyTopClassName = "top-0",
+  topOffsetPx = 120,
+  className = "",
+}: ClinicalSectionNavProps) {
+  const idsKey = sections.map((section) => section.id).join("|");
+  const [activeId, setActiveId] = useState<string | undefined>(sections[0]?.id);
+
+  // Scroll-spy: the first section, in DOM order, that overlaps the reading band is active.
+  useEffect(() => {
+    const ids = idsKey ? idsKey.split("|") : [];
+    const targets = ids
+      .map((id) => document.getElementById(id))
+      .filter((node): node is HTMLElement => node !== null);
+    if (targets.length === 0 || typeof IntersectionObserver === "undefined") return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        const first = ids.find((id) => visible.has(id));
+        if (first) setActiveId(first);
+      },
+      { rootMargin: `-${topOffsetPx}px 0px -60% 0px`, threshold: 0 },
+    );
+    targets.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [idsKey, topOffsetPx]);
+
+  function jumpTo(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    window.history.replaceState(window.history.state, "", `#${id}`);
+    setActiveId(id);
+  }
+
+  return (
+    <nav
+      aria-label={label}
+      className={`sticky ${stickyTopClassName} z-20 border-b border-line bg-surface/95 backdrop-blur ${className}`.trim()}
+    >
+      <div
+        role="region"
+        aria-label={`${label}, scrolls horizontally`}
+        tabIndex={0}
+        className="overflow-x-auto"
+      >
+        <ul className="flex min-w-max items-center gap-1 px-1 py-2">
+          {sections.map((section) => {
+            const isActive = section.id === activeId;
+            const flag = section.flag ? FLAG[section.flag.kind] : undefined;
+            return (
+              <li key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  onClick={(event) => jumpTo(event, section.id)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-semibold ${
+                    isActive
+                      ? "border-accent-ink/40 bg-accent-surface text-accent-ink"
+                      : "border-line/0 text-ink-2 hover:bg-hover hover:text-ink"
+                  }`}
+                >
+                  <span>{section.label}</span>
+                  {section.count !== undefined && (
+                    <span className="rounded-full bg-sunken px-1.5 py-px font-mono text-[11px] tabular-nums text-ink-3">
+                      {section.count}
+                      <span className="sr-only"> items</span>
+                    </span>
+                  )}
+                  {section.flag && flag && (
+                    <span className={`inline-flex items-center gap-1 text-[11px] font-semibold ${flag.tone}`}>
+                      <flag.Icon className="h-3 w-3" aria-hidden="true" />
+                      {section.flag.text}
+                    </span>
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </nav>
+  );
+}
+```
+
+=== END FILE ===
+
+=== FILE: wumi-platform/apps/hospital-web/src/components/ui/metric-kpi-card.tsx ===
+
+```text
+// MetricKpiCard: KPI tile for the clinic, lab, pharmacy and analytics screens.
+// Rules baked in:
+//   - status is a labelled chip (dot plus word), never a coloured top border alone
+//   - a delta carries an arrow and a sign, so direction survives without colour
+//   - values use tabular figures; callers pass pre-formatted strings
+//   - loading keeps the loaded footprint, so the grid does not jump
+// For new screens. Check ui/stat-card.tsx's props before migrating its callers.
+
+import type { ReactNode } from "react";
+import { ArrowDown, ArrowRight, ArrowUp, Minus } from "lucide-react";
+
+export type MetricTone = "neutral" | "success" | "warn" | "danger";
+
+export type MetricKpiCardProps = {
+  label: string;
+  /** Pre-formatted by the caller, e.g. "PKR 145,000.00" or 124. null renders emptyText. */
+  value: string | number | null;
+  unit?: string;
+  caption?: ReactNode;
+  delta?: {
+    text: string;
+    direction: "up" | "down" | "flat";
+    /** true = good news, false = bad news, null = neutral. */
+    favorable: boolean | null;
+  };
+  status?: { tone: MetricTone; label: string };
+  /** Turns the whole tile into a link. Do not put other interactive controls inside. */
+  href?: string;
+  linkLabel?: string;
+  loading?: boolean;
+  emptyText?: string;
+  className?: string;
+};
+
+const STATUS_TONE: Record<MetricTone, string> = {
+  neutral: "border-line bg-raised text-ink-3",
+  success: "border-success/35 bg-success-surface text-success",
+  warn: "border-warn/35 bg-warn-surface text-warn",
+  danger: "border-danger/35 bg-danger-surface text-danger",
+};
+
+const DIRECTION_ICON = { up: ArrowUp, down: ArrowDown, flat: Minus } as const;
+
+export function MetricKpiCard({
+  label,
+  value,
+  unit,
+  caption,
+  delta,
+  status,
+  href,
+  linkLabel = "Open",
+  loading = false,
+  emptyText = "No data yet",
+  className = "",
+}: MetricKpiCardProps) {
+  const DeltaIcon = delta ? DIRECTION_ICON[delta.direction] : null;
+  const deltaTone =
+    delta?.favorable === true
+      ? "text-success"
+      : delta?.favorable === false
+        ? "text-danger"
+        : "text-ink-3";
+
+  const body = (
+    <>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-xs font-medium text-ink-3">{label}</p>
+        {status && (
+          <span
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${STATUS_TONE[status.tone]}`}
+          >
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+            {status.label}
+          </span>
+        )}
+      </div>
+
+      {loading ? (
+        <>
+          <span className="sr-only">Loading {label}</span>
+          <span
+            aria-hidden="true"
+            className="mt-3 block h-7 w-32 rounded-[var(--radius-sm)] bg-hover motion-safe:animate-pulse"
+          />
+          <span
+            aria-hidden="true"
+            className="mt-3 block h-3 w-44 rounded-[var(--radius-sm)] bg-hover motion-safe:animate-pulse"
+          />
+        </>
+      ) : (
+        <>
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-1.5 text-2xl font-semibold tracking-tight text-ink tabular-nums">
+            {value === null ? (
+              <span className="text-base font-medium text-ink-3">{emptyText}</span>
+            ) : (
+              <>
+                <span>{value}</span>
+                {unit && <span className="text-sm font-medium text-ink-3">{unit}</span>}
+              </>
+            )}
+          </p>
+          {delta && DeltaIcon && (
+            <p
+              className={`mt-1.5 inline-flex items-center gap-1 text-xs font-medium tabular-nums ${deltaTone}`}
+            >
+              <DeltaIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{delta.text}</span>
+            </p>
+          )}
+          {caption && <div className="mt-2 text-xs text-ink-3">{caption}</div>}
+        </>
+      )}
+
+      {href && !loading && (
+        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent-ink">
+          {linkLabel}
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+      )}
+    </>
+  );
+
+  const base = `flex min-h-[7.5rem] flex-col rounded-[var(--radius-md)] border border-line bg-raised p-4 shadow-[var(--lift-sm)] ${className}`.trim();
+
+  if (href && !loading) {
+    return (
+      <a
+        href={href}
+        className={`${base} hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink`}
+      >
+        {body}
+      </a>
+    );
+  }
+
+  return (
+    <div className={base} aria-busy={loading || undefined}>
+      {body}
+    </div>
+  );
+}
+```
+
+=== END FILE ===
+
+=== FILE: wumi-platform/apps/hospital-web/src/components/ui/clinical-skeleton.tsx ===
+
+```text
+// ClinicalSkeleton: loading placeholders that reserve the final footprint so
+// the chart page does not jump when RPCs resolve. Opacity-only pulse, stopped
+// under prefers-reduced-motion (M-02, M-03). One status message for the whole
+// region, not one announcement per bar.
+//
+//   {loading ? <ClinicalSkeleton variant="rows" rows={4} label="Loading orders" /> : <OrdersTable />}
+
+export type ClinicalSkeletonProps = {
+  variant?: "kpi" | "rows" | "chart" | "card";
+  /** Rows for `rows`, text lines for `card`. */
+  rows?: number;
+  /** Announced once when the region appears, e.g. "Loading vitals". */
+  label?: string;
+  className?: string;
+};
+
+const BLOCK = "block rounded-[var(--radius-sm)] bg-hover motion-safe:animate-pulse";
+
+// Fixed heights, not random, so server and client render identical markup.
+const CHART_BARS = [40, 62, 48, 80, 56, 70, 44, 88, 52, 66, 38, 74];
+
+export function ClinicalSkeleton({
+  variant = "card",
+  rows = 3,
+  label = "Loading",
+  className = "",
+}: ClinicalSkeletonProps) {
+  const lines = Array.from({ length: rows }, (_, index) => index);
+
+  return (
+    <div role="status" className={`w-full ${className}`.trim()}>
+      <span className="sr-only">{label}</span>
+      <div aria-hidden="true">
+        {variant === "kpi" && (
+          <div className="flex min-h-[7.5rem] flex-col rounded-[var(--radius-md)] border border-line bg-raised p-4">
+            <span className={`${BLOCK} h-3 w-24`} />
+            <span className={`${BLOCK} mt-4 h-7 w-32`} />
+            <span className={`${BLOCK} mt-3 h-3 w-44`} />
+          </div>
+        )}
+
+        {variant === "rows" && (
+          <ul className="divide-y divide-line rounded-[var(--radius-md)] border border-line bg-raised">
+            {lines.map((index) => (
+              <li key={index} className="flex items-center gap-4 px-4 py-3">
+                <span className={`${BLOCK} h-3 w-28`} />
+                <span className={`${BLOCK} h-3 flex-1`} />
+                <span className={`${BLOCK} h-6 w-16`} />
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {variant === "chart" && (
+          <div className="flex h-56 items-end gap-2 rounded-[var(--radius-md)] border border-line bg-raised p-4">
+            {CHART_BARS.map((height, index) => (
+              <span key={index} className={`${BLOCK} flex-1`} style={{ height: `${height}%` }} />
+            ))}
+          </div>
+        )}
+
+        {variant === "card" && (
+          <div className="space-y-3 rounded-[var(--radius-md)] border border-line bg-raised p-4">
+            <span className={`${BLOCK} h-4 w-40`} />
+            {lines.map((index) => (
+              <span
+                key={index}
+                className={`${BLOCK} h-3 ${index === lines.length - 1 ? "w-2/3" : "w-full"}`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+```
+
+=== END FILE ===
+
+## Checked and not checked
+
+**Checked**
+- All four files parse with TypeScript 6.0.3 from `/opt/npm-tools`, with no syntax errors.
+- The Constitution 07 scan passes all four files. It covers hex literals, palette utilities, `<title>`, `console.`, `.vercel.app`, the modal portal rule, colour transitions (M-02), `border-line-strong` on controls, translucent focus rings, and undefined tokens. The first scan passed only because it lacked the last four rules. After I added them, it flagged a comment that named the failing class, which I reworded. A negative test with seven planted violations caught all seven.
+- Contrast was computed from the kit's token values, with alpha composited onto the panel colour, across the four themes. Text and status pairs pass 4.5:1; the lowest is Clinic Paper's ink-4 on sunken, at 4.7:1. Control boundaries fail with `border-line-strong` (1.45–1.95:1) and pass with `border-ink-4` (5.1–5.6:1). Solid fills with `accent-fg` pass at 5.4:1 to 10.3:1.
+- Every file path in the blueprint was checked against the kit's file list. Token mapping was checked against the `@theme inline` block, and M-02, M-03, A-01 and A-03 wording against the rules file.
+
+**Not checked**
+- **No semantic typecheck.** `@types/react` and `lucide-react` are not installed here, and package installs are blocked. Run `tsc --noEmit` in the repo.
+- **Icons:** the kit imports only `X` from lucide-react. `ShieldAlert`, `Clock`, `ArrowUp`, `ArrowDown`, `ArrowRight` and `Minus` need checking against the installed version.
+- **Tailwind build:** confirm that `min-h-10`, the `aria-disabled:` variant, and `wumi-popover-in` (its keyframes are not in the kit text) resolve in the real build.
+- **Not run:** ESLint with `react-hooks`, `check-tokens` and `check-brand`, `node scripts/client-bundles.mjs` (A-03), axe-core in all four themes, Playwright.
+- **Mobile and tablet** are predictions, not measurements.
+- **Flutter parity** (P-01) is taken from the kit's description; I did not read the Flutter code.
+- **Not in the kit excerpt:** `command-palette.tsx`, `shortcuts-help.tsx`, `stat-card.tsx`, `empty-state.tsx`, and the worklist row actions in `doctor-workspace.tsx`.
+- **Caveats:** findings come from static captures, so hover, focus, error and loading states are not covered. The 6.4 potassium threshold needs lab policy. Demo gating cannot be confirmed from screenshots.
+
+## Coverage gaps
+
+Not captured: Lab, Billing, Queue, Schedule, `/verify`, the Navy theme, any 390px or 768px layout, and most patient routes (card, records, reports, security, access history, appointments, profile).
+
+The four blocks are also saved at `/home/claude/wumi-review/wumi-platform/apps/hospital-web/src/components/ui/`. I can combine them into one inbox file for `apply-inbox.mjs` if you want it.

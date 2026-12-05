@@ -1,0 +1,245 @@
+**Wumi’s strongest brand moment is already on the site.** A patient changes a permission, a clinic’s access changes, and a receipt appears. A clinic owner can understand it, a patient can see the value, and an investor can ask how the database enforces it. I would move that moment into the first screen, alongside a recognizable clinic visit.
+
+**The first release should fix lead capture.** Both public forms display success before opening an email draft. A clinic can see “Request sealed” or “Request sent,” close the page, and never contact Wumi. The homepage-to-login handoff, by comparison, worked in both light and dark during my live check. Its main problem is the destination copy. Patients arrive at a form called “Workstation sign in” asking for “Staff email.”
+
+I reviewed the two requested kits, the supplied marketing screenshots, the public routes, the sign-in handoff, the earlier product screenshot atlas, and Deck v5. The Flutter findings below come from its architecture and theme sources. I did not test a native build, submit a lead, or sign into a clinical account.
+
+# 1. Marketing website and conversion audit
+
+## `/home` and `/` — Put the visit before the architecture
+
+**P0 · First screen.** The current headline gives most of the first viewport to “The patient decides who sees what. Denial always wins.” In the supplied desktop capture, “what.” sits alone on a line. The clinician’s reason to keep reading is buried under the ledger, problem statement, and three-stage diagram. “Request access” leads to a demo request, while “See what’s live” leads to the security posture section. Neither label predicts its destination particularly well.
+
+| Element | Recommended copy |
+|---|---|
+| H1 | **Start the visit with the patient’s history.** |
+| Supporting line | Wumi brings visits, orders and released lab results into one patient-held record. Your clinic can pick up where care left off, with the patient’s permission. |
+| Primary CTA | **Request a 20-minute demo** |
+| Secondary CTA | **Try a sample visit** |
+| Patient route, as a text link | **See how you control access** |
+| Closing section | **Bring one clinic workflow to the demo.** We’ll walk through it together using a sample patient. |
+
+Give the right half of the desktop hero to one legible sample interaction. On mobile, put the headline, two actions and the first usable control in that order. Keep the official script wordmark. Set the heading to two or three balanced lines and let it reflow at large text sizes.
+
+**P1 · Re-edit the scroll.** The screenshots show three separate frames for the rails animation. The record panel starts empty, stays empty as the inputs appear, and only explains the outcome in the final frame. Farther down, two captures freeze the rotating thesis on “no / database,” just before a four-cell grid explains database-backed consent. The animation makes the meaning depend on when the visitor stops scrolling.
+
+| Current section | Editorial change |
+|---|---|
+| Consent ledger and moving strip of verbs | Keep one scope, one action and its receipt in the hero. Label it **Interactive example · Sample data**. Remove the moving verb strip. |
+| “The record was never yours” and red `ERR` rows | Move the strongest paper-record story to About. On Home, spend this space showing what reception and the clinician do next. |
+| Three rails → gate → assembled record | Use one complete diagram with visible inputs, permission check and outcome from first paint. Draw the pharmacy checker as a dashed, separately labelled roadmap item until its release status is reconciled. |
+| Twin clinic/patient cards and encounter mock | Bring these forward. Clinic tab shows a visit and released result. Patient tab shows the vault, a permission and access history. Label the person **Demo patient** and remove the CNIC fragment, MRN and narrative symptoms from public crops. |
+| Rotating thesis and principles grid | Use the settled line **“The patient decides who can see their record.”** Give family access one concrete example, such as reviewing a current proxy relationship in a supported build. |
+| “What’s live,” FAQ and closing CTA | Keep pricing, onboarding and system requirements near the demo CTA. Replace “six of thirteen phases” with dated availability by workflow and market. The visible grid has five Live labels and one In flight label. Phase count and feature availability answer different questions. |
+
+For clinic owners interested in billing, show a specific receipt or settlement workflow from the build being demonstrated and label its availability. The public site calls billing forthcoming while the atlas contains billing and settlement screens. A prospective buyer needs to know what their clinic can use at onboarding. [Live homepage](https://wumihealth.com/)
+
+## `/security` — Let a visitor test one rule and inspect the evidence
+
+**P0 · Correct the scope of the promise.** The page says “No fallback, no override,” yet the simulator includes “Emergency override · break-glass, logged and reviewed.” The homepage FAQ puts both ideas in the same answer. “Every read is audited” also needs a defined set of covered reads. A product simulator cannot establish the production rule by itself.
+
+| Element | Recommended copy |
+|---|---|
+| H1 | **How Wumi checks access to a patient record** |
+| Supporting line | Follow a sample request from the clinic to the permission check. Then inspect the receipt for that decision. |
+| Primary CTA | **Try a consent check** |
+| Secondary CTA | **View the latest security checks** |
+| Simulator instruction | **Turn off lab access. Then try opening the sample result as clinic staff.** |
+| Result | **Access denied for lab results.** The sample chart stays closed. **View sample receipt →** |
+| Emergency subsection | **How emergency access is reviewed** |
+| Closing CTA | **Ask a security question** |
+
+Put the rule for routine access next to the demo. Give emergency access its own explanation covering eligible roles, scope, review and the interaction with explicit refusals, using the verified policy for that release. Distinguish a **permission change** from a subsequent **attempt to read**. They are two different events.
+
+**P1 · Compress the page around three things people can inspect.** Keep the access switch, one readable receipt and “Verify sample chain.” Collapse the five hash rows behind details, with a clear result for the exact sample that was checked. Replace “Deny ink writes the line” with “The access decision appears in the audit history.” The full-width fluorescent metrics band is the largest palette violation in the screenshots. Use a Paper or Ink panel, Tide numerals and a small status mark. The wide lime field currently makes the numbers more prominent than their provenance.
+
+## `/about` — Give the founders’ observation the lead
+
+The best sentence on this page is the memory of families carrying medical records in shopping bags. It explains why an engineer and a physician built this particular product in Pakistan. The large introductory margin, three problem rows, initials-only founder tiles and another set of engineering principles delay that story.
+
+| Element | Recommended copy |
+|---|---|
+| H1 | **We grew up watching families carry their medical histories in shopping bags.** |
+| Supporting line | Muhammed Musa and Ayaz Ahmed Awan founded Wumi to help a patient bring their history into the next consultation. They started with the outpatient clinic in Pakistan. |
+| Primary CTA | **Meet the founders** |
+| Secondary CTA | **See how consent works** |
+| Investor link | **Contact the founders about Wumi** |
+
+**P1.** Put the two founder names, roles and one concrete responsibility each immediately beneath the opening image. Use actual approved portraits if available. An image of the folder and bag can carry the story while the founders are represented by their names. Move “Pakistan first. MENA next.” beside a short market note that distinguishes today’s availability from expansion plans. Explain CNIC in the Pakistan context. International readers should not have to infer whether a Pakistani identity document is required in their market.
+
+## `/request-demo` — Put the offer and the form in the same screen
+
+**P0.** The screenshot sequence runs from a large hero to an encounter preview, a “You won’t see” section and finally the three-field form. The concise form is worth keeping. Its position and delivery behavior are the problems. “The product runs on a real record” also works against the privacy story when the preview displays a name fragment, a masked identifier and symptoms.
+
+| Element | Recommended copy |
+|---|---|
+| H1 | **See your clinic’s day in Wumi in 20 minutes.** |
+| Supporting line | Walk through check-in, an encounter and a released lab result with our team, using a sample patient. Bring the workflow you want to discuss. |
+| Fields | **Your name · Clinic or organization · Email address** |
+| Submit, once requests are stored | **Request my demo** |
+| Receipt, after confirmed acceptance | **We received your demo request. We’ll email you to arrange a time.** |
+| Submit, while the email-draft flow is in place | **Open email draft** |
+| Draft instruction | **Your email app will open. Press Send there to request your demo.** |
+
+Place the form beside the agenda on desktop and immediately after it on mobile. Move the preview below. Show pricing and paper-record onboarding in normal body text beside the form. Replace the obsolete exclusion chips with a link to dated availability. If billing is the visitor’s priority, an optional **“What would you like to see?”** selector can capture that after the required fields.
+
+Use a real form POST with an accessible no-JavaScript path. Display success after the request has been durably accepted. Preserve entered values on failure, provide a retry, and prevent duplicate leads from double-clicks. Today the handler switches its label to **“Request sealed”** and then launches `mailto:`. The markup also lacks an explicit POST fallback.
+
+## `/contact` — Route the inquiry before promising a sales call
+
+**P0.** “Tell us what you run” and the default “I run a clinic” work for clinic buyers. The same page also receives patients, security questions and investors. The adjacent promise of a 20-minute call and pilot proposal is inappropriate for several of them. The form has the same draft-versus-delivery issue as the demo page. Validation changes the field border without explaining the error.
+
+| Element | Recommended copy |
+|---|---|
+| H1 | **Who would you like to reach?** |
+| Topic selector | **Clinic demo · Patient account help · Security question · Investment or partnership · Other** |
+| Patient help | **For account questions, describe the sign-in issue. Please leave out medical details, identity numbers and verification codes.** |
+| Investor or partnership | **Tell the founders what you’d like to discuss.** |
+| General submit | **Send message** after server delivery is implemented, or **Open email draft** with the current handler |
+| Email alternative | **Email the Wumi team** with `hello@wumihealth.com` visible and copyable |
+
+Only show organization where relevant. Route clinic-demo inquiries to the existing short demo form. Keep the two-working-day response statement if an owner can meet it for the selected topic. Give each invalid field a written error, connect the error to the input and move focus to the first invalid field. Replace the small envelope-only control with the labelled alternative above.
+
+## Marketing → `app.wumihealth.com/login` — Preserve the handoff, fix the invitation
+
+**Verified live.** Starting at Home, selecting Clinic Paper changed the sign-in destination to `?theme=light` and opened the light split-pane. Returning to Home, selecting Lagoon Ink and following sign-in opened the dark split-pane. The script wordmark, aurora and return link provide continuity. The desktop form then introduces two competing headings, calls the visitor a workstation user, and asks a potential patient for a staff email.
+
+**P0 · Navigation.** Use one header across all five public pages. The four secondary pages omit the homepage sign-in link. At widths of 767 px and below, their CSS hides the primary links without the homepage’s replacement mobile menu. Restore an accessible **Menu**, **Sign in** and **Request a demo**. Their theme toggles also update local storage without immediately refreshing the shared cookie or accessible toggle label. Reuse the homepage behavior on each page.
+
+**P1 · Auth copy.** Use one H1, **“Sign in to Wumi,”** the label **“Email address,”** and the button **“Sign in.”** Put **“Use your clinic or patient account”** above the form. Keep staff authenticator guidance, **“Forgot password?”**, **“Create a patient account”** and **“Back to wumihealth.com.”** On a narrow screen, put the form first. Keep public auth to the two website themes. [Verified dark sign-in destination](https://app.wumihealth.com/login?theme=dark)
+
+## Three conversion components worth building
+
+| Component | Placement and behavior | What counts as success |
+|---|---|---|
+| **Security proof bar** | A quiet strip below the homepage tour, expanded on Security. Publish an allowlisted release artifact containing check name, scope, result, build reference and UTC run time. Example labels: **Database access checks · Last checked [date] · View results**. If an artifact is stale, label it **Last verified [date]**. Use **Results unavailable** if there is no usable artifact. | A reader can trace a number to the release and understand what it counts. The Security capture says **747** assertions and Deck v5 slide 9 says **748**. Resolve the difference by build and definition. Define whether **26** means audited source tables or audit tables. Keep patient events out of the public feed. |
+| **Clinic ROI calculator** | Put **“Estimate time spent retrieving records”** beside pricing and demo. Inputs are visits/day, clinic days/month, current minutes/visit and expected minutes/visit. Optional inputs are hourly staff cost and monthly Wumi fee, in one chosen currency such as PKR, AED or SAR. Calculate locally. | `hours/month = visits × days × (current − expected minutes) ÷ 60`. At 40 visits, 22 days and 2 fewer minutes, the estimate is **29.3 staff-hours/month**. Show the assumptions. If a fee is entered, show estimated capacity value less the fee and ROI as that difference divided by the fee. Handle zero fees and negative results. Staff capacity has a different financial meaning from cash savings or collected revenue. |
+| **Interactive product tour** | Home’s secondary CTA opens **“Try a sample visit.”** Three keyboard-operable steps: **Reception** finds a sample card → **Clinician** opens a permitted encounter → **Patient** changes lab access and sees the next request refused. Each step has an actor, action, visible result and Back/Next. End with **Request a 20-minute demo**. | A visitor can finish without an account, animation or real patient data. Use explicit controls and a static equivalent. Record aggregate tour starts, completions and accepted demo requests. Keep field values, medical details, QR payloads and auth activity out of marketing analytics. |
+
+**Release order.** P0 is reliable lead delivery, mobile navigation, accurate security language and honest sample labels. P1 is the first-screen rewrite, earlier form, interactive tour, proof bar and theme alignment. P2 is the ROI experiment and motion rollout. Measure **accepted demo requests per unique demo-page visit**, with form errors and attendance as downstream checks. Establish the baseline before assigning an uplift target.
+
+# 2. Bespoke ImageGen asset pack
+
+Use one material language across the set: uncoated paper, matte card stock, frosted glass, brushed metal and real contact shadows. Give the photography space around the product. Set all type, official marks, controls and verified UI in layout after generation. The prompts below can be pasted independently.
+
+### WH-01 · The card at reception
+
+**Placement:** Homepage hero, right of the headline, also the static hero-video poster. **Ratio:** 16:9 desktop, separately composed 4:5 mobile. **Variants:** Ink and Paper.
+
+> Create two separate architectural editorial photographs of a patient-held card at a contemporary Pakistani outpatient reception counter. Compose a matte, unprinted card halfway out of a translucent vellum sleeve, resting on honed stone. Show the thickness of the stock and the small notch where someone would draw it out. Place the object in the right half, with quiet unbroken space on the left for live typography. Use one broad window source and a fine shadow beneath the card. Dark edition: Lagoon Ink #0A1D20 stone, Deep Navy #073651 sleeve shadow, a reflected Wumi Tide #3DB597 edge. Light edition: Clinic Paper #F7F7F1 counter, #1A7B4D binding detail. No lime. Produce separate frames, never a diptych. Negative prompt: stock doctors, posed patients, holograms, neon brains, medical crosses, invented logos, text, numbers, readable codes, glowing glass, watermarks.
+
+### WH-02 · The shopping bag
+
+**Placement:** About opening, directly above the founder names. **Ratio:** 3:2 desktop, 4:5 portrait. **Variants:** Daylight Paper and low-key Ink.
+
+> Photograph an ordinary translucent shopping bag holding two face-down outpatient slips and a folded buff lab envelope. It sits upright on a well-kept laminate waiting-room bench. Give the bag the shape and weight of something a family has kept carefully: one softened envelope corner, a real fold and a restrained shadow. Eye-level editorial still life, 50 mm perspective, side daylight through frosted glass. Light edition: Clinic Paper #F7F7F1 wall and #1A7B4D painted bench edge. Dark edition: Lagoon Ink #0A1D20 bench, Deep Navy #073651 shadow, restrained #3DB597 reflection. Keep the upper third quiet. No staged poverty, litter, distressed patients, stock doctors, flags, fake local script, medical text, logos, holograms, neon blue brains or legible documents.
+
+### WH-03 · Permission, seen in section
+
+**Placement:** Security, beside “Try a consent check.” **Ratio:** 3:2 desktop, 1:1 mobile. **Variants:** Paper and Ink, identical locked camera.
+
+> Create a tactile architectural study of a permission boundary. Two parallel shallow channels are milled into a desk-size slab. One translucent strip passes through an open channel. A small opaque mechanical tab visibly closes the other channel, leaving a clean shadow at the stopping point. Orthographic three-quarter camera, fine material grain, grazing light from the left. Paper edition: #F7F7F1 slab, #1A7B4D strip, #073651 tab. Ink edition: #0A1D20 slab, #3DB597 strip, one tiny #C7F54C registration tick on the moving tab. Make geometry clear in grayscale. Deliver separate light and dark frames. Exclude locks, shields, padlock icons, fake dashboards, generated text, security badges, stock clinicians, holograms, neon brains and luminous glass.
+
+### WH-04 · A result returns to the desk
+
+**Placement:** Home, next to the released-lab-result step in the product tour. **Ratio:** 3:2 wide, 4:5 narrow. **Variants:** Paper and Ink.
+
+> Make an editorial still life of a clinic writing desk showing a simple exchange. A plain lab envelope has just slid into a shallow frosted-glass in-tray beside a closed consultation folder and one steel spring clip. Let the slightly raised envelope corner cast the only directional shadow. Frame close enough to read the action at phone size. Soft northern window light, quiet precision, realistic local clinic materials. Light edition uses Clinic Paper #F7F7F1 with a #1A7B4D folder spine. Dark edition uses Lagoon Ink #0A1D20, Deep Navy #073651 and a #3DB597 tray edge. No writing, blood samples, brand logos, patient identifiers, stock doctors, holographic interfaces, neon brains, lens flare or artificial medical imagery.
+
+### WH-05 · A family keeps its records
+
+**Placement:** Patient side of the Home section, beside the family-access explanation. **Ratio:** 4:5 primary, 1:1 alternate. **Variants:** Warm Paper daylight and Ink evening.
+
+> Photograph a small home writing table with two individually closed record wallets, one tall and one short, placed side by side with a deliberate gap. Give each wallet its own pull tab and distinct tactile edge. The composition should suggest care for two family members while preserving each person’s privacy. Tight overhead crop, matte cotton tape, vellum, natural side light, soft shadow under each wallet. Paper edition: #F7F7F1 tabletop, #073651 and #1A7B4D tabs. Ink edition: #0A1D20 tabletop, #3DB597 stitching and warm paper edges. Exclude people, staged family portraits, gender-coded props, exposed records, names, IDs, generated lettering, stock doctors, glowing medical icons, blue brains and holograms.
+
+### WH-06 · The demo workstation
+
+**Placement:** Request-demo, beside the agenda and below the form on mobile. **Ratio:** 4:3 desktop, 3:2 compact. **Variants:** Clinic Paper and Lagoon Ink.
+
+> Photograph a modest, immaculate outpatient reception desk straight on. A matte monitor and compact wedge scanner sit at practical working height. Preserve all four corners of the flat blank monitor face so an authentic product capture can be composited later. Use a plain laminate counter, restrained brushed-steel details, soft side daylight, no reflections across the screen. Light edition: Clinic Paper #F7F7F1 wall, Deep Navy #073651 scanner base, #1A7B4D edge detail. Dark edition: Lagoon Ink #0A1D20 wall, #3DB597 accent, warm paper slip face down. No generated interface, readable codes, labels, medical data, mock certification marks, doctors posing, futuristic labs, holograms, neon brains or watermarks.
+
+### WH-07 · The document and its verifier
+
+**Placement:** Certificate reel poster, data-room thumbnail and tour end card. **Ratio:** 9:16 and 16:9, separately framed. **Variants:** Paper document on Ink or Paper desk.
+
+> Create an editorial tabletop photograph of one thick, blank Clinic Paper #F7F7F1 document beside a small matte verification device, separated by a narrow line of daylight. Reserve a completely blank square at the lower right of the paper and a front-facing blank display on the device for controlled compositing. Front-on document plane, fine cotton fibres, soft light from high left, realistic contact shadows. Dark edition uses #0A1D20 desk, #073651 casing, #3DB597 edge. Light edition uses #F7F7F1 desk with #1A7B4D binding and enough shadow to distinguish the sheet. Compose both objects within the middle of each requested aspect ratio. No printed QR, official seals, signatures, certificate wording, patient details, fake UI, stock doctors, holograms, neon brains or glowing shields.
+
+# 3. VideoGen and Remotion production blueprints
+
+**Production convention.** Each row below covers five seconds. Its five numbered cues correspond to successive one-second intervals. Render at constant **60 fps**. In Remotion, second `s` starts at frame `60 × s` and ends before `60 × (s + 1)`. Use Wumi’s `outExpo` curve `cubic-bezier(0.22,1,0.36,1)` for 11-frame control feedback, 19-frame panel entrances and 36-frame camera settles. Apply parallax only to material plates, with roughly 8 px foreground and 3 px background travel at 1080p. Lock the camera whenever someone must read a product state.
+
+Use VideoGen for the physical plates. Composite real, sanitized demo captures and Geist captions in Remotion. Keep **“Sample workflow”** legible on staged sequences. The kit names the reception scanner and certificate screens, but the corresponding later screen files do not appear in the supplied atlas. Capture those states from the approved build before release.
+
+### A. Hero loop · 15 seconds · 900 frames
+
+**Direction:** One patient choice. One visible consequence. A static HTML headline and CTA stay available beside the film. On social, place the same CTA in the post or profile link.
+
+| Seconds | One-second shot cues | On-screen caption |
+|---|---|---|
+| 00–04 | **00** Open on WH-01 at rest. **01** Card edge moves into side light. **02** Match-cut the rectangle to the patient’s vault. **03** Frame one sample clinic request. **04** Hold on the requested lab scope. | 00–02 **A patient brings their card.** 02–05 **The clinic asks to see lab results.** |
+| 05–09 | **05** Patient selects Decline. **06** Label settles to Declined. **07** Hard cut to the staff view. **08** Staff tries the same sample result. **09** Hold the closed result panel. | 05–07 **The patient declines.** 07–10 **The lab result stays closed.** |
+| 10–14 | **10** Reveal the sample access receipt. **11** Hold actor, scope and decision. **12** Dissolve the receipt edge back to vellum. **13** Return the card to its opening position. **14** Hold the identical first-frame composition through frame 899. | 10–13 **The decision leaves a receipt.** 13–15 clear for the loop seam. |
+
+**Audio and delivery:** Muted autoplay, no narration. Optional social mix has a paper slip at 01 and a dry tap at 05. Keep the denial quiet. Use the opening card as the poster, provide a visible pause control, and serve the settled poster for reduced motion. Show the permission outcome as adjacent text in either case.
+
+### B. Investor product sizzle · 45 seconds · 2,700 frames
+
+**Direction:** A single sample visit through three viewpoints: patient, clinic and diligence reader. Use 16:9 for the data room and a separately framed 4:5 cut for social. The caption column can also serve as the voiceover script.
+
+| Seconds | One-second shot cues | Caption / voiceover |
+|---|---|---|
+| 00–04 | **00** WH-02 bag. **01** Envelope edge. **02** Cut to reception. **03** Set a closed folder on the desk. **04** Hold. | **A family can carry years of care into a clinic in one shopping bag.** |
+| 05–09 | **05** Match-cut folder to patient card. **06** Show the demo card. **07** Cut to signed-in staff. **08** Show identity match only. **09** Hold the matched state. | **A Wumi health card helps reception find the right record.** |
+| 10–14 | **10** Cut to the patient vault. **11** Frame the clinic request. **12** Reveal its scope. **13** Select the sample permission. **14** Hold confirmation. | **The patient can see what the clinic has asked to access.** |
+| 15–19 | **15** Cut to signed-in clinician. **16** Show encounter access. **17** Open the visit. **18** Frame one legible entry. **19** Hold. | **An authorized clinician can pick up the history and document today’s visit.** |
+| 20–24 | **20** Show the sample lab order. **21** Cut to lab workflow. **22** Show release. **23** Match-cut to the patient timeline. **24** Hold on the released result. | **A released lab result returns to the patient’s record.** |
+| 25–29 | **25** Back to the vault. **26** Change lab access. **27** Cut to staff retry. **28** Show the refusal. **29** Hold the exact scope. | **Change the permission, and the next routine request is checked again.** |
+| 30–34 | **30** Open the sample audit receipt. **31** Isolate actor. **32** Isolate scope. **33** Reveal decision. **34** Hold the whole receipt. | **The access decision can be inspected.** |
+| 35–39 | **35** Cut from receipt to security evidence. **36** Reveal release identifier. **37** Show check scope. **38** Show run date and result. **39** Hold for reading. | **The underlying access checks can be tested against a named release.** |
+| 40–44 | **40** Cut to the real founders or official wordmark. **41** Set “Built in Pakistan.” **42** Reveal contact destination. **43** Hold. **44** End clean. | **Meet the founders building Wumi for outpatient care in Pakistan.** |
+
+**Audio and delivery:** Start with room tone and paper. Introduce a restrained two-note pulse at 05, drop it under the access decision at 28, and resolve at 40. Keep speech clear and captions burned into social exports. For the data room, include selectable captions and transcript. If the release evidence is unavailable, use seconds 35–39 to hold the dated demo receipt and explain its fields. Avoid borrowing an assertion count, clinic count, revenue number or “sub-second” claim from a slide without its supporting evidence.
+
+### C. Health card → triage → certificate · 20 seconds · 1,200 frames
+
+**Direction:** Two distinct codes, two different purposes. The **health-card QR** contains an opaque reference. The surrounding card face can carry personal information. A staff member’s successful scan identifies a record for the permitted workflow. The **certificate QR** belongs to a separate document and its verifier.
+
+| Seconds | One-second shot cues | Caption / voiceover |
+|---|---|---|
+| 00–04 | **00** Crop tightly to the sample health-card QR tile. **01** Hold it front-on. **02** Reception scans. **03** Cut to identity-match state. **04** Hold on reception, with chart closed. | **The health-card QR contains no personal health information.** |
+| 05–09 | **05** Hard cut to the signed-in clinician. **06** Show role. **07** Show granted encounter scope. **08** Open triage. **09** Settle on vitals. | **Authorized staff can open the triage view.** |
+| 10–14 | **10** Frame one synthetic vital. **11** Clinician reviews it. **12** Hold the completed triage action. **13** Cut to a different desk and time. **14** Reveal a separate demo certificate. | 10–13 **The clinician reviews the visit’s vitals.** 13–15 **Later, a certificate is checked.** |
+| 15–19 | **15** Frame the document’s own code. **16** Show a signed-in verifier scanning it. **17** Reveal certificate status. **18** Hold issuer and validity. **19** End on the legible result. | **The verifier sees the certificate’s status, issuer and validity.** |
+
+**Reframing and sound:** For **9:16**, fill the center with one action at a time and reserve the bottom 20% and right 12% for social controls. For **16:9**, keep the actor label on the left and the relevant product crop on the right. Rebuild the composition for each output. Use a short recognition tone at 03, room tone at triage, and a paper sound at 14 to establish the change of document. Use demo-only codes, square black modules and a four-module white quiet zone. The verification contract requires an active authenticated user and returns limited certificate metadata. Keep patient identity, clinical notes, QR payload strings and medical conclusions out of the result shot.
+
+# 4. Cross-surface consistency scorecard
+
+The scores below are editorial judgments against the requested brand. **2** means the examined evidence matches, **1** means mixed, **0** means a directly observed conflict, and **—** means the evidence does not support a visual score.
+
+| Surface | Palette | Primary typography | Where the drift occurs | Exact correction |
+|---|---:|---:|---|---|
+| **Marketing** | 0 | 2 | Home CSS uses `#0B0D0E`, `#00CEC9` and `#C7FF2E`. Light mode explicitly retains acid as a fill. Security applies it to an entire metrics band. Geist/Geist Mono are already specified. | Replace canvas and action aliases at the theme root. Use Tide for primary actions. Reserve `#C7F54C` for a small dark-mode indicator. Keep the warm-paper alternate and the script wordmark. |
+| **Webapp** | 1 | 2 in the documented system | Live login shifts from a black submit on Paper to lime submit, lime links and lime labels on Ink. Atlas pp. 7, 9, 11 and 13 show the same dashboard in four themes. The light dashboard’s tinted sidebar gives a large area more emphasis than its data. | Use one semantic action pair per theme. Put the Paper sidebar on a neutral surface with Tide on the selected item. Preserve Sky and Navy/Gold in authenticated workspaces. Keep sign-in and recovery to Ink/Paper. |
+| **Flutter** | 1 in source | — for rendered type | The theme extension excerpt maps `skyClinical`, `tealNavyGold` and `cyanPeach` variants across brightness, while the master names four user-facing experiences. The logo widget documents a dark-auth fallback to the primary asset. No native screen was visually verified. | Map saved variants to the four named experiences with a migration for earlier preferences. Bundle Geist and Geist Mono, use the approved reverse asset on Ink, and verify native login, QR card, consent and dashboard side by side at 360 × 640. |
+| **Deck v5** | 2 | 0 | The paper canvas, `#073651` headings and `#1A7B4D` captions are the strongest existing light-mode reference. Slides 1, 8 and 9 embed Inter and IBM Plex Mono. Slide 8 reduces two product screens to small stacked thumbnails. | Change the slide master to Geist/Geist Mono. Give slide 8 one large product action with one readable annotation. Give slide 9 the same build reference and date as the website proof bar. |
+
+### Shared implementation rules
+
+| Semantic role | Lagoon Ink | Clinic Paper | Binding |
+|---|---|---|---|
+| Canvas | `#0A1D20` | `#F7F7F1` | Marketing `--s0` and app canvas resolve to the same source value. Flutter uses `ColorScheme.surface`. Deck uses the canvas swatch. |
+| Primary text | `#F7F7F1` | `#0A1D20` | Use for headings and copy. Deep Navy `#073651` is the editorial heading alternative on Paper. |
+| Action fill / action text | `#3DB597` / `#0A1D20` | `#1A7B4D` / `#F7F7F1` | Bind web accent/on-accent and Flutter `primary/onPrimary`. These solid pairs measure **6.82:1** and **4.90:1** respectively. |
+| Links and focus | `#3DB597` | `#1A7B4D` | Underline inline links. Use a 2 px visible focus ring with a 2 px canvas gap. Bright Tide on Paper measures **2.37:1**, so use dark Tide for readable light-mode text. |
+| Surgical highlight | `#C7F54C` | No lime token exposed | One small current-step marker, cursor or selected data point. Primary buttons, backgrounds, navigation panels and large chart fills use other roles. |
+| Clinical state | Existing semantic success, warning and danger tokens | Theme-matched equivalents | Pair color with **Granted**, **Denied**, **Pending**, **Revoked** or the actual clinical state plus an icon. Red should not decorate an ordinary marketing pain point. |
+| QR tile | `#000000` modules on `#FFFFFF` | Same | Solid quiet zone in website, webapp, Flutter, video and print. Keep gradients, logos and decorative threads outside the code. |
+
+**Type and spacing.** Use Geist for prose, actions and headings. Set marketing H1 to `clamp(2.5rem, 5.5vw, 4.5rem)`, line-height `1.04`, with balanced wrapping. Use 16–18 px body text at `1.5` line-height. Reserve Geist Mono for receipts, codes, timestamps and compact data labels. Apply `font-variant-numeric: tabular-nums` to amounts, KPIs and timings. Use `clamp(48px, 7vw, 96px)` for marketing section spacing, 8 px control radii, 12 px panel radii and at least 44 px interactive targets. Keep clinical workspaces compact through row spacing while preserving readable type and usable targets.
+
+**Logo and theme ownership.** Use the official full mark in primary headers, footers and auth top bars. Use the official W mark on the card crest, sidebar, favicon and compact mobile chrome. Resolve public auth theme **before first paint** from a valid `?theme=dark|light`, then the shared `wumi_site_theme` cookie, then the dark default. Every marketing toggle should update its visible state, accessible label, shared preference and sign-in destination together. Keep the authenticated workstation’s four-theme preference independent of public auth. Test return navigation, MFA, recovery and blocked storage as well as the direct homepage click.
+
+**Enforcement.** Keep webapp color literals in `src/app/globals.css` and Flutter literals in `lib/core/theme/`. Bind features through semantic tokens and `WumiColors`. Give the deck master the same named swatches and embedded fonts. Check the six most revealing surfaces together at release: homepage hero, login, MFA, patient card, consent receipt and slide 8. Include keyboard navigation, 200% zoom, reduced motion, both public themes and all four authenticated themes.
+
+I would ship the delivery and navigation fixes first, then launch the sample visit with a single question for clinic owners: **“Could you see where your receptionist’s work ends and the clinician’s access begins?”** If they can answer that after one minute, the site is communicating both the daily value of Wumi and the technical reason to trust it.

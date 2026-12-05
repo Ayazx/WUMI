@@ -1,0 +1,102 @@
+/* Wumi type in motion — the text choreography from Wumi Preview Offline, shared by
+   every public page. Classes keep their Offline names (rv-line, rv-w, wipe, rise,
+   roller, mq-*) so the two sources can be compared line for line.
+   Hidden start states exist only while theme.js has set [data-tm] (JavaScript is
+   running and motion is allowed). Without it, every phrase is complete at rest. */
+:root {
+  --tm-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --tm-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Mask boxes. The block padding (cancelled by the margin) leaves room for
+   ascenders and descenders, which the tight display line-height would clip. */
+.rv-line { display: block; overflow: hidden; padding-block: .12em .2em; margin-block: -.12em -.2em; }
+.rv-line > span { display: block; }
+.rv-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block: .12em .2em; margin-block: -.12em -.2em; }
+.rv-w > span { display: inline-block; }
+
+/* Until type-motion.js has split the text, the authored elements are held back so
+   the first paint never shows a phrase that is about to hide and rise again. */
+[data-tm=""] :is([data-words], [data-masklines], [data-wipe], [data-rise]) { visibility: hidden; }
+
+/* Start states apply at once; only the way in is animated. */
+[data-tm] .rv-line > span { transform: translateY(125%); }
+[data-tm] .rv-w > span { transform: translateY(125%); filter: blur(4px); opacity: 0; }
+/* Offline's home hero (heroEnter) rises without a fade and takes .6s; the secondary
+   pages' .te reveal fades as it rises and takes .55s. */
+[data-tm] [data-entry="hero"] .rv-w > span { opacity: 1; }
+[data-entry="hero"] { --tm-word-time: .6s; }
+[data-tm] .wipe { clip-path: inset(0 100% 0 0); }
+[data-tm] .rise { opacity: 0; transform: translateY(2px); }
+
+[data-tm] .in .rv-line > span, [data-tm] .rv-line.in > span {
+  transform: translateY(0);
+  transition: transform .6s var(--tm-expo) var(--tm-delay, 0ms);
+}
+[data-tm] .in .rv-w > span, [data-tm] .rv-w.in > span {
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition: transform var(--tm-word-time, .55s) var(--tm-expo) var(--tm-delay, 0ms),
+    filter var(--tm-word-time, .55s) var(--tm-expo) var(--tm-delay, 0ms), opacity .45s ease var(--tm-delay, 0ms);
+}
+[data-tm] .in .wipe, [data-tm] .wipe.in {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .6s var(--tm-expo) var(--tm-delay, 0ms);
+}
+[data-tm] .in .rise, [data-tm] .rise.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .32s var(--tm-expo) var(--tm-delay, 0ms), transform .32s var(--tm-expo) var(--tm-delay, 0ms);
+}
+/* Once a reveal has finished the mask is dropped, so selection highlights,
+   focus rings and browser find-in-page are never cropped. */
+.rv-done .rv-line, .rv-done .rv-w, .rv-line.rv-done { overflow: visible; }
+.wipe.rv-done { clip-path: none; }
+
+/* Rolling phrase (Offline #thesis). The hidden sizer holds the longest phrase and
+   keeps the box, wrapping naturally on narrow screens; the visible phrase is laid
+   over it, so nothing around the heading moves when the words change. */
+.roller { display: block; position: relative; overflow: hidden; padding-block: .12em .2em; margin-block: -.12em -.2em; }
+.roller .r-out { display: block; visibility: hidden; }
+.roller .r-out::before { content: attr(data-phrase); }
+.roller .r-in, .roller .r-old { display: block; position: absolute; left: 0; right: 0; top: .12em; }
+
+/* Ledger-verb marquee (Offline #marquee). */
+.mq { display: flex; align-items: center; height: 56px; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; position: relative; }
+.mq.dragging { cursor: grabbing; }
+.mq-glide { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform; }
+.mq-run { display: inline-flex; align-items: center; white-space: nowrap; margin: 0; padding: 0; list-style: none; font: 400 14px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; color: var(--wumi-muted); }
+.mq-run li { display: inline-flex; align-items: center; padding: 0 4px; }
+.mq-run li::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--wumi-accent); opacity: .75; margin: 0 18px 0 22px; flex: 0 0 auto; }
+
+/* One control stops and restarts everything that moves by itself (the marquee and the rolling
+   phrase). It is shown only while they run. The icon is drawn with borders: bars, then a triangle. */
+.tm-pause { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--wumi-muted); cursor: pointer; }
+.tm-pause::before { content: ""; box-sizing: border-box; inline-size: 10px; block-size: 12px; border-inline: 3px solid currentColor; }
+.tm-pause[aria-pressed="true"]::before { inline-size: 0; border-block: 6px solid transparent; border-inline: 10px solid currentColor; border-inline-end: 0; }
+.tm-pause:hover { color: var(--wumi-ink); }
+.tm-pause:focus-visible { outline: 2px solid var(--wumi-focus); outline-offset: -4px; }
+:root:not([data-tm]) .tm-pause, .tm-pause[hidden] { display: none; }
+/* Forced colours drop the background, so the control gets its own solid patch over the picture. */
+@media (forced-colors: active) { .tm-pause { background: ButtonFace; border: 1px solid ButtonText; color: ButtonText; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-glide { transform: none !important; }
+}
+/* When the band is not gliding (reduced motion, no JavaScript, or the script never took over)
+   the verbs wrap, so none is cut off beyond the edge. */
+:root:not([data-tm]) .mq { height: auto; min-height: 56px; padding-block: 14px; cursor: auto; }
+:root:not([data-tm]) .mq-glide { width: auto; }
+:root:not([data-tm]) .mq-run { flex-wrap: wrap; white-space: normal; row-gap: 12px; }
+:root:not([data-tm]) .mq-run[aria-hidden] { display: none; } /* the loop's spare copies */
+
+/* Paper and full-page captures show every phrase, even if the script's print handler never ran. */
+@media print {
+  [data-tm] :is(.rv-line > span, .rv-w > span, .wipe, .rise) { transform: none !important; opacity: 1 !important; filter: none !important; clip-path: none !important; transition: none !important; }
+}
+
+/* High-contrast modes paint a backplate behind each word box, which covered the descenders of the line above. */
+@media (forced-colors: active) {
+  .rv-done .rv-w, .rv-done .rv-w > span { display: inline; padding: 0; margin: 0; overflow: visible; }
+}

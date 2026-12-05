@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 49 Context Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a; --alert: #c92028;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-pop: 0 0 0 1px rgba(10,10,10,.09), 0 4px 10px -2px rgba(10,10,10,.06), 0 12px 28px -6px rgba(10,10,10,.08), 0 32px 64px -16px rgba(10,10,10,.16);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(640px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 520px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+/* ── context menu ──────────────────────────────────
+   right-click surface: menu anchors at the pointer,
+   flips to stay in-viewport, keyboard-fallback via
+   Shift+F10 on focused rows. Separator = hairline. */
+.ctx-area {
+  background: var(--card); border-radius: var(--radius-card); padding: 8px;
+  box-shadow: inset 0 0 0 1px var(--hairline-soft), 0 10px 28px rgba(10,10,10,.05);
+}
+.ctx-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: var(--radius-1); font-size: 14.5px; cursor: context-menu; }
+.ctx-row:hover { background: var(--editorial); }
+.ctx-row:focus-visible { outline: none; box-shadow: var(--focus); }
+.ctx-row .h { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.menu {
+  position: fixed; z-index: 30; min-width: 220px; padding: 8px;
+  background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-pop);
+  opacity: 0; transform: scale(.97); transform-origin: top left; pointer-events: none;
+  transition: opacity .16s var(--ease), transform .22s var(--ease);
+}
+.menu.open { opacity: 1; transform: none; pointer-events: auto; }
+.menu .mi {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 10px 12px; border-radius: var(--radius-1); font-size: 14px; cursor: pointer;
+}
+.menu .mi:hover, .menu .mi.active { background: var(--editorial); }
+.menu .mi .k { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.menu .sep { border: 0; border-top: 1px solid var(--hairline); margin: 6px 4px; }
+.menu .mi.danger { color: var(--alert); }
+@media (prefers-reduced-motion: reduce) { .menu { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 49 · context menu</p>
+    <h1>Right hand, <em>quick paths</em>.</h1>
+    <p class="lead">Right-click any ledger row: the menu lands at the pointer, flips to stay on screen, and Shift+F10 opens it from the keyboard. Everything is an audited action.</p>
+  </header>
+
+  <div class="ctx-area" id="area">
+    <div class="ctx-row" tabindex="0"><span>Dr. A. Awan — encounter grant</span><span class="h">granted · 11:42</span></div>
+    <div class="ctx-row" tabindex="0"><span>Chemistry panel — labs rail</span><span class="h">published · 09:56</span></div>
+    <div class="ctx-row" tabindex="0"><span>Third-party request — insurer</span><span class="h">denied · 10:18</span></div>
+    <div class="ctx-row" tabindex="0"><span>Pharmacy dispense — revoked</span><span class="h">denial · 08:40</span></div>
+  </div>
+
+  <div class="menu" id="menu" role="menu" aria-label="Row actions">
+    <div class="mi" role="menuitem">Open ledger entry <span class="k">↵</span></div>
+    <div class="mi" role="menuitem">Copy hash <span class="k">⌘C</span></div>
+    <div class="mi" role="menuitem">View patient scope</div>
+    <hr class="sep">
+    <div class="mi" role="menuitem">Export entry PDF</div>
+    <div class="mi danger" role="menuitem">Revoke consent now</div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const area = document.getElementById('area');
+  const menu = document.getElementById('menu');
+  const items = [...menu.querySelectorAll('.mi')];
+  let openState = false, anchor = null, focusIdx = -1;
+
+  const open = (x, y) => {
+    openState = true; focusIdx = -1;
+    menu.classList.add('open');
+    // measure then flip to stay in viewport
+    menu.style.left = '0px'; menu.style.top = '0px';
+    const r = menu.getBoundingClientRect();
+    const left = Math.min(x, innerWidth - r.width - 10);
+    const top = Math.min(y, innerHeight - r.height - 10);
+    menu.style.left = Math.max(10, left) + 'px';
+    menu.style.top = Math.max(10, top) + 'px';
+  };
+  const close = () => { openState = false; menu.classList.remove('open'); if (anchor) anchor.focus(); };
+
+  area.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    anchor = e.target.closest('.ctx-row');
+    open(e.clientX, e.clientY);
+  });
+  // keyboard entry: Shift+F10 or ContextMenu key on focused row
+  area.addEventListener('keydown', (e) => {
+    if (e.key === 'F10' && e.shiftKey || e.key === 'ContextMenu') {
+      e.preventDefault();
+      anchor = e.target.closest('.ctx-row');
+      const r = anchor.getBoundingClientRect();
+      open(r.left + 40, r.bottom + 6);
+    }
+  });
+  document.addEventListener('pointerdown', (e) => { if (openState && !menu.contains(e.target)) close(); });
+  document.addEventListener('scroll', () => { if (openState) close(); }, true);
+
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      focusIdx = e.key === 'ArrowDown' ? Math.min(items.length - 1, focusIdx + 1) : Math.max(0, focusIdx - 1);
+      items.forEach((it, i) => it.classList.toggle('active', i === focusIdx));
+      items[focusIdx].focus();
+    }
+  });
+  items.forEach(it => it.addEventListener('click', close));
+})();
+</script>
+</body>
+</html>

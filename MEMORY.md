@@ -15,8 +15,9 @@
 - Acceptance standard unchanged: named tests, independent QA + security, commit hash, registry evidence. An agent claim of "N passing tests" without named tests is not evidence.
 
 ## Product (one paragraph, stable)
-Wumi Health — Pakistan-origin digital health: clinic OS + patient-held consent-governed
-CNIC-anchored records + labs/pharmacy rails. Pakistan first, MENA next. Pre-seed.
+- **Canonical One-Liner (locked 2026-12-05):** `Wumi Health is developing one connected health system to help healthcare providers and patients remove everyday delays and paperwork with one shared medical record controlled by patient permission.`
+- **Positioning Rule:** Frame around **healthcare providers** (doctors, hospitals, labs, pharmacies, clinics) and **patients** — never reduce Wumi to "just clinics" or "only for patients"; Wumi removes friction across healthcare processes on one shared global database so both clinicians and patients benefit.
+- Wumi Health — unified global health-record and clinical operating platform + labs/pharmacy rails. Pakistan first, MENA next. Pre-seed.
 Data thesis: captures continuous, real-time real-world clinical data from underrepresented
 corridors to solve the global medical AI and pharmacogenomic data bottleneck.
 

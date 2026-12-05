@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-portable/
+.vercel/
+.env
+.env.*
+!.env.example
+# These two hold a content-system write token. Keep them out of commits until the token is rotated.
+docs/SESSION_STATE.md
+docs/imcp_helper.py

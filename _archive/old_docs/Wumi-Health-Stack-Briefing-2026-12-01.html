@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wumi Health: Engineering &amp; Full-Stack Briefing (2026-12-01)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    color: #0b1f24;
+    line-height: 1.52;
+    font-size: 9.8pt;
+    margin: 0;
+    padding: 0;
+  }
+  .kicker {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3db597;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 22pt;
+    line-height: 1.15;
+    color: #073651;
+    margin: 0 0 8px 0;
+    font-weight: 800;
+  }
+  .subtitle {
+    font-size: 10.5pt;
+    color: #3a5259;
+    margin: 0 0 14px 0;
+    line-height: 1.45;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    border-top: 1px solid #d0dde0;
+    border-bottom: 2px solid #073651;
+    padding: 8px 0;
+    margin-bottom: 18px;
+    font-size: 8.5pt;
+    color: #243b42;
+  }
+  .meta-strip span strong { color: #073651; }
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #d0dde0;
+    padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  .sec-num {
+    font-size: 11pt;
+    font-weight: 800;
+    color: #3db597;
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #073651;
+    margin: 0;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 10.2pt;
+    color: #073651;
+    margin: 12px 0 4px 0;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 8px 0; }
+  .callout {
+    background: #f2fafc;
+    border-left: 3px solid #3db597;
+    padding: 10px 12px;
+    margin: 10px 0 12px 0;
+    font-size: 9.5pt;
+    color: #073651;
+    page-break-inside: avoid;
+  }
+  .callout .cite {
+    display: block;
+    margin-top: 4px;
+    font-size: 8pt;
+    color: #4a6369;
+    font-weight: 600;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 8.7pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cfdce0;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #073651;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 8.3pt;
+    letter-spacing: 0.02em;
+  }
+  tr:nth-child(even) td { background: #f8fbfc; }
+  ul, ol { margin: 4px 0 10px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+  code {
+    font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+    font-size: 8.3pt;
+    background: #eef5f7;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #073651;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge-live { background: #dcfce7; color: #166534; }
+  .badge-flight { background: #fef3c7; color: #92400e; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+  }
+  .kpi {
+    border: 1px solid #cfdce0;
+    border-top: 3px solid #3db597;
+    padding: 8px;
+    background: #ffffff;
+  }
+  .kpi .val { font-size: 13pt; font-weight: 800; color: #073651; font-variant-numeric: tabular-nums; }
+  .kpi .lbl { font-size: 7.8pt; color: #4a6369; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+  <div class="kicker">ENGINEERING BRIEFING · INTERNAL &amp; DILIGENCE BASELINE</div>
+  <h1>Wumi Health: what we're building, and how it's actually built</h1>
+  <p class="subtitle">A multi-sided digital health platform for Pakistan — patients, doctors, nurses, receptionists, labs, pharmacies, and facility admins on one consent-governed record, anchored to the patient's CNIC. This is a full-stack walkthrough of the architecture, live production surfaces, verification gates, and the exact delta from our July/August 2026 mobile-only baseline.</p>
+
+  <div class="meta-strip">
+    <span><strong>Entity:</strong> Wumi Health (Private) Limited (SECP No. 0302633)</span>
+    <span><strong>As of:</strong> 2026-12-01</span>
+    <span><strong>Surfaces:</strong> Web Marketing + Web Clinic OS + Patient Web Portal + Flutter Mobile + Supabase Core</span>
+    <span><strong>CI Status:</strong> All 3 Repos Green</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">111 / 1,853</div><div class="lbl">pgTAP Files / DB Assertions PASS</div></div>
+    <div class="kpi"><div class="val">1,034</div><div class="lbl">Flutter Tests PASS (0 Analyze Issues)</div></div>
+    <div class="kpi"><div class="val">200 / 200</div><div class="lbl">Playwright E2E + axe WCAG 2.2 AA</div></div>
+    <div class="kpi"><div class="val">40 / 26</div><div class="lbl">RLS Tables / Immutable Audit Tables</div></div>
+  </div>
+
+  <div class="sec-header"><span class="sec-num">01</span><h2>The idea in one sentence &amp; architectural thesis</h2></div>
+  <div class="callout">
+    "Every clinical interaction — a visit, a test result, a prescription — is captured once in a structured, consent-governed record that belongs to the patient and is reusable by every authorized provider, anywhere."
+    <span class="cite">PROJECT.md — Core Value Statement</span>
+  </div>
+  <p>Pakistani healthcare data is fragmented: records live in whichever clinic created them, on paper or in isolated local silos. Wumi Health puts one lifelong record under the patient's control, retrievable by any authorized clinician via a scannable QR health card or CNIC lookup.</p>
+  <p>The single most load-bearing design rule in the codebase is the strict separation between what the UI shows and what the database allows: <strong>every actor (Web Clinic OS, Patient Web Portal, Flutter Mobile) is a projection over one shared clinical core in PostgreSQL</strong>, never a parallel schema. Authorization, consent, and immutable audit live inside the database substrate.</p>
+
+  <div class="sec-header"><span class="sec-num">02</span><h2>Evolution &amp; Delta: Jul/Aug 2026 Mobile-Only vs. Dec 2026 Full-Stack</h2></div>
+  <p>In the original July/August 2026 Stack Briefing, Wumi Health existed primarily as a <strong>Supabase backend + Flutter mobile application</strong> (6 of 13 phases closed, 748 DB assertions). Between August and December 2026, the platform expanded into a complete, production-deployed, multi-surface Health OS:</p>
+  <table>
+    <tr><th>Dimension</th><th>Old Briefing (Jul/Aug 2026)</th><th>Current State (2026-12-01)</th></tr>
+    <tr><td><strong>Product Surfaces</strong></td><td>Flutter Mobile App only</td><td><strong>4 Live Surfaces:</strong> Marketing Site (<code>wumihealth.com</code>), Web Clinic Workstation (<code>app.wumihealth.com</code>, 50 pages), 11-route Patient Web Portal (<code>/patient/*</code>), and 25-module Flutter Mobile App</td></tr>
+    <tr><td><strong>Database Verification</strong></td><td>748 pgTAP assertions passing</td><td><strong>111 pgTAP files / 1,853 assertions PASS</strong> (+147% increase), including consent scoping, break-glass, lab TAT, pharmacy hard-stop, settlement batches, longitudinal timeline, and role analytics</td></tr>
+    <tr><td><strong>Web &amp; E2E Testing</strong></td><td>None (Webapp did not exist)</td><td><strong>200/200 Playwright E2E PASS</strong>, 41/41 unit tests, 0 <code>axe-core</code> WCAG 2.2 AA violations across all 4 themes, 0 React hydration errors, 0/77 oversized client bundles</td></tr>
+    <tr><td><strong>Flutter Mobile</strong></td><td>Early vertical screens</td><td><strong>25 feature modules</strong> audited &amp; upgraded for 100% Web↔Mobile parity, <strong>1,034 Flutter tests PASS</strong>, <code>flutter analyze</code> 0 issues</td></tr>
+    <tr><td><strong>Clinical Safety &amp; Rails</strong></td><td>Design / early schema</td><td><strong>Live in Web &amp; DB:</strong> Critical Lab Escalation + SLA TAT + 1-click Ack; Pharmacy Contraindicated Hard-Stop + 2-step override; Wumi Rails 2.5% daily settlement batches (<code>STL-YYYY-MM-DD</code>) + CSV/A4 print</td></tr>
+    <tr><td><strong>Brand, Themes &amp; Auth</strong></td><td>Basic mobile UI</td><td>Official Wumi W mark, 4-theme engine (Lagoon Ink, Clinic Paper, Sky Clinical, Teal·Navy·Gold), WebGL2 <code>FRAG_AURORA</code> auth shader, live Demo Authenticator TOTP, cross-subdomain Dark/Light handoff</td></tr>
+    <tr><td><strong>Governance &amp; CI</strong></td><td>Manual checks</td><td>Permanent UI/UX/Parity Constitution (<code>07-UI-UX-BRAND-MOTION-AND-PARITY-RULES.md</code>) enforced in CI via <code>check-brand-and-ui-rules.mjs</code>, <code>check_ui_rules.sh</code>, PHI-log lint, and secret scan</td></tr>
+  </table>
+
+  <div class="sec-header"><span class="sec-num">03</span><h2>Multi-Repo &amp; Production Infrastructure Topology</h2></div>
+  <table>
+    <tr><th>Repository</th><th>Tech Stack</th><th>Deployment &amp; Verification</th></tr>
+    <tr><td><code>Ayazx/wumi-health-launchpad</code></td><td>React, Vite, Tailwind v3, shadcn/ui, WebGL2 (<code>FRAG_AURORA</code>)</td><td><span class="badge badge-live">Live</span> <code>https://wumihealth.com</code> (Vercel + Cloudflare DNS). SHA-256 freeze-sealed; <code>/login</code> redirects <code>307</code> to <code>app.wumihealth.com/login</code> with Dark/Light theme handoff.</td></tr>
+    <tr><td><code>Ayazx/WUMI-Platform</code><br>(<code>apps/hospital-web</code>)</td><td>Next.js (Webpack build), React 19, TypeScript, Tailwind, Lucide, 4-Theme CSS Variables</td><td><span class="badge badge-live">Live</span> <code>https://app.wumihealth.com</code> (Vercel TLS, HSTS). 50/50 pages compiled, 380 PHI-clean files, 200/200 Playwright E2E + axe WCAG 2.2 AA.</td></tr>
+    <tr><td><code>Ayazx/WUMI-V1.01</code><br>(<code>wumi-health/</code>)</td><td>Supabase PostgreSQL, pgTAP, Flutter / Dart (25 modules, <code>fl_chart</code>, <code>WumiMotion</code>)</td><td><span class="badge badge-live">CI Green</span> 111 pgTAP files / 1,853 assertions PASS; 1,034 Flutter tests PASS; <code>flutter analyze</code> 0 issues.</td></tr>
+  </table>
+
+  <div class="sec-header"><span class="sec-num">04</span><h2>Database, Security &amp; Privacy Substrate (Supabase PostgreSQL)</h2></div>
+  <ul>
+    <li><strong>Row-Level Security (RLS):</strong> 40 tables under strict PostgreSQL RLS. Zero-leak authority-first <code>VOLATILE SECURITY DEFINER</code> RPCs with <code>SET search_path = ''</code> and direct <code>authz.rate_limit(...)</code> enforcement.</li>
+    <li><strong>Immutable Audit Trail:</strong> 26 tables with append-only, immutable audit logging (AUDIT-02 bracket) covering every clinical read, consent change, break-glass event, lab release, and pharmacy dispense.</li>
+    <li><strong>Encryption at Rest:</strong> Free-text PHI is encrypted at rest inside the database; non-PHI logging is enforced across 380+ frontend files via automated lint rules.</li>
+    <li><strong>CNIC-Anchored Identity &amp; QR Card:</strong> Patients are anchored to their national CNIC with a scannable QR health card and copyable App ID.</li>
+    <li><strong>Consent Engine:</strong> Category-scoped consent (<em>"The patient decides who sees what. Denial always wins."</em>) with <code>api_request_consent</code> and fail-closed middleware/layout isolation on the Patient Web Portal.</li>
+    <li><strong>Emergency Break-Glass:</strong> Clinicians on locked records can trigger <code>api_break_glass_access</code> only with a mandatory ≥15-character clinical justification, step-up password verification, and automatic routing to the Break-Glass Review Queue (<code>/operations</code>).</li>
+  </ul>
+
+  <div class="sec-header"><span class="sec-num">05</span><h2>Clinical Workstation &amp; Patient Portal Capabilities</h2></div>
+  <ul>
+    <li><strong>Role-Adaptive Analytics (<code>/dashboard</code>):</strong> Powered by <code>20261202000215_role_and_patient_analytics.sql</code> (<code>api_get_role_analytics</code>, <code>api_get_patient_health_analytics</code>, <code>api_get_platform_analytics</code>) with <code>7D/14D/30D/90D</code> interactive charts for Clinic Admin, Doctor, Lab, Pharmacy, Nurse, Super Admin, and Patient.</li>
+    <li><strong>Longitudinal Patient Timeline (<code>/patients/[id]</code>):</strong> Filterable rail (<code>All / Encounters / Vitals / Labs / Rx / Consent</code>) backed by <code>api_get_patient_longitudinal_timeline</code>, pure-SVG <code>VitalsTrendStrip</code> (BP, HR, SpO₂, Temp), and 1-click <code>SoapQuickFill</code> templates.</li>
+    <li><strong>Critical Lab Escalation (<code>/lab</code>, <code>/lab/[orderId]</code>):</strong> SLA turnaround-time (TAT) tracking, critical/priority row highlights, and <code>critical-ack-banner.tsx</code> requiring 1-click acknowledgment before step-up password release.</li>
+    <li><strong>Pharmacy Safety-Hold Workbench (<code>/pharmacy</code>):</strong> Clinical Safety Posture banner, <code>CLINICAL HARD-STOP · DISPENSE BLOCKED</code> cards for contraindicated interactions, and 2-step Major Interaction override checklist with step-up password gate.</li>
+    <li><strong>Wumi Rails &amp; Billing (<code>/rails</code>, <code>/billing</code>):</strong> Daily Settlement Batches (<code>STL-YYYY-MM-DD</code>) tracking Gross Collections, 2.5% Wumi Rails Fee, Net Clinic Payout, Reconciliation Status, non-PHI RFC-4180 CSV export, and <code>@media print</code> A4 statements.</li>
+    <li><strong>Patient Web Portal (<code>/patient/*</code>):</strong> Complete 11-route patient portal including dynamic FHIR R4 export (<code>/api/patients/me/export</code>), consent management, and longitudinal record access.</li>
+  </ul>
+
+  <div class="sec-header"><span class="sec-num">06</span><h2>Honest Read: Known Constraints &amp; Pending Actions</h2></div>
+  <ul>
+    <li><strong>Hosted DB Push:</strong> Local Supabase &amp; CI are 100% green; <code>npx supabase db push</code> is pending to publish migrations <code>0209</code>–<code>0215</code> to the hosted Supabase project backing <code>app.wumihealth.com</code>.</li>
+    <li><strong>Research &amp; De-Identification (Design-Only):</strong> Automated de-identification and clinical AI intelligence pipelines are part of the long-term thesis and are <strong>not yet built</strong>; no clinical data leaves the tenant.</li>
+    <li><strong>Corporate &amp; Security Housekeeping:</strong> Pending founder actions include credential rotation in <code>Users GW/Add new users.pdf</code>, Sep-2025 audit restatement ($0 equity vs. 51/49), and collecting 6 signed clinic pilot LOIs.</li>
+  </ul>
+
+</body>
+</html>

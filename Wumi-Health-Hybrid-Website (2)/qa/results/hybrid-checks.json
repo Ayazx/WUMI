@@ -1,0 +1,229 @@
+{
+  "base": "http://127.0.0.1:4103",
+  "when": "2026-12-03T19:17:20.529Z",
+  "passed": 44,
+  "failed": 0,
+  "outboundRequestsAborted": [],
+  "results": [
+    {
+      "name": "type 1440 /: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "The patient decides who sees what. Every look leaves a receipt. (11 words)"
+    },
+    {
+      "name": "type 1440 /security: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "Your record. Your permission. (4 words)"
+    },
+    {
+      "name": "type 1440 /about: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "A record that follows the patient. (6 words)"
+    },
+    {
+      "name": "type 1440 /contact: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "Tell us what you run. (5 words)"
+    },
+    {
+      "name": "type 1440 /request-demo: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "A clinic day in Wumi. (5 words)"
+    },
+    {
+      "name": "type 1440 /missing-page: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "Page not found. (3 words)"
+    },
+    {
+      "name": "type 1440: instant jump to the end and back never leaves hidden text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 1440: deep links land on readable text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 1440: Back restores a readable page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 1440: resize after fonts load keeps every word inside the page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 1440: masks leave room for ascenders and descenders",
+      "ok": true,
+      "detail": "tightest ink clearance 11 px; last word \"receipt.\" inside the page"
+    },
+    {
+      "name": "type 1440: rolling phrase changes on screen, pauses off screen, one spoken phrase",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 1440: verb marquee moves on screen, stops off screen, copies are silent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 390 /: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "The patient decides who sees what. Every look leaves a receipt. (11 words)"
+    },
+    {
+      "name": "type 390 /security: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "Your record. Your permission. (4 words)"
+    },
+    {
+      "name": "type 390 /about: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "A record that follows the patient. (6 words)"
+    },
+    {
+      "name": "type 390 /contact: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "Tell us what you run. (5 words)"
+    },
+    {
+      "name": "type 390 /request-demo: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "A clinic day in Wumi. (5 words)"
+    },
+    {
+      "name": "type 390 /missing-page: hidden start is detected, then every phrase settles",
+      "ok": true,
+      "detail": "Page not found. (3 words)"
+    },
+    {
+      "name": "type 390: instant jump to the end and back never leaves hidden text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 390: deep links land on readable text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 390: Back restores a readable page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 390: resize after fonts load keeps every word inside the page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 390: masks leave room for ascenders and descenders",
+      "ok": true,
+      "detail": "tightest ink clearance 7.7 px; last word \"receipt.\" inside the page"
+    },
+    {
+      "name": "type 390: rolling phrase changes on screen, pauses off screen, one spoken phrase",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type 390: verb marquee moves on screen, stops off screen, copies are silent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type: reduced motion shows the complete composition at once and nothing moves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type: without JavaScript every phrase is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "type: if the motion script fails to load, text appears by itself",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav 1440: Product link lands with the demo tabs below the sticky header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cta 1440: one filled request button per viewport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "faq 1440: questions open by pointer and keyboard, answers stay inside the page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "theme 1440: toggle switches and is remembered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav 390: Product link lands with the demo tabs below the sticky header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cta 390: one filled request button per viewport",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "faq 390: questions open by pointer and keyboard, answers stay inside the page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "theme 390: toggle switches and is remembered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard 1440: the first sixteen tab stops on every page show a focus indicator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "forms: contact validates, then prepares an email draft and sends nothing",
+      "ok": true,
+      "detail": "Your draft is ready. Open your email app to review and send it."
+    },
+    {
+      "name": "forms: request-demo on a preview host prepares a draft and says so",
+      "ok": true,
+      "detail": "Prepare walkthrough email↗ / This preview prepares an email draft. Open your email app to send the request."
+    },
+    {
+      "name": "forms: request-demo production path, success fixture",
+      "ok": true,
+      "detail": "Wumi received your request. The team can now contact you at fixture@example.test to arrange a time."
+    },
+    {
+      "name": "forms: request-demo production path, server failure fixture",
+      "ok": true,
+      "detail": "We couldn’t confirm receipt. Your details are still here. You can retry or email the draft to Wumi."
+    },
+    {
+      "name": "routes: aliases redirect, unknown paths get the custom 404 with a 404 status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "routes: sign-in links point at the clinic app and the 404 offers a way home",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

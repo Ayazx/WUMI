@@ -1,0 +1,21 @@
+{
+  "name": "wumi-intro-video",
+  "version": "1.0.0",
+  "description": "Wumi Health 60fps Studio Intro Film (Web Workstation + Mobile App)",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "render": "remotion render src/index.ts WumiIntro out/Wumi_Intro_2026.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.242",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.3"
+  }
+}

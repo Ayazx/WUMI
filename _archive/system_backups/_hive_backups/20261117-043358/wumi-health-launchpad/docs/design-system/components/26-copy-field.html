@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 26 CopyField</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 72px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── copy field ──────────────────────────────────
+   mono value in a hairline shell; copy button swaps
+   label to emerald check in place — no toast spam. */
+.copy { display: grid; gap: 22px; }
+.copy-field { display: grid; gap: 8px; }
+.copy-field .cap { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.shell {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  background: var(--card); border-radius: var(--radius-1); padding: 5px 5px 5px 16px;
+  box-shadow: var(--shadow-tight);
+  transition: box-shadow .18s var(--ease);
+}
+.shell:focus-within { box-shadow: var(--shadow-tight), 0 0 0 1.5px color-mix(in oklch, var(--emerald), transparent 30%), 0 0 0 5px color-mix(in oklch, var(--leaf), transparent 86%); }
+.val { font-family: var(--font-mono); font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .01em; padding: 12px 4px; }
+.val .dim { color: var(--muted); }
+.copybtn {
+  position: relative; overflow: hidden; border: 0; cursor: pointer; border-radius: var(--radius-1);
+  min-width: 88px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--ink); color: var(--paper); font: inherit; font-size: 13.5px; font-weight: 500;
+  box-shadow: 0 1px 2px rgba(10,10,10,.25);
+  transition: transform .15s var(--ease), background-color .2s var(--ease);
+}
+.copybtn:active { transform: scale(.98); }
+.copybtn:hover { background: color-mix(in oklch, var(--ink), var(--emerald) 22%); }
+.copybtn:focus-visible { outline: none; box-shadow: var(--focus); }
+/* label swap: copy → copied (emerald check draws once), reverts after 1.6s */
+.copybtn .check { width: 15px; height: 15px; }
+.copybtn .check path { stroke: var(--leaf); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; }
+.copybtn.done { background: var(--emerald); color: var(--paper); }
+.copybtn.done .check path { animation: ck .35s var(--ease) forwards; }
+@keyframes ck { to { stroke-dashoffset: 0; } }
+.note { font-size: 14px; color: var(--muted); max-width: 520px; }
+@media (prefers-reduced-motion: reduce) { .copybtn .check path { animation-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 26 · copy field</p>
+    <h1>Share a record, <em>without ceremony</em>.</h1>
+    <p class="lead">Consent-scoped record links in a mono shell. One press copies; the button itself confirms — label swaps, check draws, reverts. No toast stack, no interruption.</p>
+  </header>
+
+  <div class="copy">
+    <div class="copy-field">
+      <span class="cap">Patient record — consent-scoped link</span>
+      <div class="shell">
+        <span class="val" id="v1">wumi.health/r/42201-…7-1<span class="dim">?scope=encounter&amp;exp=episode</span></span>
+        <button class="copybtn" data-val="wumi.health/r/42201-…7-1?scope=encounter&exp=episode"><span class="lbl">Copy link</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"></path></svg></button>
+      </div>
+    </div>
+
+    <div class="copy-field">
+      <span class="cap">Clinic handoff — QR deep-link</span>
+      <div class="shell">
+        <span class="val" id="v2">wumi.health/q/8f3a-91c0<span class="dim">?one-time</span></span>
+        <button class="copybtn" data-val="wumi.health/q/8f3a-91c0?one-time"><span class="lbl">Copy link</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"></path></svg></button>
+      </div>
+    </div>
+
+    <p class="note">Links carry their consent scope — what the recipient can see is decided by the ledger, not the URL. One-time links die on first scan; the QR chip on the patient's card stays authoritative.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  document.querySelectorAll('.copybtn').forEach(btn => {
+    const lbl = btn.querySelector('.lbl');
+    const base = lbl.textContent;
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.val); } catch { /* clipboard may need permission; the swap still communicates */ }
+      btn.classList.add('done');
+      lbl.textContent = 'Copied';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.classList.remove('done'); lbl.textContent = base; }, 1600);
+    });
+  });
+})();
+</script>
+</body>
+</html>

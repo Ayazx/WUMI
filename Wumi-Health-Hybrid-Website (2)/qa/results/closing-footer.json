@@ -1,0 +1,22 @@
+{
+  "hybrid 1440x900": {
+    "closing": 292.8,
+    "footer": 108,
+    "sum": 400.8
+  },
+  "hybrid 390x844": {
+    "closing": 323.4,
+    "footer": 200,
+    "sum": 523.4
+  },
+  "refined 1440x900": {
+    "closing": 388.9,
+    "footer": 108,
+    "sum": 496.9
+  },
+  "refined 390x844": {
+    "closing": 456.1,
+    "footer": 200,
+    "sum": 656.1
+  }
+}

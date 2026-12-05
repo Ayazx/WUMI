@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 39 Link Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(680px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 540px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+.rows { border-top: 1px solid var(--hairline); display: grid; }
+.row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 20px 4px; border-bottom: 1px solid var(--hairline); align-items: baseline; }
+.row .lbl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ── link set ─────────────────────────────────────
+   emerald links with underline-draw hover (ink stays
+   for plain text); external links carry a mono arrow
+   that slides out; visited keeps emerald (no purple). */
+a.lnk { color: var(--emerald); text-decoration: none; font-weight: 500; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 0% 1.5px; background-position: 0 100%; transition: background-size .28s var(--ease); padding-bottom: 1px; }
+a.lnk:hover { background-size: 100% 1.5px; }
+a.lnk:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
+a.lnk.plain { color: var(--ink); font-weight: 700; }
+.ext { display: inline-flex; align-items: center; gap: 5px; }
+.ext svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; transform: translate(-3px, 3px); opacity: 0; transition: transform .25s var(--ease), opacity .25s var(--ease); }
+.ext:hover svg, .ext:focus-visible svg { transform: none; opacity: 1; }
+.quiet { color: var(--muted); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; transition: color .18s, text-decoration-color .18s; }
+.quiet:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.quiet:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 39 · link set</p>
+    <h1>Departure points, <em>underlined</em>.</h1>
+    <p class="lead">The link grammar: emerald by default with a drawn underline on hover; plain-text links stay ink; external links gain a mono arrow that arrives on hover. Visited never goes purple — trust doesn't fade.</p>
+  </header>
+
+  <div class="rows">
+    <div class="row"><span class="lbl">Inline</span><span>Records stay under the patient's hand — <a class="lnk" href="#">consent is the product</a>, not a checkbox. Denial always wins.</span></div>
+    <div class="row"><span class="lbl">Emphasis</span><span>The clinic keeps <a class="lnk plain" href="#">a paper trail with teeth</a> — hash-chained and append-only.</span></div>
+    <div class="row"><span class="lbl">External</span><span>Partners publish via the rails — <a class="lnk ext" href="#">Aga Khan Labs<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a></span></div>
+    <div class="row"><span class="lbl">Quiet</span><span>Footnotes and legalese use <a class="quiet" href="#">the quiet link</a> — muted, underlined hairline, ink on approach.</span></div>
+  </div>
+</main>
+</body>
+</html>

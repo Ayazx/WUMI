@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/theme.js"></script>
+  <title>Security — Wumi Health</title>
+  <meta name="description" content="See how scoped access works in Wumi. Try an ordinary consent decision, inspect a sample audit chain, and learn how emergency access and the Privacy Vault differ.">
+  <link rel="canonical" href="https://wumihealth.com/security">
+  <meta name="theme-color" content="#0b0d0e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wumi Health">
+  <meta property="og:url" content="https://wumihealth.com/security">
+  <meta property="og:title" content="Security — Wumi Health">
+  <meta property="og:description" content="Follow a consent decision from request to receipt.">
+  <meta property="og:image" content="https://wumihealth.com/og-security.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/type-motion.js" as="script">
+  <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/assets/consent-demo.css">
+  <link rel="stylesheet" href="/assets/security-polish.css">
+  <link rel="stylesheet" href="/assets/type-motion.css">
+  <link rel="stylesheet" href="/assets/shell.css">
+  <script src="/assets/shell.js" defer></script>
+  <script defer src="/assets/type-motion.js"></script>
+  <script src="/assets/consent-demo.js" defer></script>
+  <script src="/assets/security-polish.js" defer></script>
+  <script src="/assets/view-motion.js" defer></script>
+</head>
+<body class="security-page">
+<header data-wumi-header></header>
+<main id="main-content" tabindex="-1">
+  <section class="sp-hero">
+    <div class="sp-wrap sp-hero-grid">
+      <div class="sp-intro" data-entry>
+        <h1 data-words>Your record.<br><em>Your permission.</em></h1>
+        <p data-rise>When a clinic asks to read part of your record, Wumi’s database checks who is asking, what they need, and which access rule applies.</p>
+        <div class="sp-links" data-rise><a class="sp-primary" href="#playground" data-primary-cta>Try a consent check <span aria-hidden="true">↓</span></a><a class="sp-text" href="#audit-chain">Inspect the audit sample <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="sp-evidence w-consent" aria-label="Example portal receipt for a permitted provider read">
+        <div class="wc-chrome"><div class="wc-identity"><img src="/assets/logo-mark.png" alt="" width="31" height="31"><span><b>WUMI</b><small>Patient portal</small></span></div><span class="wc-vault"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3-7 3v5c0 4.8 2.8 7.7 7 10 4.2-2.3 7-5.2 7-10V6z"/><path d="m8.7 11.8 2.2 2.2 4.4-4.7"/></svg>Private Vault</span></div>
+        <figcaption><span>Who Viewed My Record</span><small>Static sample</small></figcaption>
+        <div class="sp-access-card">
+          <div class="sp-access-heading"><strong>Access receipts</strong><span>1 sample event</span></div>
+          <div class="sp-access-result"><span class="sp-access-type">Viewed signed lab reports</span><span class="wc-outcome wc-positive">Granted</span></div>
+          <dl class="sp-receipt-fields">
+            <div><dt>Actor &amp; role</dt><dd>Sample clinician</dd></div><div><dt>Facility</dt><dd>Sample clinic</dd></div>
+            <div><dt>Category</dt><dd>Labs</dd></div><div><dt>Access basis</dt><dd>Consent</dd></div>
+          </dl>
+          <div class="sp-access-foot"><span>Ordinary access</span><time>09:41:14</time></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section id="playground" class="sp-block">
+    <div class="sp-wrap sp-split">
+      <div class="sp-copy"><h2 data-masklines>Make the decision. <br>Then try the read.</h2><p data-rise>Pick a sample request, then approve or decline it. Try a provider read to see what that decision permits. A refused read opens nothing and leaves no receipt.</p><p class="sp-fine">This example runs in your browser with fictional records.</p></div>
+      <div class="sp-playground-frame" data-align-on-entry><div data-consent-demo="full"><div class="sp-static-sample"><strong>Pending consent request</strong><p>Sample clinic requests read-only access to signed lab reports for 7 days.</p><p>Enable JavaScript to approve or decline the request and try a provider read.</p></div></div></div>
+    </div>
+  </section>
+  <section id="audit-chain" class="sp-block sp-chain-section">
+    <div class="sp-wrap sp-split">
+      <div class="sp-copy"><h2 data-masklines>How hash-linking <br>shows an edit.</h2><p data-rise>Each entry in this sample stores a digest of its contents and the digest of the entry before it. Change one event and the digests stop matching.</p><p class="sp-fine">Verification runs in your browser. It checks these three fictional entries against a fixed SHA-256 chain head.</p><p class="sp-built"><strong>What is built today.</strong> Wumi’s audit log is append-only: no application role can change or delete an entry. Hash-linking like this sample is planned. It is not in the product yet.</p></div>
+      <div class="sp-chain" data-chain>
+        <div class="sp-chain-title"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m10 14 4-4m-6 6-1 1a4 4 0 0 1-5-6l5-5a4 4 0 0 1 6 0m-2 12a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-5l-1 1"/></svg>Sample audit chain</span><code>Illustration · SHA-256 · 3 entries</code></div>
+        <fieldset class="sp-samples"><legend>Choose a sample</legend><label><input type="radio" name="chain-sample" value="intact" checked>Intact sample</label><label><input type="radio" name="chain-sample" value="altered">Altered sample</label></fieldset>
+        <ol class="sp-entries" data-chain-entries></ol>
+        <div class="sp-chain-footer"><button type="button" data-chain-verify>Verify chain <span aria-hidden="true">→</span></button><p data-chain-status aria-live="polite" aria-atomic="true">Ready to verify.</p></div>
+        <div class="sp-static-sample" data-static-chain><ol><li><time>09:41:00</time> · Sample clinic requested a read.</li><li><time>09:41:09</time> · Sample patient granted access.</li><li><time>09:41:14</time> · Sample clinic read the report.</li></ol><p>Enable JavaScript to inspect and verify the sample.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="posture" class="sp-block">
+    <div class="sp-wrap">
+      <div class="sp-limits-heading"><h2 data-masklines>How Wumi handles access.</h2></div>
+      <dl class="sp-definitions">
+        <div data-wipe><dt>Ordinary grants</dt><dd>Patients can approve a facility or clinician for a particular scope. Revoking the grant ends access through that grant. Other authorized roles and care relationships have their own rules.</dd></div>
+        <div data-wipe><dt>Privacy Vault</dt><dd>Patients can protect individual encounters, lab results, and prescriptions. Protected items stay hidden from providers until the patient explicitly unlocks them, including during emergency access.</dd></div>
+        <div data-wipe><dt>Emergency access</dt><dd>Eligible staff must give a written reason for an emergency override that lasts one hour. The patient and the facility’s managers are notified, and someone other than the clinician must review the event.</dd></div>
+        <div data-wipe><dt>What is live</dt><dd><strong>Live</strong> runs on Wumi’s hosted workstation, which is invite-only and holds fictional data. <strong>In flight</strong> is built and tested, not yet released. No clinic uses Wumi with real patients yet. Clinic OS and its consent checks are Live. The patient portal, the patient app, the pharmacy inbox and the second-person review of emergency access are In flight.</dd></div>
+      </dl>
+      <a class="sp-text sp-contact" href="/contact">Ask about a security workflow <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer data-wumi-footer></footer>
+</body>
+</html>

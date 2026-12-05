@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wumi Health — Clinic Pilot Program Letter of Intent</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 296mm;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.1pt;
+      line-height: 1.4;
+      color: #111827;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .page {
+      width: 210mm;
+      height: 296mm;
+      /* Generous top space (40mm / ~1.6 in) so clinics can print directly on their pre-printed letterhead */
+      padding: 40mm 19mm 13mm 19mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letterhead-hint {
+      position: absolute;
+      top: 14mm;
+      left: 19mm;
+      right: 19mm;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 3mm;
+      text-align: center;
+      font-size: 7.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #0f2937;
+    }
+
+    .recipient {
+      font-size: 9.2pt;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+
+    .recipient strong {
+      color: #073651;
+      font-weight: 600;
+    }
+
+    .date-box {
+      text-align: right;
+      font-size: 9.2pt;
+      color: #1e293b;
+    }
+
+    .date-line {
+      display: inline-block;
+      min-width: 118px;
+      border-bottom: 1px solid #64748b;
+      padding-bottom: 1px;
+      margin-left: 4px;
+      color: #64748b;
+      font-size: 8.5pt;
+      text-align: center;
+    }
+
+    .subject {
+      background: #f4f8fa;
+      border-left: 3px solid #073651;
+      padding: 7px 11px;
+      margin-bottom: 11px;
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: #073651;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    .fill {
+      display: inline-block;
+      border-bottom: 1px solid #64748b;
+      min-width: 150px;
+      padding: 0 4px;
+      color: #64748b;
+      font-size: 8.8pt;
+      text-align: center;
+    }
+
+    .fill.wide {
+      min-width: 205px;
+    }
+
+    h2 {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #073651;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    .profile-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      margin-bottom: 9px;
+      font-size: 8.9pt;
+    }
+
+    .profile-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      vertical-align: middle;
+    }
+
+    .profile-table td.label {
+      width: 38%;
+      background: #f8fafc;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .profile-table td.value {
+      width: 62%;
+      color: #64748b;
+    }
+
+    ul.terms {
+      margin: 4px 0 8px 16px;
+      padding: 0;
+    }
+
+    ul.terms li {
+      margin-bottom: 4px;
+      color: #1f2937;
+    }
+
+    ul.terms li strong {
+      color: #0f172a;
+    }
+
+    .closing {
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sig-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 14px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .sig-fields {
+      flex: 1;
+      font-size: 8.9pt;
+      line-height: 1.65;
+    }
+
+    .sig-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .sig-label {
+      width: 122px;
+      font-weight: 600;
+      color: #334155;
+      flex-shrink: 0;
+    }
+
+    .sig-line {
+      flex: 1;
+      border-bottom: 1px solid #64748b;
+      height: 14px;
+      color: #64748b;
+      font-size: 8.2pt;
+      padding-left: 4px;
+    }
+
+    .stamp-box {
+      width: 54mm;
+      border: 1.25px dashed #94a3b8;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      color: #64748b;
+      font-size: 8pt;
+      background: #fafbfc;
+    }
+
+    .stamp-box strong {
+      color: #475569;
+      font-size: 8.3pt;
+      margin-bottom: 2px;
+    }
+
+    .footer-note {
+      margin-top: 6px;
+      font-size: 7.6pt;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="letterhead-hint">Print on Official Clinic Letterhead (Space Reserved Above)</div>
+
+    <div class="content">
+      <div class="meta-row">
+        <div class="recipient">
+          <strong>To:</strong> Wumi Health (Private) Limited<br />
+          Attn: Muhammed Musa (CEO) &amp; Dr. Ayaz Ahmed Awan (Co-Founder)<br />
+          Islamabad, Pakistan &nbsp;&bull;&nbsp; SECP Reg. No. 0302633
+        </div>
+        <div class="date-box">
+          <strong>Date:</strong> <span class="date-line">DD / MM / YYYY</span>
+        </div>
+      </div>
+
+      <div class="subject">
+        Subject: Letter of Intent &mdash; Participation in the Wumi Health Clinic Pilot Program
+      </div>
+
+      <p>Dear Wumi Health Team,</p>
+
+      <p>
+        This Letter of Intent (&ldquo;LOI&rdquo;) confirms the interest of
+        <span class="fill wide">Clinic / Hospital Name</span>, located at
+        <span class="fill wide">Clinic Address &amp; City</span>, in partnering with
+        <strong>Wumi Health (Private) Limited</strong> (&ldquo;Wumi&rdquo;) as a pilot clinic partner for the
+        <strong>Wumi Health Clinical Platform</strong> once the product is ready for pilot deployment and testing.
+      </p>
+
+      <h2>1. Pilot Program Scope &amp; Clinic Profile</h2>
+      <p>
+        Upon availability of the pilot build, our facility intends to participate in a structured pilot evaluation of
+        Wumi&rsquo;s clinic operating system and patient-held medical record workflows (including patient registration,
+        clinical encounters/EHR, diagnostics/prescription workflows, and consent-governed records).
+      </p>
+
+      <table class="profile-table">
+        <tr>
+          <td class="label">Clinic / Facility Name</td>
+          <td class="value">[Full legal or trading name of clinic]</td>
+        </tr>
+        <tr>
+          <td class="label">Healthcare Reg. / License No.</td>
+          <td class="value">[e.g., PHC / IHRA / SHCC No. or N/A]</td>
+        </tr>
+        <tr>
+          <td class="label">Practicing Physicians &amp; Staff</td>
+          <td class="value">[e.g., ___ Physicians, ___ Clinical / Front-Desk Staff]</td>
+        </tr>
+        <tr>
+          <td class="label">Estimated Monthly OPD Visits</td>
+          <td class="value">[e.g., _________ outpatient visits / month]</td>
+        </tr>
+        <tr>
+          <td class="label">Target Pilot Duration</td>
+          <td class="value">[ 60 Days &nbsp;/&nbsp; 90 Days ] from pilot onboarding date</td>
+        </tr>
+        <tr>
+          <td class="label">Primary Clinic Contact</td>
+          <td class="value">[Name, Role, Phone / WhatsApp, Email]</td>
+        </tr>
+      </table>
+
+      <h2>2. Mutual Intent During the Pilot</h2>
+      <ul class="terms">
+        <li>
+          <strong>Wumi&rsquo;s Role:</strong> Provide access to the pilot platform at <strong>no subscription fee</strong>
+          during the pilot period, support initial staff onboarding and training, and incorporate clinical workflow feedback.
+        </li>
+        <li>
+          <strong>Clinic&rsquo;s Role:</strong> Evaluate the platform in day-to-day outpatient workflows during the pilot
+          window, designate a point of contact, and share usability, reliability, and workflow observations with Wumi.
+        </li>
+      </ul>
+
+      <h2>3. Data Privacy &amp; Non-Binding Nature</h2>
+      <ul class="terms">
+        <li>
+          <strong>Patient Privacy &amp; Consent:</strong> Both parties acknowledge that any clinical or patient data
+          handled during the pilot will be governed by strict patient consent and applicable healthcare data-privacy
+          standards, to be detailed prior to pilot launch.
+        </li>
+        <li>
+          <strong>Non-Binding Intent:</strong> This LOI is an expression of good-faith intent to participate in pilot
+          testing and <strong>creates no binding financial obligation, exclusivity, or commercial commitment</strong> on
+          either party. Any commercial rollout will be governed by a separate definitive agreement after pilot evaluation.
+        </li>
+      </ul>
+
+      <p class="closing">
+        We look forward to collaborating with Wumi Health once the pilot build is ready.
+      </p>
+      <p style="margin-bottom: 2px;">Sincerely,</p>
+
+      <div class="sig-grid">
+        <div class="sig-fields">
+          <div class="sig-row">
+            <span class="sig-label">Signature:</span>
+            <span class="sig-line"></span>
+          </div>
+          <div class="sig-row">
+            <span class="sig-label">Full Name:</span>
+            <span class="sig-line">[Dr. / Mr. / Ms. Full Name]</span>
+          </div>
+          <div class="sig-row">
+            <span class="sig-label">Designation:</span>
+            <span class="sig-line">[Medical Director / Owner / Partner]</span>
+          </div>
+          <div class="sig-row">
+            <span class="sig-label">PM&amp;DC Reg. No.:</span>
+            <span class="sig-line">[If applicable]</span>
+          </div>
+          <div class="sig-row">
+            <span class="sig-label">Phone &amp; Email:</span>
+            <span class="sig-line">[Phone] &nbsp;|&nbsp; [Email]</span>
+          </div>
+          <div class="sig-row">
+            <span class="sig-label">Date:</span>
+            <span class="sig-line">[DD / MM / YYYY]</span>
+          </div>
+        </div>
+        <div class="stamp-box">
+          <strong>Official Clinic Stamp / Seal</strong>
+          <span>Affix clinic stamp here</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Wumi Health (Private) Limited &bull; Non-Binding Clinic Pilot Program Letter of Intent
+    </div>
+  </div>
+</body>
+</html>

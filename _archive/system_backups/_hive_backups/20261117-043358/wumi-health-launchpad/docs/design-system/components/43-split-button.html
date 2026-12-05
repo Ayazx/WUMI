@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 43 Split Button</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --shadow-pop: 0 0 0 1px rgba(10,10,10,.09), 0 4px 10px -2px rgba(10,10,10,.06), 0 12px 28px -6px rgba(10,10,10,.08), 0 32px 64px -16px rgba(10,10,10,.16);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(640px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 520px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+.row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 40px; }
+
+/* ── split button ─────────────────────────────────
+   primary act + secondary menu, divided by a paper
+   seam. Menu: arrow rotates open, list anchors under
+   the seam, Esc/outside-click close, arrows nav. */
+.split { display: inline-flex; border-radius: var(--radius-1); overflow: visible; position: relative; }
+.split .act {
+  border: 0; cursor: pointer; font: inherit; font-weight: 500; font-size: 15px;
+  padding: 13px 20px; background: var(--ink); color: var(--paper);
+  border-radius: var(--radius-1) 0 0 var(--radius-1);
+  transition: transform .14s var(--ease), background-color .2s;
+}
+.split .act:hover { background: color-mix(in oklch, var(--ink), var(--emerald) 22%); }
+.split .act:active { transform: scale(.98); }
+.split .act:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--paper), var(--focus); z-index: 1; }
+.split .more {
+  border: 0; cursor: pointer; width: 42px; display: grid; place-items: center;
+  background: var(--ink); color: var(--paper);
+  border-radius: 0 var(--radius-1) var(--radius-1) 0;
+  box-shadow: inset 1px 0 0 color-mix(in oklch, var(--paper), transparent 78%);
+  transition: background-color .2s;
+}
+.split .more:hover { background: color-mix(in oklch, var(--ink), var(--emerald) 22%); }
+.split .more:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--paper), var(--focus); z-index: 1; }
+.split .more svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.split.open .more svg { transform: rotate(180deg); }
+.menu {
+  position: absolute; top: calc(100% + 10px); right: 0; min-width: 250px; z-index: 20;
+  background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-pop); padding: 8px;
+  display: grid; opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top right;
+  pointer-events: none; transition: opacity .2s var(--ease), transform .28s var(--ease);
+}
+.split.open .menu { opacity: 1; transform: none; pointer-events: auto; }
+.menu button {
+  display: flex; align-items: center; gap: 10px; border: 0; background: transparent; cursor: pointer;
+  text-align: left; font: inherit; font-size: 14px; padding: 11px 12px; border-radius: var(--radius-1);
+  color: var(--ink); transition: background-color .15s;
+}
+.menu button:hover, .menu button:focus-visible { background: var(--editorial); outline: none; }
+.menu button .k { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.menu .danger { color: var(--alert); }
+@media (prefers-reduced-motion: reduce) { .menu, .split .more svg { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 43 · split button</p>
+    <h1>One act, <em>then options</em>.</h1>
+    <p class="lead">Primary action stays single-click; the seam holds secondary paths. Arrow flips open, arrows navigate, Esc and outside-click close.</p>
+  </header>
+
+  <div class="row">
+    <div class="split" id="split">
+      <button class="act">Publish result</button>
+      <button class="more" aria-haspopup="menu" aria-expanded="false" aria-label="More publish actions"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <div class="menu" role="menu" aria-label="Publish actions">
+        <button role="menuitem">Publish to record <span class="k">default</span></button>
+        <button role="menuitem">Publish + notify patient</button>
+        <button role="menuitem">Export PDF copy</button>
+        <button role="menuitem" class="danger">Recall published result</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const split = document.getElementById('split');
+  const more = split.querySelector('.more');
+  const items = [...split.querySelectorAll('.menu button')];
+  let openState = false, focusIdx = -1;
+
+  const open = () => { openState = true; split.classList.add('open'); more.setAttribute('aria-expanded', 'true'); focusIdx = -1; };
+  const close = (restore = true) => { openState = false; split.classList.remove('open'); more.setAttribute('aria-expanded', 'false'); if (restore) more.focus(); };
+  more.addEventListener('click', () => openState ? close() : open());
+
+  document.addEventListener('pointerdown', (e) => { if (openState && !split.contains(e.target)) close(false); });
+  split.addEventListener('keydown', (e) => {
+    if (!openState) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      focusIdx = e.key === 'ArrowDown' ? Math.min(items.length - 1, focusIdx + 1) : Math.max(0, focusIdx - 1);
+      items[focusIdx].focus();
+    } else if (e.key === 'Home') { e.preventDefault(); focusIdx = 0; items[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); focusIdx = items.length - 1; items[focusIdx].focus(); }
+  });
+  items.forEach(b => b.addEventListener('click', () => close(false)));
+})();
+</script>
+</body>
+</html>

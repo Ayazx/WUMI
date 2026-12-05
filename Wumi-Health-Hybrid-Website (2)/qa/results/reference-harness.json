@@ -1,0 +1,1289 @@
+{
+  "dist": "/home/user/work/hybrid/dist",
+  "fingerprint": "4fea45c026ace556861453a1a2fd1f53c5b461bcb2f8b4a30cd0f3691d95dc3b",
+  "productionFingerprint": "0548384ee0b013a14012bc38da6300d60b3b90e035a46477ed491f38e417b82d",
+  "profiles": {
+    "routes-320-light": {
+      "/": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 244,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/security": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/about": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/contact": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/request-demo": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/missing-page": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      }
+    },
+    "routes-320-dark": {
+      "/": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 244,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/security": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/about": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/contact": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/request-demo": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/missing-page": {
+        "ok": true,
+        "viewport": 320,
+        "footerPx": 245,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      }
+    },
+    "routes-390-light": {
+      "/": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 200,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/security": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/about": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/contact": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/request-demo": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/missing-page": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      }
+    },
+    "routes-390-dark": {
+      "/": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 200,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/security": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/about": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/contact": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/request-demo": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/missing-page": {
+        "ok": true,
+        "viewport": 390,
+        "footerPx": 201,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      }
+    },
+    "routes-768-light": {
+      "/": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 108,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/security": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/about": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/contact": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/request-demo": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/missing-page": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      }
+    },
+    "routes-768-dark": {
+      "/": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 108,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/security": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/about": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/contact": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/request-demo": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0.0002,
+        "wcag21AAFindings": 0
+      },
+      "/missing-page": {
+        "ok": true,
+        "viewport": 768,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      }
+    },
+    "routes-1440-light": {
+      "/": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 108,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/security": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/about": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/contact": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/request-demo": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0.0003,
+        "wcag21AAFindings": 0
+      },
+      "/missing-page": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      }
+    },
+    "routes-1440-dark": {
+      "/": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 108,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/security": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/about": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/contact": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      },
+      "/request-demo": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0.0003,
+        "wcag21AAFindings": 0
+      },
+      "/missing-page": {
+        "ok": true,
+        "viewport": 1440,
+        "footerPx": 109,
+        "initialLayoutShift": 0,
+        "wcag21AAFindings": 0
+      }
+    },
+    "flows-390-light-no-preference": {
+      "hero": {
+        "targetDriftPx": 0,
+        "distinctDecisionAndRead": true
+      },
+      "touchScrollPx": 200,
+      "rails": {
+        "check": "Matching grant found",
+        "read": "Diagnostics read recorded"
+      },
+      "workspaces": "doctor, patient, pharmacy claim and hold",
+      "mobileAccessHistory": {
+        "Views": 2,
+        "Changes": 2,
+        "Emergency": 0,
+        "All": 4
+      },
+      "securityReversibleVisual": {
+        "frame": [
+          "0.000",
+          "1.000",
+          "0.000"
+        ],
+        "chain": [
+          "0.000",
+          "1.000",
+          "0.000"
+        ]
+      },
+      "security": "scroll neutral; separate scopes, decision and read; deliberate verification of original and edited samples",
+      "about": "manual open and closed state preserved through entry, exit and reversals",
+      "deepLinkBack": "/security#playground"
+    },
+    "flows-390-light-reduce": {
+      "hero": {
+        "targetDriftPx": 0,
+        "distinctDecisionAndRead": true
+      },
+      "touchScrollPx": 259,
+      "rails": {
+        "check": "Matching grant found",
+        "read": "Diagnostics read recorded"
+      },
+      "workspaces": "doctor, patient, pharmacy claim and hold",
+      "mobileAccessHistory": {
+        "Views": 2,
+        "Changes": 2,
+        "Emergency": 0,
+        "All": 4
+      },
+      "securityReversibleVisual": {
+        "frame": [
+          "",
+          "",
+          ""
+        ],
+        "chain": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "security": "scroll neutral; separate scopes, decision and read; deliberate verification of original and edited samples",
+      "about": "manual open and closed state preserved through entry, exit and reversals",
+      "deepLinkBack": "/security#playground"
+    },
+    "flows-390-dark-no-preference": {
+      "hero": {
+        "targetDriftPx": 0,
+        "distinctDecisionAndRead": true
+      },
+      "touchScrollPx": 200,
+      "rails": {
+        "check": "Matching grant found",
+        "read": "Diagnostics read recorded"
+      },
+      "workspaces": "doctor, patient, pharmacy claim and hold",
+      "mobileAccessHistory": {
+        "Views": 2,
+        "Changes": 2,
+        "Emergency": 0,
+        "All": 4
+      },
+      "securityReversibleVisual": {
+        "frame": [
+          "0.000",
+          "1.000",
+          "0.000"
+        ],
+        "chain": [
+          "0.000",
+          "1.000",
+          "0.000"
+        ]
+      },
+      "security": "scroll neutral; separate scopes, decision and read; deliberate verification of original and edited samples",
+      "about": "manual open and closed state preserved through entry, exit and reversals",
+      "deepLinkBack": "/security#playground"
+    },
+    "flows-390-dark-reduce": {
+      "hero": {
+        "targetDriftPx": 0,
+        "distinctDecisionAndRead": true
+      },
+      "touchScrollPx": 255,
+      "rails": {
+        "check": "Matching grant found",
+        "read": "Diagnostics read recorded"
+      },
+      "workspaces": "doctor, patient, pharmacy claim and hold",
+      "mobileAccessHistory": {
+        "Views": 2,
+        "Changes": 2,
+        "Emergency": 0,
+        "All": 4
+      },
+      "securityReversibleVisual": {
+        "frame": [
+          "",
+          "",
+          ""
+        ],
+        "chain": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "security": "scroll neutral; separate scopes, decision and read; deliberate verification of original and edited samples",
+      "about": "manual open and closed state preserved through entry, exit and reversals",
+      "deepLinkBack": "/security#playground"
+    },
+    "flows-1440-light-no-preference": {
+      "hero": {
+        "targetDriftPx": 0.0,
+        "distinctDecisionAndRead": true
+      },
+      "rails": {
+        "check": "Matching grant found",
+        "read": "Diagnostics read recorded"
+      },
+      "workspaces": "doctor, patient, pharmacy claim and hold",
+      "mobileAccessHistory": {
+        "Views": 2,
+        "Changes": 2,
+        "Emergency": 0,
+        "All": 4
+      },
+      "securityReversibleVisual": {
+        "frame": [
+          "0.000",
+          "1.000",
+          "0.000"
+        ],
+        "chain": [
+          "0.000",
+          "1.000",
+          "0.000"
+        ]
+      },
+      "security": "scroll neutral; separate scopes, decision and read; deliberate verification of original and edited samples",
+      "about": "manual open and closed state preserved through entry, exit and reversals",
+      "deepLinkBack": "/security#playground"
+    },
+    "flows-1440-light-reduce": {
+      "hero": {
+        "targetDriftPx": 0.0,
+        "distinctDecisionAndRead": true
+      },
+      "rails": {
+        "check": "Matching grant found",
+        "read": "Diagnostics read recorded"
+      },
+      "workspaces": "doctor, patient, pharmacy claim and hold",
+      "mobileAccessHistory": {
+        "Views": 2,
+        "Changes": 2,
+        "Emergency": 0,
+        "All": 4
+      },
+      "securityReversibleVisual": {
+        "frame": [
+          "",
+          "",
+          ""
+        ],
+        "chain": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "security": "scroll neutral; separate scopes, decision and read; deliberate verification of original and edited samples",
+      "about": "manual open and closed state preserved through entry, exit and reversals",
+      "deepLinkBack": "/security#playground"
+    },
+    "flows-1440-dark-no-preference": {
+      "hero": {
+        "targetDriftPx": 0.0,
+        "distinctDecisionAndRead": true
+      },
+      "rails": {
+        "check": "Matching grant found",
+        "read": "Diagnostics read recorded"
+      },
+      "workspaces": "doctor, patient, pharmacy claim and hold",
+      "mobileAccessHistory": {
+        "Views": 2,
+        "Changes": 2,
+        "Emergency": 0,
+        "All": 4
+      },
+      "securityReversibleVisual": {
+        "frame": [
+          "0.000",
+          "1.000",
+          "0.000"
+        ],
+        "chain": [
+          "0.000",
+          "1.000",
+          "0.000"
+        ]
+      },
+      "security": "scroll neutral; separate scopes, decision and read; deliberate verification of original and edited samples",
+      "about": "manual open and closed state preserved through entry, exit and reversals",
+      "deepLinkBack": "/security#playground"
+    },
+    "flows-1440-dark-reduce": {
+      "hero": {
+        "targetDriftPx": 0.0,
+        "distinctDecisionAndRead": true
+      },
+      "rails": {
+        "check": "Matching grant found",
+        "read": "Diagnostics read recorded"
+      },
+      "workspaces": "doctor, patient, pharmacy claim and hold",
+      "mobileAccessHistory": {
+        "Views": 2,
+        "Changes": 2,
+        "Emergency": 0,
+        "All": 4
+      },
+      "securityReversibleVisual": {
+        "frame": [
+          "",
+          "",
+          ""
+        ],
+        "chain": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "security": "scroll neutral; separate scopes, decision and read; deliberate verification of original and edited samples",
+      "about": "manual open and closed state preserved through entry, exit and reversals",
+      "deepLinkBack": "/security#playground"
+    },
+    "zoom-light": {
+      "640-/": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/security": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/about": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/contact": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/request-demo": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/missing-page": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "768-/": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/security": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/about": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/contact": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/request-demo": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/missing-page": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "1440-/": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/security": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/about": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/contact": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/request-demo": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/missing-page": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      }
+    },
+    "zoom-dark": {
+      "640-/": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/security": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/about": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/contact": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/request-demo": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "640-/missing-page": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 320,
+        "dpr": 2
+      },
+      "768-/": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/security": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/about": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/contact": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/request-demo": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "768-/missing-page": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 384,
+        "dpr": 2
+      },
+      "1440-/": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/security": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/about": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/contact": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/request-demo": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      },
+      "1440-/missing-page": {
+        "ok": true,
+        "actualZoom": 2,
+        "cssWidth": 720,
+        "dpr": 2
+      }
+    },
+    "text-320-light": {
+      "/": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/security": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/about": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/contact": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/request-demo": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/missing-page": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      }
+    },
+    "text-320-dark": {
+      "/": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/security": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/about": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/contact": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/request-demo": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/missing-page": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 320,
+        "scrollWidth": 320,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      }
+    },
+    "text-390-light": {
+      "/": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/security": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/about": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/contact": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/request-demo": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/missing-page": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      }
+    },
+    "text-390-dark": {
+      "/": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/security": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/about": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/contact": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/request-demo": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/missing-page": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      }
+    },
+    "text-768-light": {
+      "/": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/security": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/about": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/contact": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/request-demo": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/missing-page": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      }
+    },
+    "text-768-dark": {
+      "/": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/security": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/about": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/contact": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/request-demo": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/missing-page": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 768,
+        "scrollWidth": 768,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      }
+    },
+    "text-1440-light": {
+      "/": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/security": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/about": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/contact": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/request-demo": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/missing-page": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      }
+    },
+    "text-1440-dark": {
+      "/": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/security": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/about": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/contact": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/request-demo": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      },
+      "/missing-page": {
+        "ok": true,
+        "actualScale": 2.0,
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "outside": [],
+        "clipped": [],
+        "specimenOverflow": []
+      }
+    }
+  },
+  "method": "Chromium, emulated viewports and touch. Native Chromium 200% default page zoom plus a separate simulated text-only stress probe.",
+  "chromium": "158.0.8127.36"
+}

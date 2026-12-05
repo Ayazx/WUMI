@@ -1,0 +1,16 @@
+run,phase,duration_ms,frames,p50_ms,p95_ms,max_ms,missed_60_hz_slots,long_tasks,events
+1,hover_enter,765.6,46,16.7,16.7,16.7,0,0,1
+1,sustained_circles,2634.9,158,16.7,16.7,16.8,0,0,150
+1,rapid_reversals,1898.1,113,16.7,16.8,33.3,1,0,108
+1,leave_reenter,1077.2,58,16.7,33.3,33.4,6,0,8
+1,stationary_scroll,1734.8,100,16.7,16.8,33.3,2,0,21
+2,hover_enter,766.8,46,16.7,16.7,16.8,0,0,1
+2,sustained_circles,2630.5,158,16.7,16.7,16.8,0,0,150
+2,rapid_reversals,1903.9,114,16.7,16.7,16.8,0,0,108
+2,leave_reenter,1072.0,64,16.7,16.7,16.8,0,0,8
+2,stationary_scroll,1691.4,101,16.7,16.7,33.3,1,0,21
+3,hover_enter,767.4,46,16.7,16.8,16.8,0,0,1
+3,sustained_circles,2630.6,158,16.7,16.7,16.8,0,0,150
+3,rapid_reversals,1898.5,113,16.7,16.7,16.8,0,0,108
+3,leave_reenter,1086.5,65,16.7,16.7,33.4,1,0,8
+3,stationary_scroll,1728.6,101,16.7,16.71,33.4,1,0,21

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 14 EditorialMarquee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 72px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── editorial marquee ─────────────────────────────
+   serif statements, hairline frame, mono separators.
+   rAF-driven: constant velocity, eases to a stop on hover,
+   resumes on leave. Scroll direction-velocity coupling:
+   page scroll nudges marquee speed (velocity-aware). */
+.marquee {
+  border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+  padding: 26px 0; overflow: hidden; position: relative;
+  cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+  transition: border-color .25s var(--ease);
+}
+.marquee.dragging { cursor: grabbing; }
+.marquee:hover { border-top-color: rgba(10,10,10,.2); border-bottom-color: rgba(10,10,10,.2); }
+.marquee-glide { display: flex; width: max-content; will-change: transform; }
+.mphrase { display: inline-flex; align-items: baseline; gap: 22px; padding-right: 22px; white-space: nowrap; }
+.mphrase b { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.5vw, 40px); line-height: 1; }
+.mphrase i { font-family: var(--font-display); font-style: italic; font-size: clamp(26px, 4.5vw, 40px); line-height: 1; color: var(--emerald); }
+.mphrase .sep { width: 7px; height: 7px; border-radius: 50%; background: var(--hairline); align-self: center; margin-top: 6px; transition: background-color .25s var(--ease); }
+.marquee:hover .mphrase .sep { background: var(--leaf); }
+
+.stage-note { margin-top: 48px; border-top: 1px solid var(--hairline); padding-top: 24px; }
+.stage-note p { color: var(--muted); font-size: 15px; max-width: 560px; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .marquee-glide { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 14 · editorial marquee</p>
+    <h1>Doctrine, <em>in motion</em>.</h1>
+    <p class="lead">Serif statements scroll at a constant editorial pace — hover to slow them, leave to resume. Page scroll couples into the speed: scroll down, the doctrine keeps pace with you.</p>
+  </header>
+
+  <div class="marquee" id="marquee" aria-label="Wumi doctrine">
+    <div class="marquee-glide" id="glide"></div>
+  </div>
+
+  <div class="stage-note">
+    <p>The five-line doctrine: one record, CNIC-anchored, consent-governed, immutable audit, patient-owned. Same words every render — no invented claims.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glide = document.getElementById('glide');
+  const marquee = document.getElementById('marquee');
+
+  const phrases = [
+    ['One', 'record'],
+    ['CNIC', 'anchored'],
+    ['Consent', 'governed'],
+    ['Immutable', 'audit'],
+    ['Patient', 'owned'],
+  ];
+  // build two identical halves for seamless wrap
+  const half = phrases.map(([a, b]) => `<span class="mphrase"><b>${a}</b><i>${b}</i><span class="sep"></span></span>`).join('');
+  glide.innerHTML = half + half;
+
+  if (reduced) return;
+
+  // velocity model: constant editorial pace; hover eases toward near-stop;
+  // held-drag scrubs directly with cursor and flings on release
+  let x = 0, vel = 0.6, targetVel = 0.6, halfW = 0, hover = false;
+  let dragging = false, lastPX = 0, fling = 0;
+  const measure = () => { halfW = glide.scrollWidth / 2; };
+  measure(); addEventListener('resize', measure);
+
+  marquee.addEventListener('pointerenter', () => hover = true);
+  marquee.addEventListener('pointerleave', () => hover = false);
+
+  marquee.addEventListener('pointerdown', (e) => {
+    dragging = true; hover = true; lastPX = e.clientX; fling = 0;
+    marquee.classList.add('dragging');
+    marquee.setPointerCapture(e.pointerId);
+  });
+  marquee.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastPX; lastPX = e.clientX;
+    x += dx; fling = dx;
+    if (x > 0) x -= halfW;
+    if (x <= -halfW) x += halfW;
+    glide.style.transform = `translateX(${x.toFixed(2)}px)`;
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    marquee.classList.remove('dragging');
+    vel = Math.max(-8, Math.min(8, fling)); // px/frame fling, decays via lerp
+  };
+  ['pointerup', 'pointercancel'].forEach(ev => marquee.addEventListener(ev, endDrag));
+
+  const tick = () => {
+    targetVel = hover && !dragging ? 0.08 : 0.6;
+    if (!dragging) {
+      vel += (targetVel - vel) * 0.06;
+      x -= vel;
+      if (x <= -halfW) x += halfW;
+      if (x > 0) x -= halfW;
+      glide.style.transform = `translateX(${x.toFixed(2)}px)`;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

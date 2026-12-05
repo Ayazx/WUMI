@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 34 AlertBanner Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a; --info: #0984e3; --alert: #c92028;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 540px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+.stack { display: grid; gap: 14px; }
+
+/* ── alert banners ────────────────────────────────
+   spec grammar: mechanisms, not alarm theater. The
+   color lives in a 3px left ridge + label only — the
+   body stays paper/ink. Dismissible ones collapse. */
+.alert {
+  display: grid; grid-template-columns: 3px auto minmax(0, 1fr) auto; gap: 16px; align-items: center;
+  padding: 16px 18px; border-radius: var(--radius-2);
+  background: var(--card); box-shadow: var(--shadow-tight);
+  overflow: hidden;
+}
+.alert::before { content: ""; width: 3px; height: 100%; border-radius: 3px; background: var(--tone, var(--emerald)); }
+.alert .glyph { width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--radius-1); background: color-mix(in oklch, var(--tone, var(--emerald)), transparent 88%); }
+.alert .glyph svg { width: 16px; height: 16px; stroke: var(--tone, var(--emerald)); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.alert .body b { display: block; font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.alert .body span { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.alert .body span code { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+.alert .dismiss { border: 0; background: transparent; cursor: pointer; width: 34px; height: 34px; border-radius: var(--radius-1); display: grid; place-items: center; color: var(--muted); transition: color .15s, background-color .15s; }
+.alert .dismiss:hover { color: var(--ink); background: color-mix(in oklch, var(--ink), transparent 94%); }
+.alert .dismiss svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.alert.tone-info { --tone: var(--info); }
+.alert.tone-warn { --tone: var(--ink); }
+.alert.tone-error { --tone: var(--alert); }
+/* error tone: glyph ring tightens — reads urgent without red paint everywhere */
+.alert.tone-error .glyph { box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--alert), transparent 40%); }
+.alert.hiding { opacity: 0; transform: translateX(14px); transition: opacity .28s var(--ease), transform .3s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .alert.hiding { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 34 · alert banners</p>
+    <h1>System speech, <em>measured</em>.</h1>
+    <p class="lead">Info, warning, and error carry a colored ridge and glyph — never a colored box. The body stays paper and ink because the message, not the paint, does the talking.</p>
+  </header>
+
+  <div class="stack" role="region" aria-label="Alert banner examples">
+    <div class="alert tone-info" role="status">
+      <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8v.01"></path></svg></div>
+      <div class="body"><b>Lab result published</b><span>Chemistry panel from Aga Khan Labs landed in the record — consent scope honored on arrival.</span></div>
+    </div>
+
+    <div class="alert tone-warn" role="alert">
+      <div class="glyph"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"></path><path d="M12 10v4m0 3v.01"></path></svg></div>
+      <div class="body"><b>Consent expires with this episode</b><span>Dr. A. Awan's grant ends at episode close. Renewal must be a fresh ledger entry.</span></div>
+      <button class="dismiss" aria-label="Dismiss alert"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </div>
+
+    <div class="alert tone-error" role="alert">
+      <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5m0 3v.01"></path></svg></div>
+      <div class="body"><b>Dispense blocked — interaction found</b><span>Fail-closed gate refused the pair. Denial recorded; prescriber notified. Nothing left the counter.</span></div>
+      <button class="dismiss" aria-label="Dismiss alert"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  document.querySelectorAll('.dismiss').forEach(b => b.addEventListener('click', () => {
+    const a = b.closest('.alert');
+    a.classList.add('hiding');
+    setTimeout(() => a.remove(), 320);
+  }));
+})();
+</script>
+</body>
+</html>

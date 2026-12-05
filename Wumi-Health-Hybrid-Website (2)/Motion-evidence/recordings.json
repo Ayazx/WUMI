@@ -1,0 +1,331 @@
+[
+  {
+    "file": "interactions/about-folder-desktop.mp4",
+    "scene": "About: the folder cover lifts on entry; a click opens it and the choice survives scrolling",
+    "view": "1440x900",
+    "seconds": 8.61,
+    "hybrid": {
+      "frames": 230,
+      "seconds": 8.61,
+      "fps": 26.7
+    }
+  },
+  {
+    "file": "interactions/about-folder-phone.mp4",
+    "scene": "About: the folder cover lifts on entry; a click opens it and the choice survives scrolling",
+    "view": "390x844",
+    "seconds": 9.32,
+    "hybrid": {
+      "frames": 246,
+      "seconds": 9.32,
+      "fps": 26.4
+    }
+  },
+  {
+    "file": "interactions/rails-denied-and-granted-desktop.mp4",
+    "scene": "Three rails, one loop: a denied request stops at the gate; a granted one records the read",
+    "view": "1440x900",
+    "seconds": 7.42,
+    "hybrid": {
+      "frames": 192,
+      "seconds": 7.42,
+      "fps": 25.9
+    }
+  },
+  {
+    "file": "interactions/rails-denied-and-granted-phone.mp4",
+    "scene": "Three rails, one loop: a denied request stops at the gate; a granted one records the read",
+    "view": "390x844",
+    "seconds": 8,
+    "hybrid": {
+      "frames": 225,
+      "seconds": 8,
+      "fps": 28.1
+    }
+  },
+  {
+    "file": "interactions/security-sequence-desktop.mp4",
+    "scene": "Security: the playground frame aligns on entry; decisions, reads and verification only on deliberate input",
+    "view": "1440x900",
+    "seconds": 13.13,
+    "hybrid": {
+      "frames": 384,
+      "seconds": 13.13,
+      "fps": 29.2
+    }
+  },
+  {
+    "file": "interactions/security-sequence-phone.mp4",
+    "scene": "Security: the playground frame aligns on entry; decisions, reads and verification only on deliberate input",
+    "view": "390x844",
+    "seconds": 11.12,
+    "hybrid": {
+      "frames": 323,
+      "seconds": 11.12,
+      "fps": 29.1
+    }
+  },
+  {
+    "file": "interactions/spiral-follows-pointer-desktop.mp4",
+    "scene": "Hero: the engraved spiral follows the pointer; the consent buttons stay still",
+    "view": "1440x900",
+    "seconds": 12.68,
+    "hybrid": {
+      "frames": 406,
+      "seconds": 12.68,
+      "fps": 32
+    }
+  },
+  {
+    "file": "text-effects/01-page-entry-headline-security-desktop.mp4",
+    "scene": "Page entry: headline rises word by word (45 ms a word, 0.55 s, 4 px blur)",
+    "view": "1440x900",
+    "seconds": 3.31,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/01-page-entry-headline-security-desktop-0.mp4",
+      "frames": 68,
+      "seconds": 3.31,
+      "fps": 20.5
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/01-page-entry-headline-security-desktop-1.mp4",
+      "frames": 48,
+      "seconds": 3.15,
+      "fps": 15.2
+    }
+  },
+  {
+    "file": "text-effects/01-page-entry-headline-security-phone.mp4",
+    "scene": "Page entry: headline rises word by word (45 ms a word, 0.55 s, 4 px blur)",
+    "view": "390x844",
+    "seconds": 3.26,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/01-page-entry-headline-security-phone-0.mp4",
+      "frames": 90,
+      "seconds": 3.23,
+      "fps": 27.8
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/01-page-entry-headline-security-phone-1.mp4",
+      "frames": 47,
+      "seconds": 3.26,
+      "fps": 14.4
+    }
+  },
+  {
+    "file": "text-effects/02-page-entry-headline-home-desktop.mp4",
+    "scene": "Home entry: the Offline build leaves its authored word rise at rest; the hybrid plays it (35 ms a word, 0.6 s)",
+    "view": "1440x900",
+    "seconds": 4.92,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/02-page-entry-headline-home-desktop-0.mp4",
+      "frames": 82,
+      "seconds": 4.92,
+      "fps": 16.7
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/02-page-entry-headline-home-desktop-1.mp4",
+      "frames": 153,
+      "seconds": 4.82,
+      "fps": 31.8
+    }
+  },
+  {
+    "file": "text-effects/02-page-entry-headline-home-phone.mp4",
+    "scene": "Home entry: the Offline build leaves its authored word rise at rest; the hybrid plays it (35 ms a word, 0.6 s)",
+    "view": "390x844",
+    "seconds": 4.98,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/02-page-entry-headline-home-phone-0.mp4",
+      "frames": 117,
+      "seconds": 4.98,
+      "fps": 23.5
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/02-page-entry-headline-home-phone-1.mp4",
+      "frames": 148,
+      "seconds": 4.28,
+      "fps": 34.6
+    }
+  },
+  {
+    "file": "text-effects/03-section-title-line-mask-desktop.mp4",
+    "scene": "Section title: line mask rise on scroll (0.6 s, expo-out)",
+    "view": "1440x900",
+    "seconds": 3.16,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/03-section-title-line-mask-desktop-0.mp4",
+      "frames": 61,
+      "seconds": 3.16,
+      "fps": 19.3
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/03-section-title-line-mask-desktop-1.mp4",
+      "frames": 45,
+      "seconds": 3.02,
+      "fps": 14.9
+    }
+  },
+  {
+    "file": "text-effects/03-section-title-line-mask-phone.mp4",
+    "scene": "Section title: line mask rise on scroll (0.6 s, expo-out)",
+    "view": "390x844",
+    "seconds": 3.27,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/03-section-title-line-mask-phone-0.mp4",
+      "frames": 53,
+      "seconds": 3.27,
+      "fps": 16.2
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/03-section-title-line-mask-phone-1.mp4",
+      "frames": 60,
+      "seconds": 3.26,
+      "fps": 18.4
+    }
+  },
+  {
+    "file": "text-effects/04-rolling-phrase-desktop.mp4",
+    "scene": "Thesis: rolling phrase (every 2.6 s). The hybrid keeps the box size and animates the outgoing phrase",
+    "view": "1440x900",
+    "seconds": 10.15,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/04-rolling-phrase-desktop-0.mp4",
+      "frames": 565,
+      "seconds": 10.15,
+      "fps": 55.7
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/04-rolling-phrase-desktop-1.mp4",
+      "frames": 154,
+      "seconds": 9.53,
+      "fps": 16.2
+    }
+  },
+  {
+    "file": "text-effects/04-rolling-phrase-phone.mp4",
+    "scene": "Thesis: rolling phrase (every 2.6 s). The hybrid keeps the box size and animates the outgoing phrase",
+    "view": "390x844",
+    "seconds": 8.88,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/04-rolling-phrase-phone-0.mp4",
+      "frames": 121,
+      "seconds": 8.88,
+      "fps": 13.6
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/04-rolling-phrase-phone-1.mp4",
+      "frames": 44,
+      "seconds": 8.88,
+      "fps": 5
+    }
+  },
+  {
+    "file": "text-effects/05-verb-marquee-desktop.mp4",
+    "scene": "Verb marquee: steady glide, faster while the page scrolls",
+    "view": "1440x900",
+    "seconds": 9.04,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/05-verb-marquee-desktop-0.mp4",
+      "frames": 96,
+      "seconds": 9.04,
+      "fps": 10.6
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/05-verb-marquee-desktop-1.mp4",
+      "frames": 273,
+      "seconds": 6.26,
+      "fps": 43.6
+    }
+  },
+  {
+    "file": "text-effects/05-verb-marquee-phone.mp4",
+    "scene": "Verb marquee: steady glide, faster while the page scrolls",
+    "view": "390x844",
+    "seconds": 6.28,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/05-verb-marquee-phone-0.mp4",
+      "frames": 137,
+      "seconds": 6.28,
+      "fps": 21.8
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/05-verb-marquee-phone-1.mp4",
+      "frames": 325,
+      "seconds": 6.26,
+      "fps": 51.9
+    }
+  },
+  {
+    "file": "text-effects/06-row-wipe-desktop.mp4",
+    "scene": "Rows wipe in from the left (0.6 s). Offline: problem rows on Home. Hybrid: the rules on Security",
+    "view": "1440x900",
+    "seconds": 8.2,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/06-row-wipe-desktop-0.mp4",
+      "frames": 92,
+      "seconds": 8.2,
+      "fps": 11.2
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/06-row-wipe-desktop-1.mp4",
+      "frames": 53,
+      "seconds": 3.02,
+      "fps": 17.6
+    }
+  },
+  {
+    "file": "text-effects/06-row-wipe-phone.mp4",
+    "scene": "Rows wipe in from the left (0.6 s). Offline: problem rows on Home. Hybrid: the rules on Security",
+    "view": "390x844",
+    "seconds": 3.98,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/06-row-wipe-phone-0.mp4",
+      "frames": 84,
+      "seconds": 3.98,
+      "fps": 21.1
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/06-row-wipe-phone-1.mp4",
+      "frames": 89,
+      "seconds": 3.36,
+      "fps": 26.5
+    }
+  },
+  {
+    "file": "text-effects/07-closing-title-desktop.mp4",
+    "scene": "Closing: \"Run one clinic on Wumi.\" line mask and 2 px rise of the lead and action",
+    "view": "1440x900",
+    "seconds": 4.27,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/07-closing-title-desktop-0.mp4",
+      "frames": 164,
+      "seconds": 4.27,
+      "fps": 38.4
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/07-closing-title-desktop-1.mp4",
+      "frames": 30,
+      "seconds": 2.5,
+      "fps": 12
+    }
+  },
+  {
+    "file": "text-effects/07-closing-title-phone.mp4",
+    "scene": "Closing: \"Run one clinic on Wumi.\" line mask and 2 px rise of the lead and action",
+    "view": "390x844",
+    "seconds": 3.97,
+    "original": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/07-closing-title-phone-0.mp4",
+      "frames": 199,
+      "seconds": 3.97,
+      "fps": 50.2
+    },
+    "hybrid": {
+      "file": "/home/user/work/deliver/Motion-evidence/.frames/07-closing-title-phone-1.mp4",
+      "frames": 35,
+      "seconds": 3.35,
+      "fps": 10.4
+    }
+  }
+]

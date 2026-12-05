@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi Health — Component Catalog (52)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* catalog chrome — token-only, zero hex */
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--canvas); color: var(--text);
+    font-family: var(--font-body); font-size: var(--body-size);
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--space-4); }
+  @media (min-width: 768px) { .wrap { padding: 0 var(--space-5); } }
+  @media (min-width: 1024px) { .wrap { padding: 0 var(--space-6); } }
+
+  header.cat { padding: var(--space-8) 0 var(--space-6); border-bottom: 1px solid var(--hairline); }
+  header.cat h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--h2-size); line-height: 1.12; text-wrap: balance; }
+  header.cat h1 .hot-word { font-style: italic; }
+  header.cat p { color: var(--text-muted); max-width: 65ch; margin-top: var(--space-3); }
+  .toc { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+  .toc a {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--hairline); border-radius: var(--radius-pill);
+  }
+  .toc a:hover { color: var(--text); border-color: var(--text-muted); }
+  .toc a:focus-visible { box-shadow: var(--focus-ring); outline: none; }
+
+  section.comp { padding: var(--space-7) 0; border-bottom: 1px solid var(--hairline); }
+  section.comp > .wrap > h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--h3-size); }
+  section.comp > .wrap > h2 .num { font-family: var(--font-mono); color: var(--text-muted); margin-right: var(--space-2); }
+  section.comp > .wrap > p.purpose { color: var(--text-muted); font-size: 14px; max-width: 65ch; margin: var(--space-2) 0 var(--space-4); }
+  section.comp > .wrap > p.dont { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--signal-alert); margin-top: var(--space-3); }
+
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+  .spec { border: 1px solid var(--hairline); border-radius: var(--radius-card); padding: var(--space-4); background: var(--surface); box-shadow: var(--lift-sm); }
+  .spec > .state {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.02em; text-transform: uppercase;
+    color: var(--text-muted); display: block; margin-bottom: var(--space-3);
+  }
+  .spec.na > .state { opacity: 0.5; }
+  .spec.na { opacity: 0.85; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); }
+  .band { background: var(--band); border-radius: var(--radius-card); padding: var(--space-4); }
+
+  /* ---- shared atoms (token-only) ---- */
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    font-family: var(--font-body); font-weight: 500; font-size: 14px;
+    padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline); background: transparent; color: var(--text);
+    cursor: pointer; transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+  .btn:hover { background: var(--surface2); }
+  .btn:active { transform: scale(var(--press-scale)); }
+  .btn:focus-visible { box-shadow: var(--focus-ring); outline: none; }
+  .btn.primary { background: var(--color-brand-core); color: var(--acid-ink); border-color: transparent; font-weight: 700; }
+  .btn.primary:hover { filter: brightness(0.96); }
+  .btn.ghost { border-color: transparent; }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+  .btn.lg { padding: var(--space-3) var(--space-5); font-size: 16px; }
+  .btn.sm { padding: var(--space-1) var(--space-3); font-size: 13px; }
+
+  .field { display: grid; gap: var(--space-1); }
+  .field label { font-size: 13px; font-weight: 500; }
+  .field .help { font-size: 12px; color: var(--text-muted); }
+  .field .err { font-size: 12px; color: var(--signal-alert); }
+  .field .ok { font-size: 12px; color: var(--color-brand-500); }
+  input[type="text"], input[type="password"], input[type="number"], input[type="search"], select, textarea {
+    font-family: var(--font-body); font-size: 16px; color: var(--text);
+    background: var(--surface2); border: 1px solid var(--hairline);
+    border-radius: var(--radius-1); padding: var(--space-2) var(--space-3);
+    transition: border-color var(--dur-fast) var(--ease);
+  }
+  input:hover, select:hover, textarea:hover { border-color: var(--text-muted); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { box-shadow: var(--focus-ring); outline: none; border-color: var(--color-brand-core); }
+  input:disabled { opacity: 0.5; }
+  input[aria-invalid="true"] { border-color: var(--signal-alert); }
+  ::placeholder { color: var(--text-muted); opacity: 1; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: var(--space-1);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em;
+    padding: 2px var(--space-2); border-radius: var(--radius-pill);
+    background: var(--chip); color: var(--text); border: 1px solid var(--hairline);
+  }
+  .dot { width: 6px; height: 6px; border-radius: var(--radius-pill); display: inline-block; }
+  .dot.live { background: var(--color-brand-500); }
+  .dot.flight { background: var(--text-muted); animation: pulse 2.4s var(--ease) infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .dot.flight { animation: none; } }
+
+  .status { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .muted { color: var(--text-muted); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); }
+  .kv dt { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); }
+  .kv dd { font-size: 14px; }
+
+  .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); padding: var(--space-4); box-shadow: var(--lift-sm); }
+  .card:hover { box-shadow: var(--lift-md); }
+
+  .spinner { width: 18px; height: 18px; border: 2px solid var(--hairline); border-top-color: var(--color-brand-500); border-radius: var(--radius-pill); animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .skel { height: 12px; border-radius: var(--radius-1); background: var(--surface2); }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-top-color: transparent; border-left-color: var(--color-brand-500); } }
+
+  .toast { display: flex; gap: var(--space-3); align-items: center; background: var(--surface2); border: 1px solid var(--hairline); border-radius: var(--radius-2); padding: var(--space-3) var(--space-4); font-size: 14px; }
+  .toast .t-ok { color: var(--color-brand-500); }
+  .toast .t-err { color: var(--signal-alert); }
+
+  table.q { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.q th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); text-align: left; padding: var(--space-2); border-bottom: 1px solid var(--hairline); }
+  table.q td { padding: var(--space-2); border-bottom: 1px solid var(--hairline); }
+  table.q tr:hover td { background: var(--surface2); }
+
+  .toggle { position: relative; width: 44px; height: 24px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); background: var(--surface2); display: inline-block; flex: none; }
+  .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: var(--radius-pill); background: var(--text-muted); transition: transform var(--dur-medium) var(--ease); }
+  .toggle[aria-checked="true"] { background: var(--color-brand-500); border-color: transparent; }
+  .toggle[aria-checked="true"]::after { transform: translateX(20px); background: var(--canvas); }
+  .toggle:focus-visible { box-shadow: var(--focus-ring); outline: none; }
+
+  .tabbar { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--hairline); }
+  .tabbar button { font: inherit; font-size: 14px; background: none; border: none; color: var(--text-muted); padding: var(--space-2) var(--space-3); cursor: pointer; border-bottom: 2px solid transparent; }
+  .tabbar button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--color-brand-500); }
+  .tabbar button:hover { color: var(--text); }
+  .tabbar button:focus-visible { box-shadow: var(--focus-ring); outline: none; border-radius: var(--radius-1); }
+
+  .crumbs { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .crumbs a { color: var(--text-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--text); text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--text); }
+
+  .alert { border: 1px solid var(--hairline); border-left: 3px solid var(--signal-info); border-radius: var(--radius-1); padding: var(--space-3) var(--space-4); font-size: 14px; }
+  .alert.warn { border-left-color: var(--signal-alert); }
+  .alert.info { border-left-color: var(--signal-info); }
+
+  .rail { position: relative; padding-left: var(--space-5); }
+  .rail::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background: var(--hairline); }
+  .rail li { position: relative; list-style: none; padding-bottom: var(--space-4); }
+  .rail li::before { content: ""; position: absolute; left: calc(-1 * var(--space-5) + 2px); top: 6px; width: 7px; height: 7px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--text-muted); }
+  .rail li.current::before { background: var(--color-brand-500); border-color: transparent; }
+</style>
+</head>
+<body>
+
+<header class="cat">
+  <div class="wrap">
+    <p class="mono muted">Wumi Health · design system · 52 components · seal rule enforced</p>
+    <h1>Component <span class="hot-word">catalog</span></h1>
+    <p>Every component in every state it owns. Interactive states are real CSS (:hover, :focus-visible, :active); specimen labels mark the rest so the catalog stays readable with JavaScript off. Tokens come from <span class="mono">tokens.css</span> — this page contains zero hex outside it.</p>
+    <nav class="toc" aria-label="Component index">
+      <a href="#c01">01 ledger</a><a href="#c02">02 cnic</a><a href="#c03">03 qr</a><a href="#c04">04 buttons</a><a href="#c05">05 loading</a><a href="#c06">06 dropdown</a><a href="#c07">07 avatars</a><a href="#c08">08 carousel</a><a href="#c09">09 stat-acid</a><a href="#c10">10 navbar</a><a href="#c11">11 queue</a><a href="#c12">12 modal-toast</a><a href="#c13">13 consent-toggle</a><a href="#c14">14 marquee</a><a href="#c15">15 proof</a><a href="#c16">16 roadmap</a><a href="#c17">17 rails</a><a href="#c18">18 scope</a><a href="#c19">19 audit-chain</a><a href="#c20">20 palette</a><a href="#c21">21 tooltip</a><a href="#c22">22 tabs</a><a href="#c23">23 accordion</a><a href="#c24">24 empty</a><a href="#c25">25 badges</a><a href="#c26">26 copy-field</a><a href="#c27">27 stepper</a><a href="#c28">28 breadcrumbs</a><a href="#c29">29 textarea</a><a href="#c30">30 select</a><a href="#c31">31 search</a><a href="#c32">32 checks</a><a href="#c33">33 number</a><a href="#c34">34 otp</a><a href="#c35">35 upload</a><a href="#c36">36 form-field</a><a href="#c37">37 drawer</a><a href="#c38">38 popover</a><a href="#c39">39 alert</a><a href="#c40">40 notifications</a><a href="#c41">41 foundations</a><a href="#c42">42 layout</a><a href="#c43">43 split-btn</a><a href="#c44">44 password</a><a href="#c45">45 combobox</a><a href="#c46">46 slider</a><a href="#c47">47 datepicker</a><a href="#c48">48 sidebar</a><a href="#c49">49 context-menu</a><a href="#c50">50 lightbox</a><a href="#c51">51 filter-chips</a><a href="#c52">52 frames</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<style>
+  /* ---- component-specific (token-only, no hex) ---- */
+  .ledger { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ledger th { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--hairline); }
+  .ledger td { padding: var(--space-3); border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  .ledger tr:last-child td { border-bottom: none; }
+  .ledger .ts { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .ledger .hash { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .ledger tr.updated td:first-child { box-shadow: inset 3px 0 0 var(--color-brand-500); }
+
+  .cnic { background: var(--surface2); border: 1px solid var(--hairline); border-radius: var(--radius-2); padding: var(--space-4); max-width: 360px; }
+  .cnic .num { font-family: var(--font-mono); font-size: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  .pin { display: flex; gap: var(--space-2); }
+  .pin span { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--text); }
+  .pin span.empty { background: transparent; border: 1px solid var(--hairline); }
+
+  .qr { width: 96px; height: 96px; border-radius: var(--radius-1); background: var(--canvas); color: var(--text); position: relative; flex: none;
+    background-image: radial-gradient(currentColor 1.2px, transparent 1.3px); background-size: 8px 8px; background-position: 2px 2px; }
+  .qr i { position: absolute; width: 24px; height: 24px; border: 4px solid currentColor; border-radius: 3px; }
+  .qr i:nth-child(1) { top: 6px; left: 6px; } .qr i:nth-child(2) { top: 6px; right: 6px; } .qr i:nth-child(3) { bottom: 6px; left: 6px; }
+
+  .carousel { display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-2); }
+  .carousel > * { scroll-snap-align: start; flex: none; }
+
+  .stat .big { font-family: var(--font-display); font-size: var(--display-size); line-height: 1; }
+  .stat .seal { color: var(--color-brand-core); }
+
+  .nav { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); }
+  .nav a { color: var(--text-muted); text-decoration: none; font-size: 14px; }
+  .nav a:hover, .nav a[aria-current] { color: var(--text); }
+  .nav a[aria-current] { font-weight: 500; }
+
+  .queue li { list-style: none; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--hairline); }
+  .queue li:last-child { border-bottom: none; }
+
+  .marquee { overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-card); padding: var(--space-3) 0; background: var(--surface); }
+  .marquee .track { display: flex; gap: var(--space-6); width: max-content; animation: marquee 30s linear infinite; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } }
+
+  .timeline { position: relative; padding-left: var(--space-6); }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 4px; bottom: 4px; width: 1px; background: var(--hairline); }
+  .timeline li { list-style: none; position: relative; padding-bottom: var(--space-5); }
+  .timeline li::before { content: ""; position: absolute; left: calc(-1 * var(--space-6) + 4px); top: 4px; width: 9px; height: 9px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--text-muted); }
+  .timeline li.done::before { background: var(--color-brand-500); border-color: transparent; }
+  .timeline .when { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+
+  .chain { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+  .chain .node { display: inline-flex; align-items: center; gap: var(--space-1); font-family: var(--font-mono); font-size: 11px; padding: var(--space-1) var(--space-2); border: 1px solid var(--hairline); border-radius: var(--radius-pill); }
+  .chain .link { color: var(--text-muted); }
+
+  .menu { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-1); box-shadow: var(--lift-md); padding: var(--space-1); min-width: 180px; }
+  .menu button { display: flex; width: 100%; text-align: left; font: inherit; font-size: 14px; background: none; border: none; color: var(--text); padding: var(--space-2) var(--space-3); border-radius: var(--radius-1); cursor: pointer; }
+  .menu button:hover, .menu button:focus-visible { background: var(--surface2); outline: none; }
+  .menu .sep { height: 1px; background: var(--hairline); margin: var(--space-1) var(--space-2); }
+  .menu button.danger { color: var(--signal-alert); }
+
+  .tipwrap { position: relative; display: inline-block; }
+  .tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--surface2); border: 1px solid var(--hairline); border-radius: var(--radius-1); padding: var(--space-1) var(--space-2); font-size: 12px; white-space: nowrap; box-shadow: var(--lift-sm); }
+  .tip::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--hairline); }
+
+  .steps { display: flex; align-items: center; gap: var(--space-2); }
+  .steps .n { width: 26px; height: 26px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--hairline); color: var(--text-muted); flex: none; }
+  .steps .n.active { background: var(--color-brand-core); color: var(--acid-ink); border-color: transparent; font-weight: 700; }
+  .steps .n.done { background: var(--color-brand-500); color: var(--acid-ink); border-color: transparent; }
+  .steps .bar { height: 1px; width: var(--space-6); background: var(--hairline); }
+
+  .otp { display: flex; gap: var(--space-2); }
+  .otp input { width: 44px; height: 52px; text-align: center; font-family: var(--font-mono); font-size: 20px; padding: 0; }
+
+  .drawer { width: 280px; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); box-shadow: var(--lift-md); padding: var(--space-4); }
+  .popover { position: relative; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-1); box-shadow: var(--lift-md); padding: var(--space-3); max-width: 280px; }
+  .popover::before { content: ""; position: absolute; top: -5px; left: var(--space-4); width: 8px; height: 8px; background: var(--surface); border-left: 1px solid var(--hairline); border-top: 1px solid var(--hairline); transform: rotate(45deg); }
+
+  .lightbox { position: relative; border-radius: var(--radius-card); padding: var(--space-6); background: var(--band); border: 1px solid var(--hairline); }
+  .lightbox .inner { background: var(--canvas); border-radius: var(--radius-1); padding: var(--space-5); text-align: center; }
+
+  input[type="range"] { accent-color: var(--color-brand-500); width: 100%; }
+  input[type="range"]:focus-visible { box-shadow: var(--focus-ring); outline: none; border-radius: var(--radius-pill); }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--color-brand-500); width: 18px; height: 18px; }
+  input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { box-shadow: var(--focus-ring); outline: none; border-radius: var(--radius-1); }
+  progress { accent-color: var(--color-brand-500); }
+
+  .sidebar { width: 220px; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); padding: var(--space-3); }
+  .sidebar a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-1); color: var(--text-muted); text-decoration: none; font-size: 14px; }
+  .sidebar a:hover { color: var(--text); background: var(--surface2); }
+  .sidebar a[aria-current] { color: var(--text); background: var(--surface2); font-weight: 500; }
+  .sidebar a:focus-visible { box-shadow: var(--focus-ring); outline: none; }
+
+  .avatar { width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--surface2); border: 1px solid var(--hairline); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); flex: none; }
+  .avatar.lg { width: 56px; height: 56px; font-size: 16px; }
+
+  .frame { border: 1px dashed var(--hairline); border-radius: var(--radius-1); padding: var(--space-3); font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.02em; }
+
+  .copyfield { display: flex; gap: var(--space-2); align-items: stretch; }
+  .copyfield code { font-family: var(--font-mono); font-size: 13px; background: var(--surface2); border: 1px solid var(--hairline); border-radius: var(--radius-1); padding: var(--space-2) var(--space-3); overflow-x: auto; }
+
+  .empty { text-align: center; padding: var(--space-7) var(--space-4); }
+  .empty .glyph { font-family: var(--font-display); font-style: italic; font-size: var(--h2-size); color: var(--text-muted); }
+</style>
+
+<!-- 01 · ledger -->
+<section class="comp" id="c01"><div class="wrap">
+  <h2><span class="num">01</span>Records <span class="hot-word">ledger</span></h2>
+  <p class="purpose">Immutable append-only log of record events. Tabular numerals; newest first; row tint marks entries changed since last visit.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <table class="ledger">
+        <thead><tr><th>Timestamp</th><th>Event</th><th>Actor</th><th>Ref</th></tr></thead>
+        <tbody>
+          <tr><td class="ts">2026-09-11 09:42 PKT</td><td>Lab result attached</td><td>Shifa Intl.</td><td class="hash">#a41f…9c2</td></tr>
+          <tr class="updated"><td class="ts">2026-09-11 08:15 PKT</td><td>Prescription issued</td><td>Dr. Raza</td><td class="hash">#a41e…8b1</td></tr>
+          <tr><td class="ts">2026-09-10 17:03 PKT</td><td>Record viewed</td><td>Patient</td><td class="hash">#a41d…7a0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="spec"><span class="state">loading (skeleton)</span>
+      <div class="skel" style="width:60%"></div><div class="skel" style="width:45%; margin-top:8px"></div><div class="skel" style="width:70%; margin-top:8px"></div>
+    </div>
+  </div>
+  <p class="dont">Do: never rewrite history. New events append; edits create new rows.</p>
+</div></section>
+
+<!-- 02 · CNIC + PIN -->
+<section class="comp" id="c02"><div class="wrap">
+  <h2><span class="num">02</span>CNIC <span class="hot-word">card</span></h2>
+  <p class="purpose">Primary identity field for Pakistani users. Format 61101-1234567-1, tabular mono, masked until "reveal".</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <div class="cnic"><div class="mono muted">National identity</div><div class="num">61101-1234567-1</div></div>
+    </div>
+    <div class="spec na"><span class="state">masked</span>
+      <div class="cnic"><div class="mono muted">National identity</div><div class="num">61101-•••••••-1</div></div>
+    </div>
+    <div class="spec"><span class="state">PIN entry (dots)</span>
+      <div class="field" style="max-width:220px"><label for="pin">Security PIN</label>
+        <div class="pin" aria-hidden="true"><span></span><span></span><span></span><span class="empty"></span><span class="empty"></span><span class="empty"></span></div>
+        <input id="pin" type="password" inputmode="numeric" maxlength="6" value="1234" aria-label="PIN, 4 of 6 entered">
+      </div>
+    </div>
+  </div>
+  <p class="dont">Do: never log or render full CNIC in analytics. Mask by default.</p>
+</div></section>
+
+<!-- 03 · QR -->
+<section class="comp" id="c03"><div class="wrap">
+  <h2><span class="num">03</span>QR <span class="hot-word">access</span></h2>
+  <p class="purpose">Offline handshake for clinic visits — patient shows QR, clinic scans, record access granted for one visit.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default (96px, quiet zone)</span>
+      <div class="qr" role="img" aria-label="Access QR code, valid for today's visit"><i></i><i></i><i></i></div>
+    </div>
+    <div class="spec"><span class="state">in context</span>
+      <div class="card" style="display:flex; gap:16px; align-items:center">
+        <div class="qr" role="img" aria-label="Access QR code"><i></i><i></i><i></i></div>
+        <div><strong>Shifa International</strong><div class="muted" style="font-size:13px">Show this at reception · expires 23:59 PKT</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="dont">Do: always keep quiet zone. Don't: print QR over imagery or gradients.</p>
+</div></section>
+
+<!-- 04 · buttons -->
+<section class="comp" id="c04"><div class="wrap">
+  <h2><span class="num">04</span>Buttons</h2>
+  <p class="purpose">Pill shape, calm hierarchy. One primary acid button per view (seal rule); everything else neutral or ghost.</p>
+  <div class="grid2">
+    <div class="spec"><span class="state">default</span><div class="row">
+      <button class="btn primary acid-block">Grant access</button>
+      <button class="btn">Revoke</button>
+      <button class="btn ghost">Cancel</button>
+    </div></div>
+    <div class="spec"><span class="state">hover + active (real CSS)</span><div class="row">
+      <button class="btn primary">Hover me</button>
+      <button class="btn">Press me</button>
+    </div></div>
+    <div class="spec"><span class="state">focus-visible (keyboard)</span><div class="row">
+      <button class="btn">Tab to me</button>
+      <button class="btn primary">Tab to me</button>
+    </div></div>
+    <div class="spec"><span class="state">disabled / sizes</span><div class="row">
+      <button class="btn primary" disabled>Disabled</button>
+      <button class="btn lg">Large</button>
+      <button class="btn sm">Small</button>
+    </div></div>
+  </div>
+  <p class="dont">Do: verb-first labels ("Grant access"). Don't: two primary buttons side by side.</p>
+</div></section>
+
+<!-- 05 · loading -->
+<section class="comp" id="c05"><div class="wrap">
+  <h2><span class="num">05</span>Loading <span class="hot-word">states</span></h2>
+  <p class="purpose">Skeletons over spinners for known layouts; spinner for unknown durations; honest progress bars for uploads.</p>
+  <div class="grid2">
+    <div class="spec"><span class="state">spinner</span><div class="row"><span class="spinner" role="status" aria-label="Loading"></span><span class="muted">Fetching records…</span></div></div>
+    <div class="spec"><span class="state">skeleton block</span><div><div class="skel" style="width:80%"></div><div class="skel" style="width:55%; margin-top:8px"></div></div></div>
+    <div class="spec"><span class="state">progress</span><label class="mono muted" for="up">Uploading scan</label><progress id="up" value="62" max="100">62%</progress></div>
+    <div class="spec na"><span class="state">reduced motion fallback</span><div class="row"><span class="spinner" role="status" aria-label="Loading"></span><span class="muted">Still loading (spinner freezes, stays visible)</span></div></div>
+  </div>
+</div></section>
+
+<!-- 06 · dropdown / menu -->
+<section class="comp" id="c06"><div class="wrap">
+  <h2><span class="num">06</span>Menu <span class="hot-word">dropdown</span></h2>
+  <p class="purpose">Record-scoped actions. Destructive last, separated.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default (shown statically)</span>
+      <div class="menu" role="menu" aria-label="Record actions">
+        <button role="menuitem">View details</button>
+        <button role="menuitem">Share with clinic</button>
+        <button role="menuitem">Download PDF</button>
+        <div class="sep" role="separator"></div>
+        <button role="menuitem" class="danger">Delete record</button>
+      </div>
+    </div>
+    <div class="spec"><span class="state">native select</span>
+      <div class="field" style="max-width:240px"><label for="sel">Blood type</label>
+        <select id="sel"><option>A+</option><option>B+</option><option>O+</option><option>AB+</option></select>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 07 · avatars -->
+<section class="comp" id="c07"><div class="wrap">
+  <h2><span class="num">07</span>Avatars</h2>
+  <p class="purpose">Initials by default — no photo uploads of minors. Size 36 / 56.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span><div class="row"><span class="avatar">AR</span><span class="avatar">HK</span><span class="avatar">MJ</span></div></div>
+    <div class="spec"><span class="state">large</span><div class="row"><span class="avatar lg">AR</span><span class="avatar lg">HK</span></div></div>
+  </div>
+</div></section>
+
+<!-- 08 · carousel -->
+<section class="comp" id="c08"><div class="wrap">
+  <h2><span class="num">08</span>Scan <span class="hot-word">carousel</span></h2>
+  <p class="purpose">Reports and scans in a swipeable strip. Scroll-snap; keyboard arrows work natively on scroll containers.</p>
+  <div class="carousel" aria-label="Recent scans">
+    <div class="card" style="width:220px"><div class="frame" style="height:110px; display:flex; align-items:center; justify-content:center">CT chest</div><strong>CT Chest</strong><div class="muted" style="font-size:13px">Sep 2026 · Shifa</div></div>
+    <div class="card" style="width:220px"><div class="frame" style="height:110px; display:flex; align-items:center; justify-content:center">CBC panel</div><strong>Blood panel</strong><div class="muted" style="font-size:13px">Aug 2026 · Aga Khan</div></div>
+    <div class="card" style="width:220px"><div class="frame" style="height:110px; display:flex; align-items:center; justify-content:center">X-ray</div><strong>X-ray wrist</strong><div class="muted" style="font-size:13px">Jun 2026 · PIMS</div></div>
+  </div>
+</div></section>
+
+<!-- 09 · stat-acid -->
+<section class="comp" id="c09"><div class="wrap">
+  <h2><span class="num">09</span>Stat with <span class="hot-word">acid</span> seal</h2>
+  <p class="purpose">The one number that matters per screen. Acid color marks it — the seal. Never two seals in one viewport.</p>
+  <div class="row">
+    <div class="spec"><span class="state">hero stat</span>
+      <div class="stat"><div class="big"><span class="seal">14</span></div><div class="muted">records under your control</div></div>
+    </div>
+    <div class="spec"><span class="state">inline count (no seal — plain)</span>
+      <div class="stat"><div class="big" style="font-size:32px">3</div><div class="muted">clinics with active access</div></div>
+    </div>
+  </div>
+  <p class="dont">Don't: acid on body text, chips, or two stats at once.</p>
+</div></section>
+
+<!-- 10 · navbar -->
+<section class="comp" id="c10"><div class="wrap">
+  <h2><span class="num">10</span>Nav bar</h2>
+  <p class="purpose">Flat, hairline-separated, no shadows at rest.</p>
+  <div class="nav">
+    <strong style="font-family:var(--font-display); font-style:italic; font-size:18px">wumi</strong>
+    <a href="#" aria-current="page">Records</a>
+    <a href="#">Access</a>
+    <a href="#">Consents</a>
+    <span style="flex:1"></span>
+    <span class="chip"><span class="dot live"></span>PIN active</span>
+  </div>
+</div></section>
+<!-- 11 · queue -->
+<section class="comp" id="c11"><div class="wrap">
+  <h2><span class="num">11</span>Access <span class="hot-word">queue</span></h2>
+  <p class="purpose">Pending access requests awaiting patient decision. First-run invariant: zero un-decided rows left behind after dismissal flow.</p>
+  <div class="row">
+    <div class="spec"><span class="state">with requests</span>
+      <ul class="queue" style="padding:0; margin:0">
+        <li><span class="avatar">SI</span><div style="flex:1"><strong>Shifa International</strong><div class="muted" style="font-size:13px">Requests full record access · 2h ago</div></div><button class="btn sm primary">Review</button></li>
+        <li><span class="avatar">AK</span><div style="flex:1"><strong>Aga Khan Lab</strong><div class="muted" style="font-size:13px">Requests last 90 days · yesterday</div></div><button class="btn sm">Review</button></li>
+        <li><span class="avatar">PI</span><div style="flex:1"><strong>PIMS</strong><div class="muted" style="font-size:13px">Requests one visit · 3d ago</div></div><button class="btn sm">Review</button></li>
+      </ul>
+    </div>
+    <div class="spec na"><span class="state">empty state</span>
+      <div class="empty"><div class="glyph">quiet.</div><p class="muted">No pending requests. When a clinic asks for access, it lands here.</p></div>
+    </div>
+  </div>
+  <p class="dont">Do: every row resolvable — no row without a Review action.</p>
+</div></section>
+
+<!-- 12 · modal + toast -->
+<section class="comp" id="c12"><div class="wrap">
+  <h2><span class="num">12</span>Modal <span class="hot-word">&amp;</span> toast</h2>
+  <p class="purpose">Modal for irreversible consent decisions; toast for outcomes. Focus trap, Esc closes, backdrop scrim.</p>
+  <div class="row">
+    <div class="spec"><span class="state">modal (static specimen)</span>
+      <div class="card" style="max-width:380px" role="dialog" aria-modal="true" aria-labelledby="m1">
+        <strong id="m1" style="font-family:var(--font-display); font-size:18px">Grant access to Shifa?</strong>
+        <p class="muted" style="font-size:14px; margin-top:8px">They'll see your full history until you revoke. You'll see every access in your ledger.</p>
+        <div class="row" style="margin-top:16px"><button class="btn primary">Grant</button><button class="btn ghost">Not now</button></div>
+      </div>
+    </div>
+    <div class="spec"><span class="state">toasts</span>
+      <div style="display:grid; gap:8px">
+        <div class="toast"><span class="t-ok">✓</span>Access granted to Shifa International</div>
+        <div class="toast"><span class="t-err">✕</span>Upload failed — try again</div>
+        <div class="toast"><span class="muted mono">i</span>Record viewed by Aga Khan Lab · 09:41 PKT</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 13 · consent toggle -->
+<section class="comp" id="c13"><div class="wrap">
+  <h2><span class="num">13</span>Consent <span class="hot-word">toggle</span></h2>
+  <p class="purpose">Every toggle change writes a consent event to the ledger before the UI flips. Optimistic UI prohibited on consent.</p>
+  <div class="row">
+    <div class="spec"><span class="state">off / on (real ARIA switch)</span>
+      <div style="display:grid; gap:12px">
+        <div style="display:flex; gap:12px; align-items:center"><button class="toggle" role="switch" aria-checked="false" aria-labelledby="t1" id="sw1"></button><span id="t1">Share allergies with new clinics</span></div>
+        <div style="display:flex; gap:12px; align-items:center"><button class="toggle" role="switch" aria-checked="true" aria-labelledby="t2" id="sw2"></button><span id="t2">Notify me on every access</span></div>
+      </div>
+    </div>
+    <div class="spec na"><span class="state">pending write</span>
+      <div style="display:flex; gap:12px; align-items:center; opacity:0.7"><button class="toggle" role="switch" aria-checked="true" aria-busy="true" disabled aria-labelledby="t3" id="sw3"></button><span id="t3">Share allergies…</span><span class="spinner" style="width:14px;height:14px" role="status" aria-label="Saving"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 14 · marquee -->
+<section class="comp" id="c14"><div class="wrap">
+  <h2><span class="num">14</span>Proof <span class="hot-word">marquee</span></h2>
+  <p class="purpose">Slow ambient ticker of real access events on landing. Pauses on hover; static list under reduced motion.</p>
+  <div class="marquee"><div class="track" aria-hidden="true">
+    <span>09:41 — record viewed · aga khan</span><span>08:15 — prescription added · dr. raza</span><span>yesterday — access revoked · pims</span><span>09:41 — record viewed · aga khan</span><span>08:15 — prescription added · dr. raza</span><span>yesterday — access revoked · pims</span>
+  </div></div>
+</div></section>
+
+<!-- 15 · proof block -->
+<section class="comp" id="c15"><div class="wrap">
+  <h2><span class="num">15</span>Proof <span class="hot-word">block</span></h2>
+  <p class="purpose">Landing-page credibility strip: real ledger excerpt, not testimonials.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <div class="card">
+        <div class="mono muted" style="font-size:11px; text-transform:uppercase; letter-spacing:0.02em">Live from the ledger</div>
+        <table class="q" style="margin-top:8px">
+          <tbody>
+            <tr><td class="mono">09:41 PKT</td><td>Record viewed</td><td class="muted">Aga Khan Lab</td></tr>
+            <tr><td class="mono">08:15 PKT</td><td>Prescription issued</td><td class="muted">Dr. Raza</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 16 · roadmap timeline -->
+<section class="comp" id="c16"><div class="wrap">
+  <h2><span class="num">16</span>Roadmap <span class="hot-word">timeline</span></h2>
+  <p class="purpose">Public build transparency. Shipped = filled node.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <ul class="timeline" style="margin:0; padding-left:32px">
+        <li class="done"><strong>Record vault</strong><div class="when">shipped · aug 2026</div></li>
+        <li class="done"><strong>Clinic access grants</strong><div class="when">shipped · sep 2026</div></li>
+        <li><strong>Family member accounts</strong><div class="when">building now</div></li>
+        <li><strong>Insurance claim export</strong><div class="when">next</div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 17 · rails -->
+<section class="comp" id="c17"><div class="wrap">
+  <h2><span class="num">17</span>Status <span class="hot-word">rails</span></h2>
+  <p class="purpose">Current-step indicator in care flows (admission → treatment → discharge).</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <ul class="rail" style="margin:0">
+        <li class="current"><strong>Admitted</strong><div class="muted" style="font-size:13px">Shifa Intl · ward 3</div></li>
+        <li><strong>Treatment</strong><div class="muted" style="font-size:13px">in progress</div></li>
+        <li><strong>Discharge summary</strong><div class="muted" style="font-size:13px">pending</div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 18 · scope matrix -->
+<section class="comp" id="c18"><div class="wrap">
+  <h2><span class="num">18</span>Access <span class="hot-word">scope</span> matrix</h2>
+  <p class="purpose">Per-clinic grant table. The core patient-control surface.</p>
+  <div class="row">
+    <div class="spec" style="flex:1; min-width:320px"><span class="state">default</span>
+      <table class="q">
+        <thead><tr><th>Clinic</th><th>Scope</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Shifa International</strong></td><td>Full record</td><td><span class="status"><span class="dot live"></span>active</span></td><td><button class="btn sm ghost">Revoke</button></td></tr>
+          <tr><td><strong>Aga Khan Lab</strong></td><td>Last 90 days</td><td><span class="status"><span class="dot live"></span>active</span></td><td><button class="btn sm ghost">Revoke</button></td></tr>
+          <tr><td><strong>PIMS</strong></td><td>One visit</td><td><span class="status"><span class="dot flight"></span>one-time</span></td><td><button class="btn sm ghost">Revoke</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<!-- 19 · audit chain -->
+<section class="comp" id="c19"><div class="wrap">
+  <h2><span class="num">19</span>Audit <span class="hot-word">chain</span></h2>
+  <p class="purpose">Hash-linked event chain rendered as pills; each node links to previous hash.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <div class="chain" role="list" aria-label="Audit chain">
+        <span class="node" role="listitem">#a41d</span><span class="link">→</span>
+        <span class="node" role="listitem">#a41e</span><span class="link">→</span>
+        <span class="node" role="listitem">#a41f</span><span class="link">→</span>
+        <span class="node" role="listitem" style="border-color:var(--color-brand-500)">#a420</span><span class="link">→</span>
+        <span class="node muted" role="listitem">+12 more</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 20 · palette swatches -->
+<section class="comp" id="c20"><div class="wrap">
+  <h2><span class="num">20</span>Palette <span class="hot-word">swatches</span></h2>
+  <p class="purpose">Token roles, not hex values. This page stays in dark; flip data-theme on &lt;html&gt; for light.</p>
+  <div class="row" style="gap:8px">
+    <div class="spec"><span class="state">canvas / band</span><div class="row"><span class="dot" style="width:24px;height:24px;background:var(--canvas)"></span><span class="dot" style="width:24px;height:24px;background:var(--band)"></span><span class="mono muted" style="font-size:11px">canvas, band</span></div></div>
+    <div class="spec"><span class="state">brand 300→700</span><div class="row"><span class="dot" style="width:24px;height:24px;background:var(--color-brand-300)"></span><span class="dot" style="width:24px;height:24px;background:var(--color-brand-500)"></span><span class="dot" style="width:24px;height:24px;background:var(--color-brand-700)"></span></div></div>
+    <div class="spec"><span class="state">core (acid)</span><div class="row"><span class="dot" style="width:24px;height:24px;background:var(--color-brand-core)"></span><span class="mono muted" style="font-size:11px">acid · 1 use/view</span></div></div>
+    <div class="spec"><span class="state">signals</span><div class="row"><span class="dot" style="width:24px;height:24px;background:var(--signal-info)"></span><span class="dot" style="width:24px;height:24px;background:var(--signal-alert)"></span><span class="mono muted" style="font-size:11px">info, alert</span></div></div>
+  </div>
+</div></section>
+
+<!-- 21 · tooltip -->
+<section class="comp" id="c21"><div class="wrap">
+  <h2><span class="num">21</span>Tooltip</h2>
+  <p class="purpose">Hover/focus hint for ledger jargon. Shown statically here.</p>
+  <div class="row">
+    <div class="spec"><span class="state">above (static specimen)</span>
+      <div class="tipwrap"><span class="tip" role="tooltip">Verified entry — hash matches chain</span><button class="btn">Hash verified</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 22 · tabs -->
+<section class="comp" id="c22"><div class="wrap">
+  <h2><span class="num">22</span>Tabs</h2>
+  <p class="purpose">Record view switching. Underline indicator, no pills.</p>
+  <div class="spec"><span class="state">default (first selected)</span>
+    <div class="tabbar" role="tablist" aria-label="Record views">
+      <button role="tab" aria-selected="true">Summary</button>
+      <button role="tab" aria-selected="false">Medications</button>
+      <button role="tab" aria-selected="false">Scans</button>
+      <button role="tab" aria-selected="false">Ledger</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- 23 · accordion -->
+<section class="comp" id="c23"><div class="wrap">
+  <h2><span class="num">23</span>Accordion</h2>
+  <p class="purpose">FAQ and consent explanations. One open by default is allowed; all closed is fine.</p>
+  <div class="spec"><span class="state">default</span>
+    <details class="card" style="margin-bottom:8px" open><summary style="cursor:pointer; font-weight:500">What exactly does a clinic see?</summary><p class="muted" style="margin-top:8px; font-size:14px">Only the scope you granted. Every view appears in your ledger within seconds.</p></details>
+    <details class="card"><summary style="cursor:pointer; font-weight:500">Can I revoke mid-treatment?</summary><p class="muted" style="margin-top:8px; font-size:14px">Yes. Revocation is instant and logged. The clinic loses access on next check.</p></details>
+  </div>
+</div></section>
+
+<!-- 24 · empty states -->
+<section class="comp" id="c24"><div class="wrap">
+  <h2><span class="num">24</span>Empty <span class="hot-word">states</span></h2>
+  <p class="purpose">Italic display word + one calm sentence + one action. Never a sad illustration.</p>
+  <div class="row">
+    <div class="spec"><span class="state">no records yet</span>
+      <div class="empty"><div class="glyph">empty.</div><p class="muted">Your vault is ready. Add your first record or wait for a clinic to send one.</p><button class="btn primary" style="margin-top:12px">Add record</button></div>
+    </div>
+    <div class="spec na"><span class="state">no search results</span>
+      <div class="empty"><div class="glyph">nothing.</div><p class="muted">No records match "cardiology". Try a doctor's name instead.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 25 · badges -->
+<section class="comp" id="c25"><div class="wrap">
+  <h2><span class="num">25</span>Badges <span class="hot-word">&amp;</span> chips</h2>
+  <p class="purpose">Status chips: mono, small, hairline. Dot color carries state, never the chip background.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <div class="row">
+        <span class="chip"><span class="dot live"></span>active</span>
+        <span class="chip"><span class="dot flight"></span>pending</span>
+        <span class="chip">revoked</span>
+        <span class="chip mono">PIN 6-digit</span>
+        <span class="chip"><span class="dot" style="background:var(--signal-alert)"></span>expired</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 26 · copy field -->
+<section class="comp" id="c26"><div class="wrap">
+  <h2><span class="num">26</span>Copy <span class="hot-word">field</span></h2>
+  <p class="purpose">Sharing links and reference IDs. Mono, full-select on click.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <div class="copyfield">
+        <code id="ref1" style="flex:1">wumi.pk/v/9f2c-81ab-44de</code>
+        <button class="btn sm" onclick="navigator.clipboard.writeText(document.getElementById('ref1').textContent); this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1200)">Copy</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 27 · stepper -->
+<section class="comp" id="c27"><div class="wrap">
+  <h2><span class="num">27</span>Stepper</h2>
+  <p class="purpose">Multi-step grant flow. Filled = done, acid = current.</p>
+  <div class="row">
+    <div class="spec"><span class="state">step 2 of 3 (current = acid, only seal on screen)</span>
+      <div class="steps">
+        <span class="n done">✓</span><span class="bar"></span>
+        <span class="n active" aria-current="step">2</span><span class="bar"></span>
+        <span class="n">3</span>
+      </div>
+      <div class="muted" style="font-size:12px; margin-top:8px">Step 2 · Set scope</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 28 · breadcrumbs -->
+<section class="comp" id="c28"><div class="wrap">
+  <h2><span class="num">28</span>Breadcrumbs</h2>
+  <p class="purpose">Deep record navigation. Mono, separator middot.</p>
+  <div class="spec"><span class="state">default</span>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#">Records</a> <span>/</span> <a href="#">CT Chest</a> <span>/</span> <span aria-current="page">Radiology report</span></nav>
+  </div>
+</div></section>
+
+<!-- 29 · textarea -->
+<section class="comp" id="c29"><div class="wrap">
+  <h2><span class="num">29</span>Textarea</h2>
+  <div class="grid2">
+    <div class="spec"><span class="state">default</span>
+      <div class="field"><label for="ta1">Notes for clinic</label>
+        <textarea id="ta1" rows="3" placeholder="Anything the doctor should know…"></textarea></div>
+    </div>
+    <div class="spec"><span class="state">error + help</span>
+      <div class="field"><label for="ta2">Notes for clinic</label>
+        <textarea id="ta2" rows="3" aria-invalid="true" aria-describedby="ta2e">…</textarea>
+        <span class="err" id="ta2e">Keep it under 500 characters.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 30 · select -->
+<section class="comp" id="c30"><div class="wrap">
+  <h2><span class="num">30</span>Select</h2>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <div class="field" style="max-width:240px"><label for="s2">Scope</label>
+        <select id="s2"><option>Full record</option><option selected>Last 90 days</option><option>One visit</option></select>
+        <span class="help">How much history this clinic can see.</span></div>
+    </div>
+    <div class="spec na"><span class="state">disabled</span>
+      <div class="field" style="max-width:240px"><label for="s3">Scope</label><select id="s3" disabled><option>Full record</option></select></div>
+    </div>
+  </div>
+</div></section>
+<!-- 31 · search -->
+<section class="comp" id="c31"><div class="wrap">
+  <h2><span class="num">31</span>Search</h2>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <input type="search" placeholder="Search records, doctors, clinics…" aria-label="Search records" style="max-width:320px">
+    </div>
+    <div class="spec na"><span class="state">with results count</span>
+      <div style="max-width:320px">
+        <input type="search" value="raza" aria-label="Search records">
+        <div class="muted" style="font-size:12px; margin-top:4px">3 results in 14 records</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 32 · checkboxes / radios -->
+<section class="comp" id="c32"><div class="wrap">
+  <h2><span class="num">32</span>Checkbox <span class="hot-word">&amp;</span> radio</h2>
+  <div class="grid2">
+    <div class="spec"><span class="state">checkboxes</span>
+      <div style="display:grid; gap:8px">
+        <label style="display:flex; gap:8px; align-items:center"><input type="checkbox" checked> Allergies</label>
+        <label style="display:flex; gap:8px; align-items:center"><input type="checkbox"> Chronic conditions</label>
+        <label style="display:flex; gap:8px; align-items:center"><input type="checkbox" disabled> Mental health (locked by PIN)</label>
+      </div>
+    </div>
+    <div class="spec"><span class="state">radios</span>
+      <fieldset style="border:none; display:grid; gap:8px; padding:0">
+        <legend class="muted" style="font-size:13px; margin-bottom:4px">Grant duration</legend>
+        <label style="display:flex; gap:8px; align-items:center"><input type="radio" name="dur" checked> One visit</label>
+        <label style="display:flex; gap:8px; align-items:center"><input type="radio" name="dur"> 30 days</label>
+        <label style="display:flex; gap:8px; align-items:center"><input type="radio" name="dur"> Until I revoke</label>
+      </fieldset>
+    </div>
+  </div>
+</div></section>
+
+<!-- 33 · number / currency -->
+<section class="comp" id="c33"><div class="wrap">
+  <h2><span class="num">33</span>Number <span class="hot-word">input</span></h2>
+  <p class="purpose">Costs in PKR. Tabular numerals, right-aligned amounts in tables.</p>
+  <div class="spec"><span class="state">default</span>
+    <div class="field" style="max-width:240px"><label for="n1">Consultation fee (PKR)</label>
+      <input id="n1" type="number" inputmode="numeric" value="2500" class="mono"></div>
+  </div>
+</div></section>
+
+<!-- 34 · OTP -->
+<section class="comp" id="c34"><div class="wrap">
+  <h2><span class="num">34</span>OTP <span class="hot-word">input</span></h2>
+  <p class="purpose">SMS verification. Six 44×52 cells, auto-advance, paste-friendly.</p>
+  <div class="spec"><span class="state">default</span>
+    <div class="otp" role="group" aria-label="Verification code">
+      <input type="text" inputmode="numeric" maxlength="1" value="7" aria-label="Digit 1">
+      <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Digit 2">
+      <input type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 3">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+    </div>
+  </div>
+</div></section>
+
+<!-- 35 · upload -->
+<section class="comp" id="c35"><div class="wrap">
+  <h2><span class="num">35</span>Upload <span class="hot-word">dropzone</span></h2>
+  <p class="purpose">Patient-scanned reports. Accept images + PDF; show size honest.</p>
+  <div class="row">
+    <div class="spec"><span class="state">idle</span>
+      <div class="frame" style="padding:24px; text-align:center; cursor:pointer" role="button" tabindex="0" aria-label="Upload report, drag or click">
+        drop report here<br>or click to browse<br><span class="muted">JPG · PNG · PDF · max 20 MB</span>
+      </div>
+    </div>
+    <div class="spec"><span class="state">uploading</span>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><strong>lab-report-sep.pdf</strong><span class="mono muted">62%</span></div>
+        <progress value="62" max="100" style="width:100%">62%</progress>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 36 · form field anatomy -->
+<section class="comp" id="c36"><div class="wrap">
+  <h2><span class="num">36</span>Form field <span class="hot-word">anatomy</span></h2>
+  <p class="purpose">Label above, help below, error replaces help in place — no layout shift.</p>
+  <div class="grid2">
+    <div class="spec"><span class="state">ok</span>
+      <div class="field"><label for="f1">Phone number</label><input id="f1" type="text" inputmode="tel" value="0300 1234567"><span class="ok">✓ Looks good</span></div>
+    </div>
+    <div class="spec"><span class="state">error</span>
+      <div class="field"><label for="f2">Phone number</label><input id="f2" type="text" inputmode="tel" value="0300 12" aria-invalid="true" aria-describedby="f2e"><span class="err" id="f2e">Enter a valid Pakistani mobile number.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 37 · drawer -->
+<section class="comp" id="c37"><div class="wrap">
+  <h2><span class="num">37</span>Drawer</h2>
+  <p class="purpose">Record details on mobile; slides from right, scrim behind, Esc closes.</p>
+  <div class="row">
+    <div class="spec"><span class="state">static specimen</span>
+      <div class="drawer" role="dialog" aria-label="Record details">
+        <div class="row" style="justify-content:space-between; align-items:center"><strong style="font-family:var(--font-display); font-size:18px">CT Chest</strong><button class="btn sm ghost" aria-label="Close">✕</button></div>
+        <dl class="kv" style="margin-top:12px">
+          <dt>Date</dt><dd>11 Sep 2026</dd>
+          <dt>Facility</dt><dd>Shifa International</dd>
+          <dt>Ref</dt><dd class="mono">#a41f…9c2</dd>
+        </dl>
+        <button class="btn primary" style="margin-top:16px; width:100%">Share with clinic</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 38 · popover -->
+<section class="comp" id="c38"><div class="wrap">
+  <h2><span class="num">38</span>Popover</h2>
+  <p class="purpose">Scope explainer anchored to the scope chip.</p>
+  <div class="row">
+    <div class="spec"><span class="state">static specimen</span>
+      <div style="padding-top:8px">
+        <div class="popover"><strong style="font-size:14px">Scope: last 90 days</strong><p class="muted" style="font-size:13px; margin-top:4px">Aga Khan Lab sees records from 13 Jun – 11 Sep 2026 only.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 39 · alerts -->
+<section class="comp" id="c39"><div class="wrap">
+  <h2><span class="num">39</span>Alerts</h2>
+  <p class="purpose">Inline system messages. Left rail carries severity, never background wash.</p>
+  <div class="row">
+    <div class="spec" style="flex:1; min-width:300px"><span class="state">info / warn</span>
+      <div style="display:grid; gap:8px">
+        <div class="alert info" role="status">Your PIN protects locked sections. It expires after 5 minutes of inactivity.</div>
+        <div class="alert warn" role="alert">Shifa's access expires tomorrow at 23:59 PKT.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 40 · notifications -->
+<section class="comp" id="c40"><div class="wrap">
+  <h2><span class="num">40</span>Notification <span class="hot-word">list</span></h2>
+  <p class="purpose">Ledger events as inbox. Unread = tinted row.</p>
+  <div class="spec"><span class="state">default</span>
+    <ul class="queue" style="margin:0; padding:0">
+      <li style="background:var(--surface2); border-radius:var(--radius-1)"><span class="dot live"></span><div style="flex:1"><strong>Record viewed</strong><div class="muted" style="font-size:13px">Aga Khan Lab · just now</div></div><span class="mono muted" style="font-size:11px">new</span></li>
+      <li><span class="dot live"></span><div style="flex:1"><strong>Prescription added</strong><div class="muted" style="font-size:13px">Dr. Raza · 08:15</div></div><span class="mono muted" style="font-size:11px">new</span></li>
+      <li><span class="dot" style="background:var(--hairline)"></span><div style="flex:1"><strong>Access revoked</strong><div class="muted" style="font-size:13px">PIMS · yesterday</div></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 41 · foundations -->
+<section class="comp" id="c41"><div class="wrap">
+  <h2><span class="num">41</span>Type <span class="hot-word">scale</span></h2>
+  <p class="purpose">Display italic = brand voice; everything else Instrument Sans.</p>
+  <div class="spec"><span class="state">scale</span>
+    <div style="display:grid; gap:12px">
+      <div style="font-family:var(--font-display); font-size:var(--display-size); line-height:1.05">Display <span style="font-style:italic">health.</span></div>
+      <div style="font-family:var(--font-display); font-size:var(--h1-size); line-height:1.12">Heading one <em>calm</em></div>
+      <div style="font-family:var(--font-display); font-size:var(--h2-size); line-height:1.15">Heading two steady</div>
+      <div style="font-family:var(--font-display); font-size:var(--h3-size)">Heading three grounded</div>
+      <div>Body — Instrument Sans, 1.6 line height. Records you control.</div>
+      <div class="muted" style="font-size:14px">Secondary body, muted ink.</div>
+      <div class="mono" style="font-size:13px">MONO — hash #a41f · 2026-09-11 09:42 PKT</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 42 · layout -->
+<section class="comp" id="c42"><div class="wrap">
+  <h2><span class="num">42</span>Layout <span class="hot-word">frames</span></h2>
+  <p class="purpose">Grid discipline: 8pt base, band panels, hairline dividers only.</p>
+  <div class="row">
+    <div class="spec" style="flex:1; min-width:300px"><span class="state">app shell</span>
+      <div style="display:grid; grid-template-columns:200px 1fr; gap:12px">
+        <div class="frame" style="min-height:120px">sidebar</div>
+        <div style="display:grid; gap:12px">
+          <div class="frame">navbar</div>
+          <div class="band" style="min-height:80px; display:flex; align-items:center; justify-content:center"><span class="muted mono" style="font-size:11px">content on band</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="spec" style="flex:1; min-width:300px"><span class="state">mobile stack</span>
+      <div style="display:grid; gap:12px; max-width:280px">
+        <div class="frame">navbar</div>
+        <div class="band" style="min-height:60px; display:flex; align-items:center; justify-content:center"><span class="muted mono" style="font-size:11px">content</span></div>
+        <div class="frame">tabbar</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 43 · split button -->
+<section class="comp" id="c43"><div class="wrap">
+  <h2><span class="num">43</span>Split <span class="hot-word">button</span></h2>
+  <p class="purpose">Primary action + scope dropdown in one control for grant flows.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <div class="row" style="gap:0">
+        <button class="btn primary" style="border-radius:999px 0 0 999px">Grant access</button>
+        <button class="btn primary" style="border-radius:0 999px 999px 0; padding-left:10px; padding-right:10px" aria-label="Choose scope" aria-haspopup="menu">▾</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 44 · password -->
+<section class="comp" id="c44"><div class="wrap">
+  <h2><span class="num">44</span>Password <span class="hot-word">field</span></h2>
+  <div class="grid2">
+    <div class="spec"><span class="state">default with reveal</span>
+      <div class="field" style="max-width:280px"><label for="pw1">Password</label>
+        <div style="display:flex; gap:8px"><input id="pw1" type="password" value="••••••••" style="flex:1"><button class="btn sm" aria-label="Show password" onclick="const i=document.getElementById('pw1'); i.type=i.type==='password'?'text':'password'">Show</button></div>
+      </div>
+    </div>
+    <div class="spec na"><span class="state">strength</span>
+      <div class="field" style="max-width:280px"><label for="pw2">New PIN</label><input id="pw2" type="password" value="••••••">
+        <div style="display:flex; gap:4px; margin-top:4px"><span class="dot" style="background:var(--color-brand-500)"></span><span class="dot" style="background:var(--color-brand-500)"></span><span class="dot" style="background:var(--color-brand-500)"></span><span class="dot" style="background:var(--hairline)"></span><span class="dot" style="background:var(--hairline)"></span><span class="muted" style="font-size:12px; margin-left:4px">good</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 45 · combobox -->
+<section class="comp" id="c45"><div class="wrap">
+  <h2><span class="num">45</span>Combobox</h2>
+  <p class="purpose">Clinic picker with type-ahead. Native list backed.</p>
+  <div class="spec"><span class="state">default</span>
+    <div class="field" style="max-width:320px"><label for="cb1">Add clinic</label>
+      <input id="cb1" list="clinics" placeholder="Type to search…" autocomplete="off">
+      <datalist id="clinics"><option value="Shifa International"></option><option value="Aga Khan Lab"></option><option value="PIMS"></option><option value="Holy Family"></option></datalist>
+    </div>
+  </div>
+</div></section>
+
+<!-- 46 · slider -->
+<section class="comp" id="c46"><div class="wrap">
+  <h2><span class="num">46</span>Slider</h2>
+  <p class="purpose">Scope range picker — how many days of history to share.</p>
+  <div class="spec"><span class="state">default</span>
+    <div class="field" style="max-width:320px"><label for="rg1">Share last N days</label>
+      <input id="rg1" type="range" min="7" max="365" step="7" value="90">
+      <div class="row" style="justify-content:space-between"><span class="mono muted" style="font-size:11px">7d</span><span class="mono">90 days</span><span class="mono muted" style="font-size:11px">365d</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 47 · datepicker -->
+<section class="comp" id="c47"><div class="wrap">
+  <h2><span class="num">47</span>Date <span class="hot-word">field</span></h2>
+  <p class="purpose">Native input — platform picker is accessible and free.</p>
+  <div class="spec"><span class="state">default</span>
+    <div class="field" style="max-width:240px"><label for="d1">Access until</label><input id="d1" type="date" value="2026-10-11"></div>
+  </div>
+</div></section>
+
+<!-- 48 · sidebar -->
+<section class="comp" id="c48"><div class="wrap">
+  <h2><span class="num">48</span>Sidebar <span class="hot-word">nav</span></h2>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <nav class="sidebar" aria-label="Main">
+        <a href="#" aria-current="page">Records</a>
+        <a href="#">Access</a>
+        <a href="#">Consents</a>
+        <a href="#">Ledger</a>
+        <a href="#">Settings</a>
+      </nav>
+    </div>
+    <div class="spec"><span class="state">in shell</span>
+      <div style="display:grid; grid-template-columns:auto 1fr; gap:12px">
+        <nav class="sidebar" aria-label="Main"><a href="#" aria-current="page">Records</a><a href="#">Access</a><a href="#">Ledger</a></nav>
+        <div class="band" style="min-height:120px; display:flex; align-items:center; justify-content:center"><span class="muted mono" style="font-size:11px">content</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 49 · context menu -->
+<section class="comp" id="c49"><div class="wrap">
+  <h2><span class="num">49</span>Context <span class="hot-word">menu</span></h2>
+  <p class="purpose">Right-click / long-press on a record row. Same menu component as dropdown, triggered differently.</p>
+  <div class="row">
+    <div class="spec"><span class="state">static specimen</span>
+      <div style="position:relative; display:inline-block">
+        <div class="card" style="padding:var(--space-3)">CT Chest report<br><span class="muted" style="font-size:12px">right-click me →</span></div>
+        <div class="menu" style="position:absolute; top:8px; left:60%"><button role="menuitem">Open</button><button role="menuitem">Share</button><div class="sep"></div><button role="menuitem" class="danger">Delete</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 50 · lightbox -->
+<section class="comp" id="c50"><div class="wrap">
+  <h2><span class="num">50</span>Lightbox</h2>
+  <p class="purpose">Full-screen scan viewer. Dark scrim, zoom controls, Esc closes.</p>
+  <div class="row">
+    <div class="spec" style="flex:1; min-width:300px"><span class="state">static specimen</span>
+      <div class="lightbox">
+        <div class="inner"><div class="frame" style="height:140px; display:flex; align-items:center; justify-content:center">CT chest scan · 100%</div></div>
+        <div class="row" style="justify-content:center; margin-top:12px"><button class="btn sm">−</button><button class="btn sm">+</button><button class="btn sm ghost">Close</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 51 · filter chips -->
+<section class="comp" id="c51"><div class="wrap">
+  <h2><span class="num">51</span>Filter <span class="hot-word">chips</span></h2>
+  <p class="purpose">Ledger and record filtering. Selected = filled surface, not acid.</p>
+  <div class="row">
+    <div class="spec"><span class="state">default</span>
+      <div class="row">
+        <button class="chip" aria-pressed="true" style="background:var(--text); color:var(--canvas); border-color:transparent">All</button>
+        <button class="chip" aria-pressed="false">Labs</button>
+        <button class="chip" aria-pressed="false">Scans</button>
+        <button class="chip" aria-pressed="false">Prescriptions</button>
+        <button class="chip" aria-pressed="false">Access</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 52 · brand frames -->
+<section class="comp" id="c52"><div class="wrap">
+  <h2><span class="num">52</span>Brand <span class="hot-word">frames</span></h2>
+  <p class="purpose">Wordmark lockups. Italic display lowercase; "wumi" never capitalized, never in acid except landing hero.</p>
+  <div class="row">
+    <div class="spec"><span class="state">wordmark</span>
+      <div style="font-family:var(--font-display); font-style:italic; font-size:32px">wumi</div>
+    </div>
+    <div class="spec"><span class="state">lockup + tagline</span>
+      <div><span style="font-family:var(--font-display); font-style:italic; font-size:24px">wumi</span><div class="mono muted" style="font-size:11px; text-transform:uppercase; letter-spacing:0.04em; margin-top:4px">health, held by you</div></div>
+    </div>
+    <div class="spec na"><span class="state">hero seal (landing only)</span>
+      <div style="font-family:var(--font-display); font-style:italic; font-size:32px; color:var(--color-brand-core)">wumi</div>
+      <div class="muted" style="font-size:12px; margin-top:4px">acid reserved for landing hero + one stat</div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer style="border-top:1px solid var(--hairline); padding:var(--space-6) 0; margin-top:var(--space-6)">
+  <div class="wrap row" style="justify-content:space-between; flex-wrap:wrap">
+    <span class="mono muted" style="font-size:12px">Wumi Health design system · v1.0 · 52 components · tokens.css only</span>
+    <span class="mono muted" style="font-size:12px">seal rule: one acid moment per view</span>
+  </div>
+</footer>
+
+</body>
+</html>

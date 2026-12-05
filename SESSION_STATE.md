@@ -1,5 +1,30 @@
 # SESSION STATE — what's in flight right now
 
+## DONE: GPT ASTRA 6.2 max Webapp Visual Design & Layman-Usability Audit Pack (`2026-12-05`)
+- Finalized [11_GPT_ASTRA_6_2_MAX_WEBAPP_VISUAL_UX_AUDIT_PROMPT.md](file:///Users/mac/Founder-OS/WUMI/browser-dev-package/upload/11_GPT_ASTRA_6_2_MAX_WEBAPP_VISUAL_UX_AUDIT_PROMPT.md) (complete 46-route / 8-group Clinic OS + Patient Portal workflow & screen map, zero-training layman usability & visual organization audit criteria, and 4-part refactor output spec).
+- Generated [12_WEBAPP_UI_SOURCE_BUNDLE_FOR_ASTRA.md](file:///Users/mac/Founder-OS/WUMI/browser-dev-package/upload/12_WEBAPP_UI_SOURCE_BUNDLE_FOR_ASTRA.md) (**48 live UI source files, 577,168 bytes, `ZERO_SECRETS_OK`**) bundling `globals.css`, `shell.tsx`, `nav-links.tsx`, `patient-shell.tsx`, `patient-nav-links.tsx`, `command-palette.tsx`, all `ui/*.tsx` primitives, all 7 `workspaces/*.tsx`, and core clinical/patient pages.
+
+## DONE: 21 Grant / Accelerator / Fellowship .docx Forms, Founder Action Form & Master Answer Book (`2026-12-05`)
+- Updated all **21 fillable `.docx` application forms** in `applications/2026-12-05/` (`01_Hub71_Life_Sciences` through `21_Johns_Hopkins_Healthcare_Design_2027`, including official Transform HF template `05_Transform_HF_2027_Seed_Grant_WUMI_FILLED.docx`) with **Dr. Ayaz Ahmed Awan** (`ayaz@wumihealth.com`, `+923235932842`, `https://www.linkedin.com/in/ayxz/`) as primary applicant/submitter and the full 5-person team (**Dr. Muhammed Musa** `mmusa2`, **Dr. Ayaz Ahmed Awan** `ayxz`, **Hamza Zulfiqar Bhatti** `hamzazbhatti` Marketing Lead, **Hamza Cheema** `hamza-cheema-293495285` Sales & Outreach Lead, **Muhammad Mussaub Mobeen** `mussaub` DevOps Lead).
+- Created [00_FOUNDER_ACTION_AND_MISSING_INFO_FORM.docx](file:///Users/mac/Founder-OS/WUMI/applications/2026-12-05/00_FOUNDER_ACTION_AND_MISSING_INFO_FORM.docx) (and `.md`) listing every remaining founder input/external requirement, why it is needed, and which forms require it.
+- Synced [WUMI_MASTER_ANSWER_BOOK.md](file:///Users/mac/Founder-OS/WUMI/answer-banks/WUMI_MASTER_ANSWER_BOOK.md) and `.docx` to live `2026-12-05` metrics (`3,502` CI tests, `2,126` pgTAP assertions, `90` RLS tables / `117` policies, `56` audit tables, `217` migrations, `53` web routes, `32` Flutter modules, `wumihealth.com` + `app.wumihealth.com`, `$20K` bootstrap, `$500K` SAFE / `$6.0M` cap).
+
+## DONE: Ignite Grant Applications & Budget Filled (`2026-12-04`)
+- Created copies of all 4 Ignite Grant templates in `Ignite-Grant/filled/` (originals untouched) grounded in `source-of-truth/WUMI_Company_Brief.pdf`, `Wumi-Complete-Research/`, `Wumi-editable-model.xlsx`, and `Wumi-market-and-monetization.pdf`:
+  - `SPARK_Blank_Application_Form_WUMI_FILLED.docx` & `SPARK_Budget_Template_WUMI_FILLED.xlsx` (PKR 99,999,999 total request — 1 PKR below 100M ceiling; Personnel 39.24M / 39.24%; Equip+Supp 25.15M / 29.68% of Direct incl. 2 TB ECC DDR5 RAM / 4x L40S datacenter server + 15 pilot kits; Frontier AI APIs 2.16M + Pilot Outreach Marketing 2.825M; Consultants 8.98% <= 10%; Overhead 15%, Contingency 3%)
+  - `ELEVATE_2026_Blank_Application_Form_WUMI_FILLED.docx` & `ELEVATE_Budget_Template_WUMI_FILLED.xlsx` (PKR 199,999,999 total request — 1 PKR below 200M ceiling; Personnel 71.82M / 35.91%; Equip+Supp 51.60M / 29.93% of Direct incl. dual-node 4 TB ECC DDR5 RAM / 8x L40S datacenter cluster + 40 clinic kits; Frontier AI APIs 3.96M + Non-Staff Sales/Mktg 10.588M; Consultants 7.37% <= 10%; Overhead 13%, Contingency 3%)
+  - `Partner_Letter_of_Support_Template_WUMI_FILLED.docx` (pre-filled for pilot clinic/lab partner signature)
+- Pending founder inputs before SEGMS upload: NTN, PI/PD CNIC, official `@wumihealth.com` emails, Stage-1 SEGMS reference numbers, and signed partner LOIs/SECP/NTN PDFs.
+
+## DONE: Workspace Organization & Archive (`2026-12-04`)
+- Reorganized `/Users/mac/Founder-OS/WUMI` with zero deletions and zero code changes:
+  - `source-of-truth/`: `WUMI_Company_Brief.pdf` + `Wumi-Complete-Research/`
+  - `decks/`: `wumi_global_deck_v5.{html,pdf}` + `assets/`, `brand/`, `fonts/`, `screenshots/`
+  - `agreements/`: `WUMI_Clinic_Pilot_LOI_Template.*` + `M_S_My_Business_World_Revised_Payment_Milestones_Letter.*`
+  - `answer-banks/legacy/`: `Wumi_VC_Answer_Bank.*` + `GRANT_ANSWERS.md` (ready for new answer bank)
+  - `Wumi-Health-Hybrid-Website (2)/`, `wumi-engineering-docs/`, `Ignite-Grant/`, `WUMI_CORPORATE_DUE_DILIGENCE/`, and all code repos (`wumi-health/`, `wumi-platform/`, `wumi-health-launchpad/`, `wumi-intro-video/`, `wumi-hive/`) kept intact at root.
+  - `_archive/`: `old_decks/`, `old_docs/`, `vault_legacy/`, `old_prompts_and_packs/`, `misc_assets/`, `system_backups/`.
+
 ## DONE: Hybrid Marketing Website Replacement & Vercel Production Deploy (`2026-12-03`)
 - **Replaced `wumi-health-launchpad/` frontend cleanly with `Downloads/Wumi-Health-Hybrid-Website/site/`:**
   - Replaced `public/` (`home.html`, `security.html`, `about.html`, `contact.html`, `request-demo.html`, `404.html`, modular `assets/*`, self-hosted `fonts/*`, `og-*.png`, `robots.txt`, `sitemap.xml`; removed obsolete `public/assets/wumi.js` and `public/vendor/`).

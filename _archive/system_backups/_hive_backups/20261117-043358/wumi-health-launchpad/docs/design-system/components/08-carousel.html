@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 08 Carousel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(920px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 56px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+/* ── carousel ──
+   - track uses explicit transform positioning (no native scroll jumping)
+   - drag with inertia + fling; hover near edges = steady creep
+   - arrows + keyboard + ticks; cards are fully clickable */
+.rail { position: relative; padding: 8px 0; }
+.rail::before, .rail::after { /* edge fades — paper, not white */
+  content: ""; position: absolute; top: 0; bottom: 30px; width: 34px; z-index: 2; pointer-events: none;
+}
+.rail::before { left: -1px; background: linear-gradient(90deg, var(--paper), transparent); }
+.rail::after { right: -1px; background: linear-gradient(270deg, var(--paper), transparent); }
+
+.viewport { overflow: hidden; }
+.track {
+  display: flex; gap: 18px;
+  transform: translate3d(var(--x, 0px), 0, 0);
+  will-change: transform;
+  cursor: grab;
+  padding: 10px 4px 30px;
+  user-select: none; -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.track.dragging { cursor: grabbing; }
+
+.slide {
+  flex: 0 0 min(380px, 80vw);
+  background: var(--card); border-radius: var(--radius-card);
+  padding: 26px; display: grid; gap: 18px; align-content: start;
+  transform: scale(.98);
+  box-shadow: 0 0 0 1px var(--hairline-soft);
+  opacity: 1;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.slide.is-active { transform: none; box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(10,10,10,.05), 0 18px 44px -14px rgba(10,10,10,.12); }
+.slide:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--hairline), 0 0 0 3px var(--paper), 0 0 0 4.5px color-mix(in oklch, var(--leaf), transparent 78%); }
+.slide:active { transform: scale(.98); }
+.slide-head { display: flex; justify-content: space-between; align-items: center; }
+.slide-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--hairline); color: var(--ink); }
+.badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
+.badge.inflight .dot { background: color-mix(in oklch, var(--emerald), var(--paper) 55%); }
+.slide h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.08; }
+.slide p { margin: 0; color: var(--muted); font-size: 15px; }
+.slide-foot { border-top: 1px solid var(--hairline-soft); padding-top: 16px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; }
+
+/* edge-creep zones: cursor near either end scrolls at steady pace */
+.edge { position: absolute; top: 0; bottom: 30px; width: 90px; z-index: 3; }
+.edge.left { left: 0; } .edge.right { right: 0; }
+
+.rail-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 2px; }
+.ticks { display: flex; gap: 12px; align-items: flex-end; height: 14px; padding-left: 4px; }
+.ticks button { width: 2px; height: 6px; border-radius: 1px; border: 0; cursor: pointer; padding: 0; background: var(--hairline); transition: height .28s var(--ease), background-color .28s var(--ease); }
+.ticks button[aria-current="true"] { height: 14px; background: var(--ink); }
+.arrows { display: flex; gap: 10px; }
+.arrow {
+  width: 44px; height: 44px; border-radius: var(--radius-1); border: 0; cursor: pointer;
+  background: var(--card); color: var(--ink); box-shadow: var(--shadow-tight);
+  display: grid; place-items: center;
+  transition: transform .16s var(--ease), box-shadow .2s var(--ease), opacity .2s;
+}
+.arrow:active { transform: scale(.98); }
+.arrow:disabled { opacity: .35; cursor: not-allowed; }
+.arrow svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) { .slide, .track { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 08 · carousel</p>
+    <h1>Modules, <em>carried</em> through.</h1>
+    <p class="lead">Drag with inertia and fling. Hover either edge and the rail creeps steadily that way. Tap the arrows, the tick ruler, arrow keys — or the cards themselves.</p>
+  </header>
+
+  <div class="rail" id="rail">
+    <span class="edge left" aria-hidden="true"></span>
+    <span class="edge right" aria-hidden="true"></span>
+    <div class="viewport" id="viewport">
+      <div class="track" id="track" tabindex="0" role="region" aria-label="Build modules carousel — arrow keys to move">
+        <article class="slide" tabindex="0" data-href="#identity">
+          <div class="slide-head"><span class="slide-num">01 / Identity</span><span class="badge"><span class="dot"></span>Live</span></div>
+          <h3>CNIC-anchored identity</h3>
+          <p>Patient records matched to the national ID. Scannable QR health card issued at anchor time.</p>
+          <div class="slide-foot"><span>40 RLS tables</span><span>Live</span></div>
+        </article>
+        <article class="slide" tabindex="0" data-href="#clinical-core">
+          <div class="slide-head"><span class="slide-num">02 / Clinical Core</span><span class="badge"><span class="dot"></span>Live</span></div>
+          <h3>Encounter workflows</h3>
+          <p>Structured clinic OS encounters — queue, consult, document — built for Pakistani clinic pace.</p>
+          <div class="slide-foot"><span>748 assertions</span><span>Live</span></div>
+        </article>
+        <article class="slide" tabindex="0" data-href="#record">
+          <div class="slide-head"><span class="slide-num">03 / Patient Record</span><span class="badge"><span class="dot"></span>Live</span></div>
+          <h3>Consent-governed record</h3>
+          <p>One record per patient. PHI encrypted at rest. Every grant and denial in the immutable ledger.</p>
+          <div class="slide-foot"><span>26 audit tables</span><span>Live</span></div>
+        </article>
+        <article class="slide" tabindex="0" data-href="#workflow">
+          <div class="slide-head"><span class="slide-num">04 / Clinician Workflow</span><span class="badge inflight"><span class="dot"></span>In flight</span></div>
+          <h3>Queue to handoff</h3>
+          <p>Patient queue, encounter flow, and referral handoffs across the clinic and beyond.</p>
+          <div class="slide-foot"><span>6 of 13 phases</span><span>In flight</span></div>
+        </article>
+        <article class="slide" tabindex="0" data-href="#labs">
+          <div class="slide-head"><span class="slide-num">05 / Labs</span><span class="badge inflight"><span class="dot"></span>In flight</span></div>
+          <h3>Lab inbox rail</h3>
+          <p>Ordered panels publish results straight to the record — no printouts, no re-entry.</p>
+          <div class="slide-foot"><span>In flight</span><span>Rail</span></div>
+        </article>
+        <article class="slide" tabindex="0" data-href="#pharmacy">
+          <div class="slide-head"><span class="slide-num">06 / Pharmacy</span><span class="badge inflight"><span class="dot"></span>In flight</span></div>
+          <h3>Fail-closed dispensing</h3>
+          <p>Drug-interaction checker blocks unsafe pairs. Denial always wins — even at the counter.</p>
+          <div class="slide-foot"><span>In flight</span><span>Rail</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="rail-foot">
+      <div class="ticks" id="ticks" role="tablist" aria-label="Slide position"></div>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg></button>
+        <button class="arrow" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const rail = document.getElementById('rail');
+  const viewport = document.getElementById('viewport');
+  const track = document.getElementById('track');
+  const slides = [...track.querySelectorAll('.slide')];
+  const ticksBox = document.getElementById('ticks');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const edgeL = rail.querySelector('.edge.left');
+  const edgeR = rail.querySelector('.edge.right');
+
+  const GAP = 18;
+  const stride = () => slides[0].offsetWidth + GAP;
+  const maxX = () => Math.max(0, track.scrollWidth - viewport.clientWidth + 8);
+  let x = 0; // positive px offset; transform = -x
+
+  // ticks
+  slides.forEach((_, i) => {
+    const t = document.createElement('button');
+    t.setAttribute('aria-label', `Slide ${i + 1}`);
+    t.addEventListener('click', () => goTo(i));
+    ticksBox.appendChild(t);
+  });
+  const ticks = [...ticksBox.children];
+
+  // single source of truth: a slide "owns" the rail when its left edge
+  // (offsetLeft - PAD) is nearest to x. goTo() writes the same anchor.
+  const PAD = 8;
+  function activeIndex() {
+    let best = 0, bestD = Infinity;
+    slides.forEach((s, i) => {
+      const d = Math.abs((s.offsetLeft - PAD) - x);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+  function paint() {
+    const i = activeIndex();
+    ticks.forEach((t, j) => t.setAttribute('aria-current', String(j === i)));
+    slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
+    prev.disabled = x <= 1;
+    next.disabled = x >= maxX() - 1;
+  }
+  function setX(v, animate) {
+    x = Math.max(0, Math.min(maxX(), v));
+    track.style.transition = animate ? 'transform .55s var(--ease)' : 'none';
+    track.style.setProperty('--x', (-x).toFixed(2) + 'px');
+    if (animate) track.addEventListener('transitionend', () => { track.style.transition = 'none'; }, { once: true });
+    paint();
+  }
+  function goTo(i) { setX(slides[i].offsetLeft - PAD, true); }
+  prev.addEventListener('click', () => goTo(Math.max(0, activeIndex() - 1)));
+  next.addEventListener('click', () => goTo(Math.min(slides.length - 1, activeIndex() + 1)));
+
+  track.addEventListener('keydown', (e) => {
+    const i = activeIndex();
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(Math.min(slides.length - 1, i + 1)); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(Math.max(0, i - 1)); }
+  });
+
+  // ── drag ──
+  let down = false, moved = false, startX = 0, startXX = 0, lastX = 0, lastT = 0, vel = 0;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    down = true; moved = false;
+    startX = lastX = e.clientX; startXX = x; lastT = performance.now(); vel = 0;
+    track.classList.add('dragging');
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 5) moved = true;
+    setX(startXX - dx, false);
+    const now = performance.now();
+    const dt = Math.max(1, now - lastT);
+    vel = (e.clientX - lastX) / dt;
+    lastX = e.clientX; lastT = now;
+  });
+  const endDrag = () => {
+    if (!down) return;
+    down = false;
+    track.classList.remove('dragging');
+    // fling: project velocity, then snap to the slide whose anchor is nearest
+    const proj = x - vel * 260;
+    let best = 0, bestD = Infinity;
+    slides.forEach((s, i) => {
+      const d = Math.abs((s.offsetLeft - PAD) - proj);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    goTo(best);
+    vel = 0;
+  };
+  ['pointerup', 'pointercancel'].forEach(ev => track.addEventListener(ev, endDrag));
+  // cards clickable: clicks pass unless a drag happened
+  slides.forEach(s => s.addEventListener('click', () => {
+    if (moved) { moved = false; return; }
+    s.focus();
+    // demo affordance: pulse the foot line as the "open" response
+    const foot = s.querySelector('.slide-foot');
+    foot.style.color = 'var(--emerald)';
+    setTimeout(() => { foot.style.color = ''; }, 700);
+  }));
+
+  // ── edge-creep: hover near ends = steady scroll ──
+  let creep = 0, creepRAF = null;
+  const creepTick = () => {
+    if (creep !== 0) {
+      setX(x + creep, false);
+      creepRAF = requestAnimationFrame(creepTick);
+    } else creepRAF = null;
+  };
+  const startCreep = (dir) => {
+    const target = dir * 3.2; // steady px/frame
+    if ((dir < 0 && x <= 1) || (dir > 0 && x >= maxX() - 1)) return;
+    if (creep !== target) {
+      creep = target;
+      if (!creepRAF) creepRAF = requestAnimationFrame(creepTick);
+    }
+  };
+  const stopCreep = () => { creep = 0; };
+  [ [edgeL, -1], [edgeR, 1] ].forEach(([el, dir]) => {
+    el.addEventListener('pointerenter', () => startCreep(dir));
+    el.addEventListener('pointerleave', stopCreep);
+  });
+  rail.addEventListener('pointerleave', stopCreep);
+
+  addEventListener('resize', () => { setX(x, false); });
+  setX(0, false);
+  paint();
+})();
+</script>
+</body>
+</html>

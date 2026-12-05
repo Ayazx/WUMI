@@ -1,0 +1,67 @@
+{
+  "runs": 3,
+  "phaseSummary": {
+    "hover_enter": {
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 16.8,
+      "intervals": 135,
+      "missed60HzSlots": 0,
+      "longTasks": 0
+    },
+    "sustained_circles": {
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 16.8,
+      "intervals": 471,
+      "missed60HzSlots": 0,
+      "longTasks": 0
+    },
+    "rapid_reversals": {
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.3,
+      "intervals": 337,
+      "missed60HzSlots": 1,
+      "longTasks": 0
+    },
+    "leave_reenter": {
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "intervals": 184,
+      "missed60HzSlots": 7,
+      "longTasks": 0
+    },
+    "stationary_scroll": {
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "intervals": 299,
+      "missed60HzSlots": 4,
+      "longTasks": 0
+    }
+  },
+  "stepResponseMs": {
+    "fromEventToDispatchMs": {
+      "p50": 2.9,
+      "p95": 12.5,
+      "max": 12.5
+    },
+    "first5pctMs": {
+      "p50": 19.25,
+      "p95": 28.79,
+      "max": 28.9
+    },
+    "halfMs": {
+      "p50": 19.25,
+      "p95": 28.79,
+      "max": 28.9
+    },
+    "settled95pctMs": {
+      "p50": 19.25,
+      "p95": 28.79,
+      "max": 28.9
+    }
+  }
+}

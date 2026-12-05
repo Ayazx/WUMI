@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 45 Combobox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --shadow-pop: 0 0 0 1px rgba(10,10,10,.09), 0 4px 10px -2px rgba(10,10,10,.06), 0 12px 28px -6px rgba(10,10,10,.08), 0 32px 64px -16px rgba(10,10,10,.16);
+  --focus: 0 0 0 3px color-mix(in oklch, var(--leaf), transparent 55%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(640px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 520px; color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0; }
+
+/* ── combobox ─────────────────────────────────────
+   multi-select: chosen items become removable chips
+   inside the field; listbox filters as you type;
+   arrows + enter select; backspace removes last chip. */
+.cb { position: relative; }
+.cb-field {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  min-height: 48px; padding: 7px 12px; cursor: text;
+  background: var(--card); border-radius: var(--radius-1);
+  box-shadow: inset 0 0 0 1px var(--hairline); transition: box-shadow .18s var(--ease);
+}
+.cb-field:hover { box-shadow: inset 0 0 0 1px rgba(10,10,10,.26); }
+.cb.open .cb-field, .cb-field:focus-within { box-shadow: inset 0 0 0 1.5px var(--emerald), var(--focus); }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .03em;
+  padding: 4px 6px 4px 10px; border-radius: var(--radius-pill); background: var(--editorial);
+  box-shadow: inset 0 0 0 1px var(--hairline-soft);
+  animation: chip-in .22s var(--ease);
+}
+@keyframes chip-in { from { opacity: 0; transform: scale(.92); } }
+.chip button { border: 0; background: transparent; cursor: pointer; padding: 2px; border-radius: 50%; color: var(--muted); display: grid; place-items: center; transition: color .15s; }
+.chip button:hover { color: var(--alert); }
+.chip button svg { width: 10px; height: 10px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.cb input { flex: 1; min-width: 90px; border: 0; background: transparent; font: inherit; font-size: 14.5px; padding: 6px 2px; color: var(--ink); }
+.cb input:focus-visible { outline: none; }
+.cb .hint { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 10px; color: var(--muted); pointer-events: none; }
+.listbox {
+  position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 20;
+  background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-pop); padding: 8px; max-height: 260px; overflow-y: auto;
+  opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top; pointer-events: none;
+  transition: opacity .2s var(--ease), transform .28s var(--ease);
+}
+.cb.open .listbox { opacity: 1; transform: none; pointer-events: auto; }
+.opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 12px; border-radius: var(--radius-1); cursor: pointer; font-size: 14.5px;
+}
+.opt[aria-selected="true"] .tick { opacity: 1; stroke-dashoffset: 0; }
+.opt .tick { width: 15px; height: 15px; stroke: var(--emerald); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 18; stroke-dashoffset: 18; transition: stroke-dashoffset .25s var(--ease); opacity: 0; }
+.opt:hover, .opt.active { background: var(--editorial); }
+.opt .sub { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.empty { padding: 16px 12px; font-size: 13.5px; color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .listbox, .chip { animation: none; transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 45 · combobox</p>
+    <h1>Scopes, <em>chosen in pieces</em>.</h1>
+    <p class="lead">Multi-select over the consent scopes: picks become chips inside the field, the list filters as you type, arrows + enter select, backspace removes the last chip.</p>
+  </header>
+
+  <div class="cb" id="cb">
+    <div class="cb-field" id="field" role="none">
+      <input id="cbInput" type="text" role="combobox" aria-expanded="false" aria-controls="cbList"
+             aria-autocomplete="list" placeholder="Grant which scopes…" aria-label="Grant scopes">
+      <span class="hint">↵ to grant</span>
+    </div>
+    <div class="listbox" id="cbList" role="listbox" aria-label="Available scopes" aria-multiselectable="true"></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const ALL = [
+    ['encounter', 'Encounter notes'],
+    ['chemistry', 'Chemistry panel'],
+    ['imaging', 'Radiology & imaging'],
+    ['dispense', 'Pharmacy dispense rail'],
+    ['demographics', 'Demographics (read-only)'],
+    ['billing', 'Billing line items'],
+    ['referrals', 'Referrals out'],
+  ];
+  const cb = document.getElementById('cb');
+  const input = document.getElementById('cbInput');
+  const list = document.getElementById('cbList');
+  const field = document.getElementById('field');
+  let chosen = new Set(['encounter']);
+  let active = -1, visible = [...ALL];
+
+  const renderChips = () => {
+    field.querySelectorAll('.chip').forEach(c => c.remove());
+    [...chosen].forEach(id => {
+      const item = ALL.find(a => a[0] === id);
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.innerHTML = `${item[1]}<button aria-label="Remove ${item[1]}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>`;
+      chip.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); chosen.delete(id); renderChips(); renderList(); });
+      field.insertBefore(chip, input);
+    });
+  };
+
+  const renderList = () => {
+    visible = ALL.filter(([id, label]) => label.toLowerCase().includes(input.value.trim().toLowerCase()));
+    list.innerHTML = '';
+    if (!visible.length) { list.innerHTML = '<div class="empty">No scope matches — grants must name a real scope.</div>'; active = -1; return; }
+    visible.forEach(([id, label]) => {
+      const opt = document.createElement('div');
+      opt.className = 'opt'; opt.setAttribute('role', 'option');
+      opt.setAttribute('aria-selected', String(chosen.has(id)));
+      opt.dataset.id = id;
+      opt.innerHTML = `<span>${label}</span><svg class="tick" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5"></path></svg>`;
+      opt.addEventListener('click', () => toggle(id));
+      list.appendChild(opt);
+    });
+    active = Math.min(active, visible.length - 1);
+  };
+
+  const toggle = (id) => {
+    chosen.has(id) ? chosen.delete(id) : chosen.add(id);
+    renderChips(); renderList();
+  };
+  const setActive = (i) => {
+    active = i;
+    [...list.querySelectorAll('.opt')].forEach((o, j) => o.classList.toggle('active', j === active));
+    if (active >= 0) list.querySelectorAll('.opt')[active]?.scrollIntoView({ block: 'nearest' });
+  };
+  const openList = () => { cb.classList.add('open'); input.setAttribute('aria-expanded', 'true'); renderList(); };
+  const closeList = () => { cb.classList.remove('open'); input.setAttribute('aria-expanded', 'false'); active = -1; };
+
+  input.addEventListener('focus', openList);
+  input.addEventListener('input', () => { openList(); setActive(-1); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); openList(); setActive(Math.min(visible.length - 1, active + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(0, active - 1)); }
+    else if (e.key === 'Enter') { if (active >= 0 && visible[active]) { e.preventDefault(); toggle(visible[active][0]); } }
+    else if (e.key === 'Backspace' && !input.value && chosen.size) { toggle([...chosen].pop()); }
+    else if (e.key === 'Escape') closeList();
+  });
+  document.addEventListener('pointerdown', (e) => { if (!cb.contains(e.target)) closeList(); });
+  renderChips();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 15 SecurityProofStrip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(880px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 64px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+
+.spacer { height: 55vh; display: grid; place-items: center; }
+.spacer .mono { color: var(--muted); }
+
+/* ── security proof strip ──────────────────────────
+   flat ledger rows, ink rules between; numbers count
+   up once, scroll-wired. No cards, no glow. */
+.proof { border-top: 1px solid var(--hairline); }
+.proof-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: baseline;
+  padding: 30px 4px; border-bottom: 1px solid var(--hairline);
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease);
+}
+.proof-row.lit { opacity: 1; transform: none; }
+.proof-num { display: flex; align-items: baseline; gap: 14px; }
+.proof-num b { font-family: var(--font-mono); font-weight: 600; font-size: clamp(48px, 8vw, 72px); line-height: .9; letter-spacing: -.02em; }
+.proof-num .tick { font-family: var(--font-mono); color: var(--emerald); font-size: 20px; }
+.proof-what { display: grid; gap: 6px; justify-items: end; text-align: right; }
+.proof-what .cap { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.proof-what .note { font-size: 14px; color: var(--muted); max-width: 320px; }
+.proof-what .stamp-chip {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 4px;
+  padding: 4px 11px; border-radius: var(--radius-pill); border: 1.5px solid var(--ink); color: var(--ink);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  transform: rotate(-1.2deg);
+}
+.stamp-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); }
+
+@media (prefers-reduced-motion: reduce) { .proof-row { transition-duration: 1ms; } }
+@media (max-width: 640px) {
+  .proof-row { grid-template-columns: 1fr; }
+  .proof-what { justify-items: start; text-align: left; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="spacer"><span class="mono">scroll — the proof surfaces with you</span></div>
+
+  <header class="masthead">
+    <p class="mono">component 15 · security proof strip</p>
+    <h1>Proof, in <em>ledger rows</em>.</h1>
+    <p class="lead">The /security page carries four verified numbers — nothing else. Each claim is a flat row: mono figure on the left, what it means on the right, ink rules between. Numbers count once when they cross the fold.</p>
+  </header>
+
+  <section class="proof" aria-label="Security posture — verified facts">
+    <div class="proof-row" data-count="748">
+      <div class="proof-num"><b class="cv">0</b><span class="tick">/</span></div>
+      <div class="proof-what">
+        <span class="cap">Security assertions</span>
+        <span class="note">Database security assertions passing in CI — schema, policies, access paths pinned.</span>
+        <span class="stamp-chip"><span class="dot"></span>Verified</span>
+      </div>
+    </div>
+
+    <div class="proof-row" data-count="40">
+      <div class="proof-num"><b class="cv">0</b><span class="tick">/</span></div>
+      <div class="proof-what">
+        <span class="cap">RLS tables</span>
+        <span class="note">Tables governed by row-level security. Clinicians see their clinic; patients see their record.</span>
+        <span class="stamp-chip"><span class="dot"></span>Verified</span>
+      </div>
+    </div>
+
+    <div class="proof-row" data-count="26">
+      <div class="proof-num"><b class="cv">0</b><span class="tick">/</span></div>
+      <div class="proof-what">
+        <span class="cap">Audit tables</span>
+        <span class="note">Immutable, append-only, hash-chained. Every grant and denial is permanent evidence.</span>
+        <span class="stamp-chip"><span class="dot"></span>Verified</span>
+      </div>
+    </div>
+
+    <div class="proof-row" data-count="6" data-suffix="/13">
+      <div class="proof-num"><b class="cv">0</b><span class="tick">/</span></div>
+      <div class="proof-what">
+        <span class="cap">Phases closed</span>
+        <span class="note">Build phases closed of thirteen planned. Rest in flight — stated plainly, never padded.</span>
+        <span class="stamp-chip"><span class="dot"></span>Verified</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rows = [...document.querySelectorAll('.proof-row')];
+
+  const count = (el, target, suffix) => {
+    const dur = 1300, t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + (p === 1 ? (suffix || '') : '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      e.target.classList.add('lit');
+      count(e.target.querySelector('.cv'), parseInt(e.target.dataset.count), e.target.dataset.suffix);
+      io.unobserve(e.target);
+    }
+  }, { rootMargin: '0px 0px -18% 0px', threshold: 0.3 });
+  rows.forEach(r => io.observe(r));
+
+  if (reduced) rows.forEach(r => {
+    r.classList.add('lit');
+    r.querySelector('.cv').textContent = r.dataset.count + (r.dataset.suffix || '');
+  });
+})();
+</script>
+</body>
+</html>

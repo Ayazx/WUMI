@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wumi · 20 CommandPalette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f7f1; --editorial: #f1f8dd; --card: #ffffff; --ink: #0a0a0a; --muted: #525a54;
+  --emerald: #1a7b4d; --leaf: #25c77a;
+  --hairline: rgba(10,10,10,.12); --hairline-soft: rgba(10,10,10,.08);
+  --shadow-tight: 0 10px 28px rgba(10,10,10,.07), 0 0 0 1px rgba(10,10,10,.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1); /* outExpo — spec motion contract */
+  --radius-1: 10px; --radius-2: 14px; --radius-card: 18px; --radius-pill: 9999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; padding: 96px 0; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.masthead { display: grid; gap: 14px; margin-bottom: 56px; }
+.masthead .mono { color: var(--emerald); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+h1 em { font-style: italic; }
+.lead { max-width: 580px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0; }
+kbd { font-family: var(--font-mono); font-size: 12px; padding: 3px 7px; border-radius: var(--radius-1); background: var(--card); box-shadow: inset 0 0 0 1px var(--hairline), 0 1.5px 0 var(--hairline); }
+
+/* ── command palette ──────────────────────────────
+   paper sheet over ink scrim; serif section heads,
+   mono rows; arrows/enter/esc; inline filter. */
+.scrim { position: fixed; inset: 0; z-index: 40; display: grid; justify-items: center; align-content: start; padding: 14vh 22px 22px;
+  background: color-mix(in oklab, var(--ink), transparent 88%);
+  backdrop-filter: blur(10px) saturate(.85); -webkit-backdrop-filter: blur(10px) saturate(.85);
+  opacity: 0; pointer-events: none; transition: opacity .28s var(--ease); }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  width: min(560px, 100%); border-radius: var(--radius-card); background: var(--card);
+  box-shadow: 0 0 0 1px rgba(10,10,10,.09), 0 1px 1px rgba(10,10,10,.05), 0 4px 10px -2px rgba(10,10,10,.06), 0 12px 28px -6px rgba(10,10,10,.08), 0 32px 64px -16px rgba(10,10,10,.16), inset 0 1px 0 rgba(255,255,255,.9);
+  overflow: clip;
+  transform: translateY(-12px) scale(.98); opacity: 0;
+  transition: transform .35s var(--ease), opacity .25s var(--ease);
+}
+.scrim.open .sheet { transform: none; opacity: 1; }
+.pal-input {
+  display: flex; align-items: center; gap: 12px; padding: 17px 20px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.pal-input svg { width: 17px; height: 17px; stroke: var(--muted); stroke-width: 1.9; fill: none; stroke-linecap: round; }
+.pal-input input { flex: 1; border: 0; background: transparent; font: inherit; font-size: 16.5px; color: var(--ink); outline: none; }
+.pal-input input::placeholder { color: color-mix(in oklch, var(--muted), var(--paper) 25%); }
+.pal-hint { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: .04em; padding: 3px 7px; border-radius: var(--radius-1); box-shadow: inset 0 0 0 1px var(--hairline-soft); }
+.pal-body { max-height: 340px; overflow-y: auto; padding: 8px; }
+.pal-sec { padding: 10px 12px 6px; font-family: var(--font-display); font-size: 19px; font-style: italic; color: var(--muted); }
+.pal-item { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; cursor: pointer; font: inherit; text-align: left; padding: 10px 12px; border-radius: var(--radius-1); color: var(--ink); transition: background-color .12s var(--ease); }
+.pal-item .glyph { width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--radius-1); background: var(--editorial); flex: 0 0 auto; }
+.pal-item .glyph svg { width: 14px; height: 14px; stroke: var(--ink); stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pal-item b { font-weight: 500; font-size: 14.5px; }
+.pal-item .meta { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.pal-item:hover, .pal-item.sel { background: var(--editorial); }
+.pal-empty { padding: 34px 20px; text-align: center; color: var(--muted); font-size: 14.5px; }
+.pal-empty b { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 19px; display: block; margin-bottom: 4px; color: var(--ink); }
+
+.open-btn { min-height: 46px; display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: var(--radius-1); padding: 12px 18px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; background: var(--ink); color: var(--paper); box-shadow: 0 1px 2px rgba(10,10,10,.25); transition: transform .16s var(--ease), background-color .2s; }
+.open-btn:active { transform: scale(.98); }
+.open-btn:hover { background: color-mix(in oklch, var(--ink), var(--emerald) 22%); }
+
+@media (prefers-reduced-motion: reduce) { .scrim, .sheet { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <p class="mono">component 20 · command palette</p>
+    <h1>Everything, <em>one keystroke</em> away.</h1>
+    <p class="lead">Press <kbd>⌘K</kbd> or the button. A paper sheet over an ink scrim: serif section heads, mono metadata, arrow keys, Enter to run, Esc to dismiss. Filter narrows as you type.</p>
+  </header>
+
+  <button class="open-btn" id="openBtn">Open palette <kbd style="box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); background: transparent; color: var(--paper);">⌘K</kbd></button>
+</main>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
+  <div class="sheet">
+    <div class="pal-input">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+      <input id="palInput" type="text" placeholder="Search patients, records, actions…" autocomplete="off" spellcheck="false">
+      <span class="pal-hint">esc</span>
+    </div>
+    <div class="pal-body" id="palBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CMDS = [
+    { sec: 'Patients' },
+    { label: 'A. Raza — open record', meta: '42201-…7-1', run: () => {} },
+    { label: 'S. Malik — open record', meta: '35202-…4-3', run: () => {} },
+    { label: 'Search patient queue', meta: 'queue', run: () => {} },
+    { sec: 'Records' },
+    { label: 'Consent ledger — patient-owned', meta: 'ledger', run: () => {} },
+    { label: 'Lab results — chemistry panel', meta: 'labs', run: () => {} },
+    { label: 'Export record (consent-scoped)', meta: 'export', run: () => {} },
+    { sec: 'Actions' },
+    { label: 'Grant clinician access', meta: 'consent write', run: () => {} },
+    { label: 'Deny third-party request', meta: 'denial wins', run: () => {} },
+    { label: 'Request a demo', meta: 'one conversion path', run: () => {} },
+  ];
+
+  const scrim = document.getElementById('scrim');
+  const input = document.getElementById('palInput');
+  const body = document.getElementById('palBody');
+  const openBtn = document.getElementById('openBtn');
+  let sel = -1, lastFocus = null;
+
+  function render(q = '') {
+    const t = q.trim().toLowerCase();
+    body.innerHTML = '';
+    let hits = [];
+    CMDS.forEach(c => { if (!c.sec && (!t || c.label.toLowerCase().includes(t) || (c.meta || '').toLowerCase().includes(t))) hits.push(c); });
+    if (!hits.length) {
+      body.innerHTML = '<div class="pal-empty"><b>Nothing in the ledger</b>No result for this query — try a name or an action.</div>';
+      sel = -1; return;
+    }
+    let section = null;
+    hits.forEach(c => {
+      if (t) { if (section !== 'Results') { body.insertAdjacentHTML('beforeend', '<p class="pal-sec">Results</p>'); section = 'Results'; } }
+      else if (c.sec) { body.insertAdjacentHTML('beforeend', `<p class="pal-sec">${c.sec}</p>`); section = c.sec; return; }
+      if (c.sec && !t) return;
+      const btn = document.createElement('button');
+      btn.className = 'pal-item';
+      btn.innerHTML = `<span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"></path></svg></span><b>${c.label}</b><span class="meta">${c.meta || ''}</span>`;
+      btn.addEventListener('click', () => { close(); c.run && c.run(); });
+      body.appendChild(btn);
+    });
+    sel = -1;
+  }
+
+  const items = () => [...body.querySelectorAll('.pal-item')];
+  function setSel(i) {
+    const list = items();
+    if (!list.length) return;
+    sel = (i + list.length) % list.length;
+    list.forEach((b, j) => b.classList.toggle('sel', j === sel));
+    list[sel].scrollIntoView({ block: 'nearest' });
+  }
+  function open() { lastFocus = document.activeElement; scrim.classList.add('open'); scrim.setAttribute('aria-hidden', 'false'); input.value = ''; render(); setTimeout(() => input.focus(), 30); }
+  function close() { scrim.classList.remove('open'); scrim.setAttribute('aria-hidden', 'true'); if (lastFocus) lastFocus.focus(); }
+
+  openBtn.addEventListener('click', open);
+  scrim.addEventListener('pointerdown', (e) => { if (e.target === scrim) close(); });
+  input.addEventListener('input', () => render(input.value));
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); scrim.classList.contains('open') ? close() : open(); }
+    if (!scrim.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); setSel(sel + 1); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); setSel(sel - 1); }
+    if (e.key === 'Enter') { e.preventDefault(); const list = items(); if (list[sel]) list[sel].click(); else if (list.length === 1) list[0].click(); }
+  });
+})();
+</script>
+</body>
+</html>

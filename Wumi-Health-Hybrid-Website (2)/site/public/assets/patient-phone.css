@@ -1,0 +1,62 @@
+/* Sky Clinical from Flutter's AppColorTokens. App fonts are self-hosted Latin subsets. */
+@font-face{font-family:WumiFigtree;src:url('/fonts/mobile/figtree.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:WumiNoto;src:url('/fonts/mobile/noto-sans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:WumiMobileSymbols;src:url('/fonts/mobile/symbols.ttf') format('truetype');font-weight:400;font-display:block}
+
+[data-patient-phone] {
+  --pp-bg:#08222a; --pp-card:#0f313b; --pp-ink:#e7f4f7; --pp-muted:#84a2a9;
+  --pp-border:#1b3b45; --pp-accent:#46c2d6; --pp-soft:#143540; --pp-on-accent:#04262e;
+  --pp-bar:var(--pp-card); --pp-bar-ink:var(--pp-ink);
+  inline-size:min(100%, 23.45rem); min-inline-size:0; margin-inline:auto; isolation:isolate;
+}
+html[data-theme="light"] [data-patient-phone] {
+  --pp-bg:#f2fafc; --pp-card:#fff; --pp-ink:#12313a; --pp-muted:#5a767c;
+  --pp-border:#e2eef0; --pp-soft:#e1f6f7; --pp-accent:#126e84; --pp-on-accent:#fff;
+  --pp-bar:var(--pp-accent); --pp-bar-ink:#fff;
+}
+.pp-exhibit {margin:0;position:relative;}
+.pp-rim {
+  position:relative; padding:5px; border:1px solid #687e81; border-radius:2.75rem;
+  background:linear-gradient(115deg,#e1eeee -4%,#516669 5%,#102022 22%,#617f84 52%,#c0d3d6 71%,#293a3d 78%,#172221);
+  box-shadow:1px 1px 1px #e0ffff55 inset, 5px 20px 38px -12px #02131682, 15px 38px 60px -29px #002426a6;
+}
+.pp-rim::after {content:"";position:absolute;width:3px;inset-inline-end:-3px;top:8.2rem;height:2.75rem;background:linear-gradient(#8da8ac,#364b50 85%,#6f878a);border-radius:0 2px 2px 0;}
+.pp-display {
+  position:relative; height:34.75rem; display:flex; flex-direction:column; overflow:hidden; border:4px solid #071112; border-radius:2.37rem;
+  background:var(--pp-bg); color:var(--pp-ink); font:400 14px/1.45 WumiNoto,system-ui,sans-serif; letter-spacing:normal; text-align:start;
+}
+.pp-appbar,.pp-system {background:var(--pp-bar);color:var(--pp-bar-ink);}
+.pp-system {height:2rem;display:flex;justify-content:space-between;align-items:center;padding-inline:1.55rem 1.23rem;font:600 11px/1 WumiNoto,sans-serif;}
+.pp-system>span:last-child {display:flex;gap:2px;}
+.pp-symbol {
+  display:inline-flex; align-items:center; justify-content:center; font:400 16px/1 WumiMobileSymbols; letter-spacing:normal; text-transform:none;
+  -webkit-font-smoothing:antialiased; font-feature-settings:"liga"; white-space:nowrap; user-select:none; overflow:hidden; inline-size:1em; block-size:1em; flex:none;
+}
+.pp-system .pp-symbol {font-size:14px;}
+.pp-lens {position:absolute;inset-inline-start:calc(50% - 4px);top:10px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 60% 50%,#385762 0,#0b1519 35%,#02090b 70%);box-shadow:0 0 0 2px #0a151744;}
+.pp-appbar h3 {margin:0;padding:8px 12px 16px;text-align:center;color:inherit;font:600 22px/1.35 WumiFigtree,system-ui,sans-serif;letter-spacing:normal;}
+.pp-filters {display:flex;gap:4px;padding:8px 16px 4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--pp-border) transparent;flex:none;}
+.pp-filters button {margin:0;position:relative;display:inline-flex;align-items:center;gap:4px;flex:none;min-height:42px;padding:0 6px;border:0;background:none;color:var(--pp-ink);font:500 13px/1 WumiNoto,system-ui,sans-serif;isolation:isolate;cursor:pointer;letter-spacing:normal;}
+.pp-filters button::before {content:"";position:absolute;z-index:-1;inset:4px 0;border:1px solid color-mix(in srgb,var(--pp-muted) 72%,var(--pp-bg));border-radius:8px;transition:background-color .16s;}
+.pp-filters button[aria-pressed="true"] {color:var(--pp-on-accent);}
+.pp-filters button[aria-pressed="true"]::before {background:var(--pp-accent);border-color:var(--pp-accent);}
+@media(hover:hover){.pp-filters button[aria-pressed="false"]:hover::before{background:var(--pp-soft);border-color:var(--pp-accent);}}
+.pp-feed {flex:1;min-height:0;padding:12px 16px 14px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--pp-border) transparent;}
+.pp-feed ul {margin:0;padding:0;list-style:none;display:grid;gap:8px;}
+.pp-feed li {display:flex;gap:16px;align-items:flex-start;padding:16px;margin:0;border-radius:16px;border:1px solid var(--pp-border);background:var(--pp-card);box-shadow:0 1px 2px #03151a15;}
+.pp-tile {display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:12px;color:var(--pp-accent);background:var(--pp-soft);}
+.pp-tile .pp-symbol {font-size:20px;}
+.pp-receipt-copy {min-width:0;}
+.pp-feed .pp-receipt-copy p,.pp-feed .pp-empty p {font:400 14px/1.43 WumiNoto,system-ui,sans-serif;color:var(--pp-ink);letter-spacing:normal;margin:0;}
+.pp-receipt-copy small {display:block;margin-top:2px;color:var(--pp-muted);font:400 12px/1.45 WumiNoto,system-ui,sans-serif;letter-spacing:normal;}
+.pp-empty {height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 12px;}
+.pp-empty .pp-symbol {font-size:56px;color:var(--pp-accent);margin-bottom:18px;}
+.pp-feed .pp-empty p {color:var(--pp-muted);}
+.pp-announcement {position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden;}
+.pp-system-end {height:20px;display:grid;place-items:center;}
+.pp-system-end i {width:74px;height:3px;background:var(--pp-ink);opacity:.7;border-radius:10px;}
+.pp-exhibit figcaption {text-align:center;margin:16px 0 0;font:500 12px/1.55 Geist,system-ui,sans-serif;color:var(--hp-muted,var(--wumi-muted));letter-spacing:.015em;}
+.pp-exhibit figcaption span {margin-inline:5px;}
+.pp-feed:focus-visible,.pp-filters button:focus-visible {outline:2px solid var(--pp-accent);outline-offset:-1px;border-radius:9px;}
+@media(prefers-reduced-motion:no-preference){.pp-feed li,.pp-empty{animation:pp-in .23s cubic-bezier(.2,.8,.2,1) both;} .pp-feed li:nth-child(2){animation-delay:24ms}.pp-feed li:nth-child(3){animation-delay:40ms}}
+@keyframes pp-in{from{opacity:.62;transform:translateY(4px)}to{opacity:1;transform:none}}

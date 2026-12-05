@@ -1,0 +1,15 @@
+Missed 60 Hz frame slots while wheel-scrolling the top of the home page (10 steps down, 10 up, pointer still), 6 rounds per row, headless Chromium, 1440 x 900, dark theme.
+
+HYBRID (production build)
+as built                 intervals 682 missed 60 Hz slots 8 (1.17%) worst 33.4 ms
+no marquee               intervals 586 missed 60 Hz slots 25 (4.27%) worst 33.4 ms
+no text reveals          intervals 680 missed 60 Hz slots 8 (1.18%) worst 33.4 ms
+no marquee, no reveals   intervals 588 missed 60 Hz slots 16 (2.72%) worst 33.4 ms
+
+REFINED LAUNCHPAD (published build, same machine; only the first row applies, it has no marquee or text reveals)
+as built                 intervals 607 missed 60 Hz slots 8 (1.32%) worst 33.4 ms
+
+Reading: switching the marquee or the text reveals off does not reduce missed frames, so neither is the cause.
+The differences between rows are run-to-run noise on this machine. An earlier run of the same script gave
+1.0%, 2.9%, 2.4% and 4.8% for the four hybrid rows and 2.0% for the refined build. The worst frame is 33.4 ms
+(one skipped 60 Hz slot) in every row, on both builds.

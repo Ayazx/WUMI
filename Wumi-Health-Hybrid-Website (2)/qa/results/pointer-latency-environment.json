@@ -1,0 +1,68 @@
+{
+  "chromium": "158.0.8127.36",
+  "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+  "gpu": [
+    {
+      "vendorId": 65535,
+      "deviceId": 65535,
+      "vendorString": "Google Inc. (Google)",
+      "deviceString": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "driverVendor": "SwANGLE",
+      "driverVersion": "5.0.0"
+    }
+  ],
+  "gpuStatus": {
+    "2d_canvas": "unavailable_software",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "disabled_software",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "disabled_off",
+    "rasterization": "disabled_software",
+    "skia_graphite": "disabled_off",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "disabled_software",
+    "video_encode": "disabled_software",
+    "vulkan": "disabled_off",
+    "webgl": "unavailable_software",
+    "webgpu": "unavailable_software",
+    "webgpu_on_vk_via_gl_interop": "disabled_off",
+    "webnn": "unavailable_software"
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "commandLine": "/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome --gcm-mcs-endpoint=https://127.0.0.1:9 --component-updater=url-source=https://127.0.0.1:9/ --disable-blink-features=XSLT,EnableXSLTForCAPAlerts --origin-trial-disabled-features=XSLT --enable-features=SendGPUChannelEarly,CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --js-flags=--no-enable-lazy-source-positions --utility-cmd-prefix=/opt/pw-browsers/network-process-on-tmp.sh --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion,WebUIOmniboxPopup,WebUIOmniboxAimPopup,WebUIReloadButton,AimEnabled,AutofillServerCommunication,NetworkTimeServiceQuerying,PreconnectToSearch,SessionRestoreInfobar --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-BYRZgD --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --use-angle=swiftshader-webgl --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader",
+  "source": "/home/user/work/hybrid/dist",
+  "inputViewport": [
+    1440,
+    900
+  ],
+  "dpr": 1,
+  "timerModelHz": 60,
+  "inputTargetHz": 60,
+  "cpuThrottle": 1,
+  "reducedMotion": "no-preference",
+  "theme": "dark",
+  "network": "loopback, direct static assets",
+  "hostCPUQuota": "cgroup v1; 4 CPUs",
+  "sourceHashes": {
+    "index.html": "d7e9e91eeffbd36c796bfa028562b849b8db6d8e70e0f6a6b71d2a05ea08d747",
+    "assets/consent-demo.css": "12ab2f2cc78eb171cb2bfb0a294502a9d1e2cfe2e2e8e9163d6a9c2e83a99fa2",
+    "assets/consent-demo.js": "df6dbabf65b2d233aaa30c5d2f2eea7d4e083236bd129d039c80b156ece96159",
+    "assets/hero-optics.css": "52810c6fe284a3531740a2ae9063a609dad0a8cbf23fceb465aac6280f1b1171",
+    "assets/home-motion.js": "169f68030c31644ee9a145020ca8a02412cd248b17c26591c248ef281cf6cc28",
+    "assets/home-polish.css": "e114c5a8e3310f61d0fbfa7e3d80624408c3f6fa0afa55191027d4a3d34558cf",
+    "assets/logo-header.png": "99cdbc865cee02bd6d6efdd71fb129d3472d726036720c25044d91c5a7754878",
+    "assets/patient-phone.css": "cbfa5c0663870fb30619a1195813d3c79b4b8a01d389ec80d403e291dbdd7c3d",
+    "assets/patient-phone.js": "8a0c50aec2864892c6f08d9505e8d2dfbe0260d595808d9cb07ebed28b6ad51f",
+    "assets/product-demo.css": "265fe8aab448947c485160a6af51fd1e199e4b0c67737e6a09f36df1fff9b556",
+    "assets/product-demo.js": "77e9ae624a6df2b61050740d1407a8bbf338f1289c2bd65e3b5648d20002b325",
+    "assets/rails-demo.css": "380c56d92c7d1f104520c810c7f150e7c5b9d063fbeaa6b6916f631c5293b0d3",
+    "assets/rails-demo.js": "578e7b18240332f17c971fbc229048d681b975d7b446a433a2547533090aa868",
+    "assets/shell.css": "9c12a099cac781bcff4f48648c6f887c9ffe1027a3022c0d923cb1e195ad160b",
+    "assets/shell.js": "b7c7ab1a4026cd69aa83a28368fb5605965368ee383119fb65ad6248101b02a7",
+    "assets/theme.js": "f20126295bd86e5c5b06a307025c09f6c2eebb3f8c510a85e92fcdb406ff7963",
+    "assets/type-motion.css": "f3d013c0098cac8ce236cc654e6b14e0b18efa9a3a15c871b425fa5647192dca",
+    "assets/type-motion.js": "b2e2580f4538f604f94fbbccc6d1156c6b2e9395d344139c21808183d1f5e87a",
+    "fonts/Geist.woff2": "a369fcf5628ea2aa4e1b9e2ec6a5b3624e365bda588e1f0f2f12b564f728fbb8",
+    "fonts/fonts.css": "6f38e1e32538ff207bde685f83f9f620fc2fff52abcc56d096d676940b0e6354"
+  }
+}

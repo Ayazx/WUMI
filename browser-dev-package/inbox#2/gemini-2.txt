@@ -1,0 +1,1123 @@
+### 1. Mobile UX & Architecture Audit (31 Modules)
+
+#### A. Patient Home Screen Scroll Fatigue (`patient_home_screen.dart` · `m03`, `m05`, `m05c`, `m11`)
+
+* **Pinned header consumes ~30% of small viewports:** In `m05` and `m05c`, the dark teal greeting bar plus mini QR card stays pinned while scrolling, leaving only ~369dp of scrollable viewport on `360×640` Android (`m11`) and clipping `Typhoid TCV` right under the header edge (`m05c`). Convert the header to a collapsing `SliverAppBar` (`floating: true`, `snap: true`) that shrinks to a 56dp bar with a 1-tap `WumiLogo.mark` + QR icon pill once scrolled past 80dp.
+* **10+ vertical feature modules crammed onto `Home`:** Stacking Setup Banner → 3-KPI row → Recent Activity → BMI sparkline → Temperature sparkline → Health Insights → Referrals → Care Plans → Immunizations → Care Messages → Certificates Wallet → Family Care turns `Home` into a 6-screen scroll trap. A patient looking for Care Messages (`m05c`) has to scroll past 5 full screens.
+* **Conflicting KPI counts on the same scroll surface:** `m03` displays `7 Visits · 4 Reports · 12 Meds`, while `m05` (two scrolls lower) displays `11 Visits · 9 Meds · 5 Labs · 4 Upcoming`. Two different counts for the same patient erode clinical trust; unify around one canonical summary provider (`patientHealthAnalyticsProvider`) and remove the duplicate tile row.
+* **Dead-end onboarding card (`m03`, `m11`):** `"Finish setting up your record"` has only a `"Not now"` dismiss button and no primary CTA (`"Complete profile"`).
+* **Proposed 4-Tab + Quick-Action Hub Architecture (1-tap access to QR, Messages, Active Rx):**
+
+| Bottom Tab | Purpose & Primary Modules | 1-Tap Thumb-Zone Entry |
+| --- | --- | --- |
+| **Home** | Actionable "Today" hub only: collapsing greeting + **Quick-Action Row** (`Show QR Card`, `Message Clinic`, `Log Dose`, `Book Visit`), single unified 3-KPI strip, urgent alerts (overdue booster / open refill / unread message), and top 3 Recent Activity rows. | `Show QR Card` opens full-screen `HealthCardScreen` (`m06`) in 1 tap; `Message Clinic` opens `CareMessagesThreadCard` sheet in 1 tap. |
+| **Care** | Active clinical workflows: `AdherenceAndRefillsCard` (1-tap Taken/Delayed/Skipped + Request Refill), `PatientCarePlansCard`, `CareMessagesThreadCard`, `PatientReferralsCard`, and `Appointments` (`Visits`). | Sticky segmented filter (`Meds · Plans · Messages · Visits`) so chronic patients hit active Rx in 1 tap. |
+| **Records** | Longitudinal archive & credentials: `Health Insights` (`BP / HR / SpO2 / BMI / Temp` — moved off Home), `Timeline`, `Reports`, `PatientImmunizationPassportCard`, and `PatientCertificatesWalletCard`. | Quick-pill switcher (`Trends · Lab Reports · Vaccines · Certificates`) with instant PDF/QR export. |
+| **Profile** | Identity, delegation & privacy: `FamilyCareCard` (dependents + proxy switcher), `Consents`, `Privacy Vault`, `Access History`, `Billing`, and `Settings` (4-theme picker, language/RTL, biometrics). | Top-of-screen dependent switcher pill (`Viewing: Dev Patient ▾`) for parents/caregivers. |
+
+#### B. Low-End Android (`360×640`) & Offline-First Ergonomics
+
+* **Typography & chart axis collisions (`m05`):** On the Blood Pressure chart, `157` and `150` Y-axis labels collide vertically on the left gutter. Enforce a minimum `interval` of `20` (or `maxY - minY >= 40`) and reserve `reservedSize: 36` on `AxisTitles` with `FontFeature.tabularFigures()`.
+* **Touch targets (`< 48×48dp`):** On `m01`/`m02`, `"Forgot password?"` and `"New here? Create an account"` sit too tight vertically; enforce `minimumSize: Size(48, 48)` on all `TextButton`/`IconButton` links. Similarly, `"Not now"` (`m03`) and `"See all"` (`m03`, `m13`) need explicit `MaterialTapTargetSize.padded`.
+* **Dark-mode login logo contrast (`m02`):** The primary logo's dark navy `"HEALTH"` wordmark disappears against the dark teal card, and the logo sits left-aligned inside a 100dp mostly empty container. Center the mark inside a crisp, compact surface badge (or provide a light-surface pill behind `WumiLogo` until `wumi-health-dark.png` ships per `DF-16`).
+* **Spinners vs. Shimmer Skeletons:** Every Wave 5–9 card (`referrals`, `care_plans`, `messaging`, `immunizations`, `certificates`, `family`, `refills`) currently renders a `CircularProgressIndicator` row while loading, causing jarring layout height jumps on slow 3G/4G networks in Pakistan. Replace all of them with `WumiShimmerSkeleton` inside `WumiSectionCard`.
+* **Offline Outbox Clarity & Haptics:** `m06` already shows `"Available offline"` nicely, but Home and Care screens lack a persistent subtle sync strip when `outbox_pending_count > 0` (e.g., `"2 dose check-ins queued · syncing when online"`). Add `HapticFeedback.lightImpact()` on 1-tap dose check-ins, tab switches, and QR copy, and `HapticFeedback.mediumImpact()` on destructive/clinical confirmations (Regenerate QR card, Cancel Refill, Revoke Proxy, Break-Glass).
+* **RTL Readiness (Urdu / Arabic):** Replace remaining `EdgeInsets.only(left/right)` and `BorderRadius.only(topLeft/...)` with `EdgeInsetsDirectional` and `BorderRadiusDirectional`, and ensure chevrons (`chevron_right`) flip automatically via `Directionality`.
+
+#### C. Web (`app.wumihealth.com`) ↔ Flutter Visual Parity Gaps
+
+* **Status pills (`m05c` & `m13` vs. Web `status-badge.tsx`):** Web uses a unified `6px`-radius pill with a `1px` tinted border, a `6px` leading status dot, and compact uppercase mono/semibold labels across 5 semantic tones (`neutral`, `open`, `active`, `done`, `closed`). Flutter currently mixes filled chips (`Dose 1`), grey boxes (`CVX-190`), outlined capsules (`Draft`, `Urgent`, `Completed`), and unbordered pills (`Private vault`). Standardize on `WumiStatusPill` (below).
+* **Card surface & border tokens:** Web uses `radius-lg: 14px` (with `1px` `border-line` and subtle `--lift-sm`), whereas Flutter cards vary between `12px`, `16px`, and default M3 `Card` elevation shadows. `WumiSectionCard` locks `14px` radius, `1px` `WumiColors.border`, zero harsh drop shadow, and `16dp` directional padding.
+* **Doctor Home (`m13`) density:** `Draft encounters` wraps to 2 lines in the 3rd KPI tile (misaligning the row) — shorten to `Drafts` or align KPI values to top. Move the `Completed` pill inline with the appointment time (`1:00 PM`) to reclaim ~28dp per row and fit a 3rd appointment above the fold on `360×640`.
+
+---
+
+### 2. Prioritized Mobile Polish Backlog (P0 / P1 / P2)
+
+| Priority | File Path (`wumi-health/lib/...`) | Exact UX / Technical Problem | Concrete Implementation Fix |
+| --- | --- | --- | --- |
+| **P0** | `features/home/patient_home_screen.dart` & `features/shell/patient_shell.dart` | Pinned 200dp teal header + 10 stacked cards cause severe scroll fatigue on `360×640` (`m05`, `m05c`, `m11`); duplicate conflicting KPI counts (`7` vs `11` Visits). | Refactor to `CustomScrollView` + collapsing `SliverAppBar`, add 4-button Quick-Action row (`QR`, `Message`, `Log Dose`, `Book`), move Trends/Immunizations/Certificates to `Records` and Care Plans/Messages/Refills to `Care`, and remove duplicate KPI strip. |
+| **P0** | `features/auth/login_screen.dart` | Dark-mode `"HEALTH"` wordmark is illegible on dark card (`m02`); oversized empty logo container; `"Forgot password?"` / `"Create an account"` touch targets `< 48dp`. | Place `WumiLogo` in a compact centered surface pill with proper contrast and enforce `minimumSize: Size(48, 48)` on both secondary auth links. |
+| **P0** | `features/home/widgets/setup_record_banner.dart` (in `features/home/`) | `"Finish setting up your record"` card (`m03`, `m11`) has only `"Not now"` and no primary action CTA. | Add `FilledButton` `"Complete setup"` alongside `"Not now"` (or `Wrap` for `360×640` safety) routing to `/patient/profile`. |
+| **P0** | `features/analytics/widgets/patient_health_insights_card.dart` | BP chart Y-axis ticks (`157` / `150`) collide (`m05`); pluralization bug (`"1 grants"`). | Set explicit `interval: ((maxY - minY) / 4).ceilToDouble().clamp(10, 50)`, `reservedSize: 38`, and fix pluralization (`1 grant` vs `2 grants`). |
+| **P1** | `features/referrals/`, `care_plans/`, `messaging/`, `immunizations/`, `certificates/`, `family/`, `refills/` | 7 feature cards duplicate custom `Card` chrome, raw `CircularProgressIndicator` skeletons, and ad-hoc status pills. | Migrate all 7 cards to `WumiSectionCard`, `WumiShimmerSkeleton`, and `WumiStatusPill` (shipped in Part 3 below). |
+| **P1** | `features/home/widgets/recent_activity_card.dart` | Duplicate `"Metformin 500mg tablet · 2 Dec 2026"` rows (`m03`) are indistinguishable without reading subtle icon differences. | Attach `WumiStatusPill.fromDomainStatus(item.status)` (`Prescribed` vs `Dispensed`) on each activity row. |
+| **P1** | `features/health_card/health_card_screen.dart` | `"Regenerate card"` (`m06`) has identical visual weight to `"Save card as PDF"` despite invalidating prior printed QR codes. | Demote `"Regenerate card"` to danger-tinted `TextButton` + confirmation bottom sheet + `HapticFeedback.mediumImpact()`. |
+| **P1** | `features/doctor/doctor_home_screen.dart` | `"Draft encounters"` wraps unevenly (`m13`); appointment `Completed` pill sits on its own bottom row; clinic chip lacks switcher affordance. | Use `maxLines: 1` / `"Drafts"` in KPI tile, move `WumiStatusPill` inline with time, add `Symbols.expand_more` chevron to facility chip if multi-facility. |
+| **P2** | `features/offline/widgets/offline_banner.dart` & `features/refills/widgets/adherence_and_refills_card.dart` | No subtle pending-outbox counter on Home/Care; zero tactile feedback on 1-tap check-ins or QR copy. | Add compact `WumiStatusPill` outbox sync counter (`N queued`) in shell header and wire `HapticFeedback.lightImpact()` on check-in/copy actions. |
+| **P2** | `features/shell/` & all `features/*/widgets/` | Mixed `EdgeInsets.only(left/right)` across older Phase 1–3 screens blocks clean Urdu/Arabic RTL mirroring. | Run directional lint pass converting `EdgeInsets.only` / `Alignment.centerLeft` to `EdgeInsetsDirectional` / `AlignmentDirectional`. |
+
+---
+
+### 3. Production-Ready Shared Flutter UI Primitives + Tests
+
+```text
+=== FILE: wumi-health/lib/core/widgets/wumi_shimmer_skeleton.dart ===
+import 'package:flutter/material.dart';
+
+import '../motion/wumi_motion.dart';
+
+/// Zero-dependency, 60fps semantic-token loading skeleton replacing raw
+/// `CircularProgressIndicator` spinners across Wumi Mobile cards.
+///
+/// Constitution 07 compliance:
+/// - Pulls colors exclusively from `Theme.of(context).colorScheme` (zero raw
+///   hex or hardcoded palette literals).
+/// - Honors `MediaQuery.maybeDisableAnimationsOf(context) ?? false` (`M-03`)
+///   by rendering a calm static resting surface when reduced motion is enabled.
+/// - GPU-only opacity pulse (`M-02`) with no layout shifts on `360x640` devices.
+class WumiShimmerSkeleton extends StatefulWidget {
+  const WumiShimmerSkeleton({
+    super.key,
+    this.width,
+    required this.height,
+    this.borderRadius = const BorderRadius.all(Radius.circular(8)),
+    this.semanticLabel,
+  });
+
+  /// Single text-line placeholder.
+  const WumiShimmerSkeleton.line({
+    super.key,
+    this.width,
+    this.height = 12,
+    this.borderRadius = const BorderRadius.all(Radius.circular(6)),
+    this.semanticLabel,
+  });
+
+  /// Circular avatar or icon placeholder.
+  const WumiShimmerSkeleton.circle({
+    super.key,
+    required double size,
+    this.semanticLabel,
+  })  : width = size,
+        height = size,
+        borderRadius = const BorderRadius.all(Radius.circular(999));
+
+  /// Multi-line card body placeholder with title, subtitle, and chip row.
+  static Widget cardBody({
+    Key? key,
+    int lineCount = 3,
+  }) {
+    return _WumiSkeletonCardBody(key: key, lineCount: lineCount);
+  }
+
+  /// Compact 3-column KPI metric placeholder matching Home & Analytics rows.
+  static Widget metricRow({Key? key}) {
+    return _WumiSkeletonMetricRow(key: key);
+  }
+
+  final double? width;
+  final double height;
+  final BorderRadiusGeometry borderRadius;
+  final String? semanticLabel;
+
+  @override
+  State<WumiShimmerSkeleton> createState() => _WumiShimmerSkeletonState();
+}
+
+class _WumiShimmerSkeletonState extends State<WumiShimmerSkeleton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _opacity;
+  bool _initialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
+    );
+    _opacity = Tween<double>(begin: 0.42, end: 0.88).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: WumiMotion.outExpo,
+        reverseCurve: Curves.easeInOut,
+      ),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final disableAnimations =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (disableAnimations) {
+      _controller.stop();
+      _controller.value = 0.5;
+      _initialized = true;
+      return;
+    }
+    if (!_initialized) {
+      _initialized = true;
+      _controller.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final disableAnimations =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final baseColor = scheme.surfaceContainerHighest;
+
+    final box = Container(
+      width: widget.width,
+      height: widget.height,
+      decoration: BoxDecoration(
+        color: baseColor,
+        borderRadius: widget.borderRadius,
+      ),
+    );
+
+    final child = disableAnimations
+        ? Opacity(opacity: 0.65, child: box)
+        : AnimatedBuilder(
+            animation: _opacity,
+            child: box,
+            builder: (context, renderedChild) => Opacity(
+              opacity: _opacity.value,
+              child: renderedChild,
+            ),
+          );
+
+    if (widget.semanticLabel != null) {
+      return Semantics(
+        label: widget.semanticLabel,
+        child: ExcludeSemantics(child: child),
+      );
+    }
+    return ExcludeSemantics(child: child);
+  }
+}
+
+class _WumiSkeletonCardBody extends StatelessWidget {
+  const _WumiSkeletonCardBody({
+    super.key,
+    required this.lineCount,
+  });
+
+  final int lineCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final clamped = lineCount.clamp(1, 6);
+    return Semantics(
+      label: 'Loading content',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const WumiShimmerSkeleton.line(width: 148, height: 14),
+          const SizedBox(height: 10),
+          for (var i = 0; i < clamped; i++) ...[
+            if (i > 0) const SizedBox(height: 8),
+            FractionallySizedBox(
+              widthFactor: i == clamped - 1 ? 0.62 : 1.0,
+              child: const WumiShimmerSkeleton.line(height: 11),
+            ),
+          ],
+          const SizedBox(height: 12),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              WumiShimmerSkeleton(
+                width: 72,
+                height: 22,
+                borderRadius: BorderRadius.all(Radius.circular(6)),
+              ),
+              WumiShimmerSkeleton(
+                width: 88,
+                height: 22,
+                borderRadius: BorderRadius.all(Radius.circular(6)),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WumiSkeletonMetricRow extends StatelessWidget {
+  const _WumiSkeletonMetricRow({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      children: [
+        Expanded(
+          child: WumiShimmerSkeleton(
+            height: 64,
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: WumiShimmerSkeleton(
+            height: 64,
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: WumiShimmerSkeleton(
+            height: 64,
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+=== END FILE ===
+
+=== FILE: wumi-health/lib/core/widgets/wumi_status_pill.dart ===
+import 'dart:ui' show FontFeature;
+
+import 'package:flutter/material.dart';
+
+import '../theme/app_theme_extension.dart';
+
+/// Semantic tone palette for [WumiStatusPill], aligned 1:1 with Web
+/// `<StatusBadge />` (`src/components/ui/status-badge.tsx`).
+enum WumiStatusTone {
+  success,
+  warning,
+  danger,
+  info,
+  neutral,
+}
+
+/// Cross-platform parity status pill matching Web `<StatusBadge />` across all
+/// 5 semantic tones (`success`, `warning`, `danger`, `info`, `neutral`) in both
+/// Light and Dark themes.
+///
+/// Constitution 07 compliance:
+/// - Pulls colors exclusively from `Theme.of(context).colorScheme` and
+///   `Theme.of(context).extension<WumiColors>()` (zero raw hex or hardcoded
+///   palette literals).
+/// - Never relies on color alone: always pairs hue with clear text label and a
+///   leading status dot or semantic [icon].
+/// - Uses `tabularFigures` so counts/codes inside pills never jitter.
+class WumiStatusPill extends StatelessWidget {
+  const WumiStatusPill({
+    super.key,
+    required this.label,
+    this.tone = WumiStatusTone.neutral,
+    this.icon,
+    this.uppercase = true,
+    this.showDot = true,
+  });
+
+  /// Canonical domain-status factory mirroring Web `status-badge.tsx` plus
+  /// Waves 5-9 statuses (care plans, immunizations, certificates, refills).
+  factory WumiStatusPill.fromDomainStatus(
+    String status, {
+    Key? key,
+    IconData? icon,
+    bool uppercase = true,
+  }) {
+    final normalized = status.trim().toLowerCase();
+    final mapped = _domainStatusMap[normalized] ??
+        (
+          label: normalized.replaceAll('_', ' '),
+          tone: WumiStatusTone.neutral,
+        );
+    return WumiStatusPill(
+      key: key,
+      label: mapped.label,
+      tone: mapped.tone,
+      icon: icon,
+      uppercase: uppercase,
+    );
+  }
+
+  final String label;
+  final WumiStatusTone tone;
+  final IconData? icon;
+  final bool uppercase;
+  final bool showDot;
+
+  static const Map<String, ({String label, WumiStatusTone tone})>
+      _domainStatusMap = <String, ({String label, WumiStatusTone tone})>{
+    // Appointments
+    'booked': (label: 'Expected', tone: WumiStatusTone.info),
+    'arrived': (label: 'In waiting room', tone: WumiStatusTone.warning),
+    'fulfilled': (label: 'Seen', tone: WumiStatusTone.success),
+    'cancelled': (label: 'Cancelled', tone: WumiStatusTone.danger),
+    'no_show': (label: 'No-show', tone: WumiStatusTone.danger),
+    // Billing & Rails
+    'draft': (label: 'Draft', tone: WumiStatusTone.neutral),
+    'issued': (label: 'Issued', tone: WumiStatusTone.info),
+    'partially_paid': (label: 'Partially paid', tone: WumiStatusTone.warning),
+    'paid': (label: 'Paid', tone: WumiStatusTone.success),
+    'void': (label: 'Void', tone: WumiStatusTone.danger),
+    'accrued': (label: 'Accrued', tone: WumiStatusTone.info),
+    'invoiced': (label: 'Invoiced', tone: WumiStatusTone.warning),
+    'settled': (label: 'Settled', tone: WumiStatusTone.success),
+    // Orders, Labs & Prescriptions
+    'ordered': (label: 'Ordered', tone: WumiStatusTone.info),
+    'claimed': (label: 'Claimed', tone: WumiStatusTone.warning),
+    'resulted': (label: 'Resulted', tone: WumiStatusTone.warning),
+    'signed': (label: 'Signed', tone: WumiStatusTone.success),
+    'dispensed': (label: 'Dispensed', tone: WumiStatusTone.success),
+    'refused': (label: 'Refused', tone: WumiStatusTone.danger),
+    // Referrals, Care Plans, Certificates & Refills
+    'pending': (label: 'Pending', tone: WumiStatusTone.info),
+    'requested': (label: 'Requested', tone: WumiStatusTone.info),
+    'accepted': (label: 'Accepted', tone: WumiStatusTone.warning),
+    'approved': (label: 'Approved', tone: WumiStatusTone.success),
+    'active': (label: 'Active', tone: WumiStatusTone.success),
+    'verified': (label: 'Verified', tone: WumiStatusTone.success),
+    'completed': (label: 'Completed', tone: WumiStatusTone.success),
+    'on_hold': (label: 'On hold', tone: WumiStatusTone.warning),
+    'due_soon': (label: 'Due soon', tone: WumiStatusTone.warning),
+    'delayed': (label: 'Delayed', tone: WumiStatusTone.warning),
+    'urgent': (label: 'Urgent', tone: WumiStatusTone.warning),
+    'declined': (label: 'Declined', tone: WumiStatusTone.danger),
+    'revoked': (label: 'Revoked', tone: WumiStatusTone.danger),
+    'overdue': (label: 'Overdue', tone: WumiStatusTone.danger),
+    'expired': (label: 'Expired', tone: WumiStatusTone.warning),
+    'skipped': (label: 'Skipped', tone: WumiStatusTone.danger),
+    'stat': (label: 'STAT', tone: WumiStatusTone.danger),
+    'taken': (label: 'Taken', tone: WumiStatusTone.success),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final wumi = theme.extension<WumiColors>();
+    final isDark = theme.brightness == Brightness.dark;
+
+    final ({Color fg, Color bg, Color border}) colors = switch (tone) {
+      WumiStatusTone.success => (
+          fg: wumi?.labNormal ?? scheme.primary,
+          bg: isDark
+              ? scheme.surface
+              : (wumi?.labNormalBg ?? scheme.primaryContainer),
+          border: (wumi?.labNormal ?? scheme.primary).withValues(alpha: 0.35),
+        ),
+      WumiStatusTone.warning => (
+          fg: wumi?.labAbnormal ?? scheme.tertiary,
+          bg: isDark
+              ? scheme.surface
+              : (wumi?.labAbnormalBg ?? scheme.tertiaryContainer),
+          border:
+              (wumi?.labAbnormal ?? scheme.tertiary).withValues(alpha: 0.38),
+        ),
+      WumiStatusTone.danger => (
+          fg: wumi?.labCritical ?? scheme.error,
+          bg: isDark
+              ? scheme.surface
+              : (wumi?.labCriticalBg ?? scheme.errorContainer),
+          border: (wumi?.labCritical ?? scheme.error).withValues(alpha: 0.38),
+        ),
+      WumiStatusTone.info => (
+          fg: wumi?.primary ?? scheme.primary,
+          bg: isDark
+              ? scheme.surface
+              : (wumi?.accentSoft ?? scheme.primaryContainer),
+          border: (wumi?.primary ?? scheme.primary).withValues(alpha: 0.35),
+        ),
+      WumiStatusTone.neutral => (
+          fg: wumi?.textSecondary ?? scheme.onSurfaceVariant,
+          bg: isDark
+              ? scheme.surfaceContainerLow
+              : (wumi?.otherBg ?? scheme.surfaceContainerHighest),
+          border: wumi?.border ?? scheme.outlineVariant,
+        ),
+    };
+
+    final displayText = uppercase ? label.toUpperCase() : label;
+
+    return Semantics(
+      label: 'Status: $label',
+      child: Container(
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: 8,
+          vertical: 3,
+        ),
+        decoration: BoxDecoration(
+          color: colors.bg,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: colors.border),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 12, color: colors.fg),
+              const SizedBox(width: 4),
+            ] else if (showDot) ...[
+              ExcludeSemantics(
+                child: Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: colors.fg,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 5),
+            ],
+            Flexible(
+              child: Text(
+                displayText,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: colors.fg,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: uppercase ? 0.5 : 0.1,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+=== END FILE ===
+
+=== FILE: wumi-health/lib/core/widgets/wumi_section_card.dart ===
+import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
+
+import '../motion/wumi_motion.dart';
+import '../theme/app_theme_extension.dart';
+import 'wumi_shimmer_skeleton.dart';
+
+/// Unified editorial surface card matching `app.wumihealth.com` `<SectionCard />`
+/// (`14px` radius, `1px` semantic border, directional padding, calm clinical
+/// hierarchy).
+///
+/// Built-in states eliminate per-feature boilerplate across all 31 modules:
+/// - [isLoading]: renders [WumiShimmerSkeleton.cardBody] (or [loadingChild])
+///   instead of a layout-jumping spinner.
+/// - [errorMessage]: renders a semantic error row with an optional [onRetry]
+///   action.
+/// - [isEmpty]: renders a calm empty state with [emptyIcon], [emptyMessage],
+///   and optional [emptyAction].
+/// - [animateEntrance]: wraps the card in [WumiAnimatedEntrance] (reduced-motion
+///   aware).
+///
+/// Overflow-safe at `360x640` in both LTR and RTL (`EdgeInsetsDirectional`).
+class WumiSectionCard extends StatelessWidget {
+  const WumiSectionCard({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.icon,
+    this.leading,
+    this.badge,
+    this.trailing,
+    this.child,
+    this.isLoading = false,
+    this.loadingLineCount = 3,
+    this.loadingChild,
+    this.isEmpty = false,
+    this.emptyMessage = 'Nothing to show yet.',
+    this.emptyIcon,
+    this.emptyAction,
+    this.errorMessage,
+    this.onRetry,
+    this.animateEntrance = true,
+    this.margin,
+    this.padding,
+  });
+
+  final String title;
+  final String? subtitle;
+  final IconData? icon;
+  final Widget? leading;
+  final Widget? badge;
+  final Widget? trailing;
+  final Widget? child;
+
+  final bool isLoading;
+  final int loadingLineCount;
+  final Widget? loadingChild;
+
+  final bool isEmpty;
+  final String emptyMessage;
+  final IconData? emptyIcon;
+  final Widget? emptyAction;
+
+  final String? errorMessage;
+  final VoidCallback? onRetry;
+
+  final bool animateEntrance;
+  final EdgeInsetsGeometry? margin;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final wumi = theme.extension<WumiColors>();
+    final primary = wumi?.primary ?? scheme.primary;
+    final border = wumi?.border ?? scheme.outlineVariant;
+    final textSecondary = wumi?.textSecondary ?? scheme.onSurfaceVariant;
+
+    final resolvedPadding = padding ?? const EdgeInsetsDirectional.all(16);
+    final resolvedMargin = margin ?? EdgeInsetsDirectional.zero;
+
+    final Widget body;
+    if (isLoading) {
+      body = loadingChild ??
+          WumiShimmerSkeleton.cardBody(lineCount: loadingLineCount);
+    } else if (errorMessage != null && errorMessage!.trim().isNotEmpty) {
+      body = _SectionErrorBody(
+        message: errorMessage!.trim(),
+        onRetry: onRetry,
+      );
+    } else if (isEmpty) {
+      body = _SectionEmptyBody(
+        message: emptyMessage,
+        icon: emptyIcon,
+        action: emptyAction,
+      );
+    } else {
+      body = child ?? const SizedBox.shrink();
+    }
+
+    final card = Card(
+      margin: EdgeInsetsDirectional.zero,
+      elevation: 0,
+      color: scheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: border),
+      ),
+      child: Padding(
+        padding: resolvedPadding,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _SectionHeader(
+              title: title,
+              subtitle: subtitle,
+              icon: icon,
+              leading: leading,
+              badge: badge,
+              trailing: trailing,
+              primary: primary,
+              textSecondary: textSecondary,
+            ),
+            const SizedBox(height: 12),
+            body,
+          ],
+        ),
+      ),
+    );
+
+    final padded = Padding(padding: resolvedMargin, child: card);
+    if (!animateEntrance) return padded;
+    return WumiAnimatedEntrance(child: padded);
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.leading,
+    required this.badge,
+    required this.trailing,
+    required this.primary,
+    required this.textSecondary,
+  });
+
+  final String title;
+  final String? subtitle;
+  final IconData? icon;
+  final Widget? leading;
+  final Widget? badge;
+  final Widget? trailing;
+  final Color primary;
+  final Color textSecondary;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 8,
+      runSpacing: 6,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (leading != null) ...[
+              leading!,
+              const SizedBox(width: 8),
+            ] else if (icon != null) ...[
+              Icon(icon, size: 20, color: primary),
+              const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (subtitle != null && subtitle!.trim().isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle!.trim(),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: textSecondary,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+        if (badge != null || trailing != null)
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (badge != null) badge!,
+              if (trailing != null) trailing!,
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+class _SectionEmptyBody extends StatelessWidget {
+  const _SectionEmptyBody({
+    required this.message,
+    this.icon,
+    this.action,
+  });
+
+  final String message;
+  final IconData? icon;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final wumi = theme.extension<WumiColors>();
+    final textSecondary = wumi?.textSecondary ?? scheme.onSurfaceVariant;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 18, color: textSecondary),
+              const SizedBox(width: 8),
+            ],
+            Expanded(
+              child: Text(
+                message,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+        if (action != null) ...[
+          const SizedBox(height: 10),
+          action!,
+        ],
+      ],
+    );
+  }
+}
+
+class _SectionErrorBody extends StatelessWidget {
+  const _SectionErrorBody({
+    required this.message,
+    this.onRetry,
+  });
+
+  final String message;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final wumi = theme.extension<WumiColors>();
+    final danger = wumi?.labCritical ?? scheme.error;
+
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Symbols.error, size: 18, color: danger),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                message,
+                style: theme.textTheme.bodySmall?.copyWith(color: danger),
+              ),
+            ),
+          ],
+        ),
+        if (onRetry != null)
+          TextButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Symbols.refresh, size: 16),
+            label: const Text('Retry'),
+          ),
+      ],
+    );
+  }
+}
+=== END FILE ===
+
+=== FILE: wumi-health/test/core/widgets/wumi_core_ui_primitives_test.dart ===
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:wumi_health/core/theme/app_color_tokens.dart';
+import 'package:wumi_health/core/theme/app_theme_extension.dart';
+import 'package:wumi_health/core/widgets/wumi_section_card.dart';
+import 'package:wumi_health/core/widgets/wumi_shimmer_skeleton.dart';
+import 'package:wumi_health/core/widgets/wumi_status_pill.dart';
+
+ThemeData _testTheme(Brightness brightness) {
+  final base = brightness == Brightness.dark
+      ? ThemeData.dark(useMaterial3: true)
+      : ThemeData.light(useMaterial3: true);
+  return base.copyWith(
+    extensions: <ThemeExtension<dynamic>>[
+      WumiColors.fromVariant(ThemeVariant.skyClinical, brightness),
+    ],
+  );
+}
+
+void _setMobileViewport(WidgetTester tester) {
+  tester.view.physicalSize = const Size(360, 640);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+}
+
+void main() {
+  group('WumiStatusPill (360x640 Dark & Light)', () {
+    testWidgets('renders all 5 semantic tones cleanly in Dark & Light themes',
+        (tester) async {
+      _setMobileViewport(tester);
+
+      for (final brightness in Brightness.values) {
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey<Brightness>(brightness),
+            theme: _testTheme(brightness),
+            home: const Scaffold(
+              body: Padding(
+                padding: EdgeInsetsDirectional.all(16),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    WumiStatusPill(
+                      label: 'Verified',
+                      tone: WumiStatusTone.success,
+                    ),
+                    WumiStatusPill(
+                      label: 'Due soon',
+                      tone: WumiStatusTone.warning,
+                      icon: Symbols.schedule,
+                    ),
+                    WumiStatusPill(
+                      label: 'Overdue',
+                      tone: WumiStatusTone.danger,
+                      icon: Symbols.warning,
+                    ),
+                    WumiStatusPill(
+                      label: 'Requested',
+                      tone: WumiStatusTone.info,
+                    ),
+                    WumiStatusPill(
+                      label: 'Draft',
+                      tone: WumiStatusTone.neutral,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('VERIFIED'), findsOneWidget);
+        expect(find.text('DUE SOON'), findsOneWidget);
+        expect(find.text('OVERDUE'), findsOneWidget);
+        expect(find.text('REQUESTED'), findsOneWidget);
+        expect(find.text('DRAFT'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+    });
+
+    testWidgets('fromDomainStatus maps known and unknown statuses safely',
+        (tester) async {
+      _setMobileViewport(tester);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: _testTheme(Brightness.light),
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsetsDirectional.all(16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  WumiStatusPill.fromDomainStatus('arrived'),
+                  WumiStatusPill.fromDomainStatus('dispensed'),
+                  WumiStatusPill.fromDomainStatus('revoked'),
+                  WumiStatusPill.fromDomainStatus('custom_future_flag'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('IN WAITING ROOM'), findsOneWidget);
+      expect(find.text('DISPENSED'), findsOneWidget);
+      expect(find.text('REVOKED'), findsOneWidget);
+      expect(find.text('CUSTOM FUTURE FLAG'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('WumiShimmerSkeleton (360x640 Dark & Light + Reduced Motion)', () {
+    testWidgets('renders cardBody and metricRow cleanly in Dark & Light themes',
+        (tester) async {
+      _setMobileViewport(tester);
+
+      for (final brightness in Brightness.values) {
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey<Brightness>(brightness),
+            theme: _testTheme(brightness),
+            home: Scaffold(
+              body: Padding(
+                padding: const EdgeInsetsDirectional.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WumiShimmerSkeleton.metricRow(),
+                    const SizedBox(height: 16),
+                    WumiShimmerSkeleton.cardBody(lineCount: 3),
+                    const SizedBox(height: 16),
+                    const WumiShimmerSkeleton.circle(size: 36),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.byType(WumiShimmerSkeleton), findsWidgets);
+        expect(tester.takeException(), isNull);
+      }
+    });
+
+    testWidgets('snaps calmly when disableAnimations is true', (tester) async {
+      _setMobileViewport(tester);
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: MaterialApp(
+            theme: _testTheme(Brightness.dark),
+            home: Scaffold(
+              body: Padding(
+                padding: const EdgeInsetsDirectional.all(16),
+                child: WumiShimmerSkeleton.cardBody(lineCount: 2),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(WumiShimmerSkeleton), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('WumiSectionCard (360x640 Dark, Light & RTL)', () {
+    testWidgets('renders populated card with badge & trailing action cleanly',
+        (tester) async {
+      _setMobileViewport(tester);
+
+      for (final brightness in Brightness.values) {
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey<Brightness>(brightness),
+            theme: _testTheme(brightness),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                padding: const EdgeInsetsDirectional.all(12),
+                child: WumiSectionCard(
+                  title: 'Chronic Care Plans',
+                  subtitle: 'Active clinical targets',
+                  icon: Symbols.clinical_notes,
+                  badge: const WumiStatusPill(
+                    label: '2 active',
+                    tone: WumiStatusTone.success,
+                  ),
+                  trailing: TextButton(
+                    onPressed: () {},
+                    child: const Text('See all'),
+                  ),
+                  child: const Text('HbA1c target < 7.0 %'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Chronic Care Plans'), findsOneWidget);
+        expect(find.text('2 ACTIVE'), findsOneWidget);
+        expect(find.text('HbA1c target < 7.0 %'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+    });
+
+    testWidgets('renders shimmer skeleton when isLoading is true',
+        (tester) async {
+      _setMobileViewport(tester);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: _testTheme(Brightness.light),
+          home: const Scaffold(
+            body: Padding(
+              padding: EdgeInsetsDirectional.all(12),
+              child: WumiSectionCard(
+                title: 'Immunization Passport',
+                isLoading: true,
+                animateEntrance: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(find.text('Immunization Passport'), findsOneWidget);
+      expect(find.byType(WumiShimmerSkeleton), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('renders empty state with action button cleanly',
+        (tester) async {
+      _setMobileViewport(tester);
+      var actionTapped = false;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: _testTheme(Brightness.light),
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsetsDirectional.all(12),
+              child: WumiSectionCard(
+                title: 'Family & Proxy Care',
+                isEmpty: true,
+                emptyIcon: Symbols.family_restroom,
+                emptyMessage: 'No dependents linked yet.',
+                emptyAction: OutlinedButton(
+                  onPressed: () => actionTapped = true,
+                  child: const Text('Add dependent'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('No dependents linked yet.'), findsOneWidget);
+      await tester.tap(find.text('Add dependent'));
+      expect(actionTapped, isTrue);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('renders error state with Retry callback and supports RTL',
+        (tester) async {
+      _setMobileViewport(tester);
+      var retried = false;
+
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: MaterialApp(
+            theme: _testTheme(Brightness.dark),
+            home: Scaffold(
+              body: Padding(
+                padding: const EdgeInsetsDirectional.all(12),
+                child: WumiSectionCard(
+                  title: 'Care messages',
+                  errorMessage: 'Messages unavailable right now.',
+                  onRetry: () => retried = true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Messages unavailable right now.'), findsOneWidget);
+      await tester.tap(find.text('Retry'));
+      expect(retried, isTrue);
+      expect(tester.takeException(), isNull);
+    });
+  });
+}
+=== END FILE ===
+
+```
