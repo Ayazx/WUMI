@@ -106,3 +106,67 @@ Manual per-call-site typing of 140+ `api_*` RPCs (`TS-02`) is a contract-drift h
 | `ciphertext_context_mismatch` | `422` | `security_error` | `E-07`/`G-79` AAD tag mismatch (tamper signal) | Security alert; abort render; no retry |
 | `rate_limit_exceeded` | `429` | `rate_limit_exceeded` | `G-18`/`G-30` read/write/break-glass rate limit hit | Retry-After backoff notice |
 | `verification_unavailable` | `503` | `verification_unavailable` | External registry (`nadra_nishan`) disabled/down | Non-blocking: save as `unverified` (`ID-09`) |
+
+### 6.1 Wave-13 additions (2026-12-07)
+
+Codes added by wave-13 migrations `…000261`–`…000267` (frozen in `WAVE13-CONTRACTS.md §3`), plus codes the rows above did not yet list that wave 13 reuses. The server action `?err=` value is the code itself. Codes already in the table above keep their row (`not_authenticated`, `not_authorized`, `aal2_required`, `invalid_argument`, `idempotency_conflict`, `cnic_matches_existing_record`).
+
+| `P0001` Refusal Code | HTTP Status | Track | Meaning | Required UI Behaviour |
+|---|---|---|---|---|
+| `rate_limited` | `429` | all | Same as `rate_limit_exceeded`; the name `authz.rate_limit` and `authz.rate_limit_public` raise | Retry-After backoff notice. Claim search never shows it (enumeration-safe `no_match`, H-1) |
+| `version_conflict` | `409` | all | `p_base_version` no longer matches (compare-and-set) | Re-read and show the current version before retry |
+| `reason_required` | `400` | T3, T4, T8 | A decision or switch needs a written reason | Inline error on the reason field |
+| `evidence_required` | `422` | T1, T3, T4 | A desk claim, approval or publication is missing its recorded evidence | Inline error naming the missing evidence |
+| `invalid_decision` | `400` | T3, T6 | Decision value not in the allowed list | Client bug alert |
+| `invalid_status` | `400` | T2 | Section status not `skipped` or `declined` | Client bug alert |
+| `invalid_entry_answer` | `400` | T1 | Entry answer not in the allowed list | Client bug alert |
+| `invalid_onboarding_path` | `400` | T1 | Onboarding path not in the allowed list | Client bug alert |
+| `illegal_onboarding_transition` | `409` | T1 | The onboarding step is not allowed from the current state | Re-read onboarding state and render `next_step` |
+| `minimum_identity_required` | `422` | T1, T2 | Minimum identity must be saved first | Route to the minimum-identity step |
+| `invalid_identifier` | `400` | T1 | CNIC, B-form or passport format is wrong (checked before any lookup) | Inline field error |
+| `otp_expired` | `422` | T1 | The record-phone code expired | Offer a new code or the in-person path |
+| `claim_assist_not_pending` | `409` | T1 | The desk claim was already completed, cancelled or expired | Refresh the reception claims list |
+| `invalid_section` | `400` | T2 | Intake section key not in the frozen list | Client bug alert |
+| `invalid_section_payload` | `400` | T2 | Section payload failed validation (`detail` names the key path) | Inline error on that field |
+| `uncoded_entry_requires_description` | `422` | T2 | A free-text history entry with no code needs a description | Inline field error |
+| `invalid_mode` | `400` | T2 | Intake submit mode not allowed | Client bug alert |
+| `invalid_reconcile_table` / `invalid_reconcile_action` | `400` | T2 | Reconciliation target or action not in the allow-list | Client bug alert |
+| `not_patient_reported` | `409` | T2 | Only patient-reported rows can be reconciled | Refresh the reported-history list |
+| `invalid_document_kind` | `400` | T3 | Credential document kind not allowed | Inline error on the upload |
+| `file_too_large` | `413` | T3 | Upload exceeds the size limit | Inline error with the limit |
+| `unsupported_mime` | `415` | T3 | Upload type not allowed | Inline error listing allowed types |
+| `not_pending_practitioner` | `403` | T3 | Caller is not a pending practitioner applicant | Route to `/join` |
+| `specialty_required` / `dental_specialty_required` / `medical_specialty_required` | `422` | T3 | At least one valid PMDC specialty for the practice type is needed | Inline error on the specialty picker |
+| `specialty_not_bookable` | `422` | T3 | Specialty code is not a bookable catalogue row | Inline error on the specialty picker |
+| `qualification_evidence_required` | `422` | T3 | Each claimed specialty needs its qualification and certificate | Inline error on that specialty |
+| `invalid_registration_number` | `400` | T3 | PMDC registration number format is wrong | Inline field error |
+| `duplicate_open_request` | `409` | T3 | An open verification request already exists | Route to `/practice/setup/status` |
+| `self_review_forbidden` | `403` | T3 | Reviewer is the submitter | Persistent banner; another reviewer must act |
+| `no_verified_specialty` | `422` | T3 | Approval with no verified specialty | Request info instead of approving |
+| `illegal_verification_transition` | `409` | T3 | The verification decision is not allowed from the current status | Re-read the request |
+| `invalid_profile_field` / `invalid_practice_field` | `400` | T3 | A profile or practice field failed validation | Inline field error |
+| `prohibited_claim` | `422` | T3, T4 | Profile copy breaks the PMDC Code of Ethics word list (reg. 31, reg. 8(2)) | Inline error naming the phrase |
+| `profile_incomplete` | `422` | T3, T4 | Publication needs the fields in `missing` | Checklist of missing fields |
+| `practitioner_not_verified` | `409` | T3, T4 | The practitioner has no approved, unexpired verification | Banner; no publish button |
+| `listing_not_found` | `404` | T4, T6 | Listing missing, unpublished or suspended (one code for all, so nothing is revealed) | Public "not found" page |
+| `invalid_red_flag_code` | `400` | T5 | Red-flag code not in the catalogue | Client bug alert |
+| `session_not_found` | `404` | T5 | Navigator session missing or not the caller's | Restart the navigator |
+| `session_closed` | `409` | T5 | Navigator session already finalised | Show the saved result |
+| `invalid_answer` | `400` | T5 | Answer does not fit the question | Inline error on the question |
+| `too_many_questions` | `422` | T5 | Question budget used up | Finalise with what was answered |
+| `appointment_not_yours` | `403` | T5 | Summary can only be shared to the caller's own appointment | Persistent banner |
+| `feature_disabled` | `403` | T5 | The feature flag behind this call is off | Hide the feature; show `[DESIGN ONLY]` copy where it is described |
+| `schema_invalid` | `422` | T5 | Model output failed the output schema; the deterministic fallback is used | None for the patient; logged for the evaluation set |
+| `no_approved_analyzer_policy` | `422` | T6 | The lab has no approved analyzer policy for that test | Inline error on the offering |
+| `invalid_offering_field` | `400` | T6 | An offering field failed validation | Inline field error |
+| `order_required` | `422` | T6 | The test needs a clinician order | Explain and link to booking a doctor |
+| `self_order_disabled` | `403` | T6 | Self-ordering is off (`lab_self_order` or the lab's opt-in) | Explain and link to booking a doctor |
+| `home_collection_unavailable` | `422` | T6 | The lab does not collect at that address | Offer a lab visit |
+| `address_required` | `400` | T6 | Home collection needs an address | Inline field error |
+| `booking_not_cancellable` / `booking_not_pending` / `booking_not_confirmed` | `409` | T6 | The lab booking is not in the state the action needs | Refresh the booking |
+| `already_accessioned` | `409` | T6 | Specimens were already accessioned for this booking | Open the existing accession |
+| `unknown_flag` | `404` | T8 | Feature switch key does not exist (keys come only from migrations) | Persistent banner |
+| `unknown_role` | `400` | T8 (existing RPC) | Role not in the permission catalogue | Inline error on the role select |
+| `cannot_change_own_role` / `cannot_end_own_membership` | `403` | T8 (existing RPC) | An administrator cannot change or end their own membership | Actions hidden on the admin's own row; banner if reached |
+| `cannot_grant_super_admin` | `403` | T8 (existing RPC) | Only a platform super admin can grant `super_admin` | Persistent banner |
+| `append_only` | `409` | T8 | Attempt to rewrite the feature-switch change ledger (database callers only) | None in the UI |
