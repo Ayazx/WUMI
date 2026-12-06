@@ -1,5 +1,19 @@
 # SESSION STATE — what's in flight right now
 
+## DONE (LOCAL VERIFIED, UNCOMMITTED): Wave 11 Track 3 — Flutter GoRouter Wiring, ED/MAR & Patient Access Parity, Android Release Hardening (`2026-12-06`)
+- **Flutter & Android (`wumi-health/`, uncommitted above `450dc42`):**
+  - Added `lib/features/ed_mar/` (`ed_mar_models_and_repository.dart`, `ed_mar_cards.dart`) covering `api_get_ed_triage_board`, `api_list_stay_mar`, `api_record_mar_administration`, and `api_acknowledge_shift_handover` with `360×640`-safe `EdTriageBoardCard` & `StayMarCard`.
+  - Added `lib/features/patient_access/` (`patient_access_models_and_repository.dart`, `patient_access_screens.dart`) covering `api_revoke_consent_atomic`, `api_evaluate_symptom_routing` (fail-closed + always-visible emergency guidance), and `api_submit_patient_feedback` with `360×640`-safe `PatientSymptomCheckScreen` & `PatientFeedbackScreen`.
+  - Wired all 7 Wave 10/11 parity routes into `lib/core/routing/route_names.dart`, `lib/core/routing/app_router.dart`, `lib/features/shell/presentation/wave11_parity_routes.dart`, `PatientHomeScreen`, and `ClinicianWorklistScreen` (`rooming`, `rehabilitation`, `dental`, `inpatient`, `ed-mar`, `symptom-check`, `feedback`).
+  - Hardened `android/app/build.gradle.kts` `release` buildType (`isMinifyEnabled = true`, `isShrinkResources = true`, `proguard-rules.pro`) and added `android/app/proguard-rules.pro` (zero keystore secrets).
+  - Added `test/features/wave11_mobile_parity_test.dart` (7 unit + `360×640` widget tests).
+  - **Verified:** `./scripts/check_ui_rules.sh` **PASS**, `flutter analyze` **0 issues**, `flutter test test/features/wave11_mobile_parity_test.dart` **7/7 PASS**, full `flutter test` **1,171 PASS / 1 skipped / 0 failed**.
+
+## DONE: Wave 11 Track 4 Shipped + 4-Agent Wave 11 Prompts Issued (`2026-12-06`)
+- **Hosted Supabase (`gqztkqgqqcboykoimwqv`) Verified:** 100% synced through `20261206000256_comms_handoff_and_closed_loop_ops`.
+- **Vercel (`https://app.wumihealth.com`) Verified:** `dpl_Cm13hYd88FUCVQfwJLPMV6bJY9p3` (`ab28046`) `READY`; Wave 11 Track 4 pushed & auto-deploying.
+- **Wave 11 Track 4 (Antigravity):** Added fail-closed `src/lib/meta-whatsapp-readiness.ts`, zero-secret `/api/integrations/whatsapp/health` probe, and `scripts/meta-whatsapp-readiness.test.mjs`. Verified: `npm run lint` (`0` errors, **589 PHI-clean files**), `npm run test:unit` (**112/112 PASS**), `npx next build --webpack` (**89/89 routes**).
+
 ## DONE: Wave 10 — ALL 4 TRACKS INTEGRATED, VERIFIED, PUSHED & DEPLOYING (`81df7df` / `ab28046`, `2026-12-06`)
 - **Zero-Conflict 4-Agent Merge Completed Across All Repos:**
   - **Track 1 (GPT — Hospital ED, MAR, Nursing Handover & Discharge Med Rec):** `Ayazx/WUMI-V1.01@ad02f19` (migrations `0250`–`0251` + pgTAP) & `Ayazx/WUMI-Platform@68e290c` (`/operations/inpatient/{ed,mar,handover}`).

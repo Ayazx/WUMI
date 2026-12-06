@@ -1,0 +1,12 @@
+
+> hospital-web@0.1.0 lint
+> eslint && node scripts/check-tokens.mjs && node scripts/check-phi-logs.mjs && node scripts/check-brand-and-ui-rules.mjs
+
+design tokens: no palette literals or hex colours outside globals.css
+phi logs: 589 files scanned, no identifier in a log statement
+brand & UI rules: PASS (0 .vercel.app URLs, 0 legacy W marks, 0 <svg><title>, auth theme & copy clean)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

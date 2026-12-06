@@ -1,0 +1,18 @@
+1..17
+ok 1 - ED board has exactly ESI 2, 3 and 4
+ok 2 - One provisional identity
+ok 3 - Three beds display
+ok 4 - Three scheduled MAR slots display
+ok 5 - Held and administered MAR outcomes display
+ok 6 - Nurse sees one pending received SBAR
+ok 7 - Nurse sees one previously acknowledged SBAR
+ok 8 - Three nonexpired demo stock lots
+ok 9 - One quarantined recall lot
+ok 10 - Unowned prescription is visible in pharmacy reconciliation
+ok 11 - Synthetic analyzer proposal is available
+ok 12 - Rejected, recollected and completed specimens display
+ok 13 - Signed synthetic amendment projects both values
+ok 14 - Small cohort is suppressed by real RPC
+ok 15 - Adequately sized cohort returns numerator
+ok 16 - Two communications handoffs
+ok 17 - Exactly one overdue seeded follow-up

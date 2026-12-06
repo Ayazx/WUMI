@@ -1,0 +1,6 @@
+PASS doctor: hub, keyboard search, scope exclusions and route navigation
+PASS nurse: hub, keyboard search, scope exclusions and route navigation
+PASS hospitalAdmin: hub, keyboard search, scope exclusions and route navigation
+PASS clinicAdmin: hub, keyboard search, scope exclusions and route navigation
+PASS lab: hub, keyboard search, scope exclusions and route navigation
+PASS pharmacy: hub, keyboard search, scope exclusions and route navigation
