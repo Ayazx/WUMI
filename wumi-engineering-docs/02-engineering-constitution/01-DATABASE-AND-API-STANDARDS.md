@@ -109,7 +109,7 @@ Manual per-call-site typing of 140+ `api_*` RPCs (`TS-02`) is a contract-drift h
 
 ### 6.1 Wave-13 additions (2026-12-07)
 
-Codes added by wave-13 migrations `…000261`–`…000267` (frozen in `WAVE13-CONTRACTS.md §3`), plus codes the rows above did not yet list that wave 13 reuses. The server action `?err=` value is the code itself. Codes already in the table above keep their row (`not_authenticated`, `not_authorized`, `aal2_required`, `invalid_argument`, `idempotency_conflict`, `cnic_matches_existing_record`).
+Codes added by wave-13 migrations `…000261`–`…000268` (frozen in `WAVE13-CONTRACTS.md §3`), plus codes the rows above did not yet list that wave 13 reuses. The server action `?err=` value is the code itself. Codes already in the table above keep their row (`not_authenticated`, `not_authorized`, `aal2_required`, `invalid_argument`, `idempotency_conflict`, `cnic_matches_existing_record`).
 
 | `P0001` Refusal Code | HTTP Status | Track | Meaning | Required UI Behaviour |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@ Codes added by wave-13 migrations `…000261`–`…000267` (frozen in `WAVE13-C
 | `invalid_answer` | `400` | T5 | Answer does not fit the question | Inline error on the question |
 | `too_many_questions` | `422` | T5 | Question budget used up | Finalise with what was answered |
 | `appointment_not_yours` | `403` | T5 | Summary can only be shared to the caller's own appointment | Persistent banner |
-| `feature_disabled` | `403` | T5 | The feature flag behind this call is off | Hide the feature; show `[DESIGN ONLY]` copy where it is described |
+| `feature_disabled` | `403` | T4, T5, T6 | The feature flag behind this call is off | Hide the feature; show `[DESIGN ONLY]` copy where it is described |
 | `schema_invalid` | `422` | T5 | Model output failed the output schema; the deterministic fallback is used | None for the patient; logged for the evaluation set |
 | `no_approved_analyzer_policy` | `422` | T6 | The lab has no approved analyzer policy for that test | Inline error on the offering |
 | `invalid_offering_field` | `400` | T6 | An offering field failed validation | Inline field error |
@@ -170,3 +170,10 @@ Codes added by wave-13 migrations `…000261`–`…000267` (frozen in `WAVE13-C
 | `cannot_change_own_role` / `cannot_end_own_membership` | `403` | T8 (existing RPC) | An administrator cannot change or end their own membership | Actions hidden on the admin's own row; banner if reached |
 | `cannot_grant_super_admin` | `403` | T8 (existing RPC) | Only a platform super admin can grant `super_admin` | Persistent banner |
 | `append_only` | `409` | T8 | Attempt to rewrite the feature-switch change ledger (database callers only) | None in the UI |
+| `request_changed` / `request_conflict` | `409` | T5, T6 | A request id was reused with a different payload (T5 and T6 names for `idempotency_conflict`) | Reload; mint a new request id |
+| `slug_taken` | `409` | T4 | Another listing already uses that web address | Inline error on the slug field |
+| `prompt_not_published` | `503` | T5 | The AI prompt is still a draft in the registry | Fall back to the category list |
+| `ai_budget_exceeded` | `429` | T5 | Per-user or platform AI call budget for the day is spent | Fall back to the category list |
+| `order_not_bookable` | `409` | T6 | The doctor's order cannot be booked at a lab (wrong status or not the patient's) | Refresh the order list |
+| `order_already_booked` | `409` | T6 | The order already has a live lab booking | Open the existing booking |
+| `test_not_offered` | `422` | T6 | The chosen lab does not publish that test | Pick another lab or test |
