@@ -1,6 +1,18 @@
 # SESSION STATE — what's in flight right now
 
-## IN FLIGHT / READY FOR DB SYNC: Full Care Journey & Clinical Workflows (`2026-12-06`)
+## DONE: Wave 10 — 4-Engine Prompt Pack + Track 4 Shipped (`46abfa4` / `35428ff`, `2026-12-06`)
+- **Hosted Supabase (`gqztkqgqqcboykoimwqv`) Verified:** Founder pushed migrations `0237`–`0249` live; Vercel `wumi-workstation` (`dpl_A2TDgEf7HxErPiKbLVutPo53H4Ys`) verified `READY` on `https://app.wumihealth.com`.
+- **Authored 4 Disjoint Principal-Grade Prompts** in `browser-dev-package/upload/wave10-4-engine-prompts/`:
+  - Track 1 (GPT): `01_GPT_HOSPITAL_ED_MAR_HANDOVER_PROMPT.md` (migrations `0250`–`0251`, `/operations/inpatient/{ed,mar,handover}`)
+  - Track 2 (Claude): `02_CLAUDE_PHARMACY_LAB_GOVERNANCE_PROMPT.md` (migrations `0252`–`0253`, `/pharmacy/*`, `/lab/*`)
+  - Track 3 (Gemini External): `03_GEMINI_EXTERNAL_PATIENT_CONSENT_REHAB_QUALITY_EXCHANGE_PROMPT.md` (migrations `0254`–`0255`, `/patient/*`, `/visits/[id]/rehabilitation`, `/operations/quality`)
+  - Track 4 (Gemini Antigravity — EXECUTED): `04_GEMINI_ANTIGRAVITY_FLUTTER_PARITY_COMMS_AUTOMATION_PROMPT.md` (migration `0256`, Flutter native parity, `/operations/communications`)
+- **Track 4 Implemented, Verified & Pushed:**
+  - `Ayazx/WUMI-V1.01@46abfa4`: Added `20261206000256_comms_handoff_and_closed_loop_ops.sql` + `comms_handoff_and_closed_loop_ops_test.sql` + 4 Flutter native parity modules (`lib/features/rooming/`, `rehabilitation/`, `dental/`, `inpatient/`) + `test/features/wave10_native_parity_test.dart`. Verified: `./scripts/check_ui_rules.sh` PASS, `flutter analyze` `0` issues, `wave10_native_parity_test.dart` **5/5 PASS** (360×640 overflow-clean).
+  - `Ayazx/WUMI-Platform@35428ff`: Added `/operations/communications` (fail-closed WhatsApp/Voice readiness, staffed handoff queue, closed-loop follow-up assignments) + `src/lib/comms-handoff.ts` + `scripts/comms-handoff.test.mjs`. Verified: `npm run lint` (`0` errors, 550 PHI-clean files), `npm run test:unit` (**109/109 PASS**), `npx next build --webpack` (**78/78 routes**). Auto-deploys to `https://app.wumihealth.com`.
+- **Next DB Push:** Push `20261206000256_comms_handoff_and_closed_loop_ops.sql` to `gqztkqgqqcboykoimwqv` alongside Tracks 1–3 when merged.
+
+## DONE: Full Care Journey & Clinical Workflows (`2026-12-06`)
 - **Applied & Pushed Code (`Ayazx/WUMI-V1.01@2cf002f` & `Ayazx/WUMI-Platform@1218e76`):**
   - Applied `01-WUMI-V1.01.patch` (superset of `Wumi-Dental-Demo-Data.zip`, adding 13 migrations `0237`–`0249`, updated `supabase/dental-demo.seed.sql`, Flutter & pgTAP suites) to `wumi-health` and pushed to `origin/main`.
   - Applied `02-WUMI-Platform.patch` (72-file web & Playwright update: booking/rescheduling, verified check-in, scoped rooming vitals, structured consultations, CBC/HbA1c lab & critical-result follow-up, country-aware prescribing, staged dental fitting, rehabilitation workspace, inpatient bed operations, readable lab metrics, animated Wumi loader) to `wumi-platform` and pushed to `origin/main`.
