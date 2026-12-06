@@ -1,0 +1,44 @@
+1..30
+ok 1 - (1) PUBLIC/anon have zero EXECUTE privilege on all 4 referral RPCs
+{}
+ok 2 - (2) unauthenticated api_create_clinical_referral raises not_authenticated
+ok 3 - (3) unauthenticated api_list_facility_referrals raises not_authenticated
+ok 4 - (4) unauthenticated api_list_my_referrals raises not_authenticated
+ok 5 - (5) unauthenticated api_update_referral_status raises not_authenticated
+{"sub":"fa000000-0000-0000-0000-000000000001","role":"authenticated"}
+ok 6 - (6) direct INSERT on clinical_referrals by authenticated fails with 42501
+ok 7 - (7) doctor at A cannot create referral from facility B
+ok 8 - (8) doctor at A cannot create referral for patient without access
+ok 9 - (9) missing patient raises identical not_authorized (0-leak)
+ok 10 - (10) reason_text shorter than 10 chars raises invalid_argument
+ok 11 - (11) invalid priority raises invalid_argument
+9f4e81d8-a93a-4d07-b913-6155b1aa96fd
+341db795-06b7-400b-bc10-7883b1307b2d
+efef8687-5039-4211-8740-3ba334977414
+ok 12 - (12) api_list_facility_referrals orders by priority (stat -> urgent -> routine)
+ok 13 - (13) api_list_facility_referrals returns joined patient, facility, clinician names and direction
+ok 14 - (14) invalid direction raises invalid_argument
+{"sub":"fa000000-0000-0000-0000-000000000002","role":"authenticated"}
+ok 15 - (15) receiving facility B sees 2 incoming directed referrals
+{"sub":"fa000000-0000-0000-0000-000000000003","role":"authenticated"}
+ok 16 - (16) cross-tenant doctor C is refused access to Facility A referrals
+ok 17 - (17) RLS fail-closed SELECT hides A->B referrals from foreign clinic C
+{"sub":"fa000000-0000-0000-0000-000000000001","role":"authenticated"}
+ok 18 - (18) sending facility A cannot accept a referral directed to facility B
+ok 19 - (19) sending facility A cancels its outgoing referral
+ok 20 - (20) sending facility A can complete an open referral (to_facility_id IS NULL)
+{"sub":"fa000000-0000-0000-0000-000000000002","role":"authenticated"}
+ok 21 - (21) receiving facility B cannot cancel an incoming referral
+ok 22 - (22) receiving facility B transitions directed referral pending -> accepted -> completed
+2026-12-06 13:34:07.693229+00
+ok 23 - receiving facility cannot close the sending review
+{"sub":"fa000000-0000-0000-0000-000000000001","role":"authenticated"}
+ok 24 - receiving completion leaves sending review pending
+ok 25 - stale response version is refused
+ok 26 - sending clinician records the disposition
+ok 27 - replay does not replace a confirmed review
+ok 28 - sending clinician reads the original disposition
+{"sub":"fa000000-0000-0000-0000-000000000004","role":"authenticated"}
+ok 29 - (23) patient self-read via api_list_my_referrals and RLS SELECT returns all 3 own referrals
+{"sub":"fa000000-0000-0000-0000-000000000005","role":"authenticated"}
+ok 30 - (24) authenticated user without patient row receives empty JSONB array from api_list_my_referrals

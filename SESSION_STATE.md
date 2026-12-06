@@ -1,5 +1,41 @@
 # SESSION STATE — what's in flight right now
 
+## IN FLIGHT / READY FOR DB SYNC: Full Care Journey & Clinical Workflows (`2026-12-06`)
+- **Applied & Pushed Code (`Ayazx/WUMI-V1.01@2cf002f` & `Ayazx/WUMI-Platform@1218e76`):**
+  - Applied `01-WUMI-V1.01.patch` (superset of `Wumi-Dental-Demo-Data.zip`, adding 13 migrations `0237`–`0249`, updated `supabase/dental-demo.seed.sql`, Flutter & pgTAP suites) to `wumi-health` and pushed to `origin/main`.
+  - Applied `02-WUMI-Platform.patch` (72-file web & Playwright update: booking/rescheduling, verified check-in, scoped rooming vitals, structured consultations, CBC/HbA1c lab & critical-result follow-up, country-aware prescribing, staged dental fitting, rehabilitation workspace, inpatient bed operations, readable lab metrics, animated Wumi loader) to `wumi-platform` and pushed to `origin/main`.
+  - Archived `Wumi-Clinical-Standards-Review.zip`, `Wumi-Full-Care-Journey-and-Clinical-Design.zip`, and `Wumi-Implementation-and-Verification.zip` reports/evidence/traceability into `Wumi-Health-Complete-Bundle/clinical-review-and-care-journey/`.
+- **Verified:**
+  - `hospital-web`: `npm run lint` (`0` errors, 546 PHI-clean files, tokens + brand/UI rules PASS), `npm run test:unit` (**106/106 PASS**), `npx next build --webpack` (**77/77 routes**).
+  - `wumi-health` Flutter: `./scripts/check_ui_rules.sh` PASS, `flutter analyze` PASS, `flutter test` (**1,159 PASS**, 1 skipped).
+  - Vercel `wumi-workstation` (`dpl_A2TDgEf7HxErPiKbLVutPo53H4Ys`, commit `1218e76`) triggered on `main` for `https://app.wumihealth.com`.
+- **Pending Hosted Supabase Sync (`gqztkqgqqcboykoimwqv`):**
+  - Migrations `0237`–`0249` and updated `supabase/dental-demo.seed.sql` are in `wumi-health` `main` but could not be pushed from CLI mode (`supabase_mcp` `apply_migration`/`execute_sql` hit CLI elicitation `confirm_destructive`, and `supabase db push --remote` requires `SUPABASE_DB_PASSWORD`). Run with `SUPABASE_DB_PASSWORD` or from Desktop/Supabase SQL Editor.
+- **Open Program Items:** Tracked in `Wumi-Health-Complete-Bundle/clinical-review-and-care-journey/implementation/OPEN-ITEMS.md` & `TRACEABILITY.csv` (106 requirements).
+
+## DONE: Dental Demo Accounts & Workspace Enabled by Default + Deployed (`2026-12-06`)
+- **`Ayazx/WUMI-Platform@81b9504`:** Updated `isDentalDemoEnabled()` in `apps/hospital-web/src/lib/demo-totp.ts` and `dentalStageWorkspaceEnabled()` in `apps/hospital-web/src/lib/dental-stage.ts` to default on (`!== "false"`) whenever `WUMI_DEMO_MODE=true` is active, so **Dental facility** (`Dentist`, `Dental Reception`, `Dental Admin`) always appears in `/login` Demo accounts alongside the other personas and dental workspace routes are active. Pushed to `origin/main` and verified live on `https://app.wumihealth.com/login` (Vercel `dpl_2u8GYgHLXEwgtaecuY6oDwGuqEKs`, `READY`).
+- **Hosted Supabase (`gqztkqgqqcboykoimwqv`):** **100% synced (`0222`–`0236` all applied + `dental-demo.seed.sql` seeded).** Seeded `dentist@wumihealth.dev`, `dental.reception@wumihealth.dev`, `dental.admin@wumihealth.dev` + `Wumi Demo Dental` facility + MFA factors, applied `0222`, `0224`–`0227`, `0229`, `0231`–`0234`, `0236` via Supabase MCP, repaired migration history, and pushed `0223`, `0228`, `0230`, `0235` via `supabase db push --remote --include-all`.
+- **Verified:** `npm run lint` (`0` errors, 515 PHI-clean files, tokens + brand/UI rules PASS), `npm run test:unit` (**101/101 PASS**), `npx next build --webpack` (**72/72 routes**).
+
+## DONE: Contact Repairs + Wumi Workstation Polish + Vercel Root-Dir Fix (`2026-12-06`)
+- **Fixed Vercel `wumi-workstation` (`prj_YajV6HWGXqSCTqgk8TLlGNeuodU1`):** Set `rootDirectory: "apps/hospital-web"` and `buildCommand: "npx next build --webpack"` so GitHub auto-deploys to `app.wumihealth.com` succeed (`dpl_FC4878kCgGci9fta5mhKUA9Q1SAx` `READY`, `dpl_2Hvrykb934Ko2GXB6AcUREg6iTkN` `BUILDING`).
+- **Applied `Wumi-Complete-Product-Review-and-Repairs` + `Wumi-Workstation-Polish`:**
+  - `Ayazx/WUMI-Platform@26675b7`: Added contact-change repairs, `/staff/profile`, `/operations/branding`, `/operations/security-report`, `/api/facility-logo`, facility theme sync, and animated W mark workstation loader. `npm run lint` (`0` errors, 515 PHI-clean files), `npm run test:unit` (**101/101 PASS**), `npx next build --webpack` (**72/72 routes**). Pushed to `origin/main`.
+  - `Ayazx/WUMI-V1.01@8ed58a6`: Added `20261206000236_workstation_account_and_branding.sql`, `dental-demo.seed.sql`, and `workstation_account_branding_test.sql`. `./scripts/check_ui_rules.sh` PASS, `flutter analyze` PASS, `flutter test` (**1,154 PASS**, 1 skipped). Pushed to `origin/main`.
+
+## DONE: Dental Edition + WhatsApp Calendar Update Merged & Pushed to `main` (`2026-12-06`)
+- **Merged `Wumi-Dental-Edition.zip` + `Wumi-WhatsApp-Calendar-Update.zip` cleanly onto `main` (zero conflicts) and saved all bundle docs/specs to `Wumi-Health-Complete-Bundle/`:**
+  - `Ayazx/WUMI-Platform@9818a4c`: Added Dental schedule/lab/followups/chart/plan/imaging/scribe/billing/stock + Patient Dental + WhatsApp `BOOK`/`MOVE`/`CANCEL`/`MENU` + `/api/integrations/whatsapp*`. `npm run lint` (`0` errors, 501 PHI-clean files, tokens + brand/UI rules PASS), `npm run test:unit` (**101/101 PASS**), `npx next build --webpack` (**68/68 routes**). Pushed to `origin/main` (auto-deploys to `app.wumihealth.com`; local `vercel` CLI returned `Not authorized`).
+  - `Ayazx/WUMI-V1.01@d52c2dc`: Added migrations `0224`–`0235` + 10 dental/WhatsApp pgTAP suites + 2 race tests. `./scripts/check_ui_rules.sh` PASS, `flutter analyze` PASS, `flutter test` (**1,153 PASS**, 1 skipped). Pushed to `origin/main`.
+
+## DONE: Full-Source Release Candidate Sync, Verification & GitHub Push (`2026-12-06`)
+- **Synced & Pushed All 3 Repos:**
+  - `Ayazx/WUMI-Platform@1646e67`: Synced from `/Users/mac/Downloads/Wumi-Launch-Full-source.zip`. `npm run lint` (`0` errors, 451 PHI-clean files, tokens + brand/UI rules PASS), `npm run test:unit` (**76/76 PASS**), `npx next build --webpack` (**53/53 routes**). Pushed to `origin/main` (auto-deploys to `app.wumihealth.com`).
+  - `Ayazx/WUMI-V1.01@d0f378b`: Synced from `/Users/mac/Downloads/Wumi-Launch-Full-source.zip` (incl. migrations `0222`, `0223`). `./scripts/check_ui_rules.sh` PASS, `flutter analyze` PASS, `flutter test` (**1,153 PASS**, 1 skipped). Pushed to `origin/main`.
+  - `Ayazx/wumi-health-launchpad@baa7334`: Synced from `Wumi-Health-Hybrid-Website (2)/site/`. `npm run typecheck` PASS, `npm run build` PASS, `tests/marketing-build.test.mjs` (**10/10 PASS**; `tests/demo-intake.test.mjs` failed because `supabase/` was preserved). Pushed to `origin/main` (auto-deploys to `wumihealth.com`).
+  - Note: Local `npx vercel --prod --yes` returned `Error: Not authorized` (re-run `npx vercel login` if manual CLI deploy is needed; GitHub `main` auto-deploys on Vercel).
+
 ## DONE: GPT ASTRA 6.2 max Webapp Visual Design & Layman-Usability Audit Pack (`2026-12-05`)
 - Finalized [11_GPT_ASTRA_6_2_MAX_WEBAPP_VISUAL_UX_AUDIT_PROMPT.md](file:///Users/mac/Founder-OS/WUMI/browser-dev-package/upload/11_GPT_ASTRA_6_2_MAX_WEBAPP_VISUAL_UX_AUDIT_PROMPT.md) (complete 46-route / 8-group Clinic OS + Patient Portal workflow & screen map, zero-training layman usability & visual organization audit criteria, and 4-part refactor output spec).
 - Generated [12_WEBAPP_UI_SOURCE_BUNDLE_FOR_ASTRA.md](file:///Users/mac/Founder-OS/WUMI/browser-dev-package/upload/12_WEBAPP_UI_SOURCE_BUNDLE_FOR_ASTRA.md) (**48 live UI source files, 577,168 bytes, `ZERO_SECRETS_OK`**) bundling `globals.css`, `shell.tsx`, `nav-links.tsx`, `patient-shell.tsx`, `patient-nav-links.tsx`, `command-palette.tsx`, all `ui/*.tsx` primitives, all 7 `workspaces/*.tsx`, and core clinical/patient pages.

@@ -1,0 +1,35 @@
+✔ disabled or incomplete configuration does not expose a channel (2.730474ms)
+✔ Meta verification challenge requires the configured verification token (53.517622ms)
+✔ a valid WhatsApp status carries only provider and correlation identifiers (9.785363ms)
+✔ bad signature, mismatched account or number, and oversized input never reach the database (6.717025ms)
+✔ callback buttons require a message context and free text is discarded except STOP (1.585934ms)
+✔ provider send uses a pinned Graph endpoint and a neutral template (3.239325ms)
+✔ ambiguous Graph responses persist unknown without repeating submission (0.762885ms)
+✔ a signed event is eligible for provider retry when the database is unavailable (1.522574ms)
+✔ a patient BOOK message returns only a sign-in link for the connected facility (1.948863ms)
+✔ portal menu ignores expired, unrecognized and unauthorized routing (1.64865ms)
+✔ client-supplied reference range cannot change the stored range (3.86103ms)
+✔ sex-specific range wins over both/any (0.398652ms)
+✔ non-numeric and blank values are handled safely (2.863812ms)
+✔ no authoritative range leaves range fields null (0.3548ms)
+✔ unit mismatch against authoritative range is rejected instead of silently overwritten (0.584393ms)
+✔ qualitative coded analytes emit the database's codeable value type with codeable fields (0.425188ms)
+✔ a current detail response resolves the report or explicit null without a history read (2.367326ms)
+✔ legacy report lookup pages until both the patient and order match (0.795811ms)
+✔ failed, malformed and repeating pages fail closed (0.686894ms)
+✔ saved results preserve zero, false, qualitative codes, free text and one-sided ranges (0.45878ms)
+✔ reason vocabulary is per finding kind, matching Flutter (3.49517ms)
+✔ valid per-finding ack is accepted (5.579677ms)
+✔ arbitrary, wrong-kind, stale and duplicate acks are rejected (0.648716ms)
+✔ missing and blank major acks are rejected; contraindicated is excluded from overridable acks (0.79751ms)
+✔ a resolved zero-finding result includes its digest and record coverage (0.653808ms)
+✔ incomplete, contradictory and ambiguous safety results fail closed (0.942079ms)
+✔ remaining balance and count units match the current fill (0.506695ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 357.901461

@@ -1,0 +1,71 @@
+BEGIN
+INSERT 0 2
+INSERT 0 1
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE EXTENSION
+1..20
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+{"sub" : "d0000000-0000-0000-0000-000000000002"}
+SET
+fa8d4e09-db05-435a-b65f-35d66cb90545
+a329c996-1e9d-4aa1-8fea-50772a3fa148
+ok 1 - A scoped configuration grant can create and view two beds
+ok 2 - A config-only role sees no clinical admission candidates
+ok 3 - Another hospital board remains unavailable
+ok 4 - Doctor membership alone cannot admit without delegated inpatient authority
+RESET
+INSERT 0 1
+SET
+ok 5 - Admission requires explicit verification and confirmation
+2bb7f7fe-e2ee-49d6-9f4c-3cdf1084f117
+ok 6 - Admission retry with the same request reuses the same stay
+ok 7 - Changed destination cannot reuse the admission request
+ok 8 - First bed is occupied
+ok 9 - An occupied bed cannot be taken out of service
+ok 10 - The same patient cannot occupy two beds at this hospital
+ok 11 - Bed release is refused while the visit is unsigned
+ok 12 - A confirmed transfer increments the version
+ok 13 - A competing transfer with the old version cannot overwrite the new destination
+ok 14 - Previous bed is released in the transfer transaction
+089d773a-9a69-4e30-82f4-3933115b2fd2
+RESET
+ok 15 - The inpatient stay is tied to a real inpatient encounter
+ok 16 - Its linked clinical episode is active
+ok 17 - Generic edit cannot detach inpatient encounter classification
+SET
+089d773a-9a69-4e30-82f4-3933115b2fd2
+089d773a-9a69-4e30-82f4-3933115b2fd2
+ok 18 - Final inpatient note unlocks the clinical actor’s explicit discharge
+ok 19 - Discharge releases the occupied bed
+RESET
+ok 20 - Discharge closes the linked clinical episode
+ROLLBACK

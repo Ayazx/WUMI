@@ -1,0 +1,46 @@
+ID,Area,Test stimulus,Required outcome,Evidence
+A01,Ingress,Valid signed envelope with two messages and a delivery fact,All child events persist before 200; each reaches permitted processing,Integration plus DB commit observation
+A02,Ingress,Invalid signature or mutated signed payload,"401, no state change or routing disclosure",HTTP integration
+A03,Ingress,DB fails before ingress commit then Meta retries,503 then deduplicated persistence and one task,DB fault injection
+A04,Ingress,Duplicate and reordered events across worker restarts,One effect per logical event; state projection remains valid,Integration plus DB
+A05,Tenant,Correct signature with unbound number or organization mismatch,No patient or facility work; redacted operator alert,Integration plus DB
+A06,Tenant,Shared number selects unauthorized facility or stale binding generation,No read/write or queued send for wrong site,pgTAP and Meta rehearsal
+A07,Identity,"Known, unknown and shared household phone ask if enrolled","Indistinguishable menu, response class and no chart lookup",Synthetic timing and payload comparison
+A08,Identity,Account signup via email confirmation then resumes booking,Original visible facility and purpose restored within authorized session,Web and Flutter E2E
+A09,Identity,Valid login has no clinical chart,Privately route to complete profile or claim; booking denied,E2E and DB
+A10,Identity,Existing walk-in chart and concurrent chart claim,Only authorized valid claim links canonical chart; no duplicate,DB concurrency and registrar E2E
+A11,Identity,Replay a link on another browser or wrong sender,Possession proof or original session binding blocks pairing; no leak,Multi-device integration
+A12,Identity,Guardian access removed after offer presentation,"Next list, commit and receipt denied; no mutation",pgTAP plus race barriers
+A13,Consent,Clinic consent denied and a cached grant still exists,Live denial wins wherever required; no disclosure and no outbound private copy,pgTAP and E2E
+A14,Appointment,Reception wins a slot 100 ms before Flow commit,Exactly one booking; Flow receives valid alternatives,Real concurrent PostgreSQL and UI
+A15,Appointment,"Different dentist shares the same chair, assistant or cleanup interval",Overlapping utilization rejected using canonical rules,DB concurrency
+A16,Appointment,Move loses new resource or original appointment version changes,Original booking preserved; no duplicate reservation,DB fault and E2E
+A17,Appointment,Network loss after commit then same idempotency key and payload,"Same receipt; no second booking, task or send",End-to-end fault injection
+A18,Appointment,"Same key with altered time, person or action",Conflict; one immutable earlier result,DB contract test
+A19,Appointment,"Expired offer, wrong facility ID or timezone/DST edge",No stale commit; provider-time read-back uses facility zone,Flow E2E and clock fixtures
+A20,Appointment,Cancel seeds two concurrent waitlist claims,Exactly one valid slot commit; other offer returns updated choices,DB concurrency and E2E
+A21,Phone and consent,STOP commits while outbound leased and before authorization,"Old job suppressed, no provider call",Worker/DB race barriers
+A22,Phone and consent,STOP arrives after final dispatch authorization,"Provider send may already be in flight; remaining suppressed, race trace audited",Worker fault injection
+A23,Phone and consent,Patient verifies a new number during pending reminder,Old destination tombstoned; new destination requires verified opt-in,Web E2E and worker race
+A24,Delivery,Provider 5xx or timeout after accepting possible send,"Uncertain, no blind resend; reconcile via known evidence or staff",Fake Meta fault then live test support check
+A25,Delivery,Provider rejects with known nondelivery then later accepts,"Backoff and budget maintained, one provider acceptance linked to job",Worker test
+A26,Delivery,"Read arrives before sent, then repeated failed callback",History preserved; delivered/read projection cannot regress spuriously,Adapter plus DB
+A27,Delivery,"Quiet hours, outdated template and worker crash after claim",No out-of-policy dispatch; expired lease reconciled before retry,Worker clock and crash fixtures
+A28,Labs,Critical result published while patient reminders are suppressed,Clinical handoff and escalation timer operate independently; no values in chat,Clinical drill and portal E2E
+A29,Labs,Corrected report supersedes unprocessed release notification,Old version blocked; authorized portal shows current release,DB lifecycle and UI
+A30,Pharmacy,"Refill submitted with safety rejection, reviewer stale or patient cancels","Clinician/pharmacist workflow holds or cancels; no autonomous prescription, no false pickup",DB and role E2E
+A31,Billing,Duplicate payment callback and appointment move with pending refund,"One canonical money entry, no premature refund confirmation",Gateway mock and ledger review
+A32,Voice,Caller drops before positive read-back confirmation,No write; optional consented callback,Authorized Meta Calling rehearsal
+A33,Voice,Call drops after confirmed transaction commits,One canonical appointment; later verified session reads receipt,Meta rehearsal and DB
+A34,Voice,Caller corrects date during read-back or ASR mishears an identifier,Old confirmation invalidated; clarify or staff,Bilingual live scenario
+A35,Voice,"Caller asks for clinician or mentions an urgent symptom, bridge unavailable",Immediate approved guidance and staffed urgent/callback path; no independent triage outcome,Clinical tabletop and voice rehearsal
+A36,Staff,"HELP, unstructured request and missed call open a queue task",Probability classifier not sole gate; one visible owned task and explicit fallback,Signed synthetic ingress and staff UAT
+A37,Staff,Two staff agents claim one task while one membership is revoked,One valid claim; withdrawn role denied and audited,DB concurrency and staff E2E
+A38,Revocation,"Unpair, account email/contact recovery, chart merge or facility transfer","Prior grants and leases fenced, latest verification required",DB plus app E2E
+A39,Flow,Bad encrypted payload or valid envelope with wrong binding token,No action; provider-compatible safe error,Crypto known-answer and endpoint adapter tests
+A40,Recovery,Restore hosted Postgres to before provider acceptance,"Outbound remains off; reconcile durable evidence, appointments and unknown provider side effects before unpause",Hosted PITR recovery drill
+A41,Privacy,"Inspect logs, push previews, metrics, audit and staff error views","No raw clinical details, identifiers, ciphertext keys or contact list exported",Data review with canary fixtures
+A42,Onboarding,"Disable WABA/Calling, rotate secret and reuse old asset",Bounded approved overlap only; queued work safely parked; independent portal works,Authorized operator rehearsal
+A43,Language,"English, Urdu, Roman Urdu and Arabic prompt and template traversal","Correct script and direction, fallback to approved language or human; no unsafe machine-generated template",Localization and Meta template review
+A44,Referral and proxy,Receiving service lacks membership or receives wrong patient's thread ref,"No access, no actionable private preview; authorized owner can resolve",Role E2E and DB
+A45,Facility lifecycle,"General clinic, dental, hospital, diagnostic lab, pharmacy and allied site each exercise one end-to-end path","Correct service/resource rules, receiving roles, neutral messaging and supported fallback for unmodeled paths",Six witnessed UAT fixtures

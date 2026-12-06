@@ -1,0 +1,16 @@
+
+Running 2 tests using 1 worker
+
+(node:285469) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [setup] › tests/auth.setup.ts:4:1 › authenticate as staff (5.2s)
+(node:286099) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium] › tests/golden-path-all-roles.spec.ts:93:1 › golden path: six roles follow one new patient from arrival through post-visit audit (1.9m)
+
+  2 passed (2.1m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

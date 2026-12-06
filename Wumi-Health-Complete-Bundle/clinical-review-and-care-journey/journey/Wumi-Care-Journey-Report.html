@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Wumi care journey audit and workflow proposal</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {color-scheme:light; --ink:#152522; --muted:#526460; --line:#d7e4e0; --accent:#11604d;}
+html {scroll-padding-top:1rem;}
+body {box-sizing:border-box; max-width:78rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem) 5rem; color:var(--ink); background:#fcfefd; font: 1rem/1.55 system-ui,sans-serif;}
+h1,h2,h3 {line-height:1.2; text-wrap:balance;}
+h1 {font-size:clamp(1.9rem,5vw,2.9rem); color:var(--accent); margin-top:2.7rem;}
+h2 {font-size:1.55rem; margin-top:2rem;}
+h3 {font-size:1.18rem;}
+a {color:#085a48; text-underline-offset:.16em;}
+p,li {max-width:100ch;}
+nav {border:1px solid var(--line); border-radius:.75rem; padding:.75rem 1.25rem; background:#f2f8f5;}
+nav a {line-height:1.8;}
+table {border-collapse:collapse; width:100%; font-size:.93rem; overflow-wrap:anywhere;}
+th,td {border:1px solid var(--line); padding:.55rem .7rem; text-align:left; vertical-align:top;}
+th {background:#e7f2ed;}
+tbody tr:nth-child(2n) {background:#f6faf8;}
+pre {white-space:pre-wrap; overflow-wrap:anywhere; padding:1rem; background:#ebf4ef; border-radius:.5rem;}
+@media (max-width:42rem) {table {display:block; overflow-x:auto;} th,td {min-width:8rem;} }
+@media print {body{padding:0;max-width:none;} nav{display:none;} h1,h2,h3{break-after:avoid;} tr{break-inside:avoid;} table{font-size:8.5pt;}}
+</style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#wumi-care-journey-audit-and-workflow-proposal" id="toc-wumi-care-journey-audit-and-workflow-proposal">Wumi care journey
+audit and workflow proposal</a>
+<ul>
+<li><a href="#decision" id="toc-decision">Decision</a></li>
+<li><a href="#what-this-changes-in-the-proposed-product" id="toc-what-this-changes-in-the-proposed-product">What this changes in
+the proposed product</a></li>
+<li><a href="#scope-and-evidence" id="toc-scope-and-evidence">Scope and
+evidence</a></li>
+</ul></li>
+<li><a href="#journey-simulations" id="toc-journey-simulations">Journey
+simulations</a>
+<ul>
+<li><a href="#a--first-visit-at-a-general-practice" id="toc-a--first-visit-at-a-general-practice">A · First visit at a
+general practice</a></li>
+<li><a href="#b--urgent-or-ambiguous-path" id="toc-b--urgent-or-ambiguous-path">B · Urgent or ambiguous
+path</a></li>
+<li><a href="#c--cross-organization-follow-up" id="toc-c--cross-organization-follow-up">C · Cross-organization
+follow-up</a></li>
+<li><a href="#source-traces-and-practical-interface-boundaries" id="toc-source-traces-and-practical-interface-boundaries">Source traces
+and practical interface boundaries</a></li>
+<li><a href="#product-benchmarks-and-comparison-tasks" id="toc-product-benchmarks-and-comparison-tasks">Product benchmarks and
+comparison tasks</a></li>
+</ul></li>
+<li><a href="#clinical-documentation-design-pack" id="toc-clinical-documentation-design-pack">Clinical documentation
+design pack</a>
+<ul>
+<li><a href="#read-the-field-tables" id="toc-read-the-field-tables">Read
+the field tables</a></li>
+<li><a href="#1--first-visit-and-patient-profile" id="toc-1--first-visit-and-patient-profile">1 · First visit and patient
+profile</a></li>
+<li><a href="#2--history-taking-templates" id="toc-2--history-taking-templates">2 · History-taking
+templates</a></li>
+<li><a href="#3--general-and-system-specific-examination" id="toc-3--general-and-system-specific-examination">3 · General and
+system-specific examination</a></li>
+<li><a href="#4--general-practice-note-and-plan" id="toc-4--general-practice-note-and-plan">4 · General practice note and
+plan</a></li>
+<li><a href="#5--dental-note-and-treatment-workflow" id="toc-5--dental-note-and-treatment-workflow">5 · Dental note and
+treatment workflow</a></li>
+</ul></li>
+<li><a href="#medical-completion-and-operational-automation" id="toc-medical-completion-and-operational-automation">Medical
+completion and operational automation</a>
+<ul>
+<li><a href="#interaction-design" id="toc-interaction-design">Interaction design</a></li>
+<li><a href="#automation-contracts" id="toc-automation-contracts">Automation contracts</a></li>
+</ul></li>
+<li><a href="#evidence-standards-and-delivery-proposal" id="toc-evidence-standards-and-delivery-proposal">Evidence, standards
+and delivery proposal</a>
+<ul>
+<li><a href="#product-evidence-register" id="toc-product-evidence-register">Product evidence register</a></li>
+<li><a href="#primary-standards-and-research-register" id="toc-primary-standards-and-research-register">Primary standards and
+research register</a></li>
+<li><a href="#prioritized-delivery-and-validation" id="toc-prioritized-delivery-and-validation">Prioritized delivery and
+validation</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="wumi-care-journey-audit-and-workflow-proposal">Wumi care journey
+audit and workflow proposal</h1>
+<p>6 December 2026 · Read-only research and offline simulations</p>
+<h2 id="decision">Decision</h2>
+<p>Wumi has enough in source to prepare a supervised demonstration of
+outpatient booking, patient lookup, encounters, lab and pharmacy
+worklists, and dental operations. <strong>Do not clear the end-to-end
+journey for live clinical use on this evidence.</strong> The largest gap
+is the transfer of accountable work between roles and organizations. A
+chart can be signed while the results, referrals or medication
+exceptions it created still have no verified owner. On the lab side,
+known report and catalog problems already interrupt the journey.</p>
+<p>Prioritize a general practice, receiving lab and dispensing pharmacy
+as one coordinated rehearsal. Add focused and staged dentistry as a
+parallel validation track with its own sign-off. Make ED and inpatient
+activation a separate program with separate ownership and release
+criteria. A simulated success is evidence about the proposal. Deployed
+behavior and clinical performance require observation.</p>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01-Journey-Simulations.md</td>
+<td>Three full journeys, checkpoints, failure paths, competing products
+and web/mobile evidence</td>
+</tr>
+<tr class="even">
+<td>02-Clinical-Documentation.md</td>
+<td>First-visit profile, history, general and system exam fields, note
+and dental designs, filled synthetic records and review questions</td>
+</tr>
+<tr class="odd">
+<td>03-Completion-and-Automation.md</td>
+<td>Keyboard and mobile interactions, terminology, automation contracts,
+test cases and experiment design</td>
+</tr>
+<tr class="even">
+<td>04-Workflow-Inventory.csv</td>
+<td>Filter by facility, role, evidence, priority or automation ID.
+Entries include approval, recovery and exit conditions.</td>
+</tr>
+<tr class="odd">
+<td>05-Evidence-and-Delivery.md</td>
+<td>Repo and standards register, known blockers, validation and
+implementation proposal</td>
+</tr>
+<tr class="even">
+<td>component-checks.tap</td>
+<td>Output from 27 existing synthetic component tests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-this-changes-in-the-proposed-product">What this changes in
+the proposed product</h2>
+<ol type="1">
+<li><strong>Give every consequential task an owner and
+fallback.</strong> A booking is confirmed only after the slot is
+committed. A QR scan identifies a candidate. A referral is closed only
+after a receiving service responds and the sender records what happens
+next. A critical-result acknowledgement and a documented action are
+different events.</li>
+<li><strong>Make the visit adaptive.</strong> A verified header and
+longitudinal context stay in view. The clinician moves through history,
+relevant examination, assessment and plan. General physical examination
+and focused exam modules show actual observations, limitations and
+provenance. A first visit can proceed with a sparse profile.</li>
+<li><strong>Design completion as an editor capability.</strong> Suggest
+typed terms or structured records, preserve negation and laterality, and
+let the user explicitly confirm unfamiliar or high-risk items. Render
+the same terminology across mobile and web.</li>
+<li><strong>Repair release and prescribing controls first.</strong> A
+released report needs a meaningful readable artifact or validated
+analytes, as applicable. The first rollout needs versioned local
+medication and laboratory catalogs, corrected-result handling and
+operational metrics with defined denominators.</li>
+<li><strong>Measure actual care.</strong> Establish a baseline of task
+success, duplicate entry, errors, recovery, patient understanding and
+staff burden. Use denominators that represent care actually attempted
+and observable outcomes.</li>
+</ol>
+<h2 id="scope-and-evidence">Scope and evidence</h2>
+<p>Remote HEAD checks matched the four reviewed repository revisions.
+Product artifacts were read only. This package uses source inspection,
+vendor publications, primary standards and three offline tabletop
+simulations. Twenty-seven existing component tests also passed with
+synthetic inputs and mocked interfaces. No patient records, live
+authenticated workflow, production database, measured latency or actual
+Meta delivery/calls were inspected. No deployment or product
+modification was made. Generated examples are fictitious and intended
+for protocol and usability review.</p>
+<p><strong>Evidence vocabulary</strong> — Confirmed in source means the
+path or relevant behavior was located at the pinned revision. Simulated
+offline means synthetic events were stepped through in the proposed
+design. Proposed means a design without verified product support.
+Unverified means the available evidence did not establish the relevant
+workflow. “Observed in an approved environment” is reserved for actual
+exercises with environment evidence. No workflow was assigned that
+status here.</p>
+<h1 id="journey-simulations">Journey simulations</h1>
+<p>All three scenarios are <strong>simulated offline</strong>. Each
+checkpoint describes what the actor acts on, produces and hands off.
+Existing product paths are listed separately. The proposed screen names
+are illustrative.</p>
+<h2 id="a--first-visit-at-a-general-practice">A · First visit at a
+general practice</h2>
+<p>Nadia A., 34, sees an ad and wants a visit for a several-day
+intermittent cough. Example entities use A-series IDs only. The clinical
+inputs here describe documentation tasks, with clinical advice
+determined by the treating clinician.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step and actor</th>
+<th>Screen, input and decision</th>
+<th>Produced record and receiving owner</th>
+<th>Injected fault and recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1 Patient and support</td>
+<td>App landing and registration. Nadia verifies a contact method,
+selects Urdu guidance and enters a short concern at home.</td>
+<td>Contact verification event and self-reported intake A-I1. Identity
+team handles ambiguity.</td>
+<td>Existing profile has another phone. Verify the recovery claim
+separately. Keep new data pending until identity is established. Never
+merge from name or phone alone.</td>
+</tr>
+<tr class="even">
+<td>A2 Patient and intake nurse</td>
+<td>Care finder accepts “cough for several days” in her own words.
+Eligible match is general practice if the approved pathway allows it.
+Show a staffed callback when information is incomplete.</td>
+<td>Routing record A-R1 with disposition, rule version, original wording
+and fallback owner. Scheduler gets only booking reason.</td>
+<td>Ambiguous response blocks an automated specialty commitment. Put a
+time-bounded callback in the intake queue with an alternate route.</td>
+</tr>
+<tr class="odd">
+<td>A3 Patient and scheduler</td>
+<td>Calendar filters provider, location, appointment type and available
+slot. Commit the one exact provider and site before presenting a
+confirmation.</td>
+<td>A-B1, a committed appointment in local time with receipt and arrival
+guidance. Reception sees an arrival record pending.</td>
+<td>A competing request takes the slot. Show alternatives, then commit
+once using a stable request ID. Unsent reminder becomes a staff task.
+Cancellation notifies the patient and offers rebooking.</td>
+</tr>
+<tr class="even">
+<td>A4 Reception</td>
+<td>Check-in scans the opaque card and confirms two approved identifiers
+against the expected appointment. Queue action explicitly marks
+arrival.</td>
+<td>A-Q1 links patient, appointment and facility. Intake nurse owns next
+action.</td>
+<td>Similar name and expired QR. Verify through the minimum demographic
+lookup and reissue/recover if authorized. If offline, use downtime
+verification and reconcile by queue event ID.</td>
+</tr>
+<tr class="odd">
+<td>A5 Nurse</td>
+<td>Rooming shows the patient&#39;s concern, permitted intake and current
+assignment. Capture selected vital signs and source. Record clinically
+relevant limitations.</td>
+<td>A-V1 observations, author/time and pending review. Treating
+clinician receives handoff; duty nurse owns escalation until
+accepted.</td>
+<td>Another screen already captured vitals. Review timing and
+provenance, avoid overwriting the other set and flag any necessary
+repeat. If triage is deferred, show reason and responsible
+clinician.</td>
+</tr>
+<tr class="even">
+<td>A6 Clinician</td>
+<td>Open encounter directly from the correct queue item. Reconcile
+medicines and allergies, elicit a focused history, open General and
+Respiratory exam modules, document findings and limits. Discuss
+assessment and instructions.</td>
+<td>A-E1 signed note, when ready. Record whether tests, prescription or
+referrals were indicated or deferred. Patient receives a plain-language
+plan.</td>
+<td>A second browser has a changed draft. Resolve at version check. If
+allergy history is unavailable, distinguish unknown from none and follow
+the clinic&#39;s order-safety policy.</td>
+</tr>
+<tr class="odd">
+<td>A7 Patient, billing and clinic</td>
+<td>Patient sees instructions, invoice and follow-up contact. Billing
+reconciles the receipt. Nurse checks the agreed follow-up preference and
+closes the contact task after an appropriate outcome.</td>
+<td>A-BILL1 receipt, A-F1 contact outcome, and visible closure
+reason.</td>
+<td>Patient doesn&#39;t get the message. An undelivered notice leaves A-F1
+open. Offer an approved alternate contact, and record declined, reached
+or unable to reach as distinct outcomes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabletop conclusion.</strong> Resolve identity and confirm
+the booking before placing Nadia on the clinical queue. Capture vitals
+before or during the visit without giving reception full chart rights.
+The workflow closes when instructions, follow-up and payment state have
+known owners and outcomes. No prescription or lab order is created
+solely to fill a template.</p>
+<h2 id="b--urgent-or-ambiguous-path">B · Urgent or ambiguous path</h2>
+<p>Bilal R., 58, opens the app after seeing an ad and starts the booking
+flow for discomfort. He reports new chest pressure and shortness of
+breath on a follow-up question. This is an escalation exercise for a
+locally approved protocol, with no diagnosis or autonomous triage
+claim.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step and actor</th>
+<th>Screen, input and decision</th>
+<th>Produced record and receiving owner</th>
+<th>Injected fault and recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B1 Patient and supporter</td>
+<td>Mobile onboarding presents an urgent-help entry point before long
+registration. Patient enters brief symptoms without completing a
+clinical profile.</td>
+<td>B-I1 self-reported concern if retention is authorized; urgent help
+remains available even without a linked account.</td>
+<td>Device is shared. Avoid displaying or sending sensitive symptoms to
+an unverified contact.</td>
+</tr>
+<tr class="even">
+<td>B2 Patient and human triage</td>
+<td>Approved urgent-language trigger interrupts routine booking. Show
+locally approved immediate instructions and service limitations. A
+staffed transfer is offered only where coverage exists and must never
+delay urgent advice.</td>
+<td>B-R1 urgent routing decision, protocol version, source and
+timestamp. Receiving service accepts explicit transfer when
+possible.</td>
+<td>Assistant confidence is low or voice connection drops. Use a
+safety-first fallback and show independent emergency instructions.
+“Message sent” remains separate from “handoff accepted.”</td>
+</tr>
+<tr class="odd">
+<td>B3 Dispatcher or scheduler</td>
+<td>Suspend routine slot confirmation. Record the emergency direction or
+verified urgent transfer separately.</td>
+<td>B-H1 transfer status and owner. Destination receives only authorized
+relevant data.</td>
+<td>A routine booking attempt already succeeded on a second device.
+Escalation policy routes the conflicting episode for follow-up and
+prevents a routine confirmation from substituting for urgent
+instructions.</td>
+</tr>
+<tr class="even">
+<td>B4 Emergency reception</td>
+<td>Arriving patient cannot display the QR; use downtime identity and a
+provisional encounter. Link identities once verified.</td>
+<td>B-Q1 ED encounter and subsequent identity reconciliation. Charge
+nurse owns triage.</td>
+<td>Data mismatch must not delay emergency care. Use provisional record,
+then auditable reconciliation with an accountable reviewer.</td>
+</tr>
+<tr class="odd">
+<td>B5 Triage nurse and ED clinician</td>
+<td>Record presenting concern, time, acuity and measured data as
+applicable under locally credentialed triage. Escalation visibly
+assigned.</td>
+<td>B-T1 assigned queue urgency, first clinical contact and
+ownership.</td>
+<td>Responsible clinician goes off shift. Backup acknowledgement is
+required, with a visible emergency queue. Patient routing advice does
+not substitute for professional triage.</td>
+</tr>
+<tr class="even">
+<td>B6 ED clinician and receiving team</td>
+<td>Document focused history, observed and limited exam, real-time
+orders and review, decision, disposition and responsibility.</td>
+<td>B-E1 signed encounter; if transferred, B-X1 receiving team&#39;s
+acceptance and reconciled handoff.</td>
+<td>Interface or order link fails. Use the facility&#39;s downtime process
+and confirm receipt by authorized channel. Reconcile the imported and
+paper artifacts later.</td>
+</tr>
+<tr class="odd">
+<td>B7 Patient, charge nurse and referral owner</td>
+<td>Reconcile discharge or admission, hand over active orders, document
+redirection or discharge instructions, and confirm who owns
+follow-up.</td>
+<td>B-F1 disposition and continuity record.</td>
+<td>A receiving service never confirms. Keep the case in an escalation
+worklist rather than reporting a closed referral.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabletop conclusion.</strong> An urgent path can skip
+administrative prerequisites and route to professional help. ED
+capacity, transfer, downtime, and acuity protocols require independent
+validation. The anchor outpatient product has no verified emergency
+decision or live transfer service.</p>
+<h2 id="c--cross-organization-follow-up">C · Cross-organization
+follow-up</h2>
+<p>Mariam S., 49, wants follow-up for an established chronic condition.
+Her prior clinic, new clinic, an independent laboratory and a pharmacy
+each have a piece of the episode. The scenario exercises a synthetic lab
+critical flag without assigning clinical meaning to a made-up
+threshold.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step and actor</th>
+<th>Screen, input and decision</th>
+<th>Produced record and receiving owner</th>
+<th>Injected fault and recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1 Patient and identity support</td>
+<td>A campaign leads Mariam to Wumi. She uses account recovery, links
+the correct prior identity, and chooses the new clinic.</td>
+<td>C-I1 verified account link and scoped sharing request.</td>
+<td>Prior appointments appear under a similar name. Hold linking for
+verification. Only authorize data from the matched account.</td>
+</tr>
+<tr class="even">
+<td>C2 Patient and scheduler</td>
+<td>Patient requests chronic follow-up. Show general practice versus
+specialty options and staffed referral route where appropriate.</td>
+<td>C-B1 booked appointment plus confirmation; scheduler owns failed
+confirmation.</td>
+<td>Consent to one channel is withdrawn. Keep appointment, suppress
+outreach on that channel and use an authorized alternative.</td>
+</tr>
+<tr class="odd">
+<td>C3 Reception and nurse</td>
+<td>Confirm QR and appointment, check in, review authorized
+questionnaire and source; measure indicated vitals or flag a
+barrier.</td>
+<td>C-Q1 and C-V1, clinician ready queue item.</td>
+<td>Prior clinic revokes shared access during rooming. Refresh consent
+and clearly indicate inaccessible information. Preserve legally retained
+local records under approved policy.</td>
+</tr>
+<tr class="even">
+<td>C4 Clinician</td>
+<td>Review the available prior report, reconcile medications and select
+a verified local medication and an appropriate lab order. Record what
+was decided and responsible follow-up.</td>
+<td>C-E1 signed note, C-RX1 signed prescription, C-L1 lab request and
+C-REF1 referral.</td>
+<td>Prior report is stale or method-incompatible. Record why unsuitable
+and make a fresh authorized decision. If product catalog is unavailable,
+follow the pharmacy safety fallback instead of guessing a product.</td>
+</tr>
+<tr class="odd">
+<td>C5 Lab receptionist and technician</td>
+<td>Accession C-L1 for the correct patient/specimen and method. Reject
+one unsuitable specimen; recollect. Enter typed results and review
+quality/errors. An authorized reviewer releases C-L1 v1.</td>
+<td>Accession and rejection history, versioned report, C-AL1 critical
+notification to ordering coverage team.</td>
+<td>Replayed analyzer message and partial required panel. Deduplicate
+and hold release until approved completion or documented exception. A
+conclusion-only legacy report remains explicit.</td>
+</tr>
+<tr class="even">
+<td>C6 Ordering clinician, backup and patient</td>
+<td>First clinician has gone off shift. Backup acknowledges C-AL1 and
+documents action. Laboratory issues v2; clinician and patient see a
+correction notice and current report.</td>
+<td>Separate acknowledgement and action evidence, v1/v2 lineage, new
+follow-up responsibility if correction changes plan.</td>
+<td>No acknowledgement within local SLA. Escalate to backup. A
+“delivered” notification does not close the alert. If a correction
+arrives after acknowledgement, reopen or create a linked follow-up as
+policy requires.</td>
+</tr>
+<tr class="odd">
+<td>C7 Pharmacist, patient and prescriber</td>
+<td>Verify product, formulation, allergy/interaction workflow and stock.
+Dispense a permitted partial quantity. Discuss an alternative with the
+prescriber if needed.</td>
+<td>C-RX1 fill event, remaining authorized quantity, lot/expiry and
+communication owner.</td>
+<td>Duplicate dispense attempt or unavailable formulation. Prevent
+duplicate transaction on retry and require an authorized decision for a
+material alternative. Keep remainder open or close with reason and
+patient instruction.</td>
+</tr>
+<tr class="even">
+<td>C8 Referral coordinator, receiving specialist and billing</td>
+<td>Follow referral until receiving service accepts, completes, and
+sends consult response. Reconcile invoice and follow-up. Patient
+receives revised instructions.</td>
+<td>C-REF1 response, ordering clinician&#39;s acknowledgement/plan, C-F1
+outcome and billing resolution.</td>
+<td>Referral accepted but response never arrives. Keep it overdue and
+assign callback. On final closure, record response, refusal, alternate
+provider or documented failed outreach.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabletop conclusion.</strong> Many tasks occur in parallel.
+Releasing a report, sending a reminder, partial dispensing and referral
+acceptance are intermediate events. Mark completion only on the
+applicable clinical or operational criterion.</p>
+<h2 id="source-traces-and-practical-interface-boundaries">Source traces
+and practical interface boundaries</h2>
+<ul>
+<li><strong>Discovery and identity.</strong> Launchpad has public
+onboarding and sign-in pages. Platform has patient registration, card
+issuance and QR rendering, front-desk lookup and duplicate detection. QR
+lookup and queue arrival are separate existing actions. Treat a single
+safe check-in handoff as proposed. Flutter has health-card and
+appointments features. <a href="https://github.com/Ayazx/wumi-health-launchpad/blob/baa73341e9c83eafbf1fd86505a1248299bd6754/src/App.tsx">Launchpad
+routes</a> · <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/reception/lookup-client.tsx">QR
+lookup</a> · <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/queue/actions.ts">Queue
+actions</a></li>
+<li><strong>Routing and booking.</strong> Provider specialty search,
+slots, booking, cancellation, and Flutter specialty/slot-taken screens
+are in source. Review did not establish a clinically validated free-text
+symptom-to-specialty service. Documented WhatsApp reactive commands
+route to signed-in facility self-service. Live Meta enablement and
+Calling API handling remain unverified. <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28patient%29/patient/appointments/actions.ts">Booking
+actions</a> · <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/docs/integrations/whatsapp-patient-calendar.md">WhatsApp
+patient calendar</a></li>
+<li><strong>Consult and follow-up.</strong> Web chart actions include
+encounter save/finalize, diagnosis, vitals, prescriptions, orders, care
+plans, referral and clinical messaging. Flutter has encounter, nursing,
+worklist and referral features. Source presence supports test planning.
+It leaves the delegated rooming and full cross-role lifecycle to be
+verified. <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/patients/%5Bid%5D/actions.ts">Web
+chart actions</a> · <a href="https://github.com/Ayazx/WUMI-V1.01/tree/8ed58a6cd815ceecfc1023a1cc8b4cbfa56c3ccd/lib/features">Flutter
+feature tree</a></li>
+<li><strong>Diagnostics and pharmacy.</strong> Reviewed web report entry
+and SQL definitions explain the four-field CBC and missing HbA1c entry.
+Final demo reports can have written conclusions only, while the staff
+detail focuses on observations. Critical alert RPCs and dispense/refill
+routes exist. Runtime behavior, reviewed report content and medicine
+quality gates remain unverified. <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/lab/%5BorderId%5D/page.tsx">Lab
+entry</a> · <a href="https://github.com/Ayazx/WUMI-V1.01/blob/8ed58a6cd815ceecfc1023a1cc8b4cbfa56c3ccd/supabase/migrations/20261201000211_lab_tat_and_critical_escalation.sql">Critical
+alert SQL</a> · <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/pharmacy/actions.ts">Pharmacy
+actions</a></li>
+</ul>
+<h2 id="product-benchmarks-and-comparison-tasks">Product benchmarks and
+comparison tasks</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Documented reference</th>
+<th>Comparable task</th>
+<th>Wumi acceptance evidence to collect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Epic specialty workflows and Share Everywhere</td>
+<td>Patient grants a new provider appropriately scoped access, and the
+provider finds a usable prior report.</td>
+<td>Time-to-first-useful-report, duplicate identity resolution, clarity
+of source/version, and audit and revocation outcome.</td>
+</tr>
+<tr class="even">
+<td>Open Dental Chart, Treatment Plan and Lab Cases</td>
+<td>Carry the same tooth and staged plan to estimate, lab case, remake,
+appointment and recall.</td>
+<td>Tooth/surface accuracy, task switch count, duplicate transcription,
+record integrity through a remake, and recall closure.</td>
+</tr>
+<tr class="odd">
+<td>Clinisys laboratory systems</td>
+<td>Follow an accession through processing, exception handling and
+result communication.</td>
+<td>Sample ID reconciliation, specimen rejection recovery, withheld
+partial report, correction visibility and named receiver.</td>
+</tr>
+</tbody>
+</table>
+<p>Published descriptions establish test scenarios. A head-to-head
+outcome or performance advantage remains unverified. <a href="https://www.epic.com/software/specialties/">Epic specialties</a> ·
+<a href="https://shareeverywhere.epic.com/FAQ">Epic Share Everywhere</a>
+· <a href="https://opendental.com/manual/chart.html">Open Dental
+Chart</a> · <a href="https://opendental.com/manual/treatmentplan.html">Treatment
+plan</a> · <a href="https://www.opendental.com/site/0_apptlabcases.html">Lab cases</a>
+· <a href="https://www.clinisys.com/us/en/learn-about-laboratory-information-systems/">Clinisys
+LIS</a></p>
+<h1 id="clinical-documentation-design-pack">Clinical documentation
+design pack</h1>
+<p>Proposed for review by practising clinicians, nurses, dentists and
+clinical informaticians. The notes and people are synthetic. The field
+lists describe documentation design. Clinical examination and treatment
+protocols remain under specialty and facility governance.</p>
+<h2 id="read-the-field-tables">Read the field tables</h2>
+<p>Every field inherits an encounter and organization ID, actor and
+role, source, effective and recorded time, and template version.
+Measurements also carry method/device context when material. Imported or
+patient-entered data retain original provenance. The verifying person
+and time are appended. Prior values have a date and are visibly separate
+from current observations. Editing a signed record produces a linked
+amendment. Draft autosave preserves version and ownership and must
+visibly resolve concurrency conflicts.</p>
+<p><strong>States.</strong> No entry means no data was entered. Use
+<strong>unknown</strong>, <strong>declined</strong>,
+<strong>unavailable</strong>, <strong>deferred</strong> or <strong>not
+indicated</strong> where meaningful. Use <strong>not examined</strong>
+and <strong>limited</strong> for examination scope. Explicit negative
+and normal statements require intentional entry and provenance. Fields
+must not turn an entire section normal. For relevant deferred items
+record a reason, owner and conditional follow-up. “No known allergy” is
+a separately confirmed state. Staff may record their own attributable
+observations. A patient or staff contribution does not acquire clinician
+verification simply because it appears in the note.</p>
+<p><strong>Rules.</strong> R = required for the applicable workflow or
+selected task, C = conditional, S = suggested, O = optional. Hiding a
+field does not generate a default value. Requirements are approved per
+setting. In an emergency, allow the local provisional identity or
+downtime pathway. P = patient or proxy, D = desk, N = nurse or
+authorized intake, Cn = authorized clinician, Dt = dentist or authorized
+dental role as applicable. Signing remains role-controlled. Output
+destinations below are design mappings to review with the FHIR
+implementation lead, rather than a conformance claim.</p>
+<p><strong>Source keys.</strong> E/M = CMS office documentation, ID =
+ASTP/ONC patient identification, MATCH = AHRQ medication reconciliation,
+ADA-D = American Diabetes Association evaluation, BF = AAP Bright
+Futures preventive visits, TH = HHS telehealth preparation, EX =
+Stanford Medicine physical exam teaching, SDM = NICE shared
+decision-making, DENT = AAPD recordkeeping with pediatric scope, PER =
+American Academy of Periodontology. The evidence register records links,
+context, and validation owners.</p>
+<h2 id="1--first-visit-and-patient-profile">1 · First visit and patient
+profile</h2>
+<p><strong>Screen</strong></p>
+<pre class="text"><code>Nadia A. • verified at reception • First visit • Urdu preferred
+PROFILE REVIEW           Source and age              Action
+Contact / communication  Patient, today             Verify
+Medicines                 Patient report, today      Reconcile
+Allergies                 Unknown                    Ask and document
+Prior visits              No records in this scope   Open permitted chart
+Health history            Patient entry incomplete   Continue visit / review</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Label · type and example</th>
+<th>Why and source</th>
+<th>When and decision</th>
+<th>Actor and verification</th>
+<th>Absence, source and record output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Legal / registered name · text, Nadia A.</td>
+<td>Avoid wrong record · ID</td>
+<td>R for verified registration</td>
+<td>P/D supply and D verifies</td>
+<td>Provisional ID during urgent fallback; Patient identity</td>
+</tr>
+<tr class="even">
+<td>Date of birth / estimated age · date or qualified estimate</td>
+<td>Identity and applicable template · ID/BF</td>
+<td>R under local identity policy or documented provisional reason</td>
+<td>P/D then D verifies</td>
+<td>Unknown/estimated differentiated; Patient</td>
+</tr>
+<tr class="odd">
+<td>Contact method / verified destination · list + contact</td>
+<td>Safe communication · ID</td>
+<td>C for communication and account recovery</td>
+<td>P supplies, verification service confirms</td>
+<td>Unverified stays separate from outreach consent; Patient
+ContactPoint</td>
+</tr>
+<tr class="even">
+<td>Preferred name / language / interpreter · repeatable text/code</td>
+<td>Understanding and access · SDM</td>
+<td>S unless communication barrier demands an action</td>
+<td>P/D/N capture, Cn reconfirms clinically</td>
+<td>Declined or unknown. Display preference and interpreter use
+separately</td>
+</tr>
+<tr class="odd">
+<td>Caregiver or proxy · relationship, authority, scope, expiry</td>
+<td>Route decisions to the right person · ID/BF</td>
+<td>C when acting for another person</td>
+<td>D and authorized verifier, Cn rechecks when needed</td>
+<td>Pending/denied authority; RelatedPerson plus verification
+record</td>
+</tr>
+<tr class="even">
+<td>Consent to share · scope, party, purpose, start/end</td>
+<td>Safe access · ID</td>
+<td>R where consent is the lawful basis for scoped exchange</td>
+<td>P or authorized proxy, policy rules</td>
+<td>No grant, limited grant or revoke. Document basis and scope per
+policy; Consent</td>
+</tr>
+<tr class="odd">
+<td>Current conditions and prior surgery · repeatable coded + narrative,
+source year</td>
+<td>Context and risk · E/M/ADA-D</td>
+<td>S at first clinically relevant review; C for decision relevance</td>
+<td>P/N capture, Cn reconciles</td>
+<td>Uncertain or externally reported; Condition/Procedure or attributed
+history</td>
+</tr>
+<tr class="even">
+<td>Relevant family history · relative, issue, age band if useful</td>
+<td>Inherited/contextual risk · ADA-D/BF</td>
+<td>C on relevant assessment</td>
+<td>P → Cn</td>
+<td>Unknown or not pertinent; family history</td>
+</tr>
+<tr class="odd">
+<td>Relevant social and functional context · text/code</td>
+<td>Care feasibility · BF/SDM</td>
+<td>C by clinical need and privacy</td>
+<td>P/N → Cn</td>
+<td>Declined or deferred; scoped observation/social history</td>
+</tr>
+<tr class="even">
+<td>Medication taken · ingredient/product, strength, form, actual
+regimen, last use if relevant</td>
+<td>Detect discrepancy · MATCH</td>
+<td>S initially, R review for specific medication decisions under local
+policy</td>
+<td>P/N collect, Cn or pharmacist reconciles</td>
+<td>Unknown, stopped or discrepancy documented; medication
+statement</td>
+</tr>
+<tr class="odd">
+<td>Allergy and reaction · substance/class, reaction, certainty,
+severity if known</td>
+<td>Decide safely · MATCH</td>
+<td>R review state for prescribing per policy</td>
+<td>P/N collect, Cn verifies/reconciles</td>
+<td>Explicit no known vs unknown distinct; AllergyIntolerance</td>
+</tr>
+<tr class="even">
+<td>Relevant baseline measure · numeric/type/unit, date and source</td>
+<td>Trend comparison · ADA-D</td>
+<td>C where appropriate</td>
+<td>P/N collect, Cn reviews</td>
+<td>Missing or outdated; observation, visibly not today&#39;s reading</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Filled example.</strong> Nadia reports no regular
+prescription medicine, recalls a prior medication but cannot provide the
+name, and prefers Urdu explanation. Reception verifies identity and
+communication channel. Nurse checks preferred communication. Clinician
+records medication identity unresolved and clarifies the allergy state
+directly. The portal and clinician chart both distinguish what the
+patient entered and what staff confirmed. <strong>Do not
+require</strong> a full family history to open an acute visit.
+<strong>Sign-off</strong> with privacy, nursing and medical leads on
+identifier alternatives, provisional identities, age/proxy rules and the
+reconciliation owner.</p>
+<h2 id="2--history-taking-templates">2 · History-taking templates</h2>
+<p><strong>Screen</strong></p>
+<pre class="text"><code>Visit reason   [ Cough for 5 days                    ]
+History       [ Onset and course ][ Impact and goals ]
+Pertinent positives / negatives  [ add assessed item ]
+Targeted review of systems       [ Respiratory ] [ + ]
+Relevant context                 [ Medicines ][ Exposure and risk ]
+Patient narrative [show]      Prior copied information [review]</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Label · type and example</th>
+<th>Why and source</th>
+<th>When and decision</th>
+<th>Actor and verification</th>
+<th>Absence, source and record output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“What brought you in today?” · narrative, “cough for five days”</td>
+<td>Preserve patient goal · E/M/SDM</td>
+<td>R for ordinary clinical encounter, provisional when unavailable</td>
+<td>P or proxy reports, Cn confirms</td>
+<td>Preserve original wording and edited clinical summary; reason and
+history narrative</td>
+</tr>
+<tr class="even">
+<td>Onset · date/relative duration; course ·
+improving/stable/worsening/fluctuating</td>
+<td>Clarify timeline · E/M</td>
+<td>S for symptoms, C as clinically relevant</td>
+<td>P → Cn</td>
+<td>Approximate, unknown or variable; HPI narrative and timeline</td>
+</tr>
+<tr class="odd">
+<td>Location/laterality and character · coded/text, right posterior
+tooth pain</td>
+<td>Target evaluation · E/M/DENT</td>
+<td>C for concern</td>
+<td>P reports, Cn or Dt confirms description</td>
+<td>Unknown site distinct from bilateral; HPI</td>
+</tr>
+<tr class="even">
+<td>Severity or impact · optional scale and functional narrative,
+disturbed sleep</td>
+<td>Assess relevance and response · SDM</td>
+<td>C when useful</td>
+<td>P → Cn</td>
+<td>Declined or unable; HPI with scale source</td>
+</tr>
+<tr class="odd">
+<td>Pattern, triggers and relieving factors · narrative/list</td>
+<td>Compare plausible causes and response · E/M</td>
+<td>C by complaint</td>
+<td>P → Cn</td>
+<td>No factor identified only after asking; HPI</td>
+</tr>
+<tr class="even">
+<td>Associated symptoms · item with present/denied/uncertain/not
+asked</td>
+<td>Capture pertinent evidence · E/M</td>
+<td>C by approved pathway</td>
+<td>P reports, Cn confirms</td>
+<td>Each answer scoped to question and encounter; HPI/ROS</td>
+</tr>
+<tr class="odd">
+<td>Targeted review of systems · system, prompted item and response</td>
+<td>Higher specificity and fewer blanket claims · E/M</td>
+<td>C for differential or protocol</td>
+<td>Cn asks/records or reviews patient input</td>
+<td>No blanket all-negative entry; ROS</td>
+</tr>
+<tr class="even">
+<td>Prior episodes and actions · dates, treatments and response if
+known</td>
+<td>Protect against duplicate work · E/M/MATCH</td>
+<td>C if material</td>
+<td>P + prior chart, Cn reconciles</td>
+<td>External or inconclusive explicitly labeled; HPI</td>
+</tr>
+<tr class="odd">
+<td>Pertinent context · patient medications, exposures, travel or risk
+factors as appropriate</td>
+<td>Clinical context · E/M</td>
+<td>C by concern and applicable pathway</td>
+<td>P/N collect, Cn reviews</td>
+<td>Declined, unknown or scope limited; scoped history</td>
+</tr>
+<tr class="even">
+<td>Patient&#39;s priority · narrative, “need to sleep comfortably”</td>
+<td>Shared plan · SDM</td>
+<td>S for consultation</td>
+<td>P → Cn</td>
+<td>Can decline or defer; goal and care plan</td>
+</tr>
+<tr class="odd">
+<td>Relevant prior result · link, method/time, why suitable or not</td>
+<td>Interpret longitudinal evidence · ADA-D/SAFER-LAB</td>
+<td>C when informing decision</td>
+<td>Cn selects and evaluates</td>
+<td>Unavailable or incompatible clearly stated; linked evidence and
+note</td>
+</tr>
+</tbody>
+</table>
+<h3 id="specialty-and-modality-examples">Specialty and modality
+examples</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Template</th>
+<th>Example filled content</th>
+<th>Conditional controls and clinical approval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Acute GP</td>
+<td>“Five days of cough, more frequent at night, disrupted sleep.
+Patient denied shortness of breath when asked. Trigger uncertain.”</td>
+<td>Focused ROS and relevant exam; no blanket neurologic review. GP lead
+validates complaint triggers, safety constraints and wording.</td>
+</tr>
+<tr class="even">
+<td>Chronic follow-up</td>
+<td>“Here to review diabetes care. Recent medicines reviewed with
+patient; one outside item remains unidentified. Discussed home readings
+and patient&#39;s stated difficulty with evening schedule. Prior HbA1c date
+and source visible.”</td>
+<td>ADA-D supports comprehensive evaluation and periodic review
+applicable to diabetes. Approve frequency and context per population.
+Outside data retain dates.</td>
+</tr>
+<tr class="odd">
+<td>Pediatric</td>
+<td>“Parent reports two days of ear discomfort, child indicates right
+side. School attendance and oral intake discussed; caregiver
+relationship verified. Child&#39;s account recorded separately from
+caregiver report.”</td>
+<td>BF preventive schedule only for appropriate preventive visit and
+age. Do not expose sensitive adolescent fields to the wrong proxy.
+Pediatric lead approves caregiver, developmental and privacy
+prompts.</td>
+</tr>
+<tr class="even">
+<td>Telehealth</td>
+<td>“Patient confirms current location and callback contact. Remote
+account of symptoms captured. Connection interrupted during video.
+Examination limitations recorded and next assessment route agreed.”</td>
+<td>C for location, modality, privacy, alternate contact and escalation
+per policy. No hands-on findings derived from video. Telehealth lead
+approves disconnection protocol.</td>
+</tr>
+<tr class="odd">
+<td>Dental focused</td>
+<td>“Patient localizes discomfort to lower right; worse when biting.
+Date of onset approximate. Dental and relevant medical history and
+allergies reviewed.”</td>
+<td>Tooth identification confirmed by assessment, not inferred from
+patient location. Dental lead approves imaging, consent and examination
+prompts.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not require</strong> a travel history or full ROS in every
+visit. <strong>Sign-off</strong> with general practice and specialty
+leads on triggered questions, red flags, field suppression, uncertainty
+and accessibility, and test that symptoms and denials cannot become
+diagnoses through autocomplete.</p>
+<h2 id="3--general-and-system-specific-examination">3 · General and
+system-specific examination</h2>
+<p><strong>Screen</strong></p>
+<pre class="text"><code>Examination    [ In person ▼ ]   Performed by Dr. S.
+[ General ] [ Respiratory ● ] [ Cardiovascular ] [ + system ]
+General       [ Appearance ] [ Observed distress / limitations ]
+Vitals        98% SpO2, room air • measured 09:24 • Nurse Q. [Review]
+Respiratory   [ Work of breathing ] [ Auscultation ] [ Site / side ]
+Scope         [ Performed ▼ ]   [ Limitations / deferred items ]</code></pre>
+<p>When a module opens, show empty inputs. Mark only selected findings.
+A clinician can report a limited exam at system or maneuver level.
+Report measured, observed, palpated, auscultated, patient-assisted and
+physically not examined separately where relevant. For children, select
+age-appropriate fields and measurement context. A validated device or
+reference protocol determines data quality and interpretation.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Label · exact input and example</th>
+<th>Why and source</th>
+<th>When and decision</th>
+<th>Actor and verification</th>
+<th>Absence, provenance and record output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Examination scope and modality · in person/video/phone,
+focused/limited</td>
+<td>Prevent false attribution · EX/TH</td>
+<td>R when documenting an exam</td>
+<td>Cn</td>
+<td>Select not performed with reason if relevant; exam header</td>
+</tr>
+<tr class="even">
+<td>General appearance · narrative/coded observed finding, alert and
+speaking comfortably</td>
+<td>Record actual observation · EX</td>
+<td>S in relevant encounters</td>
+<td>Cn/N observe as authorized, Cn signs encounter</td>
+<td>Unavailable or not examined; general exam narrative</td>
+</tr>
+<tr class="odd">
+<td>Work of breathing / acute distress · selected observed feature and
+scope</td>
+<td>Inform acuity · EX</td>
+<td>C for relevant exam</td>
+<td>Cn/N within scope</td>
+<td>No inferred finding from audio alone; general exam and
+observation</td>
+</tr>
+<tr class="even">
+<td>Hydration, perfusion and colour · exact observed sign, site and
+method</td>
+<td>Preserve observation and contextualize acuity · EX</td>
+<td>C when relevant, e.g. hydration or peripheral circulation
+assessed</td>
+<td>Cn/N within scope</td>
+<td>Observed pallor, cyanosis or delayed refill only if assessed.
+Describe site and measurement if taken; general exam</td>
+</tr>
+<tr class="odd">
+<td>Peripheral swelling / lymph nodes · assessed location, side and
+characteristics</td>
+<td>Localize a general or focused finding · EX</td>
+<td>C for relevant concern, e.g. edema or cervical nodes</td>
+<td>Cn</td>
+<td>Not assessed, unknown location or limited examination explicit;
+general or system exam</td>
+</tr>
+<tr class="even">
+<td>BP · systolic/diastolic mmHg, arm, position, cuff/context, repeat
+link</td>
+<td>Interpret comparable readings · ADA-D/USPSTF screening</td>
+<td>C when indicated; require both for a complete reading</td>
+<td>N/Cn capture; Cn reviews</td>
+<td>Unable or artifact reason; Observation component pair</td>
+</tr>
+<tr class="odd">
+<td>Pulse · beats/min, method and rhythm when examined</td>
+<td>Interpret vitals · EX</td>
+<td>C</td>
+<td>N/Cn</td>
+<td>Record measured versus assessed rhythm separately; Observation</td>
+</tr>
+<tr class="even">
+<td>Respiratory rate · breaths/min, counting context</td>
+<td>Record measurement · EX</td>
+<td>C</td>
+<td>N/Cn</td>
+<td>Unknown/unavailable; Observation</td>
+</tr>
+<tr class="odd">
+<td>Temperature · °C (or approved source unit), route/site</td>
+<td>Compare measured results · EX</td>
+<td>C</td>
+<td>N/Cn</td>
+<td>Unavailable or device issue; Observation</td>
+</tr>
+<tr class="even">
+<td>Oxygen saturation · %, room air or device and oxygen support
+context</td>
+<td>Interpret oxygenation · EX</td>
+<td>C</td>
+<td>N/Cn</td>
+<td>Poor signal or not measured; Observation</td>
+</tr>
+<tr class="odd">
+<td>Height, weight and calculated BMI · cm, kg, kg/m²;
+measured/reported; linked inputs</td>
+<td>Track where useful · ADA-D/BF</td>
+<td>C by setting, age and care purpose</td>
+<td>N/Cn, calculation only from reviewed compatible data</td>
+<td>Never fill from stale or missing input; Observations with derived
+provenance</td>
+</tr>
+<tr class="even">
+<td>Respiratory · effort; symmetric expansion if assessed; sounds, side
+and zone, e.g. right base finding</td>
+<td>Localize and communicate findings · EX pulmonary</td>
+<td>C for relevant exam</td>
+<td>Cn</td>
+<td>Document limitations by maneuver and zone; exam
+findings/narrative</td>
+</tr>
+<tr class="odd">
+<td>Cardiovascular · rate/rhythm, sounds, murmur site/timing if
+examined, pulses/edema with site and laterality</td>
+<td>Direct follow-up and comparisons · EX</td>
+<td>C</td>
+<td>Cn</td>
+<td>“Not auscultated” distinct from absent murmur; exam findings</td>
+</tr>
+<tr class="even">
+<td>Abdominal · appearance, quadrant tenderness, guarding and relevant
+assessed maneuvers</td>
+<td>Localize findings · EX</td>
+<td>C</td>
+<td>Cn</td>
+<td>Explicitly limited or not examined; exam findings</td>
+</tr>
+<tr class="odd">
+<td>Neurological · mental status, selected cranial, motor, sensory, gait
+or coordination items with side/region and scale where used</td>
+<td>Preserve scope and findings · EX</td>
+<td>C, focused by concern</td>
+<td>Cn</td>
+<td>“Gait not tested” remains visible; exam findings</td>
+</tr>
+<tr class="even">
+<td>Musculoskeletal · joint/site, side, tenderness, swelling, movement
+active/passive, range in degrees if measured</td>
+<td>Document site and change · EX</td>
+<td>C</td>
+<td>Cn</td>
+<td>Limited by pain or not assessed; exam findings</td>
+</tr>
+<tr class="odd">
+<td>Skin · site, size with units, morphology, distribution, and linked
+approved image if relevant</td>
+<td>Track an observed lesion · EX</td>
+<td>C</td>
+<td>Cn</td>
+<td>Attachment consent and visibility; exam findings and protected
+media</td>
+</tr>
+<tr class="even">
+<td>Head and neck / HEENT · relevant organ, side, examined structure and
+actual finding</td>
+<td>Capture focused result without asserting exam of the entire system ·
+EX</td>
+<td>C</td>
+<td>Cn/Dt within scope</td>
+<td>Unable to visualize or limited, explicitly; exam findings</td>
+</tr>
+<tr class="odd">
+<td>Specialty module · defined name, selected finding and local approved
+scales</td>
+<td>Discipline-specific work · BF/PER/EX</td>
+<td>C for applicable specialty</td>
+<td>Authorized practitioner</td>
+<td>No extra module populated by default; appropriate specialty
+observation</td>
+</tr>
+<tr class="even">
+<td>Sensitive exam consent and chaperone · decision,
+offer/accept/decline, presence and role, scope</td>
+<td>Respect and provenance · local policy / SDM</td>
+<td>C according to procedure and local rules</td>
+<td>Cn confirms, record staff role</td>
+<td>Deferred or declined with outcome if relevant; protected note</td>
+</tr>
+<tr class="odd">
+<td>Exam limitations · narrative or coded reason, item affected</td>
+<td>Reliable interpretation · TH/EX</td>
+<td>C when a material limit exists</td>
+<td>Cn</td>
+<td>Label person, modality, time and reason; exam and plan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Filled example.</strong> General appearance observed in
+person. Nurse recorded oxygen saturation 98% on room air at 09:24 in the
+fictitious encounter. Clinician documented comfortable speech and no
+visible increased work of breathing on exam. Auscultation was performed
+over the assessed posterior fields and recorded as clear. The clinician
+did not infer anything about the unassessed fields. Gait and abdominal
+exam were not performed. <strong>Do not require</strong> BMI or a full
+neurological exam for the sample visit absent an indication.
+<strong>Sign-off</strong> with nursing, GP and specialty leads on
+measurement technique, reference sources, required safety-readiness
+checks and per-module wording.</p>
+<h2 id="4--general-practice-note-and-plan">4 · General practice note and
+plan</h2>
+<p><strong>Screen</strong></p>
+<pre class="text"><code>Consult • A-E1     Draft v3     [ Compare changes ] [ Review to sign ]
+History | Exam | Assessment | Advice | Orders | Follow-up
+Orders  [ prescription ] [ lab ] [ referral ]     # each has own status
+Plan owner [ Dr. S. ]   Review by [ selected date ]   Patient copy [ preview ]</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Label · input</th>
+<th>Why and source</th>
+<th>When and decision</th>
+<th>Actor and verification</th>
+<th>Absence and output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clinical assessment · condition or symptom, certainty, narrative
+rationale</td>
+<td>Explain care decisions · E/M</td>
+<td>R for signed clinical encounter, allow reason when incomplete</td>
+<td>Cn signs</td>
+<td>Provisional remains provisional; assessment and Condition where
+supported</td>
+</tr>
+<tr class="even">
+<td>Advice discussed · diet/activity, self-care or other advice and
+patient preference</td>
+<td>Communicate agreed actions · SDM</td>
+<td>C when advice given</td>
+<td>Cn confirms</td>
+<td>Record declined or deferred if relevant; note and patient-facing
+summary</td>
+</tr>
+<tr class="odd">
+<td>Medication order · precise product or generic intent, dose and unit,
+route, timing, duration, quantity and substitution conditions</td>
+<td>Safe documented order · MATCH/ISMP</td>
+<td>C when prescribing; fields required as applicable to order type</td>
+<td>Authorized prescriber</td>
+<td>Order absent when none indicated, unavailable catalogs clearly
+flagged; MedicationRequest</td>
+</tr>
+<tr class="even">
+<td>Lab or diagnostic order · verified local orderable, indication,
+priority and relevant collection context</td>
+<td>Correct test and handoff · SAFER-LAB/LOINC</td>
+<td>C when ordered</td>
+<td>Cn signs; lab accepts under policy</td>
+<td>Pending/declined distinct; ServiceRequest</td>
+</tr>
+<tr class="odd">
+<td>Referral · purpose, priority, target, shared evidence, response
+owner</td>
+<td>Continuity · SAFER-COMM</td>
+<td>C when required</td>
+<td>Cn signs, coordinator manages</td>
+<td>Unassigned tasks visible; ServiceRequest and tracked task</td>
+</tr>
+<tr class="even">
+<td>Return precautions and understanding · plain-language instructions,
+modality, comprehension as appropriate</td>
+<td>Support action and escalation · SDM</td>
+<td>C when relevant</td>
+<td>Cn can delegate explanation, records responsible party</td>
+<td>Delivery and comprehension distinct; instructions and follow-up</td>
+</tr>
+<tr class="odd">
+<td>Follow-up owner and timeframe · named role/team, dated or
+conditional action</td>
+<td>Prevent missed closure · SAFER-LAB/COMM</td>
+<td>R for outstanding actionable work</td>
+<td>Cn assigns, receiving role acknowledges</td>
+<td>Open, overdue, completed or explicit closed disposition;
+Task/CarePlan</td>
+</tr>
+<tr class="even">
+<td>Sign and amend · actor/time, facility, version, rationale for later
+correction</td>
+<td>Record integrity · SAFER</td>
+<td>R on signature or amendment</td>
+<td>Cn signs exact version</td>
+<td>Failed signature status remains draft; signed document and
+Provenance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Annotated blank note</strong></p>
+<ul>
+<li><strong>Reason and history</strong> — patient wording, relevant
+timeline and ROS, labelled source and reconciliation.</li>
+<li><strong>Objective</strong> — current measurements with context and
+systems actually examined, plus material limitations.</li>
+<li><strong>Assessment</strong> — the indication and clinical impression
+with certainty and supporting findings.</li>
+<li><strong>Plan</strong> — relevant advice, patient preferences, signed
+orders or documented deferral, and time-bounded follow-up.</li>
+<li><strong>Signature</strong> — author, facility, encounter and time,
+committed version, patient instruction version and actionable
+tasks.</li>
+</ul>
+<p><strong>Signed synthetic GP note A-E1, version 1.</strong> Nadia A.,
+verified at reception, first visit. Patient reports cough for five days,
+more noticeable at night and affecting sleep. Denied shortness of breath
+on focused history. No regular prescription medicines reported. One
+historical medicine could not be identified. Reviewed allergy history
+with patient, prior record unavailable. In-person general and
+respiratory exam. Patient speaking comfortably with no observed
+increased work of breathing. Clinician documented clear breath sounds
+over assessed posterior fields. Nurse recorded SpO₂ 98% on room air.
+Assessment documented as cough with etiology uncertain. Clinician
+discussed symptom monitoring, agreed follow-up and reviewed return
+precautions. No lab, referral or prescription issued at this encounter.
+Follow-up assigned to clinic nursing desk if symptoms persist by the
+agreed review date, with a named covering clinician. Synthetic
+electronic signature — Dr. S., A-Clinic, 09:45 local, v1.</p>
+<p><strong>Signed synthetic cross-facility note C-E1, version
+1.</strong> Mariam S., chronic follow-up. Patient&#39;s goal is to simplify
+a regimen that is difficult to follow after a shift change. Reports
+variable adherence, with no adverse effects volunteered on targeted
+review. Reconciled active list with the patient, one outside item
+remains unidentified. No known medication allergy reported after direct
+review in the synthetic visit. Nurse recorded sitting BP 128/78 mmHg
+with documented cuff context. Clinician assessed general appearance and
+discussed home records. Foot exam deferred by agreement to the arranged
+review, with the reason and owner recorded. Prior HbA1c dated 12 May
+appears from C-Outside Lab; the clinic cannot verify the original method
+and does not compare it as a reliable trend. Assessment documents
+established type 2 diabetes, with current control to be reassessed and
+medication reconciliation pending. Discussed routine, barriers, agreed
+follow-up and return precautions. Ordered HbA1c using the receiving
+lab&#39;s approved catalog and sent an authorized pharmacy renewal C-RX1
+through its linked structured prescription record. Confirm unresolved
+medicine identity before interpreting medication discrepancies.
+Follow-up owner is Dr. H. or covering clinician within the
+clinic-approved window after release. Referral C-REF1 requests a written
+response, with the referral coordinator assigned to chase any overdue
+response. Patient explained the follow-up plan back in their own words.
+Synthetic electronic signature — Dr. H., C-Clinic, v1. <strong>Amendment
+v2</strong> — recorded at later time with reason, identifies correction
+to provenance of an outside report and retains the prior signed wording.
+Example review note explicitly disagrees with a prior working assumption
+and documents new evidence. Copy-forward of an existing medication lists
+the original date and labels whether Dr. H. reconfirmed it today.</p>
+<p><strong>Do not require</strong> an order simply because a plan
+contains an orders section. <strong>Sign-off</strong> with clinical
+governance on hard stops, signed correction workflows, distinct
+clinical/staff and patient-facing versions, and whether recipients can
+find the latest authorized report and active plan reliably.</p>
+<h2 id="5--dental-note-and-treatment-workflow">5 · Dental note and
+treatment workflow</h2>
+<p><strong>Screen</strong></p>
+<pre class="text"><code>Dental visit    [ Focused ▼ ]       [ Adult dentition ]
+Tooth 46 (FDI)  [ Surfaces ][ Existing work ][ Findings ]
+[ Periodontal chart ]   [ Attach approved image / interpretation ]
+Options  →  Consent  →  Treatment stage  →  Chair and lab case  →  Recall
+Clinical plan approval and financial estimate acceptance appear separately.</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Label · input and example</th>
+<th>Why and source</th>
+<th>When and decision</th>
+<th>Actor and verification</th>
+<th>Absence and record output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dental reason and pain history · narrative, site and provenance</td>
+<td>Focus the exam · DENT</td>
+<td>R reason, C remainder per concern</td>
+<td>P → Dt</td>
+<td>Uncertain localization retained; history</td>
+</tr>
+<tr class="even">
+<td>Relevant medical conditions, medicines and reactions · reconciled
+summary</td>
+<td>Assess care safety · DENT/MATCH</td>
+<td>R review where indicated before procedure</td>
+<td>Dental team collects, Dt verifies</td>
+<td>Explicit unknown/needs clarification; linked history</td>
+</tr>
+<tr class="odd">
+<td>Dentition, tooth ID and display notation · primary/permanent/mixed,
+stable identity, FDI/user locale</td>
+<td>Prevent wrong tooth · DENT</td>
+<td>R when tooth-specific</td>
+<td>Dt verifies</td>
+<td>Uncertain or unexamined distinct from missing/unerupted;
+odontogram</td>
+</tr>
+<tr class="even">
+<td>Tooth surface and observation · coded/narrative, e.g. 46 occlusal
+restoration</td>
+<td>Document affected site precisely · DENT</td>
+<td>C per assessed tooth</td>
+<td>Dt/authorized dental team</td>
+<td>Preserve observation time and source; tooth finding</td>
+</tr>
+<tr class="odd">
+<td>Periodontal measurements · site, depth/recession in mm, bleeding and
+relevant additional tests</td>
+<td>Assess periodontal status · PER</td>
+<td>C for applicable exam; defined site set approved by lead</td>
+<td>Authorized examiner; Dt clinical sign-off</td>
+<td>Site-level not examined, not applicable or limited; periodontal
+chart</td>
+</tr>
+<tr class="even">
+<td>Imaging indication and interpretation · study link and
+assessment</td>
+<td>Retain reason and authorized interpretation · DENT</td>
+<td>C where indicated</td>
+<td>Dt</td>
+<td>Not taken or inaccessible explicit; linked external artifact</td>
+</tr>
+<tr class="odd">
+<td>Assessment and treatment options · site, diagnosis certainty,
+options/alternatives, decision</td>
+<td>Shared clinical decision · DENT/SDM</td>
+<td>R for relevant signed plan</td>
+<td>Dt</td>
+<td>Deferred choice and reason; signed plan</td>
+</tr>
+<tr class="even">
+<td>Informed consent · scope, authority, status and date, version
+referenced</td>
+<td>Establish agreement · DENT</td>
+<td>R before procedures requiring it</td>
+<td>Dt with authorized patient/proxy</td>
+<td>Refusal or defer preserved; secure consent artifact</td>
+</tr>
+<tr class="odd">
+<td>Estimate acceptance and stage · separate financial and clinical
+state, chair, responsible provider</td>
+<td>Coordinate work · DENT</td>
+<td>C for multi-stage or financial agreement</td>
+<td>Billing/desk manage operational state, Dt clinical decision</td>
+<td>Approved estimate does not mark procedure completed; plan and
+invoice</td>
+</tr>
+<tr class="even">
+<td>Lab case · stage, receiving lab, due date, dispatch/receipt and
+remake state</td>
+<td>Close handoff</td>
+<td>C for external fabrication</td>
+<td>Dental liaison/tech, Dt verifies clinical fit</td>
+<td>Delayed or remake remains open; linked lab case and appointment</td>
+</tr>
+<tr class="odd">
+<td>Recall · interval or date, owner, outreach preference and
+outcome</td>
+<td>Retain follow-up · DENT</td>
+<td>C for indicated recall</td>
+<td>Dt sets, coordinator acts</td>
+<td>No response is a state with next step; task and patient
+schedule</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Signed synthetic focused note.</strong> Adult reports
+lower-right discomfort when biting. Dental and medical history,
+medicines and allergies reviewed with patient. Dentist confirmed
+permanent tooth 46 in FDI notation. Observed an existing occlusal
+restoration and recorded the patient’s localized response during the
+assessed biting test. Recorded the limits of that test and the
+examination. Comprehensive periodontal exam was outside today&#39;s focused
+scope. Discussed options and patient chose to plan a later appointment.
+No treatment marked complete. Signed Dt. R., focused examination v1.</p>
+<p><strong>Signed synthetic comprehensive/staged note.</strong> Adult
+comprehensive exam records dentition, current restorations, assessed
+surfaces and site-level periodontal chart. Fixture includes one
+explicitly unassessed site with reason and designated reassessment.
+Synthetic tooth 46 staged plan records discussion and separate estimate
+acknowledgement. Chair appointment matched to lab dispatch and confirmed
+receipt. If restoration arrives late, reschedule chair and assign
+callback. Sign-off on received lab work and actual procedure precedes
+recall closure. Signed Dt. R., plan v1.</p>
+<p><strong>Pediatric variant.</strong> Caregiver and child account
+preserved separately. Verify authority and age-appropriate assent under
+policy. Use mixed dentition chart with stable primary and permanent
+identifiers. Mark an unerupted successor and an unexamined primary tooth
+differently. A comprehensive periodontal probing requirement is not
+assumed. Document age-appropriate exam, preventive advice and recall.
+<strong>Do not require</strong> imaging or comprehensive charting for
+every focused visit. <strong>Sign-off</strong> with adult and pediatric
+dental leads on exam schedule, surfaces and notation crosswalk,
+periodontal fields, consent and lab tracking.</p>
+<h1 id="medical-completion-and-operational-automation">Medical
+completion and operational automation</h1>
+<h2 id="interaction-design">Interaction design</h2>
+<p><strong>Default behavior.</strong> Suggestions come from the field&#39;s
+approved vocabulary, order menu or operational list. Keep the user&#39;s
+text and cursor position until explicit acceptance. Search the current
+eligible catalog using a normalized prefix, approved synonyms, spelling
+variants and reviewed bilingual aliases. Rank exact term and unambiguous
+match first. Keep keyboard navigation predictable and cancel stale
+results if the query, patient, facility, role or field changes. A result
+picked in one encounter must never persist as a selection in
+another.</p>
+<p><strong>Acceptance behavior.</strong> Low-risk descriptive fields can
+offer opt-in Tab acceptance for a visibly active suggestion. After
+acceptance, the next Tab moves as expected. Enter accepts a focused list
+item, arrows browse, Escape dismisses, and Tab with no active suggestion
+leaves the field. Keyboard-only and assistive technology testing must
+confirm no trap. For medicine, order, laterality-sensitive or
+consequential selections, show a deliberately selected coded row, with
+Enter/click or tap and an explicit next review step. Do not make the
+first result active by default. Mobile uses a suggestion sheet with
+complete labels, large targets and a close button. Announce result count
+and focused option sparingly. Low-risk inline completion is an optional
+deviation from the standard combobox Tab behavior, conditional on
+usability and accessibility testing. <a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">W3C ARIA
+combobox pattern</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG
+2.2</a></p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Candidate source and qualifying display</th>
+<th>Example interaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Patient concern</td>
+<td>Reviewed plain-language synonyms and questionnaire terms, with
+original words and language retained</td>
+<td>Patient types “short of bre…” then explicitly adds “short of breath”
+as a symptom. Keep the actual declaration, separate from priority or
+specialty routing.</td>
+</tr>
+<tr class="even">
+<td>Clinician symptom/ROS</td>
+<td>Appropriate licensed clinical terminology and known synonyms with
+explicit assertion state</td>
+<td>“No chest pai…” → “chest pain” can complete the term while the
+explicit state remains <strong>denied</strong>. In free text, preserve
+the full phrase intact.</td>
+</tr>
+<tr class="odd">
+<td>Clinical exam</td>
+<td>Approved clinical findings vocabulary, system, anatomy,
+qualifiers</td>
+<td>“whe…” → “Wheeze”. An accepted term opens site/laterality and
+finding detail. Do not infer heard/absent, laterality or examination
+performed from typing.</td>
+</tr>
+<tr class="even">
+<td>Diagnosis</td>
+<td>Clinical concepts and approved use-specific code crosswalk, with
+status separate</td>
+<td>Enter provisional symptom or diagnosis, see display and identifier,
+select only after confirmation. Draft certainty remains explicitly
+provisional. Local export uses the applicable coding rule.</td>
+</tr>
+<tr class="odd">
+<td>Prescription</td>
+<td>National regulator and approved facility product feed, with
+normalized ingredient identity</td>
+<td>Find generic and brand, show strength/concentration, route/form,
+immediate vs modified release, and catalog status. Select exact item and
+review before signing. No dose or frequency selection from the first
+result.</td>
+</tr>
+<tr class="even">
+<td>Diagnostics</td>
+<td>Performing facility&#39;s approved order catalog mapped to LOINC</td>
+<td>“CBC” returns automated CBC and CBC with differential as distinct
+options, with specimen and order version. HbA1c and hemoglobin
+concentration are distinct entries.</td>
+</tr>
+<tr class="odd">
+<td>Nursing / staff</td>
+<td>Facility-approved observations, units and operational tasks</td>
+<td>Nurse types “oxy…” and picks saturation, enters the actual
+percentage and support context. Reception chooses “follow-up visit” in a
+nonclinical queue field without seeing chart terminology or notes.</td>
+</tr>
+</tbody>
+</table>
+<p>Term insertion in a text area and binding a coded record are separate
+actions. For binding a code retain original query only locally where
+possible, selected code/system/version, rendered description and author.
+For medication and lab, retain catalog and site version in the signed
+record and revalidate at signing. Maintain regression tests for synonym
+approval, language normalization, identity and shared device switching.
+Catalog failures fall back to plain narrative only where lawful and
+safe. Otherwise show “catalog unavailable” with a named review path.
+Avoid emitting patient text, audio or note contents in telemetry. <a href="https://www.ismp.org/system/files/resources/2019-03/Electronic-Guidelines-2019.pdf">ISMP
+electronic medication communication</a> · <a href="https://www.nlm.nih.gov/research/umls/rxnorm/overview.html">RxNorm</a>
+· <a href="https://loinc.org/">LOINC</a> · <a href="https://ucum.org/ucum">UCUM</a> · <a href="https://www.snomed.org/licensing">SNOMED licensing</a></p>
+<h3 id="offline-acceptance-exercises">Offline acceptance exercises</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Injected input or event</th>
+<th>Expected behavior in proposed model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“No chest pain”</td>
+<td>Keep denial as entered. No coded present symptom or diagnosis.</td>
+</tr>
+<tr class="even">
+<td>Typing a diagnosis with “possible”</td>
+<td>Record explicit uncertainty and preserve wording; no automated
+conversion to confirmed.</td>
+</tr>
+<tr class="odd">
+<td>Two same-prefix medicines with different release forms, strengths or
+similar names</td>
+<td>Show differentiators and demand explicit product selection. Sign
+checks exact catalog key. Wrong acceptance is removable before
+signing.</td>
+</tr>
+<tr class="even">
+<td>Exam now says left while a suggestion references right</td>
+<td>Do not copy laterality from suggestion defaults. Show exact selected
+side on review.</td>
+</tr>
+<tr class="odd">
+<td>Search returns out of order or user changes charts</td>
+<td>Suppress outdated response. Keep free text. Never paste an option
+from the previous encounter.</td>
+</tr>
+<tr class="even">
+<td>Formulary is stale or unavailable</td>
+<td>Show freshness, require approved verification or manual pharmacist
+workflow, and log reason.</td>
+</tr>
+<tr class="odd">
+<td>User dismisses suggestion or continues typing</td>
+<td>Close/recompute suggestion, with ordinary editing and undo
+available. Do not record dismissal as a clinical fact.</td>
+</tr>
+<tr class="even">
+<td>Screen reader or compact viewport</td>
+<td>Option is readable with qualifiers, without hidden variants or
+hover. Verify full keyboard flow and keyboard exit.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Experiment.</strong> Use role-stratified, counterbalanced
+crossover sessions. Compare baseline typing/search with completion on
+identical synthetic tasks in different order. Include routine and
+confusing items and web keyboard, mobile touch and assistive tech.
+Capture median/p90 time, keystrokes, task completion, wrong-item
+selection, near misses, edits after acceptance and chart review burden.
+Record patient-facing misunderstandings separately. Pre-register sample
+size, error adjudication and thresholds after baseline. Proposed initial
+usability target is at least 20% lower median time on common terminology
+tasks, with no observed serious wrong-patient or wrong-item commits in
+the staged safety suite and formal safety review of uncertainty. This is
+a target, with no performance claim. Published time-motion results
+motivate measurement but are not Wumi baseline. <a href="https://pubmed.ncbi.nlm.nih.gov/27595430/">Sinsky et al.,
+ambulatory time-motion study</a></p>
+<h2 id="automation-contracts">Automation contracts</h2>
+<p>Common to each automation below. Record a unique source event ID,
+linked record/version, time, actor, decision or policy version, owner,
+and outcome reason. Use idempotent processing and reconcile out-of-order
+updates. Before asynchronous action, check tenant, authorization,
+patient state, consent and latest version. Preserve failure, retry and
+manual closure history. Escalations assigned to an on-duty role. IDs
+match the workflow inventory.</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID and use</th>
+<th>Trigger and authority</th>
+<th>Output, actor and approval</th>
+<th>Failure and manual fallback</th>
+<th>Proposed measure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A01 Identity and intake</td>
+<td>Submitted intake and verified identity/matching rules</td>
+<td>Candidate profile and attributed intake; authorized registrar
+approves ambiguous match</td>
+<td>Unlinked pending intake, staffed verification</td>
+<td>Duplicate match errors and reconciliation time</td>
+</tr>
+<tr class="even">
+<td>A02 Specialty navigation and urgency</td>
+<td>Patient text/answers, approved routing protocol, on-duty coverage
+and directory</td>
+<td>Display specialty or primary-care options and uncertainty; human
+triage owns unclear cases</td>
+<td>Show approved urgent instructions, offer staffed route only when
+available; no autonomous diagnosis</td>
+<td>Routing agreement with clinicians, missed escalations and patient
+comprehension</td>
+</tr>
+<tr class="odd">
+<td>A03 Booking and waitlist</td>
+<td>Authoritative resource calendar, confirmed contact and authorized
+request</td>
+<td>Atomic commit, confirmation ID, waitlist offers and reminder
+preferences; patient/staff confirms</td>
+<td>Slot expired, plan changes, retry with same ID, staff callback</td>
+<td>Double booking rate, success and recovery time</td>
+</tr>
+<tr class="even">
+<td>A04 Missed calls, WhatsApp, voice, no-shows</td>
+<td>Facility sender/call event, same calendar, patient authorization and
+channel consent</td>
+<td>Minimal reply, authenticated booking handoff or staffed callback;
+explicit patient confirmation</td>
+<td>Unverified/shared number gets generic link only; no clinical
+details; stop opted-out follow-up</td>
+<td>Completed appointment changes, callback delay, false confirmations
+and failed transfers</td>
+</tr>
+<tr class="odd">
+<td>A05 Rooming and vitals</td>
+<td>Arrival plus site policy and scoped queue assignment</td>
+<td>Prefill permitted intake and assign review; trained staff capture;
+clinician verifies as needed</td>
+<td>Manual identity and observation worksheet on downtime, then
+reconcile</td>
+<td>Re-entry count, wrong-patient exceptions and ready-to-seen time</td>
+</tr>
+<tr class="even">
+<td>A06 Medical completion</td>
+<td>Active field, safe prefix and approved vocabulary version</td>
+<td>Suggest term; user explicitly accepts, then signs via normal
+action</td>
+<td>Preserve typing, reject stale selection, use manual search</td>
+<td>Time, errors and near misses by field/role</td>
+</tr>
+<tr class="odd">
+<td>A07 Scribe draft</td>
+<td>Approved encounter and consent under configured policy</td>
+<td>Label draft and uncertain attribution; clinician reviews and
+signs</td>
+<td>No consent or poor quality, revert to manual note; retention policy
+governs recording</td>
+<td>Correction time, omitted or fabricated content, signer burden</td>
+</tr>
+<tr class="even">
+<td>A08 Accession and laboratory entry</td>
+<td>Valid lab order, specimen barcode and approved
+analyzer/template</td>
+<td>Deduplicated structured draft; lab reviewer authorizes release</td>
+<td>Mislinked specimen, unmapped analyte, partial or failed QC holds for
+reconciliation</td>
+<td>Rejected duplicates, manual transcription and completeness</td>
+</tr>
+<tr class="odd">
+<td>A09 Critical results / corrections</td>
+<td>Released report version, local threshold and live coverage
+roster</td>
+<td>Route acknowledged task to accountable clinician, track action
+separately</td>
+<td>Retry authorized channel, escalate to backup, keep open until
+appropriate action recorded</td>
+<td>Eligible alert acknowledgement time and documented action;
+denominator includes overdue</td>
+</tr>
+<tr class="even">
+<td>A10 Medication fulfillment / refill</td>
+<td>Valid signed request, approved catalog, prior fills, inventory and
+regulatory policy</td>
+<td>Pharmacy queue, partial/full fulfillment, refill request; authorized
+human approves</td>
+<td>Stock/form mismatch, uncertain safety or duplicate history; contact
+prescriber</td>
+<td>Correct product, duplicate prevention, time to reconsideration</td>
+</tr>
+<tr class="odd">
+<td>A11 Dental recall / external lab</td>
+<td>Approved recall interval, selected stage or external case due
+date</td>
+<td>Queue outreach, chair follow-up or case delay task; dentist sets
+clinical action</td>
+<td>Patient declines, lab case late or wrong tooth; retain owner and
+outcome</td>
+<td>Recall follow-through, remakes and avoided wasted chair slots</td>
+</tr>
+<tr class="even">
+<td>A12 Referral, care transition and handover</td>
+<td>Signed referral/disposition, consent and eligible receivers</td>
+<td>Request, acceptance, returned response and follow-up ownership</td>
+<td>Rejected recipient, revoked consent or no response; contact eligible
+provider or configure alternate</td>
+<td>Closed-loop proportion and days open</td>
+</tr>
+<tr class="odd">
+<td>A13 Charges, claims and procurement</td>
+<td>Verified service or dispense event, ledger, payer rules and purchase
+obligations</td>
+<td>Draft charge/claim or order suggestion; finance/procurement checks
+authorization</td>
+<td>Retry by same IDs, reconcile exceptions and refund with
+approval</td>
+<td>Balanced ledger, duplicate charges, claim rejection and stock
+variance</td>
+</tr>
+<tr class="even">
+<td>A14 Staff/access/compliance</td>
+<td>Verified organization and verified staff status, scoped grants and
+policy</td>
+<td>Task to approve/revoke roles, credential expiry, review audit
+activity</td>
+<td>Disable unsupported roles on expiry per policy; named recovery and
+support owner</td>
+<td>Overdue reviews and time to remove access</td>
+</tr>
+<tr class="odd">
+<td>A15 Analytics and incident review</td>
+<td>Verified workflow events and measure definitions</td>
+<td>Actionable operational worklist and audited aggregation; quality
+lead approves measures</td>
+<td>Present no data and invalid clock explicitly; reconcile qualified
+counts</td>
+<td>Measure agreement, exception closure and comprehension</td>
+</tr>
+<tr class="even">
+<td>A16 Medication administration / inpatient</td>
+<td>Reviewed order, patient identity, medication record and authorized
+staff</td>
+<td>Proposed task prompts and documented administration or hold, with
+clinical oversight</td>
+<td>Downtime process, independent verification and reconciliation; no
+background administration entry</td>
+<td>Wrong-patient/product errors and missed/duplicate
+administrations</td>
+</tr>
+<tr class="odd">
+<td>A17 Patient instructions and results publication</td>
+<td>Signed encounter/authorized release, allowed recipient and
+consent</td>
+<td>Plain-language instructions and read/access state; accountable
+clinician follows up where needed</td>
+<td>Translation unclear, inaccessible format or recipient changes; use
+authorized callback</td>
+<td>Patient can explain plan and knows who to contact</td>
+</tr>
+<tr class="even">
+<td>A18 Downtime and reconciliation</td>
+<td>Service disruption and approved emergency/continuity plan</td>
+<td>Local downtime tracking and assigned reconciliation owner</td>
+<td>Conflicting offline records held for authorized correction</td>
+<td>Time to restore service, unresolved conflicts and audit
+completeness</td>
+</tr>
+</tbody>
+</table>
+<h3 id="channel-and-routing-boundaries">Channel and routing
+boundaries</h3>
+<p>The first channel release should use low-risk operations with
+verified facilities and authoritative calendar state. A caller ID or
+WhatsApp number is a contact hint. Establish identity and authority
+separately before altering appointments, linking a record or sharing
+anything about a patient. For provider calling, test number and
+geography eligibility, direct transfer availability, timeouts, supported
+languages, verification and durable handoff. Never infer delivery
+success from prepared payloads. Sensitive content belongs behind
+appropriate access controls. Evaluate voice recording, retention and
+assistance for inaccessible callers with local governance. <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/docs/integrations/whatsapp-patient-calendar.md">Wumi
+calendar runbook</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/">Meta
+Calling API</a></p>
+<p>Urgency should have an independent, locally approved pathway staffed
+only where coverage is real. Use simulated vignettes representing
+diacritics, colloquial descriptions, incomplete replies and clinician
+disagreement. Early research benchmarking symptom checkers found
+performance varied substantially. Wumi needs prospective validation of
+its own approach before use for clinical routing. <a href="https://pubmed.ncbi.nlm.nih.gov/26157077/">Semigran et al., BMJ
+audit study</a></p>
+<h1 id="evidence-standards-and-delivery-proposal">Evidence, standards
+and delivery proposal</h1>
+<h2 id="product-evidence-register">Product evidence register</h2>
+<p>All four remote HEADs were checked and matched the local snapshots
+listed here on 6 December 2026. WUMI&#39;s pinned submodule revisions differ
+from the independent heads. The proposal uses the latter to review
+current application code and the main tree for company intent. GitHub
+code is evidence of a repository state. The deployed revision is
+unknown.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Key / revision</th>
+<th>Evidence reviewed and boundaries</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/Ayazx/WUMI/tree/03610a11542c752956d2d165bc91c7bf47108dbb">R1
+WUMI · 03610a1</a></td>
+<td>Source-of-truth investor diligence, global market narrative,
+clinical safety constitution and engineering capability matrix.
+Diligence ties value to correct identity, scoped prior record, reliable
+order-to-result and documented follow-up. Company business scope
+includes clinics, hospitals, lab and pharmaceutical workflows. Evidence
+of authority and licenses requires separate approval. <a href="https://github.com/Ayazx/WUMI/blob/03610a11542c752956d2d165bc91c7bf47108dbb/source-of-truth/Wumi-Complete-Research/Wumi-Investor-Diligence.md#where-the-product-earns-its-price">Diligence</a>
+· <a href="https://github.com/Ayazx/WUMI/blob/03610a11542c752956d2d165bc91c7bf47108dbb/wumi-engineering-docs/02-engineering-constitution/04-CLINICAL-SAFETY-AND-COMPLIANCE.md">Clinical
+safety constitution</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Ayazx/WUMI-Platform/tree/81b950416f2f8e847815347206ca279ff52184d2">R2
+WUMI-Platform · 81b9504</a></td>
+<td>Web routes, action/RPC boundaries, clinical chart, reception,
+schedule, WhatsApp runbook and adapter, dental, lab, pharmacy, billing,
+workplace and administration. Playwright specifications were
+inventoried. They were not executed against an application or
+database.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/Ayazx/WUMI-V1.01/tree/8ed58a6cd815ceecfc1023a1cc8b4cbfa56c3ccd">R3
+WUMI-V1.01 · 8ed58a6</a></td>
+<td>Flutter feature tree and mobile result entry; SQL for catalog,
+clinical writes, publishing, booking and referrals, analytics and dental
+operations. The reviewed fixture files illustrate data states. No
+database fixture was seeded or mutated.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Ayazx/wumi-health-launchpad/tree/baa73341e9c83eafbf1fd86505a1248299bd6754">R4
+wumi-health-launchpad · baa7334</a></td>
+<td>Public entry, account entry, demo and related configuration in
+source. Treat marketing representation separately from supported
+clinical workflows.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rechecked-issues">Rechecked issues</h3>
+<ul>
+<li><strong>Unusable reports and incomplete catalog.</strong> Staff
+detail loads saved observations, shows “No saved results available” in
+the empty states, and does not render the report conclusion. The rich
+SQL seed writes final conclusion-only records in its lab loop. Both
+automated CBC maps have four components. The baseline 4548-4 HbA1c has
+no component entry. TSH has a self-mapped analyte. Corrected module
+proposals must validate report type, approved analytes, methods,
+compatible units, reference intervals and release version. <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/lab/%5BorderId%5D/page.tsx#L184">Web
+lab detail</a> · <a href="https://github.com/Ayazx/WUMI-V1.01/blob/8ed58a6cd815ceecfc1023a1cc8b4cbfa56c3ccd/scripts/demo-seed-rich.sql#L434">Demo
+seed</a> · <a href="https://github.com/Ayazx/WUMI-V1.01/blob/8ed58a6cd815ceecfc1023a1cc8b4cbfa56c3ccd/supabase/migrations/20260711000081_panel_components_seed.sql#L96">Panel
+seed</a></li>
+<li><strong>Ambiguous KPI cards.</strong> Shared role KPI cards truncate
+labels. The lab analytics SQL can show 100% with zero releases. Use full
+labels and denominators, separate open overdue orders and indicate no
+eligible reports. Handle invalid timestamps and distinguish first
+release from a correction. <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/dashboard/page.tsx#L660">Web
+dashboard strip</a> · <a href="https://github.com/Ayazx/WUMI-V1.01/blob/8ed58a6cd815ceecfc1023a1cc8b4cbfa56c3ccd/supabase/migrations/20261202000215_role_and_patient_analytics.sql#L914">Lab
+SQL KPI</a></li>
+<li><strong>Initial consult and local prescribing.</strong> Current
+chart actions already record vitals, diagnoses, prescriptions, orders
+and referrals. The web vitals action issues separate observation
+requests to an in-progress encounter. The web medication picker uses a
+Wumi formulary code list. Intake delegation, all-or-recoverable vitals
+logging and authoritative Pakistani product and stock lookups are
+proposals. <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/patients/%5Bid%5D/actions.ts">Web
+chart actions</a> · <a href="https://github.com/Ayazx/WUMI-Platform/blob/81b950416f2f8e847815347206ca279ff52184d2/apps/hospital-web/src/app/%28shell%29/patients/%5Bid%5D/page.tsx#L796">Web
+formulary</a></li>
+</ul>
+<h3 id="executed-read-only-component-checks">Executed read-only
+component checks</h3>
+<p>Ran the four existing Node test modules for lab report resolution,
+observation form conversion, pharmacy safety acknowledgement, and the
+WhatsApp adapter. <strong>27 tests passed</strong> with simulated data
+and stubbed interfaces. These checks do not cover real reporting,
+insurer contracts, actual message delivery, calling, or the live patient
+flow. The raw output is bundled as component-checks.tap. No tests that
+write to a shared clinical environment were run.</p>
+<h2 id="primary-standards-and-research-register">Primary standards and
+research register</h2>
+<p>Reviewed on 6 December 2026. Record local adoption decisions
+separately. Teaching resources inform field vocabulary and scope but
+leave the indications and exact mandatory fields to clinical protocol
+owners.</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID and evidence type</th>
+<th>Direct application in proposal</th>
+<th>Scope and approval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ID, SAFER-LAB, SAFER-COMM · ASTP/ONC SAFER 2025</td>
+<td>Correct record, result routing and clinical messaging, explicit
+handoff and accountable backup</td>
+<td>Health IT safety guidance. Patient safety lead approves facility
+processes. <a href="https://healthit.gov/resources/2025-safer-guide-patient-identification/">Patient
+identification</a> · <a href="https://healthit.gov/resources/2025-safer-guide-test-results-reporting-and-follow-up/">Results
+reporting and follow-up</a> · <a href="https://healthit.gov/resources/2025-safer-guide-clinical-communication/">Clinical
+communication</a></td>
+</tr>
+<tr class="even">
+<td>E/M · CMS office documentation</td>
+<td>Medically appropriate history and exam when performed, with a
+concise visit note</td>
+<td>U.S. billing documentation scope. GP lead owns clinical template and
+local billing adapter. <a href="https://www.cms.gov/training-education/medicare-learning-networkr-mln/compliance/medicare-provider-compliance-tips/evaluation-management-services">CMS
+E/M documentation</a></td>
+</tr>
+<tr class="odd">
+<td>EX · Stanford Medicine 25 physical examination teaching</td>
+<td>Scope-based system exams, recording assessed findings and relevant
+maneuvers</td>
+<td>Undergraduate/postgraduate physical examination teaching. Does not
+prescribe universal documentation requirements. Specialty leads validate
+each module. <a href="https://med.stanford.edu/stanfordmedicine25/the25.html">Exam
+guides</a> · <a href="https://med.stanford.edu/stanfordmedicine25/the25/pulmonary.html">Pulmonary
+exam</a></td>
+</tr>
+<tr class="even">
+<td>ADA-D · 2026 ADA Standards of Care §4</td>
+<td>Structured diabetes evaluation, context, follow-up and patient
+preferences</td>
+<td>Diabetes-specific professional guidance. Primary-care and metabolic
+teams set local triggers and cadence. <a href="https://doi.org/10.2337/dc26-S004">Comprehensive evaluation and
+comorbidities</a></td>
+</tr>
+<tr class="odd">
+<td>USPSTF · adult hypertension screening recommendation</td>
+<td>Context for office BP and different measurement sources</td>
+<td>Screening of adults without known hypertension. Treating
+hypertension and other groups require separate guidance. <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hypertension-in-adults-screening">USPSTF
+hypertension screening</a></td>
+</tr>
+<tr class="even">
+<td>BF · AAP Bright Futures periodicity schedule</td>
+<td>Age-appropriate preventive visits and relevant caregiver inputs</td>
+<td>Pediatric preventive visits. Acute history and adolescent privacy
+need local specialty and legal sign-off. <a href="https://publications.aap.org/pediatriccare/pages/periodicity-schedule">AAP
+periodicity schedule</a></td>
+</tr>
+<tr class="odd">
+<td>TH · HHS telehealth preparation and emergency planning</td>
+<td>Current patient location when relevant, safe callbacks and remote
+limitations</td>
+<td>U.S. operational reference. Telehealth lead verifies local access
+and escalation. <a href="https://telehealth.hhs.gov/providers/preparing-patients-for-telehealth/creating-an-emergency-plan">HHS
+emergency planning</a></td>
+</tr>
+<tr class="even">
+<td>DENT/PER · AAPD recordkeeping and AAP comprehensive periodontal
+evaluation</td>
+<td>Dental record scope, consent, focused vs comprehensive chart,
+assessed periodontal findings</td>
+<td>AAPD is pediatric professional guidance. AAP provides periodontal
+components. Adult dental lead validates adult protocol, pediatric lead
+validates discipline-specific variants. <a href="https://www.aapd.org/research/oral-health-policies--recommendations/record-keeping/">AAPD
+recordkeeping</a> · <a href="https://www.perio.org/for-patients/gum-disease-information/comprehensive-periodontal-evaluation/">AAP
+comprehensive evaluation</a></td>
+</tr>
+<tr class="odd">
+<td>SDM · NICE NG197</td>
+<td>Record patient priorities, alternatives, understanding and agreed
+plan</td>
+<td>Shared decision-making guidance in scope of the service. Clinical
+lead approves localization and applicable populations. <a href="https://www.nice.org.uk/guidance/ng197/chapter/recommendations">NICE
+NG197 recommendations</a></td>
+</tr>
+<tr class="even">
+<td>MATCH/ISMP · AHRQ medication reconciliation and ISMP electronic
+communications guidance</td>
+<td>Structured product qualifiers, capture actual usage, explicit review
+and safe medication handoff</td>
+<td>Professional safety guidance. Local pharmacy lead verifies order and
+substitution policies. <a href="https://www.ahrq.gov/patient-safety/settings/hospital/match/index.html">AHRQ
+MATCH</a> · <a href="https://www.ismp.org/system/files/resources/2019-03/Electronic-Guidelines-2019.pdf">ISMP
+safe electronic medication communication</a></td>
+</tr>
+<tr class="odd">
+<td>Lab standards · Regenstrief LOINC, UCUM, NGSP/IFCC, CLIA and
+ISO</td>
+<td>Disambiguate orders, units and approved methods. Release reports
+with corrections and prior version lineage.</td>
+<td>CLIA test-report rules are a U.S. benchmark. ISO public summary was
+sufficient for general scope only. Full licensed ISO clauses, reference
+policy and analyzer menu to be validated by the lab director. <a href="https://loinc.org/58410-2">CBC</a> · <a href="https://loinc.org/57021-8">CBC with differential</a> · <a href="https://ucum.org/ucum">UCUM</a> · <a href="https://ngsp.org/ifcc.asp">NGSP/IFCC</a> · <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-493/subpart-K/section-493.1291">42
+CFR §493.1291</a> · <a href="https://www.iso.org/standard/15189">ISO
+15189:2022</a></td>
+</tr>
+<tr class="even">
+<td>HL7 FHIR R4 and clinical terminology</td>
+<td>Map Encounter, Observation, MedicationRequest, ServiceRequest,
+DiagnosticReport and Task with representation, provenance and
+consent.</td>
+<td>Technical exchange only. Pin partner profiles and verify code-system
+licenses and release versions. Preserve local codes and explicit source.
+<a href="https://hl7.org/fhir/R4/">FHIR R4</a> · <a href="https://www.snomed.org/licensing">SNOMED licensing</a></td>
+</tr>
+<tr class="odd">
+<td>DRAP, NLM and FDA · product and terminology authorities</td>
+<td>Pakistan uses verified local source and facility formulary. RxNorm
+normalizes terms in appropriate markets, Orange Book supports applicable
+U.S. approval/equivalence checks.</td>
+<td>Registration is not proof of local stock or legal substitution. Data
+access, usage rights and update cadence unresolved. Local pharmacy lead
+owns decisions. <a href="https://eapp.dra.gov.pk/WebProductIndex.php">DRAP product data</a>
+· <a href="https://www.nlm.nih.gov/research/umls/rxnorm/overview.html">RxNorm
+overview</a> · <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book">FDA
+Orange Book</a></td>
+</tr>
+<tr class="even">
+<td>PHC, SHCC · provincial facility licensing and service delivery</td>
+<td>Initial site onboarding, class-specific standards, deployment
+sign-off</td>
+<td>Pakistan scope of practice, privacy/data processing, consent and
+licensing remain counsel and facility actions. Do not infer privacy
+legislation status or treat provincial rules as global clinical
+sourcing. <a href="https://os.phc.org.pk/licensingIntro.aspx">Punjab
+licensing</a> · <a href="https://shcc.org.pk/sindh-service-delivery-standards/">Sindh
+service delivery</a></td>
+</tr>
+<tr class="odd">
+<td>WHO and AHRQ CAHPS · health services quality and patient
+experience</td>
+<td>Track reliability, effective care, communication and equitable
+access using denominators and audit controls</td>
+<td>Patient communication and experience measurement require local
+translation, sampling and privacy validation. <a href="https://www.who.int/health-topics/quality-of-care">WHO quality of
+care</a> · <a href="https://www.ahrq.gov/cahps/surveys-guidance/cg/index.html">CAHPS
+clinician and group</a></td>
+</tr>
+<tr class="even">
+<td>W3C WCAG 2.2 and ARIA APG · accessibility</td>
+<td>Accessible completion, complete labels, keyboard navigation and
+interaction testing</td>
+<td>Test web and mobile assistive technology. Tab-to-complete requires
+explicit review and a standard alternative. <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">Combobox
+APG</a></td>
+</tr>
+<tr class="odd">
+<td>Semigran et al. 2015 and Sinsky et al. 2016 · primary research</td>
+<td>Use vignette evaluation for symptom routing and role-based
+time-motion usability checks</td>
+<td>Historical evaluations, with no claim about Wumi performance.
+Validate contemporary clinical pathways and Wumi&#39;s intended population.
+<a href="https://pubmed.ncbi.nlm.nih.gov/26157077/">Symptom checker
+audit</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/27595430/">Ambulatory time-motion
+study</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="prioritized-delivery-and-validation">Prioritized delivery and
+validation</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Sequence, owner and dependency</th>
+<th>Proposed acceptance evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>P0 · Clinical safety, lab director, pharmacy lead.</strong>
+Repair applicable report definitions and final report views, put in
+versioned local lab/medicine menus, and identify scope for exceptions.
+Depends on verified analyzer and DRAP/facility source access.</td>
+<td>CBC and CBC-with-diff have distinct reviewed inputs. HbA1c, Hgb and
+TSH enter and release with correct type, code/method, unit and report
+state. Complete, provisional, cancelled, amended, narrative/PDF-only and
+missing payloads read accurately. Clinician and patient versions agree
+within scope. Prescription and dispense tests protect exact
+product/form/strength, shortages and partial fills.</td>
+</tr>
+<tr class="even">
+<td><strong>P0 · Identity, reception, nursing and clinical
+operations.</strong> Align card check-in, queue, intake and clinical
+record. Depends on policy and access primitives.</td>
+<td>Wrong facility, duplicate identity, proxy and offline check-in use
+defined fallback. No wrong-patient record attached. Two authorized
+nurses and clinician can review attributable vitals without duplicate
+entry. Signed notes retain precise scope and disallow stale
+overwrites.</td>
+</tr>
+<tr class="odd">
+<td><strong>P0 · Clinical operations and partner leads.</strong> Close
+results and referrals. Depends on coverage lists, authorized channels
+and report integrity.</td>
+<td>Exercise A, B and C with correct escalation, offer clear emergency
+fallback, produce a visible queue item and named actor at each step, and
+verify that delivery, acknowledgement and action stay separate. Record
+blockers, who resolves them and follow-up date.</td>
+</tr>
+<tr class="even">
+<td><strong>P1 · Clinical informatics, design and
+accessibility.</strong> Validate the profile, examination library,
+actual note and completion prototype. Depends on licensed vocabularies,
+sign-off and privacy review.</td>
+<td>Run the crossover study in 03 with clinicians, nurses and reception.
+Render normal/negative/unknown distinctly. Test screen readers, touch,
+Tab, rapid typing, late responses and exact terminology selection.
+Clinician reviewer verifies final note against script.</td>
+</tr>
+<tr class="odd">
+<td><strong>P1 · Dental leads, office manager and external lab
+liaison.</strong> Validate focused, comprehensive and pediatric
+templates and a staged case.</td>
+<td>Correct tooth/surface and notation through a staged process. Test
+dental lab delay, chair conflict, separate clinical and financial
+approvals, partial payment, material use and recall closure.</td>
+</tr>
+<tr class="even">
+<td><strong>P1 · Operations, quality and design.</strong> Make metrics
+and patient communication usable. Baseline task timings and analytics
+definitions first.</td>
+<td>Reflow/readability across device and zoom, full labels and
+reconciled counts, current reports, safe retry, explicit denominators
+and no misleading 100%. Measure as-is times, error rates, re-entry,
+patient understanding and staff burden before setting comparative
+thresholds.</td>
+</tr>
+<tr class="odd">
+<td><strong>P2 · Channel operations, hospital leaders and allied-health
+directors.</strong> Validate higher-risk expansions in separate bounded
+pilots.</td>
+<td>Live Meta calling only after authorized test number, transfer and
+fallback are observed. Hospital ADT, emergency triage and administration
+need safety cases. Each allied specialty requires workflow and licensing
+sign-off. Defer public facility rankings until the underlying measures
+are validated for case mix, missingness and low counts.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="release-conditions">Release conditions</h3>
+<p>Before any live clinical rollout, confirm the exact site, patient
+population, authorized staff, lab and pharmacy partners, standards
+versions, deployment revisions, incident owners, signed
+template/catalog, and downtime and rollback provisions. Execute
+controlled signed-in staging with synthetic records under separate
+authorization. Capture timeline and screenshots without personal data.
+The clinical lead reviews critical errors and near misses, and publishes
+a go/no-go decision with exceptions. Report all handoffs and field
+dependencies still unverified.</p>
+</body>
+</html>

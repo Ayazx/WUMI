@@ -1,0 +1,30 @@
+1..20
+{"sub":"93000000-0000-0000-0000-000000000002","role":"authenticated"}
+ok 1 - (1) doctor without staff.manage cannot call api_set_lab_safety_policy
+{"sub":"93000000-0000-0000-0000-000000000001","role":"authenticated"}
+ok 2 - (2) critical_ack_minutes < 5 raises invalid_policy
+ok 3 - (3) clinic_admin configures lab_safety_policies cleanly
+ok 4 - (4) preliminary HH observation does not raise a lab_critical_alerts row
+ok 5 - (5) finalizing HH observation auto-creates an open lab_critical_alerts row for the ordering clinic
+a2a40fd7-c7f6-4187-8a40-c1e2a3c5e008
+{"sub":"93000000-0000-0000-0000-000000000003","role":"authenticated"}
+ok 6 - (6) lab technician lists alert for its lab without receiving clinical patient_name or critical_values
+ok 7 - (7) lab technician cannot acknowledge critical alert
+{"sub":"93000000-0000-0000-0000-000000000002","role":"authenticated"}
+ok 8 - (8) ordering clinic doctor sees patient_name and critical_values in api_list_critical_results
+ok 9 - follow-up requires an acknowledged alert and matching receipt time
+ok 10 - (9) acknowledgment action shorter than 10 chars raises action_required
+ok 11 - (10) valid api_acknowledge_critical_result marks alert acknowledged
+ok 12 - (11) duplicate api_acknowledge_critical_result returns already_acknowledged=true idempotently
+2026-12-06T13:28:19.381023+00:00
+ok 13 - acknowledgement does not record clinical follow-up
+ok 14 - ordering clinician records the action
+ok 15 - replayed follow-up is idempotent
+ok 16 - ordering clinician reads the original action
+{"sub":"93000000-0000-0000-0000-000000000003","role":"authenticated"}
+ok 17 - laboratory sees follow-up state without the clinical action text
+{"sub":"93000000-0000-0000-0000-000000000002","role":"authenticated"}
+ok 18 - (12) api_get_lab_tat_report computes TAT/breach/critical metrics with zero patient PII
+{"sub":"93000000-0000-0000-0000-000000000004","role":"authenticated"}
+ok 19 - (13) patient cannot call api_get_lab_tat_report
+ok 20 - (14) pg_cron job wumi-critical-result-escalation is registered

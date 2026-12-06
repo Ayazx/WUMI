@@ -1,0 +1,8 @@
+Compiling lib/main.dart for the Web...                          
+Expected to find fonts for (MaterialIcons, packages/material_symbols_icons/MaterialSymbolsOutlined, packages/cupertino_icons/CupertinoIcons, packages/material_symbols_icons/MaterialSymbolsRounded, packages/material_symbols_icons/MaterialSymbolsSharp), but found (MaterialIcons, packages/material_symbols_icons/MaterialSymbolsOutlined, packages/material_symbols_icons/MaterialSymbolsRounded, packages/material_symbols_icons/MaterialSymbolsSharp). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Font asset "MaterialSymbolsSharp.ttf" was tree-shaken, reducing it from 8814220 to 2392 bytes (100.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialSymbolsRounded.ttf" was tree-shaken, reducing it from 15036080 to 2620 bytes (100.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialSymbolsOutlined.ttf" was tree-shaken, reducing it from 10610968 to 444208 bytes (95.8% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 12396 bytes (99.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib/main.dart for the Web...                             10.9s
+✓ Built ../flutter-compiled-web

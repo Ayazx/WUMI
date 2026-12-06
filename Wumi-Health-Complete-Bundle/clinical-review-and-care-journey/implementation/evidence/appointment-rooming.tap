@@ -1,0 +1,24 @@
+1..19
+{"sub":"da440000-0000-0000-0000-000000000003","role":"authenticated"}
+ok 1 - facility admin can delegate but does not have intake capture by default
+ok 2 - grant is required to write
+
+ok 3 - administrator can authorize an explicit facility member through the permission manager
+ok 4 - capture grant is scoped to one facility even for dual-site staff
+ok 5 - booked patients must check in first
+ok 6 - identity-attested arrival unlocks rooming
+ok 7 - invalid blood-pressure set rejects all fields atomically
+ok 8 - fractional scales cannot be accidentally used beyond the supplied unit
+ok 9 - rooming checks exact patient and appointment
+ok 10 - rooming refuses a fabricated future measurement timestamp
+ok 11 - rooming captures a valid measured set
+ok 12 - same rooming submission is idempotent
+ok 13 - same operation ID cannot overwrite a measured set
+ok 14 - authorized intake can review saved values
+{"sub":"da440000-0000-0000-0000-000000000002","role":"authenticated"}
+ok 15 - assigned clinician reads intake but requires opt-in for capture
+22bd2367-3c63-4658-a3cd-ae5f6892419c
+ok 16 - assigned clinician can see capture provenance inside the exact encounter
+ok 17 - unrelated encounters cannot disclose rooming values
+ok 18 - unsigned intake vitals are not promoted to signed observations
+ok 19 - one atomic immutable batch exists after failed and repeated requests

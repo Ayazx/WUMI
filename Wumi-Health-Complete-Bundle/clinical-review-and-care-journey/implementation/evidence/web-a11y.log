@@ -1,0 +1,17 @@
+
+Running 5 tests using 1 worker
+
+(node:286111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/a11y.spec.ts:43:3 › a11y: /queue has no serious or critical violations (12.2s)
+  ✓  2 [chromium] › tests/a11y.spec.ts:43:3 › a11y: /reception/register has no serious or critical violations (11.2s)
+  ✓  3 [chromium] › tests/a11y.spec.ts:43:3 › a11y: /schedule has no serious or critical violations (10.9s)
+  ✓  4 [chromium] › tests/a11y.spec.ts:43:3 › a11y: /worklist has no serious or critical violations (12.3s)
+  ✓  5 [chromium] › tests/a11y.spec.ts:43:3 › a11y: /patients/e0000000-0000-0000-0000-0000000000d1 has no serious or critical violations (13.7s)
+
+  5 passed (1.1m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

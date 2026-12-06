@@ -1,0 +1,106 @@
+BEGIN
+CREATE EXTENSION
+ plan  
+-------
+ 1..11
+(1 row)
+
+                    set_config                    
+--------------------------------------------------
+ {"sub" : "d0000000-0000-0000-0000-000000000002"}
+(1 row)
+
+SET
+                                                                                                 set_config                                                                                                 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"version":1,"template":"acute-gp","fields":[{"key":"negativeSymptoms","label":"Symptoms explicitly denied","value":"Chest pain"},{"key":"examScope","label":"Examination scope","value":"Not examined"}]}
+(1 row)
+
+                                     set_config                                     
+------------------------------------------------------------------------------------
+ [{"display":"Provisional diagnosis: Cough","note":"Provisional diagnosis: Cough"}]
+(1 row)
+
+                                       set_config                                        
+-----------------------------------------------------------------------------------------
+ [{"loinc_code":"8480-6","label":"Systolic blood pressure","value":117,"unit":"mm[Hg]"}]
+(1 row)
+
+                                                                                                                                                                                                                                                                                                   set_config                                                                                                                                                                                                                                                                                                    
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ SELECT public.api_commit_mobile_consultation('f9990000000000000000000000000001','e0000000-0000-0000-0000-0000000000d1','00000000-0000-0000-0000-0000000000c1',NULL,NULL,'Cough','Under evaluation','{"version":1,"template":"acute-gp","fields":[{"key":"negativeSymptoms","label":"Symptoms explicitly denied","value":"Chest pain"},{"key":"examScope","label":"Examination scope","value":"Not examined"}]}','AMB',NULL,NULL,'[{"display":"Provisional diagnosis: Cough","note":"Provisional diagnosis: Cough"}]','[{"loinc_code":"8480-6","label":"Systolic blood pressure","value":117,"unit":"mm[Hg]"}]')
+(1 row)
+
+              set_config              
+--------------------------------------
+ 4d4c3d10-fcfa-421e-afff-7bccb8b84bde
+(1 row)
+
+                    is                     
+-------------------------------------------
+ ok 1 - Mobile request signs the encounter
+(1 row)
+
+                                  is                                   
+-----------------------------------------------------------------------
+ ok 2 - Existing clients read the signed narrative with its qualifiers
+(1 row)
+
+                                 is                                  
+---------------------------------------------------------------------
+ ok 3 - The structured document is available alongside the narrative
+(1 row)
+
+                            results_eq                            
+------------------------------------------------------------------
+ ok 4 - An identical signing retry returns the original encounter
+(1 row)
+
+                   throws_ok                    
+------------------------------------------------
+ ok 5 - The key cannot sign a different request
+(1 row)
+
+                         throws_ok                         
+-----------------------------------------------------------
+ ok 6 - The caller cannot sign or replay across facilities
+(1 row)
+
+RESET
+                             is                              
+-------------------------------------------------------------
+ ok 7 - Provisional diagnosis was recorded as narrative once
+(1 row)
+
+                  is                  
+--------------------------------------
+ ok 8 - Observation was recorded once
+(1 row)
+
+ set_config 
+------------
+ 6
+(1 row)
+
+SET
+                      throws_ok                      
+-----------------------------------------------------
+ ok 9 - An invalid child measurement rejects signing
+(1 row)
+
+RESET
+                               is                               
+----------------------------------------------------------------
+ ok 10 - Child failure rolls back the draft and previous writes
+(1 row)
+
+                  ok                   
+---------------------------------------
+ ok 11 - Signing receipts are internal
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+ROLLBACK

@@ -1,0 +1,9 @@
+# Prescribing and pharmacy workstream
+
+Implemented versioned exact-market search and prescribing in migration 0243, workstation chart, and Flutter. The encounter facility's verified legal organization sets the market. Each approved registration result has distinct display qualifiers, an exact source/selection reference, canonical ingredient check, documented approval and an explicit dispense unit. The API rechecks identity, route, source freshness, drug safety access and known contraindications, persists immutable product provenance, and deduplicates an identical retry. Registered orders can only be targeted to, claimed by, or dispensed at a pharmacy in the same verified market. The separate generic workstation path now requires clinicians to enter structured dosage and route.
+
+Implemented an authorized workstation operational hold and resumption for claimed items. The latter restores the review queue only after a recorded reason and cannot clear an active clinical safety hold. Preserved the existing controlled partial-dispense and refill paths.
+
+**Verified.** 32 rollback-only pgTAP assertions on the migrated synthetic database, 23 existing Flutter prescribing tests, targeted workstation ESLint, and a clean workstation TypeScript check. Adjusted the workstation Playwright prescriptions to enter explicit clinical form fields. No independent browser transaction ran on the shared staging database during integrated runs.
+
+**Open.** Real DRAP/FDA data and operator approvals, covered country scope, stock integration, pack-level lot/expiry tracking, supplier recall, authorized substitution and returns, and any live activation remain outside demonstrated coverage. The exact prescribed product provenance is recorded. Physical product matching at handover and structured medication inventory are not established by a regulator registration. See WUMI-V1.01 docs/prescribing-market-catalog.md.

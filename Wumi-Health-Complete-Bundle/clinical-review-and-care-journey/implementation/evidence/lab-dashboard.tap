@@ -1,0 +1,15 @@
+1..13
+{"sub":"98000000-0000-0000-0000-000000000002","role":"authenticated"}
+ok 1 - zero releases have no SLA percentage
+ok 2 - zero releases have no mean turnaround
+ok 3 - baseline authorization helper is not executable by clients
+ok 4 - three lab orders in cohort
+ok 5 - one legitimate release
+ok 6 - released-only rate has explicit cohort
+ok 7 - negative turnaround excluded
+ok 8 - invalid release timestamp is visible
+ok 9 - unreleased overdue order counted independently
+ok 10 - daily order counts reconcile
+ok 11 - daily release count reconciles
+ok 12 - priority denominator counts eligible releases
+ok 13 - other facility refused with existing authorization

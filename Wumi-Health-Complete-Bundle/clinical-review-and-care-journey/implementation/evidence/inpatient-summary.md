@@ -1,0 +1,9 @@
+# Hospital bed operations
+
+The workstation at `/operations/inpatient` adds ward and bed configuration, admission from a verified same-hospital encounter, intrahospital bed transfer, and discharge recording that releases the bed only after a finalized inpatient note. Admission creates a clinical inpatient encounter and linked EpisodeOfCare. Discharge closes the episode and releases the bed atomically. Admin-only access shows availability without patient-linked data. Clinical operators need a verified hospital, eligible physician role, an explicit scoped `inpatient.operate` grant, encounter access and authority.
+
+Database constraints prevent duplicate active bed or patient occupancy at the same hospital. Transfers carry a reviewed stay version and the clinician attests that the receiving ward handoff was confirmed. Request replay is idempotent and rejects changes to an existing request key. Linked records remain protected when chart and identity tools are used. Under a facility freeze, storage guards refuse changes.
+
+Twenty focused SQL assertions passed with a synthetic hospital configuration inside a rollback transaction. They cover role and tenant scope, request replay, duplicate stay prevention, stale transfer refusal, occupancy, clinical encounter linkage and discharge gating.
+
+This delivers a bounded portion of HO01, HO03 and HO08. The inpatient encounter note and clinician attestation are the discharge prerequisites. Dedicated structured discharge planning and medication reconciliation, receiving-ward acceptance workflow, ED acuity, external transfer, full ward staffing, MAR and Flutter inpatient operations remain separate. A verified hospital must explicitly assign operator permissions before use. Archived inpatient episodes will require dependent-aware clinical archival.

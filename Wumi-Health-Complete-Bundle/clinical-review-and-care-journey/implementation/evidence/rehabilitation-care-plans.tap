@@ -1,0 +1,33 @@
+NOTICE:  extension "pgtap" already exists, skipping
+b2470000-0000-0000-0000-000000000010
+b2470000-0000-0000-0000-000000000030
+b2470000-0000-0000-0000-000000000041
+b2470000-0000-0000-0000-000000000042
+b2470000-0000-0000-0000-000000000043
+{"sub":"b2470000-0000-0000-0000-000000000001","role":"authenticated","aal":"aal2"}
+ok 1 - Ordinary clinical role does not grant rehabilitation documentation
+ok 2 - A credentialed clinician can document their open visit
+3d691ad5-05ef-417e-946d-eb999e0b3d54
+ok 3 - Opening a plan twice with the same request retains one plan
+ok 4 - Changed baseline cannot reuse the initial request
+ok 5 - Treating clinician can review the attributed baseline
+ok 6 - The generic care-plan API cannot bypass the discharge journal
+ok 7 - Progress updates the summary and adds an attributed record
+ok 8 - An exact progress retry returns the saved version
+ok 9 - A stale progress action cannot overwrite a newer entry
+ok 10 - Discharge needs disposition and patient instructions
+ok 11 - Discharge saves distinct patient instructions and closes the plan
+ok 12 - A closed plan cannot be reopened by progress
+ok 13 - Baseline, progress and discharge retain independent history
+{"sub":"b2470000-0000-0000-0000-000000000003","role":"authenticated","aal":"aal2"}
+ok 14 - A credentialed peer cannot use another clinician’s visit to read the private journal
+{"sub":"b2470000-0000-0000-0000-000000000002","role":"authenticated","aal":"aal1"}
+ok 15 - Patient sees the authorized discharge instructions in the existing care-plan projection
+ok 16 - The patient summary reports discharge without private journal entries
+ok 17 - Patient cannot call the treating clinician’s journaling API
+ok 18 - Private journal resists direct authenticated table reads
+{"sub":"b2470000-0000-0000-0000-000000000001","role":"authenticated","aal":"aal2"}
+ok 19 - Finishing the encounter ends implicit access to the private journal
+ok 20 - Continued authorized access permits review of a signed visit without editing
+ok 21 - A signed visit cannot receive a new rehabilitation baseline
+1..21

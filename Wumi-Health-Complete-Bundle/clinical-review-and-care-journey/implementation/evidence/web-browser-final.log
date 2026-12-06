@@ -1,0 +1,56 @@
+
+Running 10 tests using 1 worker
+
+(node:264679) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [setup] › tests/auth.setup.ts:4:1 › authenticate as staff (3.4s)
+(node:265213) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium] › tests/appointment-rooming.spec.ts:9:1 › scoped intake captures a measured set that the assigned clinician can review (12.1s)
+  ✓   3 [chromium] › tests/consultation.spec.ts:6:1 › structured consultation keeps explicit symptoms and examination scope through signing (18.6s)
+  ✓   4 [chromium] › tests/dental-fitting-workspace.spec.ts:13:1 › dentist sees the crown case in the treatment plan (6.1s)
+  ✓   5 [chromium] › tests/dental-fitting-workspace.spec.ts:23:1 › reception can find the fitting, delay and alternate chair controls (8.9s)
+  ✓   6 [chromium] › tests/dental-fitting-workspace.spec.ts:35:1 › patient sees separate quote acknowledgement and treatment approval (4.5s)
+  ✘   7 [chromium] › tests/golden-path-all-roles.spec.ts:93:1 › golden path: six roles follow one new patient from arrival through post-visit audit (19.4s)
+(node:277300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [chromium] › tests/lab-report-payload.spec.ts:20:1 › a released narrative is visible in the lab without invented measurements (7.6s)
+  ✓   9 [chromium] › tests/lab-report-payload.spec.ts:37:1 › HbA1c can be captured in percent and released through the normal result-entry path (17.6s)
+  ✓  10 [chromium] › tests/patient-access-booking.spec.ts:26:1 › a patient gets confirmed receipts for booking, moving, and cancelling (18.3s)
+
+
+  1) [chromium] › tests/golden-path-all-roles.spec.ts:93:1 › golden path: six roles follow one new patient from arrival through post-visit audit 
+
+    Error: api_claim_with_code failed: role "" does not exist
+
+    expect(received).toBeNull()
+
+    Received: {"code": "22023", "details": null, "hint": null, "message": "role \"\" does not exist"}
+
+      237 |       p_code: claimCode,
+      238 |     });
+    > 239 |     expect(claimError, `api_claim_with_code failed: ${claimError?.message}`).toBeNull();
+          |                                                                              ^
+      240 |     const claimStatus =
+      241 |       typeof claimData === "object" && claimData !== null
+      242 |         ? (claimData as Record<string, unknown>).status
+        at /workspace/work/wumi-implementation/WUMI-Platform/apps/hospital-web/tests/golden-path-all-roles.spec.ts:239:78
+
+    Error Context: ../../../browser-final/golden-path-all-roles-gold-4d9b6-al-through-post-visit-audit-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../browser-final/golden-path-all-roles-gold-4d9b6-al-through-post-visit-audit-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../browser-final/golden-path-all-roles-gold-4d9b6-al-through-post-visit-audit-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/golden-path-all-roles.spec.ts:93:1 › golden path: six roles follow one new patient from arrival through post-visit audit 
+  9 passed (2.1m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

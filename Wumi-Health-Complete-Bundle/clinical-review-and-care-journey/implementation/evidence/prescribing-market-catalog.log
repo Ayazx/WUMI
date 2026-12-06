@@ -1,0 +1,230 @@
+BEGIN
+NOTICE:  extension "pgtap" already exists, skipping
+CREATE EXTENSION
+SET
+ plan  
+-------
+ 1..32
+(1 row)
+
+SELECT 1
+GRANT
+INSERT 0 3
+UPDATE 3
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+                   ok                   
+----------------------------------------
+ ok 1 - clients cannot approve products
+(1 row)
+
+                            ok                             
+-----------------------------------------------------------
+ ok 2 - clients cannot rewrite selected product provenance
+(1 row)
+
+                ok                 
+-----------------------------------
+ ok 3 - anonymous search forbidden
+(1 row)
+
+SET
+                                set_config                                
+--------------------------------------------------------------------------
+ {"sub": "76a2c944-1ed7-4b4d-a288-157c8ba24cee", "role": "authenticated"}
+(1 row)
+
+                                  is                                  
+----------------------------------------------------------------------
+ ok 4 - no verified source is unavailable without generic mislabeling
+(1 row)
+
+RESET
+INSERT 0 2
+INSERT 0 3
+SET
+                                set_config                                
+--------------------------------------------------------------------------
+ {"sub": "bdca2211-c633-497f-a4f2-f04de7e0dd68", "role": "authenticated"}
+(1 row)
+
+                            throws_ok                             
+------------------------------------------------------------------
+ ok 5 - nurse cannot browse prescriber catalog in patient context
+(1 row)
+
+                                set_config                                
+--------------------------------------------------------------------------
+ {"sub": "76a2c944-1ed7-4b4d-a288-157c8ba24cee", "role": "authenticated"}
+(1 row)
+
+                   throws_ok                   
+-----------------------------------------------
+ ok 6 - cannot search from a foreign encounter
+(1 row)
+
+UPDATE 1
+                       is                       
+------------------------------------------------
+ ok 7 - country comes from the prescribing site
+(1 row)
+
+                               is                               
+----------------------------------------------------------------
+ ok 8 - two exact PK variants are listed without the US product
+(1 row)
+
+                        is                        
+--------------------------------------------------
+ ok 9 - search pattern metacharacters are literal
+(1 row)
+
+                 is                  
+-------------------------------------
+ ok 10 - search matches generic name
+(1 row)
+
+                            ok                            
+----------------------------------------------------------
+ ok 11 - near-name item exposes strength and release type
+(1 row)
+
+                        throws_ok                         
+----------------------------------------------------------
+ ok 12 - US SKU cannot be prescribed under a PK encounter
+(1 row)
+
+               throws_ok               
+---------------------------------------
+ ok 13 - a stale selection is rejected
+(1 row)
+
+              throws_ok              
+-------------------------------------
+ ok 14 - a changed route is rejected
+(1 row)
+
+                       throws_ok                       
+-------------------------------------------------------
+ ok 15 - registered order cannot target another market
+(1 row)
+
+UPDATE 1
+                      ok                      
+----------------------------------------------
+ ok 16 - exact approved product can be issued
+(1 row)
+
+                     is                      
+---------------------------------------------
+ ok 17 - retry returns the same prescription
+(1 row)
+
+                       throws_ok                       
+-------------------------------------------------------
+ ok 18 - retry key rejects a changed dispense quantity
+(1 row)
+
+RESET
+                    is                    
+------------------------------------------
+ ok 19 - retry does not duplicate request
+(1 row)
+
+                         is                          
+-----------------------------------------------------
+ ok 20 - dispense unit is explicit for partial fills
+(1 row)
+
+                            is                             
+-----------------------------------------------------------
+ ok 21 - exact product retains the existing safety mapping
+(1 row)
+
+                      is                       
+-----------------------------------------------
+ ok 22 - signed selection pins catalog version
+(1 row)
+
+                     throws_ok                      
+----------------------------------------------------
+ ok 23 - issued product cannot be silently replaced
+(1 row)
+
+UPDATE 1
+SET
+                   is                    
+-----------------------------------------
+ ok 24 - withdrawn release is suppressed
+(1 row)
+
+RESET
+ALTER TABLE
+ALTER TABLE
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+INSERT 0 1
+                                throws_ok                                
+-------------------------------------------------------------------------
+ ok 25 - registered order claim requires a same-market verified pharmacy
+(1 row)
+
+UPDATE 1
+SET
+                          throws_ok                           
+--------------------------------------------------------------
+ ok 26 - the prescriber cannot manage a claimed pharmacy hold
+(1 row)
+
+                                set_config                                
+--------------------------------------------------------------------------
+ {"sub": "0c78f9b4-d202-4501-bd2c-6069b88f1891", "role": "authenticated"}
+(1 row)
+
+                       is                       
+------------------------------------------------
+ ok 27 - claiming pharmacist can hold for stock
+(1 row)
+
+                is                 
+-----------------------------------
+ ok 28 - duplicate hold is a no-op
+(1 row)
+
+RESET
+INSERT 0 1
+SET
+                          throws_ok                          
+-------------------------------------------------------------
+ ok 29 - stock resolution cannot clear an open clinical hold
+(1 row)
+
+RESET
+UPDATE 1
+SET
+                            is                             
+-----------------------------------------------------------
+ ok 30 - resolved stock issue returns the script to review
+(1 row)
+
+                        is                         
+---------------------------------------------------
+ ok 31 - resume retry does not duplicate the event
+(1 row)
+
+RESET
+                            ok                             
+-----------------------------------------------------------
+ ok 32 - resumption reason is encrypted in the audit event
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+ROLLBACK

@@ -1,0 +1,133 @@
+
+> hospital-web@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.5 (webpack)
+✓ Running next.config.ts took 118ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 36.5s
+  Running TypeScript ...
+  Finished TypeScript in 32.0s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/77) ...
+  Generating static pages using 4 workers (19/77) 
+  Generating static pages using 4 workers (38/77) 
+  Generating static pages using 4 workers (57/77) 
+✓ Generating static pages using 4 workers (77/77) in 2.8s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ◐ /
+├ ○ /_not-found
+├ ƒ /api/demo/totp
+├ ƒ /api/facility-logo
+├ ƒ /api/integrations/whatsapp
+├ ƒ /api/integrations/whatsapp/dispatch
+├ ƒ /api/patients/[id]/export
+├ ƒ /api/patients/me/export
+├ ƒ /api/v1/patients/lookup
+├ ƒ /api/v1/worklist
+├ ƒ /auth/signout
+├ ◐ /billing
+├   /billing/[id]
+│ └ ◐ /billing/[id]
+├   /billing/[id]/receipt
+│ └ ◐ /billing/[id]/receipt
+├ ◐ /billing/dental
+├ ◐ /billing/dental/daily
+├ ◐ /billing/dental/stock
+├ ◐ /dashboard
+├ ○ /icon.svg
+├ ◐ /lab
+├   /lab/[orderId]
+│ └ ◐ /lab/[orderId]
+├ ƒ /login
+├ ○ /login/forgot-password
+├ ƒ /login/mfa
+├ ƒ /login/reset-password
+├ ◐ /merge
+├ ◐ /onboarding/register-organization
+├ ◐ /operations
+├ ◐ /operations/branding
+├ ◐ /operations/inpatient
+├ ◐ /operations/security-report
+├ ◐ /outbox
+├ ◐ /patient
+├ ◐ /patient/access-history
+├ ◐ /patient/appointments
+├   /patient/appointments/move/[appointmentId]
+│ └ ◐ /patient/appointments/move/[appointmentId]
+├   /patient/appointments/self-service/[facility]/[task]
+│ └ ◐ /patient/appointments/self-service/[facility]/[task]
+├ ◐ /patient/appointments/whatsapp
+├ ◐ /patient/billing
+├ ◐ /patient/card
+├ ◐ /patient/consents
+├ ◐ /patient/dental
+├ ◐ /patient/family
+├ ◐ /patient/medications
+├ ◐ /patient/messages
+├ ◐ /patient/profile
+├ ◐ /patient/records
+├ ◐ /patient/reports
+├ ◐ /patient/security
+├   /patients/[id]
+│ └ ◐ /patients/[id]
+├ ◐ /pharmacy
+├ ◐ /platform
+├ ◐ /queue
+├   /queue/rooming/[appointmentId]
+│ └ ◐ /queue/rooming/[appointmentId]
+├ ◐ /rails
+├ ◐ /reception
+├ ◐ /reception/register
+├ ○ /register
+├ ◐ /schedule
+├ ◐ /schedule/dental
+├ ◐ /schedule/dental/followups
+├ ◐ /schedule/dental/lab
+├ ◐ /sessions
+├ ◐ /staff
+├   /staff/[userId]
+│ └ ◐ /staff/[userId]
+├ ◐ /staff/profile
+├ ƒ /unavailable
+├ ◐ /verify
+├   /visits/[id]
+│ └ ◐ /visits/[id]
+├   /visits/[id]/dental
+│ └ ◐ /visits/[id]/dental
+├   /visits/[id]/dental/imaging
+│ └ ◐ /visits/[id]/dental/imaging
+├   /visits/[id]/dental/plan
+│ └ ◐ /visits/[id]/dental/plan
+├   /visits/[id]/dental/scribe
+│ └ ◐ /visits/[id]/dental/scribe
+├ ƒ /visits/[id]/dental/scribe/generate
+├   /visits/[id]/rehabilitation
+│ └ ◐ /visits/[id]/rehabilitation
+├ ◐ /worklist
+└ ◐ /worklist/results
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
