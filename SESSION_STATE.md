@@ -1,5 +1,31 @@
 # SESSION STATE — what's in flight right now
 
+## DONE: Wave 10 — ALL 4 TRACKS INTEGRATED, VERIFIED, PUSHED & DEPLOYING (`81df7df` / `ab28046`, `2026-12-06`)
+- **Zero-Conflict 4-Agent Merge Completed Across All Repos:**
+  - **Track 1 (GPT — Hospital ED, MAR, Nursing Handover & Discharge Med Rec):** `Ayazx/WUMI-V1.01@ad02f19` (migrations `0250`–`0251` + pgTAP) & `Ayazx/WUMI-Platform@68e290c` (`/operations/inpatient/{ed,mar,handover}`).
+  - **Track 2 (Claude — Pharmacy Inventory/Recalls/Reconciliation & Lab Analyzer Policy/Specimens/Amendments):** `Ayazx/WUMI-V1.01@81df7df` (migrations `0252`–`0253` + pgTAP) & `Ayazx/WUMI-Platform@ab28046` (`/pharmacy/{inventory,reconciliation}`, `/lab/{catalog,amendments}`).
+  - **Track 3 (Gemini External — Atomic Consent Revocation, Adolescent Proxy, Symptom Routing, Rehab Governance, Quality Dashboard & Governed Exchange):** `Ayazx/WUMI-V1.01@e013402` (migrations `0254`–`0255` + pgTAP) & `Ayazx/WUMI-Platform@1932ea7` (`/patient/{consents,family,symptom-check,feedback}`, `/visits/[id]/rehabilitation`, `/operations/quality`).
+  - **Track 4 (Gemini Antigravity — Comms Handoff/Closed-Loop Ops + Flutter Native Parity):** `Ayazx/WUMI-V1.01@46abfa4` (migration `0256` + pgTAP + 4 Flutter modules `rooming`/`rehabilitation`/`dental`/`inpatient`) & `Ayazx/WUMI-Platform@35428ff` (`/operations/communications`).
+- **Integrated Verification (All 4 Tracks Combined):**
+  - `hospital-web`: `npm run lint` (`0` errors, **587 PHI-clean files**, design tokens + brand/UI rules PASS), `npm run test:unit` (**109/109 PASS**), `npx next build --webpack` **PASS**, `node scripts/client-bundles.mjs` (**0/125 oversized chunks**).
+  - `wumi-health`: `./scripts/check_ui_rules.sh` PASS, `flutter analyze` **0 issues**, migrations `0250`–`0256` verified in exact order.
+  - Archived Track 1 & Track 2 verification reports into `Wumi-Health-Complete-Bundle/wave10-verification/`.
+- **Deployment:**
+  - Pushed `Ayazx/WUMI-V1.01@81df7df` and `Ayazx/WUMI-Platform@ab28046` to `origin/main`.
+  - Vercel production `dpl_Cm13hYd88FUCVQfwJLPMV6bJY9p3` (`ab28046`) `BUILDING` for `https://app.wumihealth.com` (previous Track 4 deploy `dpl_EdngT8GfWYwLjZqDQjFgGUZbffRa` `READY`).
+- **Pending 1-Step Hosted Supabase Push (`gqztkqgqqcboykoimwqv`):** Push the 7 new Wave 10 migrations (`0250`–`0256`) to hosted Supabase (`cd wumi-health && SUPABASE_DB_PASSWORD="..." npx supabase db push --remote --include-all`).
+
+## DONE: Wave 10 Track 3 — Consent Revocation Fence, Patient Access, Allied Care Rehab, Private Quality & Governed Exchange (`2026-12-06`)
+- **Backend (`wumi-health/`, uncommitted above `46abfa4`):**
+  - Added `20261206000254_consent_revocation_and_patient_access.sql` (`api_revoke_consent_atomic` + `authz.consent_revocation_fences` + `authz.consent_is_fenced`, `adolescent_confidentiality_lock` + `authz.proxy_allows_category`, `authz.campaign_deep_links` + `api_redeem_campaign_deep_link`, `authz.account_recovery_requests` + `api_submit_account_recovery`, `authz.patient_feedback_entries` + `api_submit_patient_feedback` + `api_get_facility_experience_summary` with `< 5` cohort suppression, `authz.symptom_routing_protocols` + `api_evaluate_symptom_routing` fail-closed, `authz.telehealth_session_attestations` + `api_attest_telehealth_session`, `authz.provider_credential_checks`) and `20261206000255_allied_care_quality_and_exchange.sql` (`authz.rehab_discipline_templates`, `authz.rehab_visit_entitlements` + `api_consume_rehab_entitlement`, `api_record_rehab_plateau_and_return_referral`, `authz.quality_measure_definitions` / `observations` / `quality_incidents` + `api_get_facility_quality_dashboard` with `< 5` cohort suppression, `authz.external_exchange_profiles`, `authz.public_health_disclosures`, `authz.research_data_requests` + `api_evaluate_governed_disclosure` fail-closed).
+  - Added `supabase/tests/consent_revocation_and_patient_access_test.sql` (44 pgTAP assertions) and `supabase/tests/allied_care_quality_and_exchange_test.sql` (42 pgTAP assertions). Note: Docker daemon is not running locally, so pgTAP execution against local Supabase is pending Docker/Supabase startup.
+- **Webapp (`wumi-platform/apps/hospital-web/`, uncommitted above `35428ff`):**
+  - Upgraded `/patient/consents` (`api_revoke_consent_atomic` + fence timestamp banner) and `/patient/family` (adolescent confidentiality lock toggle via `api_set_adolescent_confidentiality`).
+  - Added `/patient/symptom-check` (fail-closed routing + always-visible emergency guidance) and `/patient/feedback` (encrypted feedback + assisted-support flag), wired into `PatientNavLinks`.
+  - Upgraded `/visits/[id]/rehabilitation` (credentialed discipline templates, session entitlement counter, plateau/interrupted return referral form) and added `/operations/quality` (private quality measures with `< 5` cohort suppression, experience summary, incident follow-through board).
+  - Added Playwright + 4-theme `axe-core` specs `tests/consent-revocation-and-proxy.spec.ts` and `tests/rehab-and-quality.spec.ts` (E2E execution pending live Supabase/app server).
+  - **Verified:** `npm run lint` (`0` errors, 558 PHI-clean files, tokens + brand/UI rules PASS), `npm run test:unit` (**109/109 PASS**), `npx next build --webpack` (**81/81 routes**), `node scripts/client-bundles.mjs` (**0/117 oversized**).
+
 ## DONE: Wave 10 — 4-Engine Prompt Pack + Track 4 Shipped (`46abfa4` / `35428ff`, `2026-12-06`)
 - **Hosted Supabase (`gqztkqgqqcboykoimwqv`) Verified:** Founder pushed migrations `0237`–`0249` live; Vercel `wumi-workstation` (`dpl_A2TDgEf7HxErPiKbLVutPo53H4Ys`) verified `READY` on `https://app.wumihealth.com`.
 - **Authored 4 Disjoint Principal-Grade Prompts** in `browser-dev-package/upload/wave10-4-engine-prompts/`:

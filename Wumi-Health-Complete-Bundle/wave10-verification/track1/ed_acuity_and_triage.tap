@@ -1,0 +1,52 @@
+1..51
+ok 1 - A hospital doctor has no default ED chart access
+ok 2 - ED writes require a facility grant
+ok 3 - Hospital administration receives no ED board access
+ok 4 - Cross-hospital board denied
+ok 5 - Cross-hospital encounter cannot be registered
+ok 6 - Acuity lower bound
+ok 7 - Acuity upper bound
+ok 8 - Acuity is required
+ok 9 - Emergency provisional alias is required
+ok 10 - SpO2 cannot exceed 100 percent
+ok 11 - Vitals must be numeric
+ok 12 - Undeclared fields are rejected
+ok 13 - Same request returns original ED case
+ok 14 - Altered acuity cannot reuse the request
+ok 15 - Provisional ED identity is visible
+ok 16 - Authorized board decrypts the temporary alias
+ok 17 - Authorized board decrypts the complaint
+ok 18 - Typed vital round trips
+ok 19 - Urgent acuity remains explicit
+ok 20 - Provisional patient cannot be discharged
+ok 21 - Provisional identity cannot be admitted under another record
+ok 22 - Provisional ED cannot enter claim reconciliation
+ok 23 - Stale disposition fails
+ok 24 - Provisional patient can move immediately to treatment
+ok 25 - External disposition needs confirmed departure
+ok 26 - Transfer cannot skip acceptance
+ok 27 - Receiving clinician required
+ok 28 - No accepting service needs a fallback protocol
+ok 29 - Fallback protocol can be recorded
+ok 30 - Fallback is visible to scoped clinicians
+ok 31 - Accepting service and clinician recorded
+ok 32 - Departure follows acceptance
+ok 33 - Emergency transfer allowed while identity resolution is pending
+ok 34 - Emergency identification cannot cross hospital walls
+ok 35 - Transferred provisional record can be reconciled to a real ED encounter
+ok 36 - Identity match replays even after the version advances
+ok 37 - ED board shows the reconciliation state
+ok 38 - Reconciled alias is not disclosed on the board
+ok 39 - Canonical ED encounter cannot be registered twice
+ok 40 - Reconciled identity may enter a replay-safe local payer check
+ok 41 - Case-normalized payer cannot get a second claim record for the episode
+ok 42 - Same claim request with a different payer is rejected
+ok 43 - ED tables are inaccessible to authenticated direct readers
+ok 44 - ESI 2 makes one durable urgent audit event on replay
+ok 45 - Urgent notice is durable and limited to authorized facility staff
+ok 46 - ED audit does not contain the chief complaint
+ok 47 - Reconciliation persists the verified patient relationship
+ok 48 - Reassessment can escalate ESI 3 to ESI 1
+ok 49 - ESI 1 escalation produces an urgent event
+ok 50 - ESI 1 reassessment issues an urgent notification
+ok 51 - Anonymous execution is denied

@@ -1,0 +1,4 @@
+Applying: Add scoped emergency triage and inpatient medication safety workflows
+WUMI-V1.01 clean patch replay; tree ab9f489cabbf8a3d4857a881f5005e3e6dc6be08
+Applying: Add emergency, MAR, discharge and nursing handover workstations
+WUMI-Platform clean patch replay; tree 80d0e1505944f505efd6e707aa5b66781534d805

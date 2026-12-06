@@ -1,0 +1,69 @@
+1..68
+ok 1 - MAR cannot be read across hospitals
+ok 2 - Reject an order for another patient even with the same encounter
+ok 3 - Pre-admission order cannot be given as an inpatient order
+ok 4 - Cannot schedule before admission
+ok 5 - Schedule retry returns the same dose slot
+ok 6 - Distinct request cannot double schedule a dose
+ok 7 - Schedule displays canonical product
+ok 8 - Unrecorded due doses block discharge
+ok 9 - Unsigned discharge note remains visible
+ok 10 - Medication reconciliation is required
+ok 11 - Cannot omit known pre-admission or inpatient medication orders
+ok 12 - Prescriber must confirm medication history review
+ok 13 - Cannot give a future slot early
+ok 14 - Doctor administration permission confers no nursing sign-off rights
+ok 15 - A MAR-authorized nurse cannot create dose schedules
+ok 16 - Right patient attestation required
+ok 17 - Right medication attestation required
+ok 18 - Right dose attestation required
+ok 19 - Right route attestation required
+ok 20 - Right time attestation required
+ok 21 - Arbitrary dose slot cannot be entered
+ok 22 - Actual given dose must equal the structured order
+ok 23 - Actual dose unit must match
+ok 24 - Actual route must match
+ok 25 - Omitted dose requires an explanation
+ok 26 - Refused dose requires an explanation
+ok 27 - An outgoing nurse cannot assign to themselves
+ok 28 - A physician cannot be the receiving nurse
+ok 29 - Incomplete SBAR cannot be signed
+ok 30 - Major safety hold blocks administration
+ok 31 - MAR retry returns original outcome
+ok 32 - MAR replay rejects altered rationale
+ok 33 - A second outcome cannot bypass amendment
+ok 34 - Original staff cannot authorize a duplicate outcome
+ok 35 - Handover send retry returns original signature
+ok 36 - Sending nurse cannot acknowledge
+ok 37 - Handover-only nurse receives no MAR access
+ok 38 - Receiving nurse can open the signed SBAR
+ok 39 - Disputes need a reason
+ok 40 - Receiving nurse can dispute
+ok 41 - A disputed record cannot be overwritten as acknowledged
+ok 42 - Unresolved disputed SBAR blocks discharge
+ok 43 - Authorized MAR feed decrypts the hold rationale
+ok 44 - A prescriber change after a hold needs a reason
+ok 45 - A separate authorized prescriber can record administration after the hold clears
+ok 46 - The original held record remains in the MAR
+ok 47 - No repeat administration against an already-administered slot
+ok 48 - Recorded MAR outcome satisfies due-dose check
+ok 49 - Prescriber can cancel an unrecorded future dose
+ok 50 - Incoming nurse can sign the corrected handover
+ok 51 - Acknowledgement retries are idempotent
+ok 52 - Acknowledged correction resolves the old disputed handover
+ok 53 - Open critical result appears in discharge readiness
+ok 54 - Critical lab blocks medication reconciliation sign-off
+ok 55 - Acknowledgement without clinical follow-up still blocks discharge
+ok 56 - Documented critical result follow-up clears the blocker
+ok 57 - Reconciliation sign-off replays safely
+ok 58 - Signed current medication reconciliation clears blocker
+ok 59 - Medication changes invalidate prior sign-off
+ok 60 - Original discharge API cannot bypass readiness
+ok 61 - Prescriber signs an updated reconciliation after the order change
+ok 62 - All discharge prerequisites now satisfied
+ok 63 - Original discharge API releases the bed after safety gates pass
+ok 64 - Successful discharge frees the ward bed
+ok 65 - Closed chart rejects an administration write
+ok 66 - Staff have no direct SBAR table access
+ok 67 - Clinical text is absent from hospital audit payloads
+ok 68 - Anonymous execution is denied

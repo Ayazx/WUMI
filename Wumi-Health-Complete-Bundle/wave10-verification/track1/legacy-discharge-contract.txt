@@ -1,0 +1,2 @@
+NOTICE:  extension "pgtap" already exists, skipping
+ERROR:  inpatient_discharge_requirements_pending

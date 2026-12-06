@@ -1,0 +1,2 @@
+ERROR:  insert or update on table "role_permissions" violates foreign key constraint "role_permissions_role_fkey"
+DETAIL:  Key (role)=(receptionist) is not present in table "valid_roles".
