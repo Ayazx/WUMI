@@ -1,0 +1,6 @@
+PASS monitor accessibility in light
+PASS monitor accessibility in dark
+PASS monitor accessibility in sky
+PASS monitor accessibility in navy
+PASS claimed callback is revealed only after explicit operator action
+PASS unrelated staff role cannot view callback or session queue

@@ -1,5 +1,20 @@
 # SESSION STATE — what's in flight right now
 
+## DONE (LOCAL VERIFIED, UNCOMMITTED): Wave 12 Track 3 — Specialty Clinical Autocompletion Engine & Local Vocabulary Packs (`A06`, `CL09`, `2026-12-06`)
+- **Backend & Flutter (`wumi-health/`, uncommitted above `e7c0c5b`):**
+  - Added `supabase/migrations/20261206000260_clinical_vocabulary_and_autocomplete.sql` (`authz.clinical_vocabulary_entries` with 49 curated baseline phrases across 5 specialties × 5 field keys, facility-override approval constraint, and rate-limited `public.api_search_clinical_vocabulary`) + `supabase/tests/clinical_vocabulary_and_autocomplete_test.sql` (28 pgTAP assertions; Docker daemon offline locally so pgTAP execution pending Docker startup).
+  - Added `lib/features/clinician/encounter/domain/specialty_vocabulary.dart` & `test/features/clinician/specialty_vocabulary_test.dart` (exact parity qualifier preservation + `< 2` char guard + specialty packs).
+  - **Verified:** `./scripts/check_ui_rules.sh` **PASS**, `flutter analyze` **0 issues**, `flutter test test/features/clinician/specialty_vocabulary_test.dart` **3/3 PASS**.
+- **Web (`wumi-platform/apps/hospital-web/`, uncommitted above `f3421b4`):**
+  - Added `src/lib/clinical-autocomplete.ts`, `src/components/clinical-autocomplete-input.tsx` (ARIA `combobox`, `ArrowDown`/`ArrowUp`/`Tab`/`Enter`/`Escape`, Undo completion, zero hex colors), `scripts/clinical-autocomplete.test.mjs`, and wired into `src/components/consultation-editor.tsx` (`chiefComplaint`, `examFindings`, `advice`, `returnPrecautions`, `followUp` + Vocabulary pack selector).
+  - **Verified:** `npm run lint` (`0` errors, 598 PHI-clean files, tokens + brand/UI rules PASS), `npm run test:unit` (**125/125 PASS**), `npx next build --webpack` (**90/90 routes**).
+
+## DONE: Wumi Premium Email Suite Applied & Published (`Ayazx/WUMI-V1.01@0d256ed`, `2026-12-06`)
+- Applied `Wumi-Premium-Email-Templates.patch` across all 10 HTML templates in `wumi-health/supabase/templates/` (6 Supabase Auth: `confirmation`, `recovery`, `invite`, `magic_link`, `email_change`, `reauthentication`, all wired in `supabase/config.toml`; 4 Resend: `verification`, `staff-invite`, `appointment-confirmation`, `security-alert`). Verified `./scripts/check_ui_rules.sh` PASS, committed and pushed (`5a92285`).
+- Added 7 matching Wumi-branded Supabase Security Notification templates in `wumi-health/supabase/templates/notifications/` (`password_changed`, `email_changed`, `phone_changed`, `identity_linked`, `identity_unlinked`, `mfa_factor_enrolled`, `mfa_factor_unenrolled`), verified `./scripts/check_ui_rules.sh` PASS, pushed (`0d256ed`).
+- Created and published all 4 transactional templates live in Resend (`wumi-verification`, `wumi-staff-invite`, `wumi-appointment-confirmation`, `wumi-security-alert`, sender `Wumi Health <noreply@wumihealth.com>`).
+- Hosted Supabase (`gqztkqgqqcboykoimwqv`): all 6 core Auth templates pasted by founder; pasting the 7 Security Notification templates next.
+
 ## DONE (LOCAL VERIFIED, UNCOMMITTED): Wave 11 Track 3 — Flutter GoRouter Wiring, ED/MAR & Patient Access Parity, Android Release Hardening (`2026-12-06`)
 - **Flutter & Android (`wumi-health/`, uncommitted above `450dc42`):**
   - Added `lib/features/ed_mar/` (`ed_mar_models_and_repository.dart`, `ed_mar_cards.dart`) covering `api_get_ed_triage_board`, `api_list_stay_mar`, `api_record_mar_administration`, and `api_acknowledge_shift_handover` with `360×640`-safe `EdTriageBoardCard` & `StayMarCard`.

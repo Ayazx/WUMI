@@ -1,0 +1,1 @@
+PASS: dedicated ingress through real PostgREST and PostgreSQL. Verified signature rejection, audited disabled channel, identity hold, replay, poor audio handoff and claimed transfer receipt.

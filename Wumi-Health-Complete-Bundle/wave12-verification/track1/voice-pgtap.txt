@@ -1,0 +1,42 @@
+1..41
+ok 1 - Browser staff cannot call provider ingestion
+ok 2 - Doctor without communications permission cannot monitor
+ok 3 - Disabled facility refuses call creation
+ok 4 - No disabled channel session
+ok 5 - Disabled denial commits audit
+ok 6 - Raw telephone cannot become caller reference
+ok 7 - Reject out-of-bounds score
+ok 8 - Booking intent must be a media event
+ok 9 - Reject malformed callback destination
+ok 10 - Retry returns same session
+ok 11 - Replay identified
+ok 12 - Altered event cannot reuse receipt
+ok 13 - Call cannot swap caller reference
+ok 14 - Connected call still needs identity verification
+ok 15 - Provider connection cannot prove identity
+ok 16 - No transfer without a claimed handoff
+ok 17 - Low confidence reuses staffed handoff
+ok 18 - Ambiguity does not create duplicate
+ok 19 - Missed leg records terminal state
+ok 20 - Late ringing cannot reopen missed session
+ok 21 - Booking intent creates identity-safe handoff
+ok 22 - Same provider call ID has separate tenant session
+ok 23 - Handoff uses poor audio reason
+ok 24 - Exactly one handoff row
+ok 25 - Contact never appears in audit payload
+ok 26 - Callback stored encrypted
+ok 27 - Monitor only shows selected facility sessions
+ok 28 - Monitor payload omits raw numbers
+ok 29 - Monitor shows only bounded booking intent
+ok 30 - Cross-facility monitor denied
+ok 31 - AAL2 staff still need a claimed callback
+ok 32 - Assigned staff can reveal the encrypted callback at AAL2
+ok 33 - Staff escalation reuses linked handoff
+ok 34 - AAL1 cannot reveal even a claimed callback
+ok 35 - Signed bridge confirmation with a claimed handoff records transfer
+ok 36 - Transferred call can complete
+ok 37 - Configured blackout queues callback at ringing
+ok 38 - Blackout marker persists after hangup
+ok 39 - Durable blackout callback reason
+ok 40 - Blackout session records actual termination
+ok 41 - Anonymous monitor access revoked
