@@ -1,0 +1,170 @@
+From a72418d71ee4bac8ae36e82d0827c89d9af3ce6a Mon Sep 17 00:00:00 2001
+From: Ayazx <ayaaazx@gmail.com>
+Date: Tue, 8 Dec 2026 15:09:52 +0500
+Subject: [PATCH] Enforce adolescent confidentiality in combined proxy intake
+ (migration 0315)
+
+---
+ ...dolescent_proxy_intake_confidentiality.sql | 60 ++++++++++++++
+ ...cent_proxy_intake_confidentiality_test.sql | 82 +++++++++++++++++++
+ 2 files changed, 142 insertions(+)
+ create mode 100644 supabase/migrations/20261208000315_adolescent_proxy_intake_confidentiality.sql
+ create mode 100644 supabase/tests/adolescent_proxy_intake_confidentiality_test.sql
+
+diff --git a/supabase/migrations/20261208000315_adolescent_proxy_intake_confidentiality.sql b/supabase/migrations/20261208000315_adolescent_proxy_intake_confidentiality.sql
+new file mode 100644
+index 0000000..28067e3
+--- /dev/null
++++ b/supabase/migrations/20261208000315_adolescent_proxy_intake_confidentiality.sql
+@@ -0,0 +1,60 @@
++-- Preserve the family-care response from migration 0275 and enforce the saved lock on combined proxy intake reads.
++BEGIN;
++
++CREATE OR REPLACE FUNCTION authz.intake_actor(p_patient_id uuid, OUT root uuid, OUT mode text, OUT facility_id uuid)
++LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = '' AS $$
++DECLARE
++  v_uid uuid := (SELECT auth.uid());
++BEGIN
++  IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = 'P0001'; END IF;
++  IF authz.is_active(v_uid) IS NOT TRUE THEN RAISE EXCEPTION 'not_authorized' USING ERRCODE = 'P0001'; END IF;
++  IF p_patient_id IS NULL THEN
++    SELECT p.id INTO root FROM public.patients p
++    WHERE p.user_id = v_uid AND p.merged_into IS NULL ORDER BY p.created_at, p.id LIMIT 1;
++  ELSIF EXISTS (SELECT 1 FROM public.patients p WHERE p.id = p_patient_id) THEN
++    root := public.patient_root(p_patient_id);
++  END IF;
++  IF root IS NULL THEN RAISE EXCEPTION 'not_authorized' USING ERRCODE = 'P0001'; END IF;
++  IF authz.is_patient_self(root) THEN mode := 'self'; RETURN; END IF;
++  IF authz.is_patient_proxy(root) THEN
++    -- The intake RPC combines sensitive and routine sections into one workspace.
++    -- A locked caregiver can still use scheduling and other proxy-only tools.
++    IF NOT authz.proxy_allows_category(root, NULL) THEN
++      RAISE EXCEPTION 'proxy_intake_locked' USING ERRCODE = 'P0001';
++    END IF;
++    mode := 'proxy';
++    RETURN;
++  END IF;
++  SELECT fm.facility_id INTO facility_id
++  FROM public.facility_memberships fm
++  WHERE fm.user_id = v_uid AND fm.facility_id IS NOT NULL
++    AND fm.valid_from <= now() AND (fm.valid_until IS NULL OR fm.valid_until > now())
++    AND authz.intake_staff_link(root, fm.facility_id)
++  ORDER BY fm.facility_id LIMIT 1;
++  IF facility_id IS NOT NULL THEN mode := 'staff_assisted'; RETURN; END IF;
++  RAISE EXCEPTION 'not_authorized' USING ERRCODE = 'P0001';
++END;
++$$;
++REVOKE ALL ON FUNCTION authz.intake_actor(uuid) FROM PUBLIC, anon, authenticated;
++
++-- These directly readable tables contain sensitive or combined history.
++-- Preserve the original self and audited staff paths while denying locked proxies.
++DO $$
++DECLARE table_name text;
++BEGIN
++  FOREACH table_name IN ARRAY ARRAY['reproductive_history_entries', 'social_history_entries', 'patient_intake_submissions'] LOOP
++    EXECUTE format($policy$
++      CREATE POLICY p_proxy_intake_confidentiality ON public.%I
++      AS RESTRICTIVE FOR SELECT TO authenticated
++      USING (
++        (SELECT authz.is_patient_self(patient_id))
++        OR (SELECT current_setting('wumi.bypass_audit_lock', true)) = 'true'
++        OR NOT (SELECT authz.is_patient_proxy(patient_id))
++        OR (SELECT authz.proxy_allows_category(patient_id, NULL))
++      )
++    $policy$, table_name);
++  END LOOP;
++END;
++$$;
++
++COMMIT;
+diff --git a/supabase/tests/adolescent_proxy_intake_confidentiality_test.sql b/supabase/tests/adolescent_proxy_intake_confidentiality_test.sql
+new file mode 100644
+index 0000000..ea66ad6
+--- /dev/null
++++ b/supabase/tests/adolescent_proxy_intake_confidentiality_test.sql
+@@ -0,0 +1,82 @@
++-- Regression test for migration 0315: locked caregiver cannot read combined proxy intake,
++-- while the adolescent self and authorized clinician retain access.
++BEGIN;
++CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
++SELECT plan(7);
++
++INSERT INTO auth.users (instance_id, id, aud, role, email) VALUES
++  ('00000000-0000-0000-0000-000000000000', 'd3150000-0000-0000-0000-000000000001', 'authenticated', 'authenticated', 'teen-0315@example.test'),
++  ('00000000-0000-0000-0000-000000000000', 'd3150000-0000-0000-0000-000000000002', 'authenticated', 'authenticated', 'parent-0315@example.test'),
++  ('00000000-0000-0000-0000-000000000000', 'd3150000-0000-0000-0000-000000000003', 'authenticated', 'authenticated', 'doc-0315@example.test');
++
++INSERT INTO authz.user_coarse_roles (user_id, role, status) VALUES
++  ('d3150000-0000-0000-0000-000000000001', 'patient', 'active'),
++  ('d3150000-0000-0000-0000-000000000002', 'patient', 'active'),
++  ('d3150000-0000-0000-0000-000000000003', 'doctor', 'active')
++ON CONFLICT (user_id) DO UPDATE SET role = EXCLUDED.role, status = 'active';
++
++INSERT INTO public.facilities (id, name, timezone) VALUES
++  ('d3150000-0000-0000-0000-000000000020', 'Clinic 0315', 'Asia/Karachi');
++
++INSERT INTO public.facility_memberships (user_id, facility_id, role) VALUES
++  ('d3150000-0000-0000-0000-000000000003', 'd3150000-0000-0000-0000-000000000020', 'doctor');
++
++INSERT INTO public.practitioners (id, user_id, given_name, family_name) VALUES
++  ('d3150000-0000-0000-0000-000000000030', 'd3150000-0000-0000-0000-000000000003', 'Doc', '0315');
++
++INSERT INTO public.patients (id, user_id, app_id, given_name, family_name, birth_date) VALUES
++  ('d3150000-0000-0000-0000-000000000011', 'd3150000-0000-0000-0000-000000000001', 'WMH-FL315TST', 'Teen', 'Fixture', (current_date - interval '15 years')::date);
++
++INSERT INTO public.patient_relationships (patient_id, proxy_user_id, relationship, status, adolescent_confidentiality_lock) VALUES
++  ('d3150000-0000-0000-0000-000000000011', 'd3150000-0000-0000-0000-000000000002', 'parent', 'active', true);
++
++INSERT INTO public.patient_intake_submissions (patient_id, submitted_by, mode, section_summary, submitted_at) VALUES
++  ('d3150000-0000-0000-0000-000000000011', 'd3150000-0000-0000-0000-000000000001', 'self', '{}'::jsonb, now());
++
++INSERT INTO public.encounters (id, patient_id, organization_id, status, class_code, period_start, recorded_by) VALUES
++  ('d3150000-0000-0000-0000-000000000040', 'd3150000-0000-0000-0000-000000000011', 'd3150000-0000-0000-0000-000000000020', 'in-progress', 'AMB', now(), 'd3150000-0000-0000-0000-000000000003');
++
++SELECT ok(
++  EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND policyname = 'p_proxy_intake_confidentiality' AND tablename = 'patient_intake_submissions'),
++  'RESTRICTIVE p_proxy_intake_confidentiality policy exists on patient_intake_submissions'
++);
++SELECT ok(
++  EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND policyname = 'p_proxy_intake_confidentiality' AND tablename = 'reproductive_history_entries'),
++  'RESTRICTIVE p_proxy_intake_confidentiality policy exists on reproductive_history_entries'
++);
++SELECT ok(
++  EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND policyname = 'p_proxy_intake_confidentiality' AND tablename = 'social_history_entries'),
++  'RESTRICTIVE p_proxy_intake_confidentiality policy exists on social_history_entries'
++);
++
++-- 1. Locked caregiver is denied combined proxy intake read AND direct table SELECT
++SET LOCAL ROLE authenticated;
++SELECT set_config('request.jwt.claims', '{"sub":"d3150000-0000-0000-0000-000000000002","role":"authenticated"}', true);
++SELECT throws_ok(
++  $$SELECT public.api_get_my_intake('d3150000-0000-0000-0000-000000000011'::uuid)$$,
++  'P0001',
++  'proxy_intake_locked',
++  'Locked caregiver is denied combined proxy intake read with proxy_intake_locked'
++);
++SELECT is(
++  (SELECT count(*)::int FROM public.patient_intake_submissions WHERE patient_id = 'd3150000-0000-0000-0000-000000000011'::uuid),
++  0,
++  'Locked caregiver sees 0 rows on direct patient_intake_submissions SELECT'
++);
++
++-- 2. Adolescent self retains access
++SELECT set_config('request.jwt.claims', '{"sub":"d3150000-0000-0000-0000-000000000001","role":"authenticated"}', true);
++SELECT lives_ok(
++  $$SELECT public.api_get_my_intake('d3150000-0000-0000-0000-000000000011'::uuid)$$,
++  'Adolescent self retains access to own intake'
++);
++
++-- 3. Authorized clinician retains access
++SELECT set_config('request.jwt.claims', '{"sub":"d3150000-0000-0000-0000-000000000003","role":"authenticated"}', true);
++SELECT lives_ok(
++  $$SELECT public.api_get_patient_intake('d3150000-0000-0000-0000-000000000011'::uuid, 'd3150000-0000-0000-0000-000000000020'::uuid)$$,
++  'Authorized clinician retains access to adolescent intake'
++);
++
++SELECT * FROM finish();
++ROLLBACK;
+-- 
+2.50.1 (Apple Git-155)
+

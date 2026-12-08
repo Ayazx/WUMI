@@ -1,0 +1,372 @@
+From 7c92823ce34b5ecf0bfead82555a60ff00981fe4 Mon Sep 17 00:00:00 2001
+From: Ayazx <ayaaazx@gmail.com>
+Date: Tue, 8 Dec 2026 15:09:53 +0500
+Subject: [PATCH] Port audit fixes onto Matrix head: invite-code redirect,
+ directory 404, caregiver lock copy, retry UI, narrow booking layout
+
+---
+ .../(patient)/patient/appointments/page.tsx   | 14 ++++++++-----
+ .../app/(patient)/patient/billing/page.tsx    | 10 ++++++++-
+ .../patient/health-history/[section]/page.tsx |  5 ++---
+ .../patient/health-history/intake-data.ts     |  7 +++++++
+ .../(patient)/patient/health-history/page.tsx |  5 ++---
+ .../patient/health-history/review/page.tsx    |  5 ++---
+ .../src/app/(public)/not-found.tsx            | 21 +++++++++++++++++++
+ .../src/app/(shell)/staff/actions.ts          | 19 +----------------
+ .../src/app/(shell)/staff/page.tsx            | 17 ++-------------
+ .../patient/appointment-booking-form.tsx      | 12 +++++------
+ .../components/patient/retry-patient-load.tsx | 20 ++++++++++++++++++
+ 11 files changed, 81 insertions(+), 54 deletions(-)
+ create mode 100644 apps/hospital-web/src/app/(public)/not-found.tsx
+ create mode 100644 apps/hospital-web/src/components/patient/retry-patient-load.tsx
+
+diff --git a/apps/hospital-web/src/app/(patient)/patient/appointments/page.tsx b/apps/hospital-web/src/app/(patient)/patient/appointments/page.tsx
+index 13c5be8..15493ad 100644
+--- a/apps/hospital-web/src/app/(patient)/patient/appointments/page.tsx
++++ b/apps/hospital-web/src/app/(patient)/patient/appointments/page.tsx
+@@ -20,6 +20,7 @@ import { Banner } from "@/components/ui/banner";
+ import { EmptyState } from "@/components/ui/empty-state";
+ import { PageHeader } from "@/components/ui/page-header";
+ import { SectionCard } from "@/components/ui/section-card";
++import { RetryPatientLoad } from "@/components/patient/retry-patient-load";
+ import { StatusBadge } from "@/components/ui/status-badge";
+ import { SubmitButton } from "@/components/ui/submit-button";
+ import { refusal } from "@/lib/errors";
+@@ -220,9 +221,12 @@ export default async function PatientAppointmentsPage({
+                 noPadding={!loadError && upcoming.length === 0}
+               >
+                 {loadError ? (
+-                  <p className="text-sm text-ink-2">
+-                    Upcoming visits could not be loaded.
+-                  </p>
++                  <div>
++                    <p role="status" className="text-sm text-ink-2">
++                      Upcoming visits are temporarily unavailable.
++                    </p>
++                    <RetryPatientLoad />
++                  </div>
+                 ) : upcoming.length === 0 ? (
+                   <EmptyState
+                     icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
+@@ -238,9 +242,9 @@ export default async function PatientAppointmentsPage({
+                       return (
+                         <li
+                           key={appt.id}
+-                          className="flex flex-wrap items-start justify-between gap-4 py-4 first:pt-0 last:pb-0"
++                          className="flex flex-col items-start gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row sm:flex-wrap sm:justify-between"
+                         >
+-                          <div className="min-w-0 flex-1 space-y-1">
++                          <div className="min-w-0 w-full space-y-1 break-words sm:w-auto sm:flex-1">
+                             <div className="flex flex-wrap items-center gap-2">
+                               <Stethoscope
+                                 className="h-4 w-4 shrink-0 text-accent-ink"
+diff --git a/apps/hospital-web/src/app/(patient)/patient/billing/page.tsx b/apps/hospital-web/src/app/(patient)/patient/billing/page.tsx
+index 4c93313..706d981 100644
+--- a/apps/hospital-web/src/app/(patient)/patient/billing/page.tsx
++++ b/apps/hospital-web/src/app/(patient)/patient/billing/page.tsx
+@@ -10,6 +10,7 @@ import { Banner } from "@/components/ui/banner";
+ import { EmptyState } from "@/components/ui/empty-state";
+ import { PageHeader } from "@/components/ui/page-header";
+ import { SectionCard } from "@/components/ui/section-card";
++import { RetryPatientLoad } from "@/components/patient/retry-patient-load";
+ import { StatusBadge } from "@/components/ui/status-badge";
+ import { refusal } from "@/lib/errors";
+ import { formatMoney } from "@/lib/money.mjs";
+@@ -141,7 +142,14 @@ export default async function PatientBillingPage({
+             actionLabel="Go to Profile & Claim"
+           />
+         </SectionCard>
+-      ) : loadError ? null : invoices.length === 0 ? (
++      ) : loadError ? (
++        <SectionCard>
++          <p role="status" className="text-sm text-ink-2">
++            Your bills and receipts are temporarily unavailable.
++          </p>
++          <RetryPatientLoad />
++        </SectionCard>
++      ) : invoices.length === 0 ? (
+         <SectionCard>
+           <EmptyState
+             icon={<Receipt className="h-5 w-5" aria-hidden="true" />}
+diff --git a/apps/hospital-web/src/app/(patient)/patient/health-history/[section]/page.tsx b/apps/hospital-web/src/app/(patient)/patient/health-history/[section]/page.tsx
+index eab191e..d9a41d5 100644
+--- a/apps/hospital-web/src/app/(patient)/patient/health-history/[section]/page.tsx
++++ b/apps/hospital-web/src/app/(patient)/patient/health-history/[section]/page.tsx
+@@ -2,9 +2,8 @@ import { notFound } from "next/navigation";
+ import { Banner } from "@/components/ui/banner";
+ import { PageHeader } from "@/components/ui/page-header";
+ import { SectionCard } from "@/components/ui/section-card";
+-import { refusal } from "@/lib/errors";
+ import { createServerSupabase } from "@/lib/supabase/server";
+-import { forParam, loadIntake, neighbours, sectionOf } from "../intake-data";
++import { forParam, intakeLoadMessage, loadIntake, neighbours, sectionOf } from "../intake-data";
+ import { SECTION_KEYS, SECTION_META, type IntakeSection } from "../labels";
+ import { SectionForm } from "../section-form";
+ 
+@@ -39,7 +38,7 @@ export default async function HealthHistorySectionPage({
+         subtitle={meta.help}
+       />
+       {!intake || !state ? (
+-        <Banner tone="warn">This section could not be loaded. {refusal(error)}</Banner>
++        <Banner tone="warn">{intakeLoadMessage(error, "This section could not be loaded.")}</Banner>
+       ) : (
+         <SectionCard>
+           <SectionForm
+diff --git a/apps/hospital-web/src/app/(patient)/patient/health-history/intake-data.ts b/apps/hospital-web/src/app/(patient)/patient/health-history/intake-data.ts
+index 2af47f9..3bbcfd4 100644
+--- a/apps/hospital-web/src/app/(patient)/patient/health-history/intake-data.ts
++++ b/apps/hospital-web/src/app/(patient)/patient/health-history/intake-data.ts
+@@ -1,4 +1,5 @@
+ import type { SupabaseClient } from "@supabase/supabase-js";
++import { refusal } from "@/lib/errors";
+ import { SECTION_KEYS, type IntakeSection } from "./labels";
+ 
+ export type LockedItem = { table: string; row_id: string; summary: string; verification_status: string; protected: boolean };
+@@ -33,6 +34,12 @@ export async function loadIntake(
+   return { intake: res.data as Intake, error: null };
+ }
+ 
++export function intakeLoadMessage(error: string | null, fallback: string): string {
++  return error === "proxy_intake_locked"
++    ? "This person has protected their health history. They can complete it from their own account."
++    : `${fallback} ${refusal(error)}`;
++}
++
+ export const sectionOf = (intake: Intake, key: string) => intake.sections.find((s) => s.key === key);
+ 
+ /** A section counts as answered once completed, skipped or declined (same rule as the reception list). */
+diff --git a/apps/hospital-web/src/app/(patient)/patient/health-history/page.tsx b/apps/hospital-web/src/app/(patient)/patient/health-history/page.tsx
+index 819205a..a4cccc0 100644
+--- a/apps/hospital-web/src/app/(patient)/patient/health-history/page.tsx
++++ b/apps/hospital-web/src/app/(patient)/patient/health-history/page.tsx
+@@ -1,9 +1,8 @@
+ import { Banner } from "@/components/ui/banner";
+ import { PageHeader } from "@/components/ui/page-header";
+-import { refusal } from "@/lib/errors";
+ import { createServerSupabase } from "@/lib/supabase/server";
+ import Link from "next/link";
+-import { firstOpenSection, forParam, loadIntake } from "./intake-data";
++import { firstOpenSection, forParam, intakeLoadMessage, loadIntake } from "./intake-data";
+ import { IntakeOverview } from "./intake-views";
+ 
+ export const instant = false;
+@@ -23,7 +22,7 @@ export default async function HealthHistoryPage({ searchParams }: { searchParams
+       />
+       {sp.done === "1" && <Banner tone="success">Thank you. Your health history was sent. A clinician will review it at your visit.</Banner>}
+       {!intake ? (
+-        <Banner tone="warn">Your health history could not be loaded. {refusal(error)}</Banner>
++        <Banner tone="warn">{intakeLoadMessage(error, "Your health history could not be loaded.")}</Banner>
+       ) : (
+         <>
+           {intake.submitted_at && (
+diff --git a/apps/hospital-web/src/app/(patient)/patient/health-history/review/page.tsx b/apps/hospital-web/src/app/(patient)/patient/health-history/review/page.tsx
+index aeab600..13538ba 100644
+--- a/apps/hospital-web/src/app/(patient)/patient/health-history/review/page.tsx
++++ b/apps/hospital-web/src/app/(patient)/patient/health-history/review/page.tsx
+@@ -1,9 +1,8 @@
+ import { Banner } from "@/components/ui/banner";
+ import { PageHeader } from "@/components/ui/page-header";
+ import { SectionCard } from "@/components/ui/section-card";
+-import { refusal } from "@/lib/errors";
+ import { createServerSupabase } from "@/lib/supabase/server";
+-import { forParam, loadIntake } from "../intake-data";
++import { forParam, intakeLoadMessage, loadIntake } from "../intake-data";
+ import { IntakeReviewList } from "../intake-views";
+ import { SubmitIntakeForm } from "../submit-form";
+ 
+@@ -26,7 +25,7 @@ export default async function HealthHistoryReviewPage({ searchParams }: { search
+         subtitle="Check each section, then send it to your care team. You can change answers after sending."
+       />
+       {!intake ? (
+-        <Banner tone="warn">Your health history could not be loaded. {refusal(error)}</Banner>
++        <Banner tone="warn">{intakeLoadMessage(error, "Your health history could not be loaded.")}</Banner>
+       ) : (
+         <>
+           <SectionCard title="What you told us" titleId="intake-review">
+diff --git a/apps/hospital-web/src/app/(public)/not-found.tsx b/apps/hospital-web/src/app/(public)/not-found.tsx
+new file mode 100644
+index 0000000..ceb9e5a
+--- /dev/null
++++ b/apps/hospital-web/src/app/(public)/not-found.tsx
+@@ -0,0 +1,21 @@
++import Link from "next/link";
++import { PublicShell } from "./find-care/_components/public-shell";
++
++export default function DirectoryNotFound() {
++  return (
++    <PublicShell>
++      <div className="mx-auto max-w-xl py-12 text-center sm:py-16">
++        <h1>This listing is unavailable</h1>
++        <p className="mt-4 text-ink-2">
++          The listing may have moved or been removed. Search the directory for currently available care.
++        </p>
++        <Link
++          href="/find-care"
++          className="mt-6 inline-flex min-h-12 items-center rounded-full bg-accent px-6 text-sm font-semibold text-accent-fg hover:bg-accent-hover"
++        >
++          Back to Find care
++        </Link>
++      </div>
++    </PublicShell>
++  );
++}
+diff --git a/apps/hospital-web/src/app/(shell)/staff/actions.ts b/apps/hospital-web/src/app/(shell)/staff/actions.ts
+index 9f8e73b..8521614 100644
+--- a/apps/hospital-web/src/app/(shell)/staff/actions.ts
++++ b/apps/hospital-web/src/app/(shell)/staff/actions.ts
+@@ -21,19 +21,6 @@ const back = (params: Record<string, string>) => {
+   redirect(`/staff?${qs}`);
+ };
+ 
+-function extractInviteCode(data: unknown): string | null {
+-  if (typeof data === "string" && data.trim().length > 0) return data.trim();
+-  if (Array.isArray(data) && data.length > 0) return extractInviteCode(data[0]);
+-  if (data && typeof data === "object") {
+-    const row = data as Record<string, unknown>;
+-    const candidate = row.invite_code ?? row.code;
+-    if (typeof candidate === "string" && candidate.trim().length > 0) {
+-      return candidate.trim();
+-    }
+-  }
+-  return null;
+-}
+-
+ export async function acceptStaffInvite(formData: FormData) {
+   const supabase = await createServerSupabase();
+   const inviteCode = String(formData.get("inviteCode") ?? "").trim();
+@@ -70,7 +57,7 @@ export async function createStaffInvite(formData: FormData) {
+     back({ err: "invalid_role" });
+   }
+ 
+-  const { data, error } = await supabase.rpc("api_create_staff_invite", {
++  const { error } = await supabase.rpc("api_create_staff_invite", {
+     p_facility_id: facility.organization_id,
+     p_role: role,
+     p_invited_email: invitedEmail || null,
+@@ -78,11 +65,7 @@ export async function createStaffInvite(formData: FormData) {
+ 
+   if (error) back({ err: publicErrorCode(error.message) });
+ 
+-  const code = extractInviteCode(data);
+   revalidatePath("/staff");
+-  if (code) {
+-    back({ ok: "invited", code });
+-  }
+   back({ ok: "invited" });
+ }
+ 
+diff --git a/apps/hospital-web/src/app/(shell)/staff/page.tsx b/apps/hospital-web/src/app/(shell)/staff/page.tsx
+index d0c26e4..8762297 100644
+--- a/apps/hospital-web/src/app/(shell)/staff/page.tsx
++++ b/apps/hospital-web/src/app/(shell)/staff/page.tsx
+@@ -107,7 +107,7 @@ const INPUT_CLASS =
+ export default async function StaffPage({
+   searchParams,
+ }: {
+-  searchParams: Promise<{ ok?: string; err?: string; code?: string }>;
++  searchParams: Promise<{ ok?: string; err?: string }>;
+ }) {
+   const sp = await searchParams;
+   const supabase = await createServerSupabase();
+@@ -209,20 +209,7 @@ export default async function StaffPage({
+         )}
+         {sp.ok === "invited" && (
+           <Banner>
+-            Staff invite created.
+-            {sp.code ? (
+-              <>
+-                {" "}
+-                Share invite code{" "}
+-                <span className="inline-flex items-center gap-1.5 align-middle">
+-                  <code className="rounded-[var(--radius-sm)] border border-line bg-surface px-1.5 py-0.5 font-mono font-semibold text-ink">
+-                    {sp.code}
+-                  </code>
+-                  <CopyButton value={sp.code} label="Copy invite code" />
+-                </span>{" "}
+-                with the staff member.
+-              </>
+-            ) : null}
++            Staff invite created. <a className="underline" href="#invites-table-heading">Open staff invites</a> to copy the code.
+           </Banner>
+         )}
+         {sp.ok === "approved" && <Banner>Staff member approved and role assigned.</Banner>}
+diff --git a/apps/hospital-web/src/components/patient/appointment-booking-form.tsx b/apps/hospital-web/src/components/patient/appointment-booking-form.tsx
+index 18906b6..69879f3 100644
+--- a/apps/hospital-web/src/components/patient/appointment-booking-form.tsx
++++ b/apps/hospital-web/src/components/patient/appointment-booking-form.tsx
+@@ -129,8 +129,8 @@ export function AppointmentBookingForm({
+ 
+   return (
+     <form action={bookingAction}>
+-      <fieldset disabled={isBooking} className="space-y-4">
+-      <div className="grid gap-4 sm:grid-cols-2">
++      <fieldset disabled={isBooking} className="min-w-0 space-y-4">
++      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-4">
+         {subjects.length > 1 ? (
+           <div>
+             <label
+@@ -162,7 +162,7 @@ export function AppointmentBookingForm({
+           <input type="hidden" name="patientId" value={patientId} />
+         )}
+ 
+-        <div className={subjects.length > 1 ? "" : "sm:col-span-2"}>
++        <div>
+           <label
+             htmlFor="bookingProvider"
+             className="mb-1.5 block text-xs font-medium text-ink-2"
+@@ -219,7 +219,7 @@ export function AppointmentBookingForm({
+           >
+             Preferred date
+           </label>
+-          <div className="flex flex-wrap items-center gap-2">
++          <div className="grid gap-2">
+             <input
+               id="bookingDate"
+               type="date"
+@@ -228,7 +228,7 @@ export function AppointmentBookingForm({
+                 setDate(e.target.value);
+                 clearTimes();
+               }}
+-              className={`${INPUT_CLASS} min-w-0 flex-1 font-mono tabular-nums`}
++              className={`${INPUT_CLASS} min-w-0 font-mono tabular-nums`}
+             />
+             <button
+               type="button"
+@@ -236,7 +236,7 @@ export function AppointmentBookingForm({
+               disabled={
+                 isPending || !practitionerId || !organizationId || !date
+               }
+-              className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-line-strong bg-raised px-3.5 py-2 text-xs font-semibold text-ink hover:bg-hover disabled:opacity-50"
++              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-line-strong bg-raised px-3.5 py-2 text-xs font-semibold text-ink hover:bg-hover disabled:opacity-50 sm:justify-self-end"
+             >
+               {isPending ? (
+                 <Loader2
+diff --git a/apps/hospital-web/src/components/patient/retry-patient-load.tsx b/apps/hospital-web/src/components/patient/retry-patient-load.tsx
+new file mode 100644
+index 0000000..4c786f3
+--- /dev/null
++++ b/apps/hospital-web/src/components/patient/retry-patient-load.tsx
+@@ -0,0 +1,20 @@
++"use client";
++
++import { useRouter } from "next/navigation";
++import { useTransition } from "react";
++
++export function RetryPatientLoad() {
++  const router = useRouter();
++  const [pending, startTransition] = useTransition();
++
++  return (
++    <button
++      type="button"
++      disabled={pending}
++      onClick={() => startTransition(() => router.refresh())}
++      className="mt-2 inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-line-strong bg-raised px-3 py-2 text-sm font-medium text-ink hover:bg-hover disabled:opacity-60"
++    >
++      {pending ? "Retrying…" : "Try again"}
++    </button>
++  );
++}
+-- 
+2.50.1 (Apple Git-155)
+
