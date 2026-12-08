@@ -1,5 +1,12 @@
 # SESSION STATE — what's in flight right now
 
+## DONE: Final Boss Fixes Applied & Verified (`wumi-health@f56639b`, `wumi-platform@ce33d70`, `2026-12-09`)
+- **Applied Cleanly (Zero Conflicts):**
+  - `wumi-health` (`362d3f5..f56639b`): **27 new migrations (`0321`–`0347`)** + updated pgTAP tests + `final_boss_encounter_scope_test.sql`. Closes 4 P0s (`FB-D35`, `FB-D37`, `FB-D53`, `FB-D54`) and all backend P1–P3s.
+  - `wumi-platform` (`aea15a9..ce33d70`): Full hospital-web fixes for `FB-D1`–`FB-D65` (including mobile `44×44px` tap targets, header switcher wrap, `onSubmit` booking clinician retention, PMDC ClaimSafeTextarea, CSV catalog publish state, and support access UI).
+- **Verified:** `wumi-health` `./scripts/check_ui_rules.sh` **PASS**, `npx supabase db reset` (`0001`–`0347`) **PASS**, targeted pgTAP **5/5 suites, 118/118 tests PASS**; `hospital-web` `npm run lint` **PASS** (`802` PHI-clean files), `npm run test:unit` **241/241 PASS**, `npx next build --webpack` **PASS** (`134/134` pages).
+- **Archived:** `Wumi-Health-Complete-Bundle/final-boss-2026-12-09/`.
+
 ## DONE: Matrix Round 2 Applied & Verified (`wumi-health@362d3f5`, `wumi-platform@aea15a9`, `2026-12-08`)
 - **Applied Cleanly:**
   - `wumi-health` (`a72418d..362d3f5`, 2 commits): renumbered Round 2's `0315`–`0319` to **`0316`–`0320`** (`lab_admin_invites_staff`, `dental_capability`, `service_price_list`, `platform_dental_switch`, `practitioner_resubmit_draft`) to avoid colliding with `0315_adolescent_proxy_intake_confidentiality.sql`, plus `pgTAP: no rate-limited api_ function may be STABLE`.

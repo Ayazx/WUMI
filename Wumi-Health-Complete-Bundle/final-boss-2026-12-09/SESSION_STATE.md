@@ -1,0 +1,14 @@
+# SESSION_STATE: Final Boss multi-facility simulation (8–9 Dec 2026)
+
+Neither repo has an AGENTS.md that defines this file (wumi-platform's AGENTS.md holds only the Next.js block), and MEMORY.md and VERIFIED_FACTS.md do not exist in either repo or in the project files. This file is kept beside the patches, as for the Matrix run.
+
+- **Status:** FB-00 to FB-15 run in live Chrome against a clean local stack (production build on 127.0.0.1:3100, local Supabase, Mailpit). 2,057 audited screenshots, 65 defects (P0 4, P1 21, P2 22, P3 18), all fixed and re-shot; 57 observations open for product. Verdict: GO for the 12 Dec pilot once these fixes are deployed (FINAL_BOSS_SIGN_OFF_REPORT.md).
+- **wumi-platform:** 1 commit `c9bcf22` on base `aea15a9`, branch `final-boss-20261208`. Not pushed. Patch in `patches/wumi-platform/`.
+- **WUMI-V1.01:** 1 commit `45bdc3e` on base `362d3f5` (migrations 20261208000321–347, six updated pgTAP files, new `final_boss_encounter_scope_test.sql`), branch `final-boss-20261208`. Not pushed. Patch in `patches/wumi-v1.01/`; apply with `git am --keep-cr`. The local `supabase/config.toml` port and redirect change is left out on purpose.
+- **Blocker:** GitHub is not connected, so nothing was pushed. Apply the patches and push, or connect GitHub at https://claude.ai/connect-github.
+- **Gates on the final heads:**
+  - hospital-web: `npx tsc --noEmit`, `eslint` (0 problems), token, PHI-log and brand checks pass; `npm run test:unit` 241/241 with `WUMI_MIGRATIONS_DIR` set; `next build --webpack` passes.
+  - pgTAP on a second, clean, seeded Supabase stack: baseline 3,763 pass, 1 fail; with this run's migrations 3,829 pass, the same 1 fail (`family_dependents_and_proxy_care_test` #37, unrelated to this run). Five files need the pgTAP extension created first, as `supabase test db` does. Confirm in CI with `supabase db reset && supabase test db`.
+- **Not deployable as data:** the simulation's accounts, organizations and records live only in the local database. Two disclosed fixtures changed times by SQL (a lab booking moved into the past in FB-04; PAT-HERO's Pearl booking moved to 9 Dec 00:00 in FB-15).
+- **Needs a product decision (from OBSERVATIONS.md):** public certificate verification (O40), FHIR export gaps (O43), lab and pharmacy rail fees never accrued (O45), a frozen-facility banner (O48), clearer race-loser copy (O53), family relationship direction (O50), break-glass under Revoke All (O51), patient search in the launcher (O56), confirm step on staff sign-out of other devices (O57).
+- **Pilot checks before 12 Dec (not done here, read-only on prod):** a live DRAP catalog release; no dev seed accounts; Supabase per-IP auth rate limits; WhatsApp, voice and SMS senders stay off or are verified; the AI scribe stays off until data-processing approval.
