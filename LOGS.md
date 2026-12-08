@@ -6,6 +6,10 @@
 - **Feedback Applied:** Stripped brochure/commercial card layout in favor of a calm, concise, formal executive invitation letter (~175 words) on clean Wumi letterhead (official `wumi-logo-full.png`, subtle `#09181b` + `#c7ff2e` top stripe, emerald `#11623b` subject accent, 3 brief bullet points covering PKR 0 / zero obligation, 3-month phased rollout, and clinical control/privacy, Ignite ELEVATE Letter of Support ask, dual founder signatures, and enclosure).
 - **Verified:** Confirmed `PDF pages: 1` via headless Chrome print-to-PDF and visually inspected rendered PNG (`invite-letter-preview-v4.png`) with balanced whitespace and zero clipping.
 
+## 2026-12-08 — Applied Matrix Round 2 (`wumi-health@362d3f5`, `wumi-platform@aea15a9`)
+- **Applied:** `wumi-health` (`a72418d..362d3f5`, migrations `0316`–`0320` renumbered cleanly above `0315_adolescent_proxy_intake_confidentiality.sql`); `wumi-platform` (`7c92823..aea15a9`, D3/D8/D15/D18/D19/D21/D24/D25/D152–D156 fixes).
+- **Archived:** `Wumi-Health-Complete-Bundle/matrix-sim-round-2-2026-12-08/`.
+
 ## 2026-12-08 — Ported Parallel Audit Fixes onto Matrix Heads (`wumi-health@a72418d`, `wumi-platform@7c92823`)
 - **Backend:** Confirmed `0288` & `0314` cover `0282` & `0281`; ported `20261208000315_adolescent_proxy_intake_confidentiality.sql` + `adolescent_proxy_intake_confidentiality_test.sql`. `supabase db reset` + targeted pgTAP **5/5 suites, 114/114 assertions PASS**.
 - **Web:** Ported `ceaa0f6` (staff invite URL), `92f1461` (`(public)/not-found.tsx`), `226757f` (`proxy_intake_locked` caregiver message), selective `RetryPatientLoad` from `0f9297d`, and narrow-card booking layout. `lint` (766 files), `test:unit` (239/239), `next build --webpack` PASS.

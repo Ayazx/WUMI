@@ -1,5 +1,12 @@
 # SESSION STATE — what's in flight right now
 
+## DONE: Matrix Round 2 Applied & Verified (`wumi-health@362d3f5`, `wumi-platform@aea15a9`, `2026-12-08`)
+- **Applied Cleanly:**
+  - `wumi-health` (`a72418d..362d3f5`, 2 commits): renumbered Round 2's `0315`–`0319` to **`0316`–`0320`** (`lab_admin_invites_staff`, `dental_capability`, `service_price_list`, `platform_dental_switch`, `practitioner_resubmit_draft`) to avoid colliding with `0315_adolescent_proxy_intake_confidentiality.sql`, plus `pgTAP: no rate-limited api_ function may be STABLE`.
+  - `wumi-platform` (`7c92823..aea15a9`, 1 commit): lab & solo-dental staff invites (`D152`), `"dental"` capability switch & sidebar entry (`D25`), Billing → Price list editor `/billing/prices` (`D153`), hospital `"EMER"` emergency visit toggle (`D155`), org form remount (`D3`), styled catalog import input (`D8`), practitioner `/doctors` & `/dentists` `new Date()` fix (`D15`), resubmission draft restoration & replaced doc label (`D18`/`D19`), approval refusal pre-validation (`D21`), sidebar scroll fade (`D24`), and Feature switches copy (`D156`).
+- **Verified:** `wumi-health` `./scripts/check_ui_rules.sh` **PASS**, `npx supabase db reset` (0001–0320) **PASS**, targeted pgTAP **5/5 suites, 61/61 tests PASS**; `hospital-web` `npm run lint` **PASS** (773 PHI-clean files), `npm run test:unit` **239/239 PASS**, `npx next build --webpack` **PASS**.
+- **Archived:** `Wumi-Health-Complete-Bundle/matrix-sim-round-2-2026-12-08/`.
+
 ## DONE: Parallel Audit Fixes Ported Onto Matrix Heads & Fresh Patches Exported (`2026-12-08`, `a72418d` / `7c92823`)
 - **Backend (`wumi-health`, base `0d9b39c` -> `a72418d`):**
   - Confirmed Matrix `0288` (`api_list_facility_clinicians` rate limit) and `0314` (`api_get_my_access_history_unbudgeted` facility attribution) already cover `0282`/`0281` from `Wumi-Adolescent-Confidentiality-Backend.patch` — colliding versions excluded.
