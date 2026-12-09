@@ -1,5 +1,11 @@
 # SESSION STATE — what's in flight right now
 
+## DONE: Speed Pass Applied & Region Matched to Mumbai (`wumi-health-launchpad@5ba4c95`, `wumi-platform@bd3ed9f`, `2026-12-09`)
+- **`wumi-health-launchpad` (`baa7334..5ba4c95`):** Applied `0001-asset-caching.wumi-health-launchpad.patch` (`vercel.json` 1-yr immutable cache for `/assets/*.css|js`, 1-day + 7-day SWR for `/fonts/*`).
+- **`wumi-platform` (`ce33d70..bd3ed9f`):** Applied `0001-region-and-instant-nav.wumi-platform (1).patch` (dropped `src/app/(shell)/loading.tsx` 300ms Suspense floor on staff nav + added `apps/hospital-web/vercel.json` pinned to **`bom1` Mumbai** matching `ap-south-1` Supabase + updated `DEPLOY.md`).
+- **Verified (`hospital-web`):** `npm run lint` **PASS** (801 PHI-clean files, 0 hex/brand violations), `npm run test:unit` **241/241 PASS**, `npx next build --webpack` **PASS**.
+- **Archived:** `Wumi-Health-Complete-Bundle/speed-pass-2026-12-09/VERIFICATION.md`.
+
 ## DONE: Final Boss Fixes Applied & Verified (`wumi-health@f56639b`, `wumi-platform@ce33d70`, `2026-12-09`)
 - **Applied Cleanly (Zero Conflicts):**
   - `wumi-health` (`362d3f5..f56639b`): **27 new migrations (`0321`–`0347`)** + updated pgTAP tests + `final_boss_encounter_scope_test.sql`. Closes 4 P0s (`FB-D35`, `FB-D37`, `FB-D53`, `FB-D54`) and all backend P1–P3s.

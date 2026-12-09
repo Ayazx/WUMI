@@ -10,6 +10,15 @@
 - **Feedback Applied:** Stripped brochure/commercial card layout in favor of a calm, concise, formal executive invitation letter (~175 words) on clean Wumi letterhead (official `wumi-logo-full.png`, subtle `#09181b` + `#c7ff2e` top stripe, emerald `#11623b` subject accent, 3 brief bullet points covering PKR 0 / zero obligation, 3-month phased rollout, and clinical control/privacy, Ignite ELEVATE Letter of Support ask, dual founder signatures, and enclosure).
 - **Verified:** Confirmed `PDF pages: 1` via headless Chrome print-to-PDF and visually inspected rendered PNG (`invite-letter-preview-v4.png`) with balanced whitespace and zero clipping.
 
+## 2026-12-09 — Applied Speed Pass (`wumi-health-launchpad@5ba4c95`, `wumi-platform@bd3ed9f` + `bom1` Region)
+- **`wumi-health-launchpad` (`baa7334..5ba4c95`):** Applied `0001-asset-caching.wumi-health-launchpad.patch` (`vercel.json` 1-yr immutable cache for `/assets/*.css|js`, 1-day + 7-day SWR for `/fonts/*`).
+- **`wumi-platform` (`ce33d70..bd3ed9f`):** Applied `0001-region-and-instant-nav.wumi-platform (1).patch` (deleted `src/app/(shell)/loading.tsx` 300ms Suspense floor + `apps/hospital-web/vercel.json` pinned to **`bom1`** matching `ap-south-1` Supabase + `DEPLOY.md`).
+- **Archived:** `Wumi-Health-Complete-Bundle/speed-pass-2026-12-09/VERIFICATION.md`.
+
+## 2026-12-09 — Cloudflare DNS Update for `wumihealth.com` Email (`secureserver.net`)
+- **Cloudflare (`2aa1906f75c6adef5c24774c6098b438`):** Added `CNAME email -> email.secureserver.net` (unproxied), `MX @ 0 smtp.secureserver.net`, `MX @ 10 mailstore1.secureserver.net`, and `SRV _autodiscover._tcp.wumihealth.com -> 100 1 443 autodiscover.secureserver.net`.
+- **Existing Records Preserved:** Confirmed `secureserver1._domainkey` / `secureserver2._domainkey` CNAMEs and SPF (`v=spf1 include:_spf.google.com include:secureserver.net ~all`) already in place; kept all 5 Google Workspace MX records without deleting and moved priorities to `90`–`99` (`"Disabled Google Workspace MX (kept backup)"`).
+
 ## 2026-12-09 — Applied Final Boss Fixes (`wumi-health@f56639b`, `wumi-platform@ce33d70`)
 - **Applied:** `wumi-health` (`362d3f5..f56639b`, migrations `0321`–`0347` + pgTAP); `wumi-platform` (`aea15a9..ce33d70`, `FB-D1`–`FB-D65`).
 - **Archived:** `Wumi-Health-Complete-Bundle/final-boss-2026-12-09/`.
