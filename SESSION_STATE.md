@@ -1,5 +1,14 @@
 # SESSION STATE — what's in flight right now
 
+## DONE: Audit & Parity Reports Archived + Security/Email Patches Applied (`wumi-platform@e0d1ebc`, `wumi-health-launchpad@05f0db2`, `2026-12-09`)
+- **`wumi-platform` (`f1b50f6..e0d1ebc`):** Applied `0001-Require-staff-to-set-up-an-authenticator-before-usin.patch` (**D22**): redirects active staff without a verified TOTP factor to `/staff/profile` (and `403 mfa_enrollment_required` on API routes), adds `includeSubDomains` to HSTS in `next.config.ts`, and deletes 5 unused Next.js SVGs (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`).
+- **`wumi-health-launchpad` (`5ba4c95..05f0db2`):** Applied `0001-Demo-request-email-escape-visitor-input-fixed-text-r.patch` (**P1-7**): escapes visitor HTML inputs, validates email/lengths, sends fixed-text receipt, and removes email addresses from `submit-demo-request` logs.
+- **Verified:**
+  - `hospital-web`: `npm run lint` **PASS** (801 PHI-clean files, 0 token/brand violations), `npm run test:unit` **241/241 PASS**, `npx next build --webpack` **PASS**.
+  - `wumi-health-launchpad`: `vite build` **PASS**, `tests/marketing-build.test.mjs` **10/10 PASS** (`tests/demo-intake.test.mjs` **0/6** — pre-existing assertions from `baa7334` expect 429/413/email-lowercasing not in the patch).
+- **Archived:** `Wumi-Health-Complete-Bundle/audit-and-parity-2026-12-09/` (`PARITY-REPORT.md`, `AUDIT-REPORT.md`, `AUDIT-REPORT (1).md`).
+- **Pending Push/Deploy:** `git push` both repos (`wumi-platform`, `wumi-health-launchpad`) + root `WUMI`; warn pilot staff without TOTP enrolled before deploying `wumi-platform`; run `supabase functions deploy submit-demo-request --project-ref gqztkqgqqcboykoimwqv`.
+
 ## DONE: Speed Pass Applied & Region Matched to Mumbai (`wumi-health-launchpad@5ba4c95`, `wumi-platform@bd3ed9f`, `2026-12-09`)
 - **`wumi-health-launchpad` (`baa7334..5ba4c95`):** Applied `0001-asset-caching.wumi-health-launchpad.patch` (`vercel.json` 1-yr immutable cache for `/assets/*.css|js`, 1-day + 7-day SWR for `/fonts/*`).
 - **`wumi-platform` (`ce33d70..bd3ed9f`):** Applied `0001-region-and-instant-nav.wumi-platform (1).patch` (dropped `src/app/(shell)/loading.tsx` 300ms Suspense floor on staff nav + added `apps/hospital-web/vercel.json` pinned to **`bom1` Mumbai** matching `ap-south-1` Supabase + updated `DEPLOY.md`).
