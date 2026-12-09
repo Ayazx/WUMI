@@ -10,6 +10,10 @@
 - **Feedback Applied:** Stripped brochure/commercial card layout in favor of a calm, concise, formal executive invitation letter (~175 words) on clean Wumi letterhead (official `wumi-logo-full.png`, subtle `#09181b` + `#c7ff2e` top stripe, emerald `#11623b` subject accent, 3 brief bullet points covering PKR 0 / zero obligation, 3-month phased rollout, and clinical control/privacy, Ignite ELEVATE Letter of Support ask, dual founder signatures, and enclosure).
 - **Verified:** Confirmed `PDF pages: 1` via headless Chrome print-to-PDF and visually inspected rendered PNG (`invite-letter-preview-v4.png`) with balanced whitespace and zero clipping.
 
+## 2026-12-09 — Aurora Workstation Loader & Wumi W Favicon (`wumi-platform@f1b50f6`)
+- Applied `0001-Aurora-workstation-loader-and-Wumi-favicon-for-the-w.patch` to `wumi-platform` (`bd3ed9f..f1b50f6`): rebuilt `WorkstationLoader` as the Aurora screen (`workstation-loader.module.css` + `workstation-loader.tsx`, 150ms fade-in, reduced-motion safe) and replaced `apps/hospital-web/src/app/favicon.ico` with the Wumi W favicon.
+- Verified `npm run lint` (`801` PHI-clean files), `npm run test:unit` (`241/241` PASS), and `npx next build --webpack` PASS. Pushed `wumi-platform` and root `WUMI`.
+
 ## 2026-12-09 — Applied Speed Pass (`wumi-health-launchpad@5ba4c95`, `wumi-platform@bd3ed9f` + `bom1` Region)
 - **`wumi-health-launchpad` (`baa7334..5ba4c95`):** Applied `0001-asset-caching.wumi-health-launchpad.patch` (`vercel.json` 1-yr immutable cache for `/assets/*.css|js`, 1-day + 7-day SWR for `/fonts/*`).
 - **`wumi-platform` (`ce33d70..bd3ed9f`):** Applied `0001-region-and-instant-nav.wumi-platform (1).patch` (deleted `src/app/(shell)/loading.tsx` 300ms Suspense floor + `apps/hospital-web/vercel.json` pinned to **`bom1`** matching `ap-south-1` Supabase + `DEPLOY.md`).
