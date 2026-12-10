@@ -1,7 +1,18 @@
+## 2026-12-10 — Autocomplete Fixes + ICD-10-CM / ICD-11 Diagnosis Picker Applied & Verified (`wumi-health@8ebd230`, `wumi-platform@772254c`)
+- **Skipped:** `0001-Aurora-workstation-loader-and-Wumi-favicon-for-the-w.patch` (already applied at `wumi-platform@f1b50f6`).
+- **`wumi-health` (`f56639b..8ebd230`):** Applied `0001-autocomplete-fixes-20261209.wumi-v1.01.patch` (`0348_code_search_matches_codes.sql` + Dart `add_fact_sheet.dart`) and `0001-icd-10cm-icd-11-codes.wumi-v1.01.patch` renumbered to `0349_icd10cm_icd11_codes.sql`. Verified `./scripts/check_ui_rules.sh` PASS, `npx supabase db reset` (`0001`–`0349`) PASS, and targeted pgTAP **5/5 files, 95/95 tests PASS**.
+- **`wumi-platform` (`e0d1ebc..772254c`):** Applied `0001-autocomplete-fixes-20261209.wumi-platform.patch` and merged `0001-icd-10cm-icd-11-diagnosis-picker.wumi-platform.patch` preserving both open-list dropdown behavior and multi-system ICD-10/ICD-10-CM/ICD-11 picker. Verified `npm run lint` (`805` PHI-clean files), `npm run test:unit` (`245/245` PASS), and `npx next build --webpack` (`134/134` pages) PASS.
+- **Archived:** `Wumi-Health-Complete-Bundle/icd-and-autocomplete-2026-12-10/`.
+- **Pushed & Deployed:** Applied `0348`–`0349` on hosted Supabase (`gqztkqgqqcboykoimwqv`) and pushed `wumi-health@8ebd230`, `wumi-platform@772254c`, and root `WUMI` to `origin/main`.
+
+## 2026-12-10 — Added OpenAI Domain Verification TXT Record (`wumihealth.com`)
+- **Cloudflare (`2aa1906f75c6adef5c24774c6098b438`):** Added `TXT openai-business-claim.www.wumihealth.com` = `openai-business-claim=2vActoAbt0aD6rQ8Ldf9VU2x3Mw97eO3BNQVhEQY7Fs` (record `37406fd42479742a31e045661f47c856`). Verified live on `1.1.1.1` and `8.8.8.8`.
+
 ## 2026-12-09 — Security/Email Patches Applied & Audit/Parity Reports Archived (`wumi-platform@e0d1ebc`, `wumi-health-launchpad@05f0db2`)
 - **`wumi-platform` (`f1b50f6..e0d1ebc`):** Applied `0001-Require-staff-to-set-up-an-authenticator-before-usin.patch` (D22 staff TOTP enrollment gate in `src/middleware.ts` & `src/lib/auth/session.ts`, HSTS `includeSubDomains` in `next.config.ts`, deleted 5 unused Next.js SVGs). Verified `npm run lint` (`801` PHI-clean files), `npm run test:unit` (`241/241` PASS), `npx next build --webpack` PASS.
 - **`wumi-health-launchpad` (`5ba4c95..05f0db2`):** Applied `0001-Demo-request-email-escape-visitor-input-fixed-text-r.patch` (P1-7 `submit-demo-request` HTML escaping, input validation, fixed-text receipt, log scrubbing). Verified `vite build` PASS and `tests/marketing-build.test.mjs` `10/10` PASS (`tests/demo-intake.test.mjs` `0/6` due to pre-existing `baa7334` rate-limit/413/lowercasing assertions).
 - **Archived:** Copied `PARITY-REPORT.md`, `AUDIT-REPORT.md`, and `AUDIT-REPORT (1).md` to `Wumi-Health-Complete-Bundle/audit-and-parity-2026-12-09/`.
+- **Pushed & Deployed:** Pushed `wumi-platform@e0d1ebc`, `wumi-health-launchpad@05f0db2`, and `WUMI@0c18639` to `origin/main`; deployed `submit-demo-request` (`116 kB`) to Supabase production (`gqztkqgqqcboykoimwqv`).
 
 ## 2026-12-08 — Created "The Final Boss" Multi-Facility City-Scale Simulation Spec (`WUMI_FINAL_BOSS_MULTI_FACILITY_SIMULATION_SPEC.md`)
 - **Deliverable:** Authored `WUMI_FINAL_BOSS_MULTI_FACILITY_SIMULATION_SPEC.md` synced to `HEAD` (`wumi-health@362d3f5` with `317` migrations; `wumi-platform@aea15a9` with `116` pages, `15` route handlers, `83` Server Action modules).

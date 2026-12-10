@@ -1,5 +1,19 @@
 # SESSION STATE — what's in flight right now
 
+## DONE: Autocomplete Fixes + ICD-10-CM & ICD-11 Diagnosis Picker Applied & Verified (`wumi-health@8ebd230`, `wumi-platform@772254c`, `2026-12-10`)
+- **`0001-Aurora-workstation-loader-and-Wumi-favicon-for-the-w.patch`:** Already applied at `wumi-platform@f1b50f6` (skipped).
+- **`wumi-health` (`f56639b..8ebd230`, 2 commits):**
+  - `f32ac9f`: Applied `0001-autocomplete-fixes-20261209.wumi-v1.01.patch` — migration **`0348_code_search_matches_codes.sql`** (prefix code search + escaped `%`/`_` in `api_search_codes_unbudgeted`), Flutter `add_fact_sheet.dart` stale-reply guard, and `code_search_matches_codes_test.sql`.
+  - `8ebd230`: Applied `0001-icd-10cm-icd-11-codes.wumi-v1.01.patch` renumbered to **`0349_icd10cm_icd11_codes.sql`** (to avoid `0348` collision): loads ICD-10-CM 2026 (74,719), ICD-11 MMS 2025-01 (17,231), `public.icd_crosswalk` (17,231), `api_search_diagnosis_codes`, `api_add_encounter_diagnosis_coded`, `api_list_encounter_diagnoses` (`system`, `alt_codes`), and `audit_trigger_gate_test.sql`.
+- **`wumi-platform` (`e0d1ebc..772254c`, 2 commits):**
+  - `9e645a7`: Applied `0001-autocomplete-fixes-20261209.wumi-platform.patch` (open diagnosis search list, `section-form.tsx` stale-reply guard, `autocomplete="off"` on clinical/staff/intake forms).
+  - `772254c`: Merged `0001-icd-10cm-icd-11-diagnosis-picker.wumi-platform.patch` on top of `9e645a7`, keeping both the open-list `size` behavior in `consultation-diagnosis.tsx` and the cross-system ICD-10/ICD-10-CM/ICD-11 server search + Enter-to-pick + `diagnosis-codes.mjs` + `diagnosis-picker.spec.ts` + updated `next-wave.spec.ts`.
+- **Verified:**
+  - `wumi-health`: `./scripts/check_ui_rules.sh` **PASS**, `npx supabase db reset` (`0001`–`0349` + seeds) **PASS**, targeted pgTAP (`code_search_matches_codes_test`, `terminology_test`, `asserter_integrity_test`, `terminology_seed_test`, `audit_trigger_gate_test`) **5/5 files, 95/95 tests PASS**.
+  - `hospital-web`: `npm run lint` **PASS** (805 PHI-clean files, 0 token/brand violations), `npm run test:unit` **245/245 PASS**, `npx next build --webpack` **PASS** (`134/134` pages).
+- **Archived:** `Wumi-Health-Complete-Bundle/icd-and-autocomplete-2026-12-10/` (`README-APPLY (2).md`, `README-APPLY (3).md`).
+- **Pushed & Deployed:** Applied migrations `0348`–`0349` to hosted Supabase (`gqztkqgqqcboykoimwqv`), and pushed `wumi-health` (`8ebd230`), `wumi-platform` (`772254c`), and root `WUMI` to `origin/main`.
+
 ## DONE: Audit & Parity Reports Archived + Security/Email Patches Applied (`wumi-platform@e0d1ebc`, `wumi-health-launchpad@05f0db2`, `2026-12-09`)
 - **`wumi-platform` (`f1b50f6..e0d1ebc`):** Applied `0001-Require-staff-to-set-up-an-authenticator-before-usin.patch` (**D22**): redirects active staff without a verified TOTP factor to `/staff/profile` (and `403 mfa_enrollment_required` on API routes), adds `includeSubDomains` to HSTS in `next.config.ts`, and deletes 5 unused Next.js SVGs (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`).
 - **`wumi-health-launchpad` (`5ba4c95..05f0db2`):** Applied `0001-Demo-request-email-escape-visitor-input-fixed-text-r.patch` (**P1-7**): escapes visitor HTML inputs, validates email/lengths, sends fixed-text receipt, and removes email addresses from `submit-demo-request` logs.
@@ -7,7 +21,8 @@
   - `hospital-web`: `npm run lint` **PASS** (801 PHI-clean files, 0 token/brand violations), `npm run test:unit` **241/241 PASS**, `npx next build --webpack` **PASS**.
   - `wumi-health-launchpad`: `vite build` **PASS**, `tests/marketing-build.test.mjs` **10/10 PASS** (`tests/demo-intake.test.mjs` **0/6** — pre-existing assertions from `baa7334` expect 429/413/email-lowercasing not in the patch).
 - **Archived:** `Wumi-Health-Complete-Bundle/audit-and-parity-2026-12-09/` (`PARITY-REPORT.md`, `AUDIT-REPORT.md`, `AUDIT-REPORT (1).md`).
-- **Pending Push/Deploy:** `git push` both repos (`wumi-platform`, `wumi-health-launchpad`) + root `WUMI`; warn pilot staff without TOTP enrolled before deploying `wumi-platform`; run `supabase functions deploy submit-demo-request --project-ref gqztkqgqqcboykoimwqv`.
+- **Pushed & Deployed:** Pushed `wumi-platform` (`e0d1ebc`), `wumi-health-launchpad` (`05f0db2`), and root `WUMI` (`0c18639`) to `origin/main`; deployed `submit-demo-request` Edge Function (`116 kB`) to production (`gqztkqgqqcboykoimwqv`).
+- **Pending:** Warn pilot staff without TOTP enrolled that their next click in `app.wumihealth.com` will route them to `/staff/profile`.
 
 ## DONE: Speed Pass Applied & Region Matched to Mumbai (`wumi-health-launchpad@5ba4c95`, `wumi-platform@bd3ed9f`, `2026-12-09`)
 - **`wumi-health-launchpad` (`baa7334..5ba4c95`):** Applied `0001-asset-caching.wumi-health-launchpad.patch` (`vercel.json` 1-yr immutable cache for `/assets/*.css|js`, 1-day + 7-day SWR for `/fonts/*`).
