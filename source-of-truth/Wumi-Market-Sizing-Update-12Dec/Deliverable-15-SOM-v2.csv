@@ -1,0 +1,51 @@
+Line,Market,Scenario,ACV USD/yr (ILLUSTRATIVE ASSUMPTION),Annual churn after year 1 (ASSUMPTION),Churn in a customer's first year (ASSUMPTION),New Y1,New Y2,New Y3,New Y4,New Y5,Active Y1,Active Y2,Active Y3,Active Y4,Active Y5,ARR Y1,ARR Y2,ARR Y3,ARR Y4,ARR Y5,Price benchmark (evidence for the assumption),Benchmark URL
+PK clinics (N02),Pakistan,Conservative,150,0.2,0.39,30,100,200,350,500,30,118.3,275.64,532.512,859.5096,4500,17745,41346,79876.8,128926.44,"xMed Basic+ Rs 7,500/mo (~$326/yr; billing unit not stated on page)",https://xmed.pk/pricing.html
+PK clinics (N02),Pakistan,Base,250,0.15,0.3,60,200,450,800,1200,60,242,625.7,1264.345,2154.69325,15000,60500,156425,316086.25,538673.3125,"xMed Basic+ Rs 7,500/mo (~$326/yr; billing unit not stated on page)",https://xmed.pk/pricing.html
+PK clinics (N02),Pakistan,Upside,400,0.1,0.1,100,400,900,1600,2500,100,490,1341,2806.9,5026.21,40000,196000,536400,1122760,2010484,"xMed Basic+ Rs 7,500/mo (~$326/yr; billing unit not stated on page)",https://xmed.pk/pricing.html
+PK dental (N03),Pakistan,Conservative,150,0.2,0.39,5,15,30,50,70,5,18.05,41.59,77.572,122.5576,750,2707.5,6238.5,11635.8,18383.64,No Pakistan dental PMS price found; Open Dental outside-US $89/location/mo,https://opendental.com/site/fees.html
+PK dental (N03),Pakistan,Base,250,0.15,0.3,10,40,90,150,220,10,47,123.95,241.8575,403.078875,2500,11750,30987.5,60464.375,100769.71875,No Pakistan dental PMS price found; Open Dental outside-US $89/location/mo,https://opendental.com/site/fees.html
+PK dental (N03),Pakistan,Upside,400,0.1,0.1,20,80,180,300,450,20,98,268.2,541.38,937.242,8000,39200,107280,216552,374896.8,No Pakistan dental PMS price found; Open Dental outside-US $89/location/mo,https://opendental.com/site/fees.html
+PK labs (N04),Pakistan,Conservative,600,0.2,0.39,3,8,15,25,35,3,9.83,21.344,39.2252,61.63016,1800,5898,12806.4,23535.12,36978.096,No Pakistan LIS price found; CrelioHealth US LIS Smart $600/mo,https://creliohealth.com/pricing/
+PK labs (N04),Pakistan,Base,900,0.15,0.3,5,20,45,80,120,5,23.5,61.975,125.92875,215.0394375,4500,21150,55777.5,113335.875,193535.49375,No Pakistan LIS price found; CrelioHealth US LIS Smart $600/mo,https://creliohealth.com/pricing/
+PK labs (N04),Pakistan,Upside,1500,0.1,0.1,10,40,90,160,240,10,49,134.1,280.69,492.621,15000,73500,201150,421035,738931.5,No Pakistan LIS price found; CrelioHealth US LIS Smart $600/mo,https://creliohealth.com/pricing/
+PK pharmacies (N05),Pakistan,Conservative,60,0.25,0.39,10,40,100,180,250,10,46.1,128.975,262.73125,421.8484375,600,2766,7738.5,15763.875,25310.90625,"xMed pharmacy add-on Rs 1,000/mo (~$43/yr)",https://xmed.pk/pricing.html
+PK pharmacies (N05),Pakistan,Base,100,0.18,0.3,20,100,250,450,700,20,114,331.48,691.8136,1213.287152,2000,11400,33148,69181.36,121328.7152,"xMed pharmacy add-on Rs 1,000/mo (~$43/yr)",https://xmed.pk/pricing.html
+PK pharmacies (N05),Pakistan,Upside,180,0.12,0.12,50,250,600,1000,1500,50,294,858.72,1755.6736,3044.992768,9000,52920,154569.6,316021.248,548098.69824,"xMed pharmacy add-on Rs 1,000/mo (~$43/yr)",https://xmed.pk/pricing.html
+"PK hospitals (N01, public + private)",Pakistan,Conservative,3000,0.1,0.1,1,1,2,3,4,1,1.9,3.71,6.339,9.7051,3000,5700,11130,19017,29115.3,"Healthray hospital basic INR 54,000/yr (~$575); public hospitals buy by tender (longer cycle)",https://healthray.com/pricing/
+"PK hospitals (N01, public + private)",Pakistan,Base,6000,0.08,0.08,1,3,6,10,15,1,3.92,9.6064,18.837888,32.33085696,6000,23520,57638.4,113027.328,193985.14176,"Healthray hospital basic INR 54,000/yr (~$575); public hospitals buy by tender (longer cycle)",https://healthray.com/pricing/
+"PK hospitals (N01, public + private)",Pakistan,Upside,12000,0.05,0.05,2,6,12,20,30,2,7.9,19.505,38.52975,66.6032625,24000,94800,234060,462357,799239.15,"Healthray hospital basic INR 54,000/yr (~$575); public hospitals buy by tender (longer cycle)",https://healthray.com/pricing/
+GCC clinics (N02),GCC,Conservative,1000,0.15,0.39,0,0,0,10,30,0,0,0,10,36.1,0,0,0,10000,36100,Clinicea $59-89 per practitioner/mo,https://clinicea.com/pricing
+GCC clinics (N02),GCC,Base,1500,0.12,0.3,0,0,20,60,120,0,0,20,74,174.32,0,0,30000,111000,261480,Clinicea $59-89 per practitioner/mo,https://clinicea.com/pricing
+GCC clinics (N02),GCC,Upside,2400,0.08,0.08,0,10,50,150,300,0,10,59.2,204.464,488.10688,0,24000,142080,490713.6,1171456.512,Clinicea $59-89 per practitioner/mo,https://clinicea.com/pricing
+GCC labs (N04),GCC,Conservative,8000,0.15,0.39,0,0,0,2,5,0,0,0,2,6.22,0,0,0,16000,49760,"CrelioHealth UAE Standard $900/mo, Advanced $1,800/mo",https://creliohealth.com/ae/lab-software/lims-pricing/
+GCC labs (N04),GCC,Base,10800,0.12,0.3,0,0,3,8,15,0,0,3,10.1,22.448,0,0,32400,109080,242438.4,"CrelioHealth UAE Standard $900/mo, Advanced $1,800/mo",https://creliohealth.com/ae/lab-software/lims-pricing/
+GCC labs (N04),GCC,Upside,16000,0.08,0.08,0,2,6,15,30,0,2,7.84,22.2128,50.435776,0,32000,125440,355404.8,806972.416,"CrelioHealth UAE Standard $900/mo, Advanced $1,800/mo",https://creliohealth.com/ae/lab-software/lims-pricing/
+US clinics (N02),US,Conservative,1800,0.2,0.39,0,0,10,40,100,0,0,10,46.1,129.28,0,0,18000,82980,232704,Tebra $349 (low volume) to $599-799 per provider/mo; Cliniko $95/practice/mo (2-5 practitioners),https://www.tebra.com/pricing/overview
+US clinics (N02),US,Base,3000,0.15,0.3,0,20,80,200,400,0,20,94,267.9,597.715,0,60000,282000,803700,1793145,Tebra $349 (low volume) to $599-799 per provider/mo; Cliniko $95/practice/mo (2-5 practitioners),https://www.tebra.com/pricing/overview
+US clinics (N02),US,Upside,4800,0.1,0.1,0,50,200,500,1000,0,50,245,720.5,1648.45,0,240000,1176000,3458400,7912560,Tebra $349 (low volume) to $599-799 per provider/mo; Cliniko $95/practice/mo (2-5 practitioners),https://www.tebra.com/pricing/overview
+US dental (N03),US,Conservative,1000,0.2,0.39,0,0,2,10,25,0,0,2,11.22,32.076,0,0,2000,11220,32076,Open Dental $149-199/location/mo,https://opendental.com/site/fees.html
+US dental (N03),US,Base,1500,0.15,0.3,0,5,20,50,100,0,5,23.5,66.975,149.42875,0,7500,35250,100462.5,224143.125,Open Dental $149-199/location/mo,https://opendental.com/site/fees.html
+US dental (N03),US,Upside,2400,0.1,0.1,0,10,50,120,250,0,10,59,173.1,405.79,0,24000,141600,415440,973896,Open Dental $149-199/location/mo,https://opendental.com/site/fees.html
+US labs (N04),US,Conservative,4000,0.2,0.39,0,0,1,3,6,0,0,1,3.61,8.318,0,0,4000,14440,33272,"CrelioHealth US LIS Smart $600/mo, Optimized $1,400/mo",https://creliohealth.com/pricing/
+US labs (N04),US,Base,6000,0.15,0.3,0,2,5,10,20,0,2,6.4,14.69,30.9865,0,12000,38400,88140,185919,"CrelioHealth US LIS Smart $600/mo, Optimized $1,400/mo",https://creliohealth.com/pricing/
+US labs (N04),US,Upside,9600,0.1,0.1,0,4,10,25,50,0,4,13.6,37.24,83.516,0,38400,130560,357504,801753.6,"CrelioHealth US LIS Smart $600/mo, Optimized $1,400/mo",https://creliohealth.com/pricing/
+TOTAL Conservative,,,,,,,,,,,,,,,,10650,34816.5,103259.4,284468.595,622626.38225,,
+TOTAL Base,,,,,,,,,,,,,,,,30000,207820,752026.4,1884477.688,3855417.90696,,
+TOTAL Upside,,,,,,,,,,,,,,,,96000,814820,2949139.6,7616187.648,16138288.67624,,
+of which US - Conservative,,,,,,,,,,,,,,,,0,0,24000,108640,298052,,
+of which US - Base,,,,,,,,,,,,,,,,0,79500,355650,992302.5,2203207.125,,
+of which US - Upside,,,,,,,,,,,,,,,,0,302400,1448160,4231344,9688209.6,,
+of which Pakistan - Conservative,,,,,,,,,,,,,,,,10650,34816.5,79259.4,149828.595,238714.38225,,
+of which Pakistan - Base,,,,,,,,,,,,,,,,30000,128320,333976.4,672095.188,1148292.38196,,
+of which Pakistan - Upside,,,,,,,,,,,,,,,,96000,456420,1233459.6,2538725.248,4471650.14824,,
+Capacity check (base): total new logos Y5,,,,,2910,,,,,,,,,,,,,,,,,
+Go-lives per implementer per year (ASSUMPTION),,,,,250,,,,,,,,,,,,,,,,,
+Implied implementation FTE in Y5,,,,,11.64,,,,,,,,,,,,,,,,,
+Base SOM Y5 / Full-vision SAM,,,,,0.000105002083945147,,,,,,,,,,,,,,,,,
+Base SOM Y5 Pakistan / Current-product SAM Pakistan,,,,,0.0244779322670378,,,,,,,,,,,,,,,,,
+Base SOM Y5 US / Current-product SAM US,,,,,0.000155604152496478,,,,,,,,,,,,,,,,,
+Model: active(t) = [active(t-1) - new(t-1)] x (1 - churn) + new(t-1) x (1 - first-year churn) + new(t). ARR = active x ACV. Year 1 = calendar 2027.,,,,,,,,,,,,,,,,,,,,,,
+"First-year churn reflects SMB benchmark CRV-CHURN (~39%/yr at $500-5,000 ACV): base 30%, conservative 39%, upside = normal churn. Hospitals keep 8% (base) with no first-year step because of switching cost.",,,,,,,,,,,,,,,,,,,,,,
+"Entry: GCC year 3 base (4 conservative, 2 upside) - needs licensing, Arabic, in-country hosting. US year 2 base (3 conservative, 2 upside) - needs HIPAA BAAs, US hosting, e-prescribing/claims connections, US sales team. Sales cost (CAC) is NOT modelled.",,,,,,,,,,,,,,,,,,,,,,
+"Products not yet built may be added as lines only from the year they ship on the roadmap (owner rule, 12 Dec 2026). Public-sector lines need tender-length sales cycles.",,,,,,,,,,,,,,,,,,,,,,
+"All ACVs, churn and new-customer counts are ILLUSTRATIVE ASSUMPTIONS, never added to TAM or SAM. SOM (v1) sheet kept unchanged for audit.",,,,,,,,,,,,,,,,,,,,,,

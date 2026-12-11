@@ -1,0 +1,8 @@
+Name,Value,Source / status,What it is
+PK_CARD_LO,0.05,ASSUMPTION bounded by SBP-APSR-FY26 and IPA-CASH,Share of Pakistan OOP health spend paid by card - low
+PK_CARD_BASE,0.075,ASSUMPTION bounded by SBP-APSR-FY26 and IPA-CASH,base
+PK_CARD_HI,0.1,ASSUMPTION bounded by SBP-APSR-FY26 and IPA-CASH,high
+PK_POS_CARD_PKR,3100000000000,SBP-APSR-FY26,"All POS card payments in Pakistan FY26, PKR (whole economy)"
+DRAP_RET_DISC,0.15,DRAP-DPP-2018,Retailer discount = 15% of MRP (pharmacy buys at MRP x 85%)
+US_OOP_CMS,556600000000,CMS-NHE,US out-of-pocket 2024 (cross-check of WHO GHED value)
+CHURN_SMB_BENCH,0.39,CRV-CHURN,"Annual SMB logo churn benchmark ($500-5,000 ACV)"

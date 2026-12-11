@@ -1,0 +1,89 @@
+WUMI MARKET SIZING REASSESSMENT — SOURCE MANIFEST
+Destination Folder: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack
+Total Required Files: 12
+Excluded Older Appendix: /Users/mac/Downloads/Wumi-Market-Sizing-Appendix-Full-Breakdown.docx
+================================================================================
+
+1. Filename: Wumi-Mature-Vision-TAM-SAM-SOM.xlsx
+   Original Source Path: /Users/mac/Founder-OS/WUMI/source-of-truth/final-market-analysis/Wumi-Mature-Vision-TAM-SAM-SOM.xlsx
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/Wumi-Mature-Vision-TAM-SAM-SOM.xlsx
+   File Size: 73310 bytes
+   SHA-256 Hash: d34336e0dd0070bf285b991695250783ba9680cdf0a7ffaa7334ffa1ec31c9b4
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+2. Filename: Wumi-Geographic-Market-Bridge.csv
+   Original Source Path: /Users/mac/Founder-OS/WUMI/source-of-truth/final-market-analysis/Wumi-Geographic-Market-Bridge.csv
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/Wumi-Geographic-Market-Bridge.csv
+   File Size: 36113 bytes
+   SHA-256 Hash: 77dd95412512322480ac24e417c1ee59f174b6d5a080bc279a67812a45d66eb8
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+3. Filename: Wumi-Mature-Vision-TAM-SAM-SOM-Report.md
+   Original Source Path: /Users/mac/Founder-OS/WUMI/source-of-truth/final-market-analysis/Wumi-Mature-Vision-TAM-SAM-SOM-Report.md
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/Wumi-Mature-Vision-TAM-SAM-SOM-Report.md
+   File Size: 21803 bytes
+   SHA-256 Hash: 186ce7070ec43810fa39f9481f7e1936a2ae37ec4b1bdd49031b2b9177244c25
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+4. Filename: Wumi-43-Revenue-Streams-Global-Market.csv
+   Original Source Path: /Users/mac/Founder-OS/WUMI/source-of-truth/final-market-analysis/Wumi-43-Revenue-Streams-Global-Market.csv
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/Wumi-43-Revenue-Streams-Global-Market.csv
+   File Size: 14545 bytes
+   SHA-256 Hash: 4d325256ef0d2aa5416cd2df3920cc3c4bd00ab52263543185365e73f3bf23bd
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+5. Filename: competitor-prices-full.xlsx
+   Original Source Path: /Users/mac/Downloads/market-repricing-files/competitor-prices-full.xlsx
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/competitor-prices-full.xlsx
+   File Size: 26515 bytes
+   SHA-256 Hash: ff7309727433525cedb96c7d24398d596ba6b8057a175d3a7f1381ac2b5a63b8
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+6. Filename: market-impact-full.xlsx
+   Original Source Path: /Users/mac/Downloads/market-repricing-files/market-impact-full.xlsx
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/market-impact-full.xlsx
+   File Size: 31196 bytes
+   SHA-256 Hash: 3ff9d3d8da871df8a906e5b4071503c9d267650b3b5e4d466a5ed93943751229
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+7. Filename: reprice_full.py
+   Original Source Path: /Users/mac/Downloads/market-repricing-files/reprice_full.py
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/reprice_full.py
+   File Size: 32785 bytes
+   SHA-256 Hash: 8ab58cd0bef07a6b1830417944a67fac154b632a550cb2b5705673005e799cd3
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+8. Filename: reprice.py
+   Original Source Path: /Users/mac/Downloads/market-repricing-files/reprice.py
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/reprice.py
+   File Size: 10148 bytes
+   SHA-256 Hash: 57b3d2d37ae12d13b2e7d812dd07a93ec365ffb56452d7afdc1cbe083de3a26b
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+9. Filename: competitor-pricing-redo.csv
+   Original Source Path: /Users/mac/Downloads/competitor-pricing-redo.csv
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/competitor-pricing-redo.csv
+   File Size: 7124 bytes
+   SHA-256 Hash: 456161ec12ec63b49eb7d01434bcd254132625034142f8f8c0cfbe574a34327c
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+10. Filename: price-research-findings.md
+   Original Source Path: /Users/mac/Downloads/price-research-findings.md
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/price-research-findings.md
+   File Size: 6313 bytes
+   SHA-256 Hash: dedeb5859e3e53fd57515ce8cc3647baf8cf92cc9beae9d6ba57f2fc93580efb
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+11. Filename: price-research-prompt.md
+   Original Source Path: /Users/mac/Downloads/price-research-prompt.md
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/price-research-prompt.md
+   File Size: 3701 bytes
+   SHA-256 Hash: 3fdc4bcbfb66a0ffe1da401bf419d20d9b8a771c483831c2d9d6073595edca32
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)
+
+12. Filename: Wumi-Market-Sizing-Appendix-Full-Breakdown (1).docx
+   Original Source Path: /Users/mac/Downloads/Wumi-Market-Sizing-Appendix-Full-Breakdown (1).docx
+   Destination Path: /Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/Wumi-Market-Sizing-Appendix-Full-Breakdown (1).docx
+   File Size: 57619 bytes
+   SHA-256 Hash: 0ba12fdc9f6b16d6b257b3e2de0e97837f11dbeb7a5386d094c0d16e5e9a7390
+   Verification Status: VERIFIED (byte-for-byte & SHA-256 identical)

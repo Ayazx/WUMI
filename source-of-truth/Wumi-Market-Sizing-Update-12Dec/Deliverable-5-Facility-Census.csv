@@ -1,0 +1,44 @@
+Region,ISO3,Facility type / counting unit,Count,Public / private,Source ID,Reference year,Definition,Official or estimated,Adjustment,Confidence,Duplication note
+United States,USA,Hospitals (all),6100,Mixed,AHA,2024,AHA-registered hospitals,Official (association census),none,High,"Contains community 5,121 and federal 210"
+United States,USA,Hospitals - investor-owned community,1224,Private,AHA,2024,"Community hospitals, for-profit",Official,none,High,"Subset of 6,100"
+United States,USA,Hospitals - NFP community,2984,Private non-profit,AHA,2024,,Official,none,High,Subset
+United States,USA,Hospitals - state/local government community,913,Public,AHA,2024,,Official,none,High,Subset
+United States,USA,Offices of physicians (employer establishments),218066,Private,CBP-PRIOR,2023,"Establishments, not practices or physicians",Official [not re-read],none,Unverified,Excludes hospital-owned practices counted within hospitals
+United States,USA,Dental offices,135665,Private,CBP-PRIOR,2023,Employer establishments,Official [not re-read],none,Unverified,
+United States,USA,Pharmacies & drug stores,41792,Private,CBP-PRIOR,2023,Employer establishments,Official [not re-read],none,Unverified,Excludes hospital pharmacies
+United States,USA,Medical laboratories,16635,Private,CBP-PRIOR,2023,Employer establishments,Official [not re-read],none,Unverified,Excludes hospital labs
+United Kingdom,GBR,GP practices (England),6229,Public contract,RCGP,Jul 2025,"Open active practices, England only",Official data reported by RCGP,none,Medium,GP clinical systems are procured centrally by NHS England (price not public)
+United Kingdom,GBR,Community pharmacies (England),10388,Private,NHSBSA-PRIOR,Mar 2026,England only,Official [not re-read],none,Unverified,
+Pakistan,PAK,Public hospitals,1696,Public,PES-2025,2024 (P),Public-sector hospitals,Official,none,High,
+Pakistan,PAK,Basic Health Units,5434,Public,PES-2025,2024 (P),Public primary care units,Official,none,High,"Overlaps WHO public PHC 5,941"
+Pakistan,PAK,PHC clinics and centres - private,73650,Private,WHO-EMRO-PK,not stated,Private clinics,Estimated (WHO profile citing secondary source),none,Medium,Includes single-doctor clinics
+Pakistan,PAK,PHC clinics and centres - public,5941,Public,WHO-EMRO-PK,not stated,,Estimated,none,Medium,Overlaps BHUs
+Pakistan,PAK,Pharmacies - private,40000,Private,WHO-EMRO-PK,not stated,Pharmacies/medical stores,Estimated,none,Medium,
+Pakistan,PAK,Pharmacies - public,15000,Public,WHO-EMRO-PK,not stated,Dispensing points in public facilities,Estimated,none,Medium,Likely inside public facilities - not separate buyers
+Pakistan,PAK,Diagnostic facilities - private,2400,Private,WHO-EMRO-PK,not stated,Labs and imaging,Estimated,none,Medium,Includes imaging; collection centres unclear
+Pakistan,PAK,Diagnostic facilities - public,1600,Public,WHO-EMRO-PK,not stated,,Estimated,none,Medium,
+Pakistan,PAK,HCE registrations - KP HCC (Apr 2022-Apr 2025),19612,Mixed,KPHCC-NEWS,2022-2025,"Registrations (flow), mixed types",Official (regulator via press),none,Medium,"Original model used 23,067 for KP - not reproduced"
+Pakistan,PAK,HCE registration forms - Sindh HCC,13441,Mixed,SHCC-DAWN,2025,"1,639 public + 11,802 private forms",Official (regulator via press),none,Medium,"Original used 14,043"
+Pakistan,PAK,HCEs - Islamabad,2444,Mixed,ICT-DAWN,2025,Islamabad HCEs,Official via press,none,Medium,Matches original
+Pakistan,PAK,HCE registrations - Punjab HCC (original model),70787,Mixed,ORIG-XLSX,unknown,Carried from original workbook,Unverified,none,Unverified,Could not confirm from PHC dashboard
+Saudi Arabia,SAU,Hospitals (all),499,Mixed,GASTAT-2023,2023,All hospitals,Official,none,High,No public/private split read
+Saudi Arabia,SAU,Pharmacies (original model),10819,Mixed,ORIG-XLSX,unknown,Carried from original workbook (GASTAT),Unverified,none,Unverified,
+UAE,ARE,Hospitals - Dubai,55,Mixed,DUBAI-MO,2025,DHA-licensed,Official,none,High,Dubai only
+UAE,ARE,General medical clinics - Dubai,126,Mixed,DUBAI-MO,2025,,Official,none,High,Dubai only
+UAE,ARE,Specialised clinics - Dubai,68,Mixed,DUBAI-MO,2025,,Official,none,High,Dubai only
+UAE,ARE,General dental clinics - Dubai,70,Mixed,DUBAI-MO,2025,,Official,none,High,Dubai only
+Oman,OMN,Hospitals (all),91,Mixed,OMAN-MOH,2024,,Official,none,High,98 in 2025 (Times of Oman)
+Oman,OMN,Private hospitals,35,Private,OMAN-MOH,2024,,Official,none,High,Subset
+Oman,OMN,Private clinics,1552,Private,OMAN-MOH,2024,,Official,none,High,
+Oman,OMN,Private pharmacies,975,Private,OMAN-MOH,2024,,Official,none,High,
+Kuwait,KWT,Government hospitals,28,Public,KWT-ITA,not stated,General and specialised,Official-sourced guide,none,Medium,
+Kuwait,KWT,Private hospitals,16,Private,KWT-ITA,not stated,,Official-sourced guide,none,Medium,
+Qatar,QAT,Dental centres (original model),99,Mixed,ORIG-XLSX,2024,Carried from original workbook,Unverified,none,Unverified,Open-data page did not render counts
+Bahrain,BHR,No usable facility count accessed,,-,-,-,GDN '61 facilities' type unclear,-,-,-,
+India,IND,Government hospitals,36626,Public,IND-LS,NHP 2023,,Official,none,High,
+India,IND,PM-JAY empanelled private hospitals,12625,Private,IND-LS,2024,Subset of private hospitals,Official,none,High,Lower bound of private hospitals
+India,IND,ABDM verified facilities (all types),578000,Mixed,IND-PIB,Sep 2026,"Registry, mixed types",Official registry,none,Medium,Overlaps the two rows above
+China,CHN,Hospitals,38160,Mixed (~90% private),CHN-YICAI,2025,,Official via press,none,Medium,
+China,CHN,Healthcare institutions (all),1100000,Mixed,CHN-NHC,2025,'more than 1.1 million',Official,rounded,Medium,Includes hospitals and village clinics
+EU-27,EU,"Hospitals (partial OECD subtotal, original model)",12426,Mixed,ORIG-XLSX,2024,Incomplete country coverage,Unverified (Eurostat unreachable here),none,Unverified,Not usable as a full EU count
+Other APAC / Other MENA / Africa / Latin America / Other,-,No country census accessed in this run,,-,-,-,-,-,-,-,Top-down allocation by health spend used instead

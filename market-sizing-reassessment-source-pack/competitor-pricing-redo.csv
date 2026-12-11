@@ -1,0 +1,37 @@
+stream_id,stream,current_offer,market,competitor,plan,price_as_stated,unit,low,base,high,setup_fee,source_url,status
+S03,Ambulatory EHR,yes,US,Tebra,Practice Essentials (physician),$599/mo standard; from $349 low volume,per provider per month,349,474,599,not stated,https://www.tebra.com/pricing/overview,found
+S03,Ambulatory EHR,yes,US,Tebra,Practice Essentials (non-physician),$399/mo standard; from $199,per provider per month,199,299,399,not stated,https://www.tebra.com/pricing/overview,found
+S03,Ambulatory EHR,yes,GCC,Clinicea,Starter/PRO/Enterprise,$59 / $69 / $89,per practitioner per month,59,69,89,not stated,https://clinicea.com/pricing,found (vendor site; GCC customers not confirmed)
+S03,Ambulatory EHR,yes,UK,no vendor price found,,,,,,,,,no price found
+S03,Ambulatory EHR,yes,EU (DE),tomedo,Miete 1 Behandler,from EUR 89.80 (excl. VAT),per month,89.80,169.55,249.30,not stated,https://pabau.com/de/blog/medxsmart-preise/,found (secondhand, Pabau-cited)
+S03,Ambulatory EHR,yes,EU (DE),MEDICAL OFFICE,Light / Professional,EUR 59 / 109 (excl. VAT),per month,59,84,109,not stated,https://pabau.com/de/blog/indamed-preise/,found (secondhand)
+S03,Ambulatory EHR,yes,EU (DE),ETERNO Cloud,Teilzeit / Vollzeit,EUR 159 / 299 per doctor,per doctor per month,159,229,299,EUR 7,500 with migration,https://hackceleration.com/de/labs/vergleich/praxissoftware-hausarzt,found (secondhand)
+S04,Practice management and booking,yes,US,Tebra,Practice Automation (physician),$799/mo standard; from $399,per provider per month,399,599,799,not stated,https://www.tebra.com/pricing/overview,found
+S04,Practice management and booking,yes,EU (DE),Doctolib Praxis,Praxismanagement,EUR 339 per doctor (EUR 499 all-in-one),per doctor per month,339,419,499,EUR 399 install,https://hackceleration.com/de/labs/vergleich/praxissoftware-hausarzt,found (secondhand)
+S04,Practice management and booking,yes,UK,no vendor price found,,,,,,,,,no price found
+S04,Practice management and booking,yes,GCC,no verified vendor price found,,,,,,,,,no price found
+S05,Dental practice software,yes,US,Open Dental,Software License and Support,$199 first 12 mo, $149 after,per location per month,149,174,199,none beyond first month,https://www.opendental.com/site/fees.html,found
+S05,Dental practice software,yes,UK,Dentally,Starter / Essentials / Pro,GBP 134-618 / 238-778 / 346-1,021 (excl. VAT; scaled by surgeries),per month,134,238,346,not stated,https://www.dentally.com/en-gb/pricing,found (low and high are Starter and Pro at the lowest slider step)
+S05,Dental practice software,yes,UK,Whito (secondary),Dentally Starter-Pro; Bridge-IT cloud,GBP 125-320 per surgery; GBP 40-80 cloud,per surgery per month,40,125,320,not stated,https://whito.co.uk/dentists/best-software-for-uk-dentists/,found (secondary; figures differ from vendor page)
+S05,Dental practice software,yes,GCC,no verified vendor price found,,,,,,,,,no price found (Healcon $4 listing excluded as low quality)
+S06,Independent clinical LIS,yes,US,CrelioHealth,Smart to Pro,$600 / $1,400 / $2,750 per month,per lab per month,600,1400,2750,$0 / $7,500 / $12,000 onboarding,https://creliohealth.com/pricing/,found
+S06,Independent clinical LIS,yes,GCC (UAE),CrelioHealth,Standard / Advanced,$900 / $1,800 per month,per month,900,1350,1800,$3,000 / $5,000 onboarding,https://creliohealth.com/ae/lab-software/lims-pricing/,found (page date unknown)
+S06,Independent clinical LIS,yes,UK,CrelioHealth,Standard / Advanced / Premium,GBP 750 / 1,200 / 1,500 per month,per month (UK),750,1125,1500,GBP 2,000 / 3,500 / 5,000 onboarding,https://creliohealth.com/uk/lab-software/lims-pricing/,found
+S07,Pharmacy systems,yes,US,PrimeRx (via Fit Small Business),Pharmacy management,about $150/mo ("call for quote"),per month,150,150,150,processing varies,https://fitsmallbusiness.com/best-pharmacy-pos-system/,found (2023 article; may be stale)
+S07,Pharmacy systems,yes,US,BestRx,POS plus RX,$300/mo ($90 POS + $210 RX),per month,300,300,300,$6,000-7,000,https://fitsmallbusiness.com/best-pharmacy-pos-system/,found (2023 article; may be stale)
+S07,Pharmacy systems,yes,US,PioneerRx,Pharmacy POS,call for quote,,,,,,https://fitsmallbusiness.com/best-pharmacy-pos-system/,no price found
+S07,Pharmacy systems,yes,UK,Cegedim Rx,Core / Advanced / Ultimate,GBP 350 / 400 / 475 per pharmacy,per pharmacy per month,350,400,475,not stated,https://cegedimrx.co.uk/pharmacy-management-system-pricing,found
+S07,Pharmacy systems,yes,GCC,no verified vendor price found,,,,,,,,,no price found
+S01,Hospital HIS core,yes,GCC (UAE),Codingclave,Ready HMS UAE config,AED 17,000 to 127,500 (excl. VAT),one time,17000,72250,127500,not stated,https://codingclave.com/blog/hospital-management-software-uae,found (vendor India-based; GCC customers unverified)
+S01,Hospital HIS core,yes,UK,NHS trust EPR (Oracle Health),Sheffield / Essex / ICS deals,GBP 85m / 65m / 44m total contract,total contract value,,,,,"https://www.digitalhealth.net/2023/02/sheffield-teaching-hospitals-invests-85m-in-new-oracle-cerner-epr/",found (totals only, not per site)
+S01,Hospital HIS core,yes,US,Epic / Oracle Health / MEDITECH,,,,,,,,,no public price found
+S02,Inpatient EHR and specialty modules,yes,ALL,,,,,,,,,,no price found
+S09,Implementation and migration,yes,ALL,,,,,,,,,,no price found (Codingclave build AED 24,500-245,000 excluded from S09 as a build, not an implementation)
+F05,Claims and clearinghouse,no,US,Claim.MD,Basic / Small Volume / Unlimited,$30 / $60 / $120 per month,per month,30,60,120,none,https://www.claim.md/pricing,found
+F05,Claims and clearinghouse,no,US,Carepatron (managed billing),per claim,$0.25 per claim,per claim,0.25,0.25,0.25,waived,https://www.carepatron.com/blog/how-much-do-medical-billing-services-cost/,found
+F06,Billing and RCM,no,US,AdvancedMD / Carepatron,RCM service,4-8% (AdvancedMD); 3.9% (Carepatron) of collections,% of collections,3.9,6,8,not stated,https://www.advancedmd.com/software-pricing/standard/revenue-cycle-management-pricing/,found
+C03,Medical AI documentation and scribe,no,US,Commure Scribe,Scribe,$89 / $59 annual per provider per month,per provider per month,59,89,150,not stated,https://www.commure.com/blog-scribe/scribe-pricing,found (Heidi Clinician $150 in same range)
+C03,Medical AI documentation and scribe,no,US,Heidi (G2),Evidence Plus / Team / Clinician,$40 / $50 / $150 per user per month,per user per month,40,50,150,not stated,https://www.g2.com/products/heidi-health/pricing,found (conflicting figures on G2 FAQ)
+C03,Medical AI documentation and scribe,no,US,DAX Copilot (secondary),,approx $600 per provider per month,per provider per month,600,600,600,not stated,https://www.commure.com/blog-scribe/scribe-pricing,found (secondary, single data point)
+A01-A09,Advertising and discovery,no,ALL,OptimizeRx / Doximity,,no price stated,,,,,,https://www.optimizerx.com/blog/rethinking-hcp-digital-reach-transparency-layer,no price found
+R01,Commissioned clinical research,no,ALL,prior research (not competitor),retrospective RWE,USD 80k-500k; single-country about 125k,per study,80000,125000,500000,,internal research note,found (not a competitor quote; treat as weak)

@@ -1,0 +1,21 @@
+Capability in the brief,Where sized,Global base (USD),Status after gap check,US / UK / EU-27 / GCC
+"Hospital information systems, inpatient EHR",N01,26010000000,Covered,Geo_Bridge
+"Ambulatory EHR, practice management, registration & scheduling",N02,15966666427.2324,Covered,Geo_Bridge
+Dental practice management,N03,2230406000,Covered,Geo_Bridge
+Laboratory information systems,N04,1058675000,Covered,Geo_Bridge
+Pharmacy management systems,N05,5143500000,REVISED: base raised from $1.78B to $5.14B (Growth Market Reports software share),Geo_Bridge
+Interoperability / data exchange,N06,2581722000,Covered,Geo_Bridge
+"Billing, RCM, claims, clearinghouse, payer reconciliation (software)",N07,11535850248.12,Covered,Geo_Bridge
+Automated medical coding (software),RC_TD_Global,6360000000,ADDED - was not sized as its own line,RC_TD_Regions
+"Outsourced coding, claims & denial work automation can replace",RC_TD_Global,40960970040,"ADDED - outside core TAM (labour, not software)",RC_TD_Regions
+AI scribe / clinical documentation,N08,1150000000,Covered,Geo_Bridge
+"Voice/WhatsApp automation, patient comms, triage & navigation",N09,6957025728.04224,Covered,Geo_Bridge
+"Clinical decision support, evidence search",N10,2705600000,Covered,Geo_Bridge
+"Inventory, facility ERP, finance",N11,4026000000,Covered,Geo_Bridge
+"Implementation, migration, managed services",N12,41015228000,Covered (separate layer),Geo_Bridge
+"Patient payments, collections, wallet",N13,24500000000,ADDED - was NOT SIZED,GAP_Payments
+"Procurement, pharmacy/lab purchasing, supplier marketplace (GMV)",N14,1151498444566.19,ADDED: GMV pool for US/UK/EU/GCC/PK; revenue = illustrative Wumi fee + supplier ads,GAP_Procurement
+"Health-platform advertising (clinicians, point-of-care, patients)",N15,8511111111.11111,REBUILT: clinician + point-of-care pools by region; US patient digital in high case,GAP_Advertising
+"Research partnerships, RWE, data products",N16,2840000000,Covered (separate layer),Geo_Bridge
+"Patient financing / credit, insurance, float",-,0,EXCLUDED - needs banking/insurance licences; Mordor patient financing $22.2B shown for context only,GAP_Payments
+Bottom-up checks for UK and EU,-,0,STILL MISSING for most segments (only England pharmacy done),TAM_BottomUp

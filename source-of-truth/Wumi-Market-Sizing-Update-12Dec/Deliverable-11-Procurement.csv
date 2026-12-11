@@ -1,0 +1,16 @@
+"N14 Procurement marketplace - Layer 1 = goods bought (GMV, not revenue); Layer 3 = illustrative Wumi revenue (transaction fee + supplier promotion)",,,,,
+Region,Pharmacy purchasing (retail medicines),"Medical devices, equipment, instruments, lab (IVD) & dental (Fortune $605B)",Total GMV pool,Wumi revenue opportunity - base (GMV x 10% on platform x (2% fee + 1% supplier ads)),Pharmacy GMV method
+United States,466967781129,210450000000,677417781129,2032253343.387,WHO GHED HP.5.1 (Tier 1); devices: Fortune US value
+United Kingdom,37089890240,20040000000,57129890240,171389670.72,WHO GHED HC.5.1 (HP.5.1 missing); devices: Fortune UK value
+EU-27,257235625008,134780000000,392015625008,1176046875.024,WHO GHED 27-country sum; devices: Fortune Europe minus UK (includes non-EU Europe - upper bound)
+GCC (6),12347916972.3861,8310000000,20657916972.386,61973750.9171581,Devices: Fortune GCC (2025). Pharmacy: Saudi pharma (Oliver Wyman) x retail share (GVR ME) scaled to GCC by health spend - PROXY
+Pakistan,3782500000,494731216.802905,4277231216.8029,12831693.6504087,Pharmacy: DRAP/industry retail sales FY26 x (1 - 15% DRAP retailer discount) = what pharmacies pay; devices: global x Pakistan health-spend share (PROXY)
+Global medical devices incl. IVD & dental (Fortune),604990000000,,,,"Replaces hospital supplies ($97.0B GVR), which sits inside it - not added separately to avoid double counting. Cross-checks: IVD $113.1B (Mordor), dental equipment $12.6B (Mordor)."
+Only published platform-level figure: pharma B2B e-commerce 2026,3900000000,,,,"360iResearch, Tier 3"
+"Sensitivity - Pakistan + GCC revenue opportunity (Layer 3, every input an ASSUMPTION)",,,,,
+Platform share of purchasing \ fee + ads take,0.02,0.03,0.05,,
+0.05,24935148.189189,37402722.2837834,62337870.4729724,,
+0.1,49870296.3783779,74805444.5675669,124675740.945945,,
+0.2,99740592.7567558,149610889.135134,249351481.89189,,
+"ILLUSTRATIVE REVENUE OPPORTUNITY (not SAM) - Pakistan + GCC, base: goods value x 10% on platform x 3% take (all Wumi assumptions)",,,,74805444.5675669,"[DESIGN ONLY] [PENDING LEGAL] No DRAP rule covers online B2B medicine marketplaces; Drugs Act s.23 requires a licence to sell (incl. offering for sale/distribution). Needs marketplace build, supplier onboarding, legal review."
+"Retail value includes the pharmacy margin; Pakistan row is now at purchase value (MRP x 85%, DRAP-DPP-2018). US/UK/EU/GCC rows remain retail value (upper bound) - no equivalent regulated discount sourced.",,,,,

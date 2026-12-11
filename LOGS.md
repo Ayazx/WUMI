@@ -1,3 +1,12 @@
+## 2026-12-11 — Assembled & Verified Market Sizing Reassessment Source Pack (`market-sizing-reassessment-source-pack/`)
+- Copied all 12 required original source files into `/Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/` without modifying originals, preferring `source-of-truth/final-market-analysis/` for the 4 primary market-sizing files (3 duplicates in `~/Downloads/` confirmed byte-for-byte & SHA-256 identical) and copying only `Wumi-Market-Sizing-Appendix-Full-Breakdown (1).docx` (excluding `Wumi-Market-Sizing-Appendix-Full-Breakdown.docx`). Verified 12/12 byte-for-byte and SHA-256 matches and generated `SOURCE-MANIFEST.txt`.
+
+## 2026-12-11 — Created MiraclePlus Blank Application Form (`Ignite-Grant/MiraclePlus_Blank_Application_Form.docx`)
+- Built blank `.docx` working form for MiraclePlus in `Ignite-Grant/MiraclePlus_Blank_Application_Form.docx` covering all supplied sections (`Project`, `Founders`, `Progress`, `Idea`, `Legal`, `Other`) with empty answer boxes, lines, and checkboxes. Verified readable via `python-docx`.
+
+## 2026-12-11 — Logged Automated RCM, Medical Coding & Next Pain-Points Backlog (`WUMI_RCM_AND_NEXT_PAIN_POINTS_BACKLOG.md`)
+- Documented next-phase roadmap for automated medical coding, billing, insurance/panel claims, pre-submission scrubbing, denial management, doctor revenue-share ledger, and unsolved stakeholder pain points across hospitals, doctors, dentists, labs, pharmacies, and patients.
+
 ## 2026-12-10 — Autocomplete Fixes + ICD-10-CM / ICD-11 Diagnosis Picker Applied & Verified (`wumi-health@8ebd230`, `wumi-platform@772254c`)
 - **Skipped:** `0001-Aurora-workstation-loader-and-Wumi-favicon-for-the-w.patch` (already applied at `wumi-platform@f1b50f6`).
 - **`wumi-health` (`f56639b..8ebd230`):** Applied `0001-autocomplete-fixes-20261209.wumi-v1.01.patch` (`0348_code_search_matches_codes.sql` + Dart `add_fact_sheet.dart`) and `0001-icd-10cm-icd-11-codes.wumi-v1.01.patch` renumbered to `0349_icd10cm_icd11_codes.sql`. Verified `./scripts/check_ui_rules.sh` PASS, `npx supabase db reset` (`0001`–`0349`) PASS, and targeted pgTAP **5/5 files, 95/95 tests PASS**.

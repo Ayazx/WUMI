@@ -1,0 +1,17 @@
+"N13 Patient payments & wallet - provider card/digital fee pool (USD, 2026)",,,,,
+Top-down (published revenue),Conservative,Base,High,Note,
+Healthcare payments revenue,7150000000,24500000000,24500000000,Cons: Mordor fintech x payments share (net revenue). Base/high: GVR healthcare digital payment revenue. NA share conflicts: GVR 39% vs Mordor 88% - regional TD not used.,
+Bottom-up by region,Patient out-of-pocket spend (WHO GHED 2024),Fee pool low (OOP x 50% card x 2.9%),Fee pool base (x75%),Fee pool high (x100%),Note
+United States,556553812296.789,8070030278.30344,12105045417.4552,16140060556.6069,
+United Kingdom,58219810264.3465,844187248.833024,1266280873.24954,1688374497.66605,
+EU-27,298875535861.716,4333695269.99488,6500542904.99231,8667390539.98975,
+GCC (6),11404059039.2536,165358856.069177,248038284.103766,330717712.138354,
+Pakistan,5036012611.22577,7302218.28627737,10953327.4294161,14604436.5725547,"Pakistan uses its own card share (5% / 7.5% / 10%, UPD_Inputs): SBP FY26 POS card payments total ~PKR 3.1T for the whole economy and only 4.3% of people paid a merchant digitally (IPA). Fee 2.9% kept as an upper bound; Raast/wallet rails charge far less."
+Global,1914052140514.72,27688036072.887,41532054109.3305,55376072145.774,
+Reconciliation: global BU base / TD base,,,1.69518588201349,,"BU is the gross card-fee pool paid by providers; TD is vendor revenue. Gross fees include interchange passed to banks, so BU > vendor revenue is expected."
+"Not included: payer-to-provider remittance (ACH/virtual cards), patient financing ($22.2B, Mordor - measure unclear), wallet float/credit (needs banking licence).",,,,,
+"Pakistan + GCC card-fee pool, base (gross fees, NOT a Wumi SAM)",,,258991611.533182,,Wumi would earn only a reseller share via a licensed PSP partner - share unknown. [DESIGN ONLY]
+"SOM: NOT MODELLED - no Wumi payment product, no PSP agreement, no evidence of card volume per Wumi customer.",,,,,
+"Check: Pakistan health card spend implied at the old 75% card share, as % of ALL Pakistan POS card payments FY26",,,0.336611895575415,,Old assumption would need about a third of all card spending at shops in Pakistan to be health spending - implausible.
+"Check: Pakistan health card spend at new base share, as % of all POS card payments",,,0.0336611895575415,,
+"Cross-check: US OOP, WHO GHED vs CMS NHE 2024",,,0.999917018140116,,

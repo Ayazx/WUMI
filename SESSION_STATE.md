@@ -1,5 +1,14 @@
 # SESSION STATE — what's in flight right now
 
+## DONE: Market Sizing Reassessment Source Pack Assembled & Verified (`market-sizing-reassessment-source-pack/`, `2026-12-11`)
+- Assembled and SHA-256 verified all 12 required original source files into `/Users/mac/Founder-OS/WUMI/market-sizing-reassessment-source-pack/` with `SOURCE-MANIFEST.txt` (preferring `source-of-truth/final-market-analysis/` for the 4 primary market-sizing files, copying only `Wumi-Market-Sizing-Appendix-Full-Breakdown (1).docx`, and excluding the older appendix `Wumi-Market-Sizing-Appendix-Full-Breakdown.docx`).
+
+## NEXT (Tomorrow): Automated Medical Coding, Billing, Claims, Denials, Doctor Revenue-Share & Backlog
+- **Backlog Spec Saved:** `WUMI_RCM_AND_NEXT_PAIN_POINTS_BACKLOG.md` (automated CPT/CDT/SBS + ICD coding engine, pre-auth/claims/scrubbing/denial management, doctor revenue-share payout ledger, plus unsolved hospital/doctor/lab/pharmacy/patient pain points).
+
+## DONE: MiraclePlus Blank Application Form Created (`Ignite-Grant/MiraclePlus_Blank_Application_Form.docx`, `2026-12-11`)
+- Created blank working `.docx` form for the MiraclePlus application in `Ignite-Grant/MiraclePlus_Blank_Application_Form.docx` covering all 6 sections (`Project`, `Founders`, `Progress`, `Idea`, `Legal`, `Other`) with empty answer boxes, lines, and checkboxes.
+
 ## DONE: Autocomplete Fixes + ICD-10-CM & ICD-11 Diagnosis Picker Applied & Verified (`wumi-health@8ebd230`, `wumi-platform@772254c`, `2026-12-10`)
 - **`0001-Aurora-workstation-loader-and-Wumi-favicon-for-the-w.patch`:** Already applied at `wumi-platform@f1b50f6` (skipped).
 - **`wumi-health` (`f56639b..8ebd230`, 2 commits):**

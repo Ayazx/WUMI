@@ -1,0 +1,11 @@
+"N15 Health-platform advertising: pharma, device and health brands paying platforms to reach clinicians, pharmacies and patients (USD, 2026)",,,,,,,
+Region,Clinician-facing digital,Point-of-care (patients & pharmacies at clinic/pharmacy),Patient-facing digital (all health & pharma),Pharmacy-facing trade promotion,Platform ad pool - base (clinician + point-of-care),Platform ad pool - high (+ patient digital),Method / legal note
+United States,2630000000,1200000000,26200000000,UNSIZED,3830000000,30030000000,"eMarketer B2B $2.63B; POCMA $1.2B (2025, floor); all digital $26.2B. Rx ads to patients legal."
+Europe (UK + EU),1753333333.33333,800000000,UNSIZED,UNSIZED,2553333333.33333,2553333333.33333,"Proxy: US x Europe/NA platform-spend ratio. Rx ads to public banned (Dir. 2001/83/EC); point-of-care limited to OTC, devices, disease awareness."
+  United Kingdom,299806437.629286,136793811.846062,UNSIZED,UNSIZED,436600249.475348,436600249.475348,Europe proxy split by health spend
+  EU-27,1453526895.70405,663206188.153938,UNSIZED,UNSIZED,2116733083.85799,2116733083.85799,Remainder
+GCC (6),59798809.9870322,27284628.1309653,UNSIZED,UNSIZED,87083438.1179975,87083438.1179975,Proxy: US scaled by health spend. Rx ads to public not permitted.
+Global (proxy),5844444444.44445,2666666666.66667,26200000000,UNSIZED,8511111111.11111,34711111111.1111,US / NA share (proxy); patient-facing digital = US only
+Context: global retail media (all categories) $25.53B 2026 (Mordor); no pharmacy/health share published.,,,,,,,
+"Supplier promotion on the procurement marketplace is counted in GAP_Procurement, not here (no double count).",,,,,,,
+"Wumi SAM/SOM: needs audience scale (clinicians, pharmacies, patients on Wumi) and compliance review (DRAP, SFDA, MOHAP rules on pharma promotion). Not modelled.",,,,,,,

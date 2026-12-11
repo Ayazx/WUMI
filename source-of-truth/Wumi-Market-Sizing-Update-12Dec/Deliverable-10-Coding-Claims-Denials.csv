@@ -1,0 +1,19 @@
+"Automated coding, billing, claims & denials - market sizing (USD, 2026)",Conservative,Base,High / Upside
+GLOBAL TAM - software (pool A; already inside the core TAM),3424028926.16,13579389960,27440625000
+GLOBAL - automatable outsourced labour (pool B; NOT in core TAM),18312570897.84,40960970040,40960970040
+GLOBAL - stream total (A+B),21736599824,54540360000,68401595040
+United States - stream total TD (base share),12276831580.5952,30804395328,38633220878.592
+United Kingdom - stream total TD (base share),621666754.9664,1559854296,1956285618.144
+EU-27 - stream total TD (base share),3463063413.30206,8689340871.78523,10897705396.0842
+GCC (6) - stream total TD (base share),291270437.6416,730840824,916581373.536
+US bottom-up automatable labour (denial rework + in-house coding),29991798000,29991798000,35913798000
+"GCC bottom-up claims-admin spend (Ken Research, modelled)",,497838000,
+"SAM total, 4 regions (base)",,13332214562.1052,
+SAM - United States,,10658320783.488,
+SAM - United Kingdom,,284985379.8792,
+SAM - EU-27,,2185369229.25399,
+SAM - GCC (6),,203539169.484,
+SOM Y3 ARR (GCC only),0,69560.9756097561,405268.292682927
+SOM Y5 ARR (GCC only),56959.3495934959,643287.804878049,3257268.29268293
+"Pool A is software and is already counted in segment N07 of the main core TAM - do not add it again. Pool B is outsourced labour that automation competes for; it overlaps the main services layer (N12 high case) and is shown separately, never added to TAM.",,,
+[PENDING LEGAL] GCC SAM/SOM assume in-country hosting and NPHIES/eClaimLink integration - neither exists today. Product status: [DESIGN ONLY].,,,

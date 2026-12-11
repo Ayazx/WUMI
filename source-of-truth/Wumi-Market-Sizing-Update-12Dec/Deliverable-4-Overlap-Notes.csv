@@ -1,0 +1,53 @@
+Stream A,Stream B,Code,Basis (functional / customer / revenue),What is duplicated,Source definitions showing it,Resolution in revised model
+S01,S02,D,Revenue,Inpatient EHR revenue is inside HIS totals; original split one HIS tech pool 77/23,"GVR and Mordor HIS definitions list EHR/clinical systems (61.4% clinical, Mordor)",Merged into N01; counted once
+S01,S06,P,Functional,Hospital lab modules within HIS suites vs standalone LIS,LIS-MOR: hospitals & clinics 54.87% of LIS spend,Kept LIS separate (Mordor LIS excludes interface-only); conservative N04 drops hospital share
+S01,S07,E,Functional,Hospital pharmacy modules inside HIS,Mordor HIS scope covers integrated platforms,N05 uses pharmacy inventory software (hospital-heavy); hospital pharmacy inside HIS not separately added. Residual overlap UNRESOLVED - evidence needed: vendor revenue split of hospital pharmacy modules
+S01,S08,E,Functional,Interfaces sold with HIS contracts,INTEROP-MOR: hospitals 32.41% of spend,N06 conservative = 0 (fully embedded)
+S01,S09,D,Revenue,HIS services (45.3%) vs separate implementation/managed services,HIS-MOR services share,S09 moved to services layer N12 and built only from publisher services shares (no bottom-up add-on)
+S01,F06,P,Revenue,Hospital RCM is a module of integrated HIS (e.g. MnM HIS product types include RCM),HIS-MNM product types; RCM-GVR integrated 71.3%,N07 adds only standalone share of hospital RCM software (1 - 71.3%)
+S01,E02,A,Customer,Hospital ERP (finance/HR) vs HIS administrative modules,ERP-MOR hospitals 38%,Treated as distinct revenue pools (ERP is usually a separate vendor); partial overlap noted
+S01,E01,P,Functional,Inventory/materials management in HIS vs ERP,ERP-GVR functions incl. inventory,E01 merged into N11; no separate add
+S01,C02,E,Functional,CDSS is an HIS type in GVR definition,HIS-GVR types incl. CDSS,N10 conservative = 0
+S01,C05,P,Functional,Enterprise clinical AI sold into hospitals overlaps HIS-native AI,No publisher split,C05 removed as separate stream
+S03,S04,D,Revenue,Integrated EHR+PM suites counted in both EHR and PM reports,PMS-MOR integrated 61.88%; PMS-GVR integrated 74.87%,"N02 adds only standalone, non-hospital PM software to ambulatory EHR software"
+S03,S01,P,Customer,Hospital outpatient departments vs ambulatory EHR,EHR-GVR acute vs outpatient types,Acute share (45.2%) assigned to N01 conservative; non-acute to N02
+S03,C03,P,Functional,EHR-native AI note assist vs standalone scribe,Tebra AI Note Assist add-on $99; Mordor AI documentation separate market,Kept separate (distinct purchases observed); residual overlap U
+S03,C01,P,Functional,EHR/PM reminders and booking vs engagement platforms,PE-MOR excludes stand-alone EHR unless engagement layer sold,"Kept separate; N09 restricted to providers, excl. population health"
+S04,F06,P,Functional,PM systems include billing and claims,"PMS-MOR scope: scheduling, intake, billing, claims",N07 uses RCM software; PM billing counted in N02. Residual overlap UNRESOLVED - evidence needed: PM vendor revenue split billing vs scheduling
+S04,S05,P,Customer,Generic PM vendors serving dental,PMS-MOR end users not split for dental,Dental counted only in N03 (dental-specific report)
+S04,C01,P,Functional,Online booking within PM vs booking/communication platforms,-,Counted in both N02 and N09 at partial; flagged U
+S04,A09,A,Customer,Practice software vs provider marketplace fees,"Zocdoc: PM free, fee per booking",Distinct revenue pools
+S05,C04,A,Customer,Dental PM vs dental AI documentation,No dental AI market published,C04 merged into N08
+S06,E05,A,Customer,Lab software vs lab procurement commissions,-,"Distinct; E05 ecosystem, not sized"
+S07,E01,D,Functional,Pharmacy inventory modules vs independent inventory ERP,PHINV scope = pharmacy inventory software,E01 merged into N11; pharmacy inventory counted only in N05
+S07,E03,A,Customer,Pharmacy software vs pharmacy wholesale procurement commissions,-,"Distinct; E03 ecosystem, not sized; original fulfilment term (logistics) removed from S07"
+S07,S09,D,Revenue,S07 BU included 'paid implementation/support attach' ($1.5B) while S09 also sized services,Original Editable TAM inputs rows 47 and 67-71,Removed from N05; services only in N12
+S08,F05,P,Functional,EDI claims exchange vs interoperability,EDI-FBI market overlaps both,Not added
+F01,F02,D,Revenue,Both slice the same global OOP payment pool (0.55 x 0.5 eligible bills),Original rows 79 and 85 share factors,Merged in N13; not sized
+F01,W01,D,Revenue,Wallet origination = same payment flows,Original sets W01 to zero,Excluded
+F03,F05,D,Revenue,Payer remittance is part of claims lifecycle,"CLAIM-MOR scope: capture, process, adjudicate",F03 excluded
+F04,F05,D,Revenue,Statutory payer remittance is part of claims lifecycle,-,F04 excluded
+F05,F06,D,Revenue,Clearinghouse/claims is a component of RCM,RCM-MOR scope includes claims and denials,Merged into N07
+F05,W03,D,Revenue,Wallet claims events duplicate claims events,-,"W03 merged, no value"
+W02,C06,P,Customer,Benefits administration vs sponsored navigation (same sponsors),-,Both excluded/merged
+E01,E02,D,Revenue,Both are shares of one Mordor ERP total (29% + 26%),Original rows 133 and 139,Merged into N11 using the published software share
+E03,E04,A,Method,All five procurement streams use one formula on global health spend,Original rows 145-170,"All moved to N14, not sized"
+C01,C06,P,Functional,Patient triage/navigation vs messaging/voice automation,-,Merged into N09
+C01,C05,D,Revenue,Agentic AI envelope used for both C01 (24%) and C05 (19%),Original rows 177 and 204,C05 removed
+C02,C05,D,Revenue,GenAI envelope overlaps CDS,Original row 203,C05 removed
+C03,C04,D,Revenue,Same documentation AI envelope split 60/11,Original rows 190 and 196,Merged into N08
+C03,C05,D,Revenue,Enterprise AI licences include documentation,-,C05 removed
+A01,A02,D,Revenue,All A01-A08 slice one US $26.2B pool,Original rows 217-259,Merged into N15
+A01,A04,D,Revenue,Sponsored discovery is a format within the same pharma media budget,-,Merged
+A01,A05,D,Revenue,Device share carved from the same healthcare ad pool,-,Merged
+A05,A08,D,Revenue,Same,-,Merged
+A01,A09,P,Revenue,Provider marketing sits inside healthcare & pharma ad totals,ADS-EMKT covers healthcare and pharma,Merged
+R01,R02,D,Revenue,Commissioned studies are part of RWE solutions services,RWE-MOR services 54.3%,R01 merged into N16; IQVIA CRO pool rejected
+S09,S06,D,Revenue,LIS services (60%) vs implementation services,LIS-MOR,LIS services placed only in N12
+Matrix code counts (off-diagonal cells):,,,,,,
+D,166,,,,,
+E,6,,,,,
+P,28,,,,,
+A,120,,,,,
+0,1486,,,,,
+U,0,,,,,

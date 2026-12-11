@@ -1,0 +1,23 @@
+#,Test,Value,Expected,Pass?
+1,Regional base core TAM sums to global,79365445403.3946,79365445403.3946,PASS
+2,Regional share of CHE sums to 100%,1,1,PASS
+3,Every country row assigned to a Wumi region,237,237,PASS
+4,Stream-audit revised TAM = core + services + ecosystem sized (N16) + N15 base,125850673403.395,125850673403.395,PASS
+5,Stream-audit SAM total = Initial + Expansion SAM,266126263.33132,266126263.33132,PASS
+6,Stream-audit SOM total = base SOM Y5,1781927.26278,1781927.26278,PASS
+7,Core TAM = sum of segment rows N01-N11 (base),79365445403.3946,79365445403.3946,PASS
+8,Pakistan represented separately (count of PAK rows in Countries),1,1,PASS
+9,Israel not in any GCC region,1,1,PASS
+10,Each GCC country has its own region,6,6,PASS
+11,UK separate,1,1,PASS
+12,EU-27 has 27 members,27,27,PASS
+13,SOM base Y5 below Initial + Expansion SAM,1,1,PASS
+14,Conservative <= Base <= High (core TAM),1,1,PASS
+15,No rejected input used (live formula of TAM_TopDown!F6 does not reference the $116B input B29),1,1,PASS
+16,SAM_v2 full-vision total = Pakistan + GCC + US core TAM,36717537044.0653,36717537044.0653,PASS
+17,Current-product SAM (Pakistan) <= full-vision SAM (Pakistan),1,1,PASS
+18,SOM_v2 base Y5 below full-vision SAM,1,1,PASS
+19,SOM_v2 US lines earn nothing in year 1 (entry year 2 or later),0,0,PASS
+20,SOM_v2 regional parts sum to total (base Y5),3855417.90696,3855417.90696,PASS
+21,Conservative <= Base <= Upside (SOM_v2 Y5),1,1,PASS
+22,Pakistan payments uses its own card share (not the 75% default),0,1,PASS
